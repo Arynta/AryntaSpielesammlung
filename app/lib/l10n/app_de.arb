@@ -312,6 +312,7 @@
   "@cardOfPlayer": {"placeholders": {"name": {"type": "String"}}},
   "hideAllHaveCards": "Verstecken, alle haben ihre Karte",
   "hideAndPass": "Verstecken und weitergeben",
+  "passOnAction": "Weitergeben",
   "everyoneKnowsTheirWord": "Alle kennen ihr Wort",
   "localImpostorLead": "Reihum sagt jeder ein Wort als Hinweis. Dann zeigt ihr gleichzeitig auf euren Verdacht.",
   "revealAction": "Auflösen",

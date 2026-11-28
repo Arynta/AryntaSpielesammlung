@@ -9,16 +9,24 @@ import '../../themes/theme.dart';
 import '../widgets.dart';
 import 'cards.dart';
 
+final _figureDeck = <String>[];
+
+/// Zufällige Figur. Neu gemischt wird erst, wenn alle dran waren, damit sich selten eine doppelt.
+String _drawFigure() {
+  if (_figureDeck.isEmpty) _figureDeck.addAll([...impostorPlayerCards]..shuffle());
+  return _figureDeck.removeLast();
+}
+
 /// Die Karte bleibt nur offen, solange man sie oben hält. Beim Loslassen fällt das Cover zurück.
 class ImpostorCard extends StatefulWidget {
-  const ImpostorCard({super.key, required this.seat, required this.name, required this.content});
-
-  /// Platz in der Runde. Danach richtet sich, welche Figur vorne liegt.
-  final int seat;
+  const ImpostorCard({super.key, required this.name, required this.content, this.onSeen});
 
   /// Steht oben auf dem Cover.
   final String name;
   final ImpostorCardContent content;
+
+  /// Wird gerufen, sobald das Cover weit genug oben ist, um das Wort zu lesen. Kann mehrmals kommen.
+  final VoidCallback? onSeen;
 
   @override
   State<ImpostorCard> createState() => _ImpostorCardState();
@@ -27,18 +35,24 @@ class ImpostorCard extends StatefulWidget {
 class _ImpostorCardState extends State<ImpostorCard> with SingleTickerProviderStateMixin {
   /// So weit lässt sich das Cover hochziehen, gemessen an der Kartenhöhe.
   static const _maxLift = 0.8;
+
+  /// Anteil von [_maxLift], ab dem das Wort zu lesen ist.
+  static const _seenAt = 0.35;
   static const _maxWidth = 340.0;
   static const _aspectRatio = 2 / 3;
 
   /// 0 = zugedeckt, 1 = ganz hochgezogen.
-  late final AnimationController _lift = AnimationController(vsync: this);
+  late final AnimationController _lift = AnimationController(vsync: this)
+    ..addListener(() {
+      if (_lift.value >= _seenAt) widget.onSeen?.call();
+    });
 
   /// Deckt die Karte auch zu, wenn das Fenster den Fokus verliert.
   late final AppLifecycleListener _lifecycle = AppLifecycleListener(onInactive: () => _lift.value = 0);
 
   bool _focused = false;
 
-  String get _image => impostorPlayerCards[widget.seat % impostorPlayerCards.length];
+  late final String _image = _drawFigure();
 
   @override
   void initState() {

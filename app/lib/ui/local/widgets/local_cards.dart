@@ -27,11 +27,7 @@ List<Widget> localPassView(LocalController local) {
 }
 
 List<Widget> localCardView(LocalController local) {
-  final last = local.index == local.players.length - 1;
   final name = local.players[local.index];
-  final next = ActionColumn(
-    children: [AppButton.primary(last ? texts.hideAllHaveCards : texts.hideAndPass, onPressed: local.passOn)],
-  );
   final impostor = local.impostor;
   if (impostor != null) {
     final isImpostor = impostor.impostors.contains(local.index);
@@ -41,8 +37,8 @@ List<Widget> localCardView(LocalController local) {
       ImpostorCard(
         // Jeder Platz bekommt eine frische, zugedeckte Karte
         key: ValueKey(local.index),
-        seat: local.index,
         name: name,
+        onSeen: local.markCardSeen,
         content: ImpostorCardContent(
           isImpostor: isImpostor,
           word: impostor.word,
@@ -54,11 +50,12 @@ List<Widget> localCardView(LocalController local) {
           ],
         ),
       ),
-      next,
+      if (local.cardSeen) ActionColumn(children: [AppButton.primary(texts.passOnAction, onPressed: local.passOn)]),
     ];
   }
   final deal = local.werwolf!;
   final role = deal.perPlayer[local.index];
+  final last = local.index == local.players.length - 1;
   return [
     GameLabel(texts.cardOfPlayer(name)),
     CardFace(
@@ -72,7 +69,9 @@ List<Widget> localCardView(LocalController local) {
         ],
       ),
     ),
-    next,
+    ActionColumn(
+      children: [AppButton.primary(last ? texts.hideAllHaveCards : texts.hideAndPass, onPressed: local.passOn)],
+    ),
   ];
 }
 

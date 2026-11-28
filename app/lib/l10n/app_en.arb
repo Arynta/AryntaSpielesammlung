@@ -263,6 +263,7 @@
   "cardOfPlayer": "{name}'s card",
   "hideAllHaveCards": "Hide, everyone has their card",
   "hideAndPass": "Hide and pass on",
+  "passOnAction": "Pass on",
   "everyoneKnowsTheirWord": "Everyone knows their word",
   "localImpostorLead": "Take turns saying one word as a clue. Then everyone points at their suspect at the same time.",
   "revealAction": "Reveal",

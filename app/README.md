@@ -131,7 +131,7 @@ kopiert sie nach `app/assets/game/`. Eingetragen werden sie in `lib/data/reposit
 | `gameHeroes` | Großes Bild pro Spiel in Lobby und lokaler Einrichtung | wie das Startbild |
 | `gamePosters` | Spielkarte in der Spielereihe | Hochformat, etwa 2 zu 3 |
 | `roleImages` | Kartenbild einer Werwolf-Rolle | Hochformat |
-| `impostorPlayerCards` | Cover der Impostor-Karte, je Platz eine Figur | Hochformat, etwa 2 zu 3, oben und unten Platz für Text |
+| `impostorPlayerCards` | Cover der Impostor-Karte, zufällig gezogen | Hochformat, etwa 2 zu 3, oben und unten Platz für Text |
 
 Ein neues Bild einbauen:
 

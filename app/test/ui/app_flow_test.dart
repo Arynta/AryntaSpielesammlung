@@ -158,21 +158,34 @@ void main() {
     testWidgets('Impostor: Karten reihum, dann auflösen', (tester) async {
       final local = await open(tester);
       await tap(tester, button('Karten verteilen'));
+      final figures = <ImageProvider>{};
       for (var seat = 1; seat <= 5; seat++) {
-        await tap(tester, button('Ich bin Spieler $seat, Karte zeigen'));
+        // Ohne Zwischenschirm liegt sofort die nächste Karte da
         expect(find.byType(ImpostorCard), findsOneWidget);
+        expect(find.text('Spieler $seat'), findsOneWidget);
+        figures.add(
+          tester.widget<Image>(find.descendant(of: find.byType(ImpostorCard), matching: find.byType(Image))).image,
+        );
         // Jeder bekommt die Karte zugedeckt, auch wenn der Vorige sie gerade offen hatte
         expect(find.byType(ImpostorCardContent), findsNothing);
+        expect(button('Weitergeben'), findsNothing);
         final lift = await tester.startGesture(tester.getCenter(find.byType(ImpostorCard)));
-        await lift.moveBy(const Offset(0, -200));
+        // Kurzes Anheben zeigt das Wort noch nicht, also zählt es nicht
+        await lift.moveBy(const Offset(0, -40));
+        await tester.pump();
+        expect(button('Weitergeben'), findsNothing);
+        // Etwa halb hoch reicht, ganz nach oben muss niemand
+        await lift.moveBy(const Offset(0, -120));
         await tester.pump();
         expect(find.byType(ImpostorCardContent), findsOneWidget);
+        expect(button('Weitergeben'), findsOneWidget);
         expect(tester.takeException(), isNull);
         await lift.up();
         await tester.pumpAndSettle();
         expect(find.byType(ImpostorCardContent), findsNothing);
-        await tap(tester, buttonStarting('Verstecken'));
+        await tap(tester, button('Weitergeben'));
       }
+      expect(figures, hasLength(5));
       expect(find.text('Alle kennen ihr Wort'), findsOneWidget);
       await tap(tester, button('Auflösen'));
       await tap(tester, button('Ja, auflösen'));

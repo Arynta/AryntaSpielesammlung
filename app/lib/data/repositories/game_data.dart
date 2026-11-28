@@ -164,7 +164,7 @@ Map<GameType, String> get gamePosters => {
 /// Große Bilder hinter dem Kopf von Lobby und Lokal-Einrichtung. Spiele ohne Bild bekommen einen Farbschein.
 const gameHeroes = {GameType.impostor: 'assets/game/Imposter_horizontal_neutral.jpg'};
 
-/// Figuren für das Cover der Impostor-Karte, abwechselnd Mann und Frau.
+/// Figuren für das Cover der Impostor-Karte.
 final impostorPlayerCards = [
   for (var i = 1; i <= 5; i++)
     for (final figure in ['man', 'woman']) 'assets/game/Imposter_playerCard_$figure$i.jpg',

@@ -62,6 +62,9 @@ class LocalController extends ChangeNotifier {
 
   /// Wer gerade das Handy hat.
   int index = 0;
+
+  /// Ob die gezeigte Impostor-Karte schon aufgedeckt war. Erst dann darf weitergegeben werden.
+  bool cardSeen = false;
   rules.ImpostorDeal? impostor;
   rules.WerwolfDeal? werwolf;
   final List<String> _usedWords = [];
@@ -206,7 +209,13 @@ class LocalController extends ChangeNotifier {
   void _startPassing() {
     index = 0;
     overviewOpen = false;
-    stage = Stage.pass;
+    _handOver();
+  }
+
+  /// Impostor-Karten kommen zugedeckt, deshalb braucht nur Werwolf vorher den Zwischenschirm.
+  void _handOver() {
+    cardSeen = false;
+    stage = impostor == null ? Stage.pass : Stage.card;
   }
 
   void showCard() {
@@ -214,9 +223,19 @@ class LocalController extends ChangeNotifier {
     _changed();
   }
 
+  void markCardSeen() {
+    if (cardSeen) return;
+    cardSeen = true;
+    _changed();
+  }
+
   void passOn() {
     index++;
-    stage = index < players.length ? Stage.pass : Stage.table;
+    if (index < players.length) {
+      _handOver();
+    } else {
+      stage = Stage.table;
+    }
     _changed();
   }
 

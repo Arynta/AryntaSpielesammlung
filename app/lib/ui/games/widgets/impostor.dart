@@ -57,10 +57,8 @@ Widget _wordCard(RoomView room, ImpostorView impostor) {
       ),
     );
   }
-  final seat = impostor.participantIds.indexOf(room.you.id);
   return ImpostorCard(
     key: const ValueKey('secret'),
-    seat: seat < 0 ? 0 : seat,
     name: room.you.name,
     content: ImpostorCardContent(
       isImpostor: impostor.part == ImpostorPart.impostor,
