@@ -13,11 +13,14 @@ final sources = [
   '../backend/src/main/resources/games/tabu-cards-en.json',
   '../backend/src/main/resources/games/nobody-is-perfect-questions-en.json',
   '../assets/images/Werwolf/Werwolf_werwolf1.png',
+  '../assets/images/Werwolf/Werwolf_vertical_deutsch.jpg',
+  '../assets/images/Werwolf/Werwolf_vertical_english.jpg',
+  '../assets/images/Werwolf/Werwolf_horizontal_neutral.jpg',
   '../assets/images/Startseite/spieleabend.jpg',
   '../assets/images/Impostor/Imposter_vertical_german.jpg',
   '../assets/images/Impostor/Imposter_vertical_english.jpg',
   '../assets/images/Impostor/Imposter_horizontal_neutral.jpg',
-  for (var i = 1; i <= 5; i++) ...[
+  for (var i = 1; i <= 6; i++) ...[
     '../assets/images/Impostor/Imposter_playerCard_man$i.jpg',
     '../assets/images/Impostor/Imposter_playerCard_woman$i.jpg',
   ],

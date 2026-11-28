@@ -1,6 +1,7 @@
 // Startseite, Wiedereinstieg, gespeicherte Daten, Rechtliches und der lokale Modus.
 import 'package:arynta/ui/local/view_model/local_controller.dart';
 import 'package:arynta/data/services/storage/storage_base.dart';
+import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/ui/legal/widgets/legal.dart';
 import 'package:arynta/ui/core/widgets/shared.dart';
 import 'package:arynta/ui/core/widgets/widgets.dart';
@@ -195,7 +196,7 @@ void main() {
 
     testWidgets('Werwolf: Übersicht erst nach Rückfrage', (tester) async {
       await open(tester);
-      await tap(tester, find.text('Werwolf'));
+      await tap(tester, find.byKey(const ValueKey(GameType.werwolf)));
       await tap(tester, button('Karten verteilen'));
       for (var seat = 1; seat <= 5; seat++) {
         await tap(tester, button('Ich bin Spieler $seat, Karte zeigen'));

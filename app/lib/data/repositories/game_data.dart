@@ -154,19 +154,25 @@ abstract final class NobodyIsPerfectRules {
 const roleImages = {werewolf: 'assets/game/Werwolf_werwolf1.png'};
 
 /// Bilder für die Spielereihe auf der Startseite. Spiele ohne Bild bekommen einen Farbverlauf mit Namen.
-/// Das Impostor-Bild enthält Text, deshalb gibt es eins pro Sprache.
+/// Die Bilder enthalten Text, deshalb gibt es je eins pro Sprache.
 Map<GameType, String> get gamePosters => {
+  GameType.werwolf: appLanguage == Language.de
+      ? 'assets/game/Werwolf_vertical_deutsch.jpg'
+      : 'assets/game/Werwolf_vertical_english.jpg',
   GameType.impostor: appLanguage == Language.de
       ? 'assets/game/Imposter_vertical_german.jpg'
       : 'assets/game/Imposter_vertical_english.jpg',
 };
 
 /// Große Bilder hinter dem Kopf von Lobby und Lokal-Einrichtung. Spiele ohne Bild bekommen einen Farbschein.
-const gameHeroes = {GameType.impostor: 'assets/game/Imposter_horizontal_neutral.jpg'};
+const gameHeroes = {
+  GameType.werwolf: 'assets/game/Werwolf_horizontal_neutral.jpg',
+  GameType.impostor: 'assets/game/Imposter_horizontal_neutral.jpg',
+};
 
 /// Figuren für das Cover der Impostor-Karte.
 final impostorPlayerCards = [
-  for (var i = 1; i <= 5; i++)
+  for (var i = 1; i <= 6; i++)
     for (final figure in ['man', 'woman']) 'assets/game/Imposter_playerCard_$figure$i.jpg',
 ];
 

@@ -55,7 +55,7 @@ void main() {
     await tap(tester, button('Ich bin bereit'));
     expect(app.link.sent.last, {'type': 'setReady', 'ready': true});
 
-    await tap(tester, find.text('Werwolf'));
+    await tap(tester, find.byKey(const ValueKey(GameType.werwolf)));
     expect(app.link.sent.last, {'type': 'selectGame', 'game': 'WERWOLF'});
 
     await tap(tester, find.text('Spieleinstellungen'));
