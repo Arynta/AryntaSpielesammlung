@@ -151,6 +151,8 @@
   "leftoverCards": "Leftover cards: {cards}",
   "category": "Category",
   "impostorBluff": "You don't know the word. Listen closely and bluff.",
+  "revealCard": "Reveal card",
+  "dragCardHint": "Drag the card up to see your word. Make sure nobody else can see it.",
   "withYou": "With you: {names}",
   "holdTo": "Press and hold {what}",
   "holdToTwoLines": "Press and hold\n{what}",

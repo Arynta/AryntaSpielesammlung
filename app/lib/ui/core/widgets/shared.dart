@@ -4,3 +4,4 @@ export 'game_parts/game_options.dart';
 export 'game_parts/tabu_board.dart';
 export 'game_parts/nobody_is_perfect_board.dart';
 export 'game_parts/cards.dart';
+export 'game_parts/impostor_card.dart';

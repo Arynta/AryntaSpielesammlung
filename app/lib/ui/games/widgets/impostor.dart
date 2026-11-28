@@ -26,7 +26,7 @@ List<Widget> impostorView(AppController controller, RoomView room, ImpostorView 
           : texts.cluesLead,
     ),
     if (voting) _Voting(controller: controller, room: room, impostor: impostor),
-    _wordCard(impostor),
+    _wordCard(room, impostor),
     if (!voting) ...[
       if (room.players.where((p) => p.id == impostor.startPlayerId).firstOrNull case final start?)
         StartPlayer(name: start.name, you: start.id == room.you.id),
@@ -44,7 +44,7 @@ List<Widget> impostorView(AppController controller, RoomView room, ImpostorView 
   ];
 }
 
-Widget _wordCard(ImpostorView impostor) {
+Widget _wordCard(RoomView room, ImpostorView impostor) {
   if (impostor.part == ImpostorPart.gameMaster) {
     return Panel(
       key: const ValueKey('secret'),
@@ -57,13 +57,13 @@ Widget _wordCard(ImpostorView impostor) {
       ),
     );
   }
-  final isImpostor = impostor.part == ImpostorPart.impostor;
-  return SecretCard(
+  final seat = impostor.participantIds.indexOf(room.you.id);
+  return ImpostorCard(
     key: const ValueKey('secret'),
-    tone: isImpostor ? CardTone.wolves : CardTone.neutral,
-    what: texts.toSeeYourWord,
+    seat: seat < 0 ? 0 : seat,
+    name: room.you.name,
     content: ImpostorCardContent(
-      isImpostor: isImpostor,
+      isImpostor: impostor.part == ImpostorPart.impostor,
       word: impostor.word,
       category: impostor.category,
       fellowImpostors: impostor.fellowImpostors,

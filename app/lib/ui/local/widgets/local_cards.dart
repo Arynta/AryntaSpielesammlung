@@ -28,57 +28,58 @@ List<Widget> localPassView(LocalController local) {
 
 List<Widget> localCardView(LocalController local) {
   final last = local.index == local.players.length - 1;
-  final CardTone tone;
-  final Widget content;
+  final name = local.players[local.index];
+  final next = ActionColumn(
+    children: [AppButton.primary(last ? texts.hideAllHaveCards : texts.hideAndPass, onPressed: local.passOn)],
+  );
   final impostor = local.impostor;
   if (impostor != null) {
     final isImpostor = impostor.impostors.contains(local.index);
-    tone = isImpostor ? CardTone.wolves : CardTone.neutral;
-    content = ImpostorCardContent(
-      isImpostor: isImpostor,
-      word: impostor.word,
-      category: !isImpostor || local.setup.seesCategory ? impostor.category : null,
-      fellowImpostors: [
-        if (isImpostor)
-          for (final seat in impostor.impostors)
-            if (seat != local.index) local.players[seat],
-      ],
-    );
-  } else {
-    final deal = local.werwolf!;
-    final role = deal.perPlayer[local.index];
-    tone = CardTone.forTeam(role.team);
-    content = RoleCardContent(
-      role: gameData.cardFor(role),
-      knownWolves: knownWolves(deal, local.players, local.index),
-      leftoverRoles: [
-        if (role.id == thief)
-          for (final r in deal.leftover) r.name,
-      ],
-    );
-  }
-  return [
-    GameLabel(texts.cardOfPlayer(local.players[local.index])),
-    CardFace(tone: tone, child: content),
-    ActionColumn(
-      children: [
-        AppButton.primary(
-          last ? texts.hideAllHaveCards : texts.hideAndPass,
-          onPressed: local.passOn,
+    return [
+      // Der Name steht schon auf der Karte
+      GameLabel(texts.cardOf(local.index + 1, local.players.length)),
+      ImpostorCard(
+        // Jeder Platz bekommt eine frische, zugedeckte Karte
+        key: ValueKey(local.index),
+        seat: local.index,
+        name: name,
+        content: ImpostorCardContent(
+          isImpostor: isImpostor,
+          word: impostor.word,
+          category: !isImpostor || local.setup.seesCategory ? impostor.category : null,
+          fellowImpostors: [
+            if (isImpostor)
+              for (final seat in impostor.impostors)
+                if (seat != local.index) local.players[seat],
+          ],
         ),
-      ],
+      ),
+      next,
+    ];
+  }
+  final deal = local.werwolf!;
+  final role = deal.perPlayer[local.index];
+  return [
+    GameLabel(texts.cardOfPlayer(name)),
+    CardFace(
+      tone: CardTone.forTeam(role.team),
+      child: RoleCardContent(
+        role: gameData.cardFor(role),
+        knownWolves: knownWolves(deal, local.players, local.index),
+        leftoverRoles: [
+          if (role.id == thief)
+            for (final r in deal.leftover) r.name,
+        ],
+      ),
     ),
+    next,
   ];
 }
 
 List<Widget> localImpostorTable(LocalController local) {
   final start = local.impostor!.startPlayer;
   return [
-    PhaseHead(
-      label: 'Impostor',
-      title: texts.everyoneKnowsTheirWord,
-      lead: texts.localImpostorLead,
-    ),
+    PhaseHead(label: 'Impostor', title: texts.everyoneKnowsTheirWord, lead: texts.localImpostorLead),
     if (start != null) StartPlayer(name: local.players[start]),
     ActionColumn(
       children: [
@@ -114,11 +115,7 @@ List<Widget> localImpostorReveal(LocalController local) {
 List<Widget> localWerwolfTable(LocalController local) {
   final deal = local.werwolf!;
   return [
-    PhaseHead(
-      label: texts.werwolf,
-      title: texts.everyoneKnowsTheirRole,
-      lead: texts.localWerwolfLead,
-    ),
+    PhaseHead(label: texts.werwolf, title: texts.everyoneKnowsTheirRole, lead: texts.localWerwolfLead),
     ActionColumn(
       children: [
         if (local.overviewOpen) ...[

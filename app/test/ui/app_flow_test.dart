@@ -160,8 +160,17 @@ void main() {
       await tap(tester, button('Karten verteilen'));
       for (var seat = 1; seat <= 5; seat++) {
         await tap(tester, button('Ich bin Spieler $seat, Karte zeigen'));
-        expect(find.byType(CardFace), findsOneWidget);
+        expect(find.byType(ImpostorCard), findsOneWidget);
+        // Jeder bekommt die Karte zugedeckt, auch wenn der Vorige sie gerade offen hatte
+        expect(find.byType(ImpostorCardContent), findsNothing);
+        final lift = await tester.startGesture(tester.getCenter(find.byType(ImpostorCard)));
+        await lift.moveBy(const Offset(0, -200));
+        await tester.pump();
+        expect(find.byType(ImpostorCardContent), findsOneWidget);
         expect(tester.takeException(), isNull);
+        await lift.up();
+        await tester.pumpAndSettle();
+        expect(find.byType(ImpostorCardContent), findsNothing);
         await tap(tester, buttonStarting('Verstecken'));
       }
       expect(find.text('Alle kennen ihr Wort'), findsOneWidget);

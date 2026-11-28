@@ -105,22 +105,32 @@ void main() {
     expect(find.textContaining('Seherin, Dieb', findRichText: true), findsOneWidget);
   });
 
-  testWidgets('Geheime Karte zeigt das Wort nur, solange man sie hält', (tester) async {
+  testWidgets('Impostor-Karte zeigt das Wort nur, solange sie hochgezogen ist', (tester) async {
     final app = await pumpApp(tester);
     final state = fixtures['impostor_word_crew']!;
     final word = (state['impostor'] as Json)['word'] as String;
     app.show(state);
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byType(ImpostorCard));
+    await tester.pumpAndSettle();
     expect(find.text(word), findsNothing);
 
-    final hold = await tester.startGesture(tester.getCenter(find.byType(SecretCard)));
-    await tester.pump(const Duration(milliseconds: 50));
+    // Antippen allein deckt nichts auf
+    await tester.tap(find.byType(ImpostorCard));
+    await tester.pumpAndSettle();
+    expect(find.text(word), findsNothing);
+
+    final place = tester.getTopLeft(find.byType(ImpostorCard));
+    final lift = await tester.startGesture(tester.getCenter(find.byType(ImpostorCard)));
+    await lift.moveBy(const Offset(0, -200));
+    await tester.pump();
     expect(find.text(word), findsOneWidget);
-    // Auch nach dem langen Drücken bleibt die Karte offen
+    // Die Karte zieht das Cover hoch, die Seite scrollt dabei nicht
+    expect(tester.getTopLeft(find.byType(ImpostorCard)), place);
     await tester.pump(const Duration(seconds: 2));
     expect(find.text(word), findsOneWidget);
-    await hold.up();
-    await tester.pump();
+    await lift.up();
+    await tester.pumpAndSettle();
     expect(find.text(word), findsNothing);
   });
 

@@ -134,7 +134,11 @@ class ImpostorCardContent extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     spacing: 8,
     children: [
-      Text(isImpostor ? 'Impostor' : word ?? '', style: display(48)),
+      // Ein langes Wort wird kleiner, statt mitten im Wort umzubrechen
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(isImpostor ? 'Impostor' : word ?? '', style: display(48)),
+      ),
       if (category != null)
         isImpostor ? RichLine(['${texts.category}: ', Strong(category!)]) : _cardText('${texts.category}: $category')
       else if (isImpostor)

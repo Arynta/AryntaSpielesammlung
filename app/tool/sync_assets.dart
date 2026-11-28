@@ -3,7 +3,7 @@
 // "flutter build" aufrufen: dart run tool/sync_assets.dart
 import 'dart:io';
 
-const sources = [
+final sources = [
   '../backend/src/main/resources/games/impostor-words.json',
   '../backend/src/main/resources/games/werwolf-roles.json',
   '../backend/src/main/resources/games/tabu-cards.json',
@@ -14,8 +14,13 @@ const sources = [
   '../backend/src/main/resources/games/nobody-is-perfect-questions-en.json',
   '../assets/images/Werwolf/Werwolf_werwolf1.png',
   '../assets/images/Startseite/spieleabend.jpg',
-  '../assets/images/Impostor/impostor-karte.jpg',
-  '../assets/images/Impostor/impostor-gross.jpg',
+  '../assets/images/Impostor/Imposter_vertical_german.jpg',
+  '../assets/images/Impostor/Imposter_vertical_english.jpg',
+  '../assets/images/Impostor/Imposter_horizontal_neutral.jpg',
+  for (var i = 1; i <= 5; i++) ...[
+    '../assets/images/Impostor/Imposter_playerCard_man$i.jpg',
+    '../assets/images/Impostor/Imposter_playerCard_woman$i.jpg',
+  ],
 ];
 
 void main() {

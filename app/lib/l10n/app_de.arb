@@ -171,6 +171,8 @@
   "@leftoverCards": {"placeholders": {"cards": {"type": "String"}}},
   "category": "Kategorie",
   "impostorBluff": "Du kennst das Wort nicht. Hör gut zu und bluffe.",
+  "revealCard": "Karte aufdecken",
+  "dragCardHint": "Zieh die Karte nach oben, um dein Wort zu sehen. Achte darauf, dass niemand sonst es sieht.",
   "withYou": "Mit dir: {names}",
   "@withYou": {"placeholders": {"names": {"type": "String"}}},
   "holdTo": "Gedrückt halten, {what}",
