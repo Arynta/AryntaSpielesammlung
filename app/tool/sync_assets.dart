@@ -20,7 +20,7 @@ final sources = [
   '../assets/images/Impostor/Imposter_vertical_german.jpg',
   '../assets/images/Impostor/Imposter_vertical_english.jpg',
   '../assets/images/Impostor/Imposter_horizontal_neutral.jpg',
-  '../assets/images/Tabu/Tabu_vertical_neutral.jpg',
+  '../assets/images/Tabu/Tabu_vertical_english.jpg',
   '../assets/images/Tabu/Tabu_horizontal_neutral.jpg',
   '../assets/images/Nobody is perfect/NIP_vertical_english.jpg',
   '../assets/images/Nobody is perfect/NIP_horizontal_neutral.jpg',

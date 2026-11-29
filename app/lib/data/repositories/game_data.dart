@@ -162,8 +162,8 @@ Map<GameType, String> get gamePosters => {
   GameType.impostor: appLanguage == Language.de
       ? 'assets/game/Imposter_vertical_german.jpg'
       : 'assets/game/Imposter_vertical_english.jpg',
-  GameType.tabu: 'assets/game/Tabu_vertical_neutral.jpg',
-  // Der Spielname ist ein Eigenname, das englische Bild passt in beiden Sprachen
+  // Die Spielnamen sind Eigennamen, die englischen Bilder passen in beiden Sprachen
+  GameType.tabu: 'assets/game/Tabu_vertical_english.jpg',
   GameType.nobodyIsPerfect: 'assets/game/NIP_vertical_english.jpg',
 };
 
