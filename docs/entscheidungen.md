@@ -48,8 +48,9 @@ Servers, Spielinhalte und die Rechtsseiten.
   `join` und `rejoin` mit und bei jedem Umschalten mit `setLanguage`. Fehlt sie, gilt Deutsch.
 - **Grund:** In einer Runde können deutsch- und englischsprachige Leute sitzen. Ältere Handys ohne
   das Feld funktionieren weiter.
-- **Wo im Code:** `backend/.../i18n/Language.java`, `Player.language()`, `GameSocketHandler`
-  (`languagesBySession` für Fehler, die vor dem Beitritt passieren), `app/lib/domain/models/messages.dart`.
+- **Wo im Code:** `backend/src/i18n.rs`, `Player::language()`, `Connection.language` in
+  `backend/src/server/hub.rs` (für Fehler, die vor dem Beitritt passieren),
+  `app/lib/domain/models/messages.dart`.
 
 ### 1.4 Spielinhalte in der Sprache der Spielleitung
 
@@ -58,8 +59,8 @@ Servers, Spielinhalte und die Rechtsseiten.
   dagegen dem eigenen Handy.
 - **Grund:** Beim Impostor müssen alle dasselbe Wort haben, und bei Tabu wird am Tisch in einer Sprache
   geraten. Rollen sind nur eine ID, die kann jedes Handy in seiner Sprache anzeigen.
-- **Wo im Code:** `Room.contentLanguage()`, `GameData.perLanguage()`, Dateien
-  `backend/src/main/resources/games/*.json` (Deutsch) und `*-en.json` (Englisch).
+- **Wo im Code:** `Room::content_language()`, `backend/src/game/data.rs`, Dateien
+  `backend/games/*.json` (Deutsch) und `*-en.json` (Englisch).
 - **Achtung:** Die englischen Dateien sind **Übersetzungen** der deutschen, keine neuen Inhalte. Bei
   Nobody is Perfect blieben typisch deutsche Wörter („Kalauer“, „Muckefuck“) stehen und werden als
   deutsche Wörter abgefragt, damit die Antworten weiterhin stimmen. Neue Karten in **beiden** Dateien
@@ -71,19 +72,20 @@ Servers, Spielinhalte und die Rechtsseiten.
   `ImpostorSettings.categoryNames` liefert die Namen in der Sprache des Empfängers.
 - **Grund:** Namen sind je Sprache verschieden; die Auswahl des Hosts muss den Sprachwechsel überleben.
 - **Achtung:** Lokal gespeicherte Einstellungen von vorher (Namen statt IDs) fallen einmalig auf „alle
-  Kategorien“ zurück. Das alte Frontend `frontend/` zeigt online `categoryNames` an.
+  Kategorien“ zurück.
 
 ### 1.6 Meldungen des Servers: Schlüssel statt fertiger Text
 
-- **Entscheidung:** `GameException` trägt einen Schlüssel und Argumente (`Text`). Der Text entsteht erst
-  beim Empfänger in dessen Sprache. Vorlagen stehen in `backend/src/main/resources/i18n/messages.properties`
-  (Deutsch) und `messages_en.properties`. Platzhalter wie bei `String.format` (`%s`, `%d`).
-- **Grund für `ResourceBundle` statt Spring `MessageSource`:** Die Spielklassen sind keine
-  Spring-Beans. `Text` ist eine kleine Klasse ohne Abhängigkeiten. `String.format` statt
-  `MessageFormat`, weil `MessageFormat` Apostrophe verschluckt („don't“).
+- **Entscheidung:** `GameError` trägt einen Schlüssel und Argumente (`Text`). Der Text entsteht erst
+  beim Empfänger in dessen Sprache. Vorlagen stehen in `backend/i18n/messages.properties` (Deutsch)
+  und `messages_en.properties`, Platzhalter sind `%s` und `%d`.
+- **Grund:** Der Server kennt die Sprache jedes Handys, die Spiele müssen sie nicht kennen. Die Dateien
+  sind fest in das Programm eingebaut.
 - **Achtung:**
-  - `GameException.getMessage()` bleibt deutsch, deshalb prüfen viele Tests weiter deutsche Texte.
-  - Der Test `beideSprachdateienHabenDieselbenSchluessel` schlägt fehl, wenn ein Schlüssel nur in
+  - Der eigene Leser versteht nur `schlüssel=wert` und Kommentare mit `#`, keine Fortsetzungszeilen
+    und keine `\u`-Folgen.
+  - `GameError` als Text (`to_string()`) ist deutsch.
+  - Der Test `beide_sprachdateien_haben_dieselben_schluessel` schlägt fehl, wenn ein Schlüssel nur in
     einer Datei steht.
   - Fehler gehen mit `key` an das Handy (`{"type":"error","message":…,"key":…}`), damit die App
     gezielt reagieren kann (siehe 3.).
@@ -111,7 +113,6 @@ Servers, Spielinhalte und die Rechtsseiten.
 ### 1.9 Bewusst nicht übersetzt
 
 - Spielnamen, die Eigennamen sind („Impostor“, „Nobody is Perfect“, „Buzzer“).
-- `frontend/` (die alte TypeScript-Seite) bleibt deutsch.
 - `debugPrint`- und Log-Meldungen bleiben deutsch.
 
 ---
@@ -140,22 +141,22 @@ Servers, Spielinhalte und die Rechtsseiten.
 
 ## 4. Schutz gegen Skripte (Sicherheitsprüfung November 2026)
 
-Geprüft wurden Backend, Flutter-App, `frontend/`, Docker, Workflows und Render. Kritische Lücken gab
-es nicht: Eingaben werden bereinigt und begrenzt, das alte Frontend escaped Spielertexte, die App hat
-eine Content-Security-Policy, Logs enthalten keine Namen, Docker läuft ohne Root. Ergänzt wurden
+Geprüft wurden der damalige Java-Server, Flutter-App, die frühere TypeScript-Seite, Docker, Workflows
+und Render. Kritische Lücken gab es nicht: Eingaben werden bereinigt und begrenzt, die App hat eine
+Content-Security-Policy, Logs enthalten keine Namen, Docker läuft ohne Root. Ergänzt wurden
 Grenzen gegen Missbrauch durch Skripte.
 
 | Grenze | Wert | Einstellung | Was passiert |
 |---|---|---|---|
-| Nachrichten pro Verbindung | 20 pro Sekunde | `app.limits.messages-per-second` (Umgebung `MAX_MESSAGES_PER_SECOND`) | Verbindung wird geschlossen (Code 1008), die App verbindet neu |
-| Unbekannte Raumcodes hintereinander | 10 | `app.limits.unknown-codes` | Verbindung wird geschlossen; ein Treffer setzt den Zähler zurück |
-| Offene Räume pro Adresse | 10 | `app.limits.rooms-per-address` | Fehler `error.rooms.tooManyFromAddress` |
-| Größe einer Nachricht | 8 KB | `app.limits.max-message-bytes` | Server beendet die Verbindung |
-| Stille Verbindung | 2 Minuten | `app.limits.idle-timeout` | Server beendet die Verbindung (die App pingt alle 25 s) |
+| Nachrichten pro Verbindung | 20 pro Sekunde | `max_messages_per_second` (Umgebung `MAX_MESSAGES_PER_SECOND`) | Verbindung wird geschlossen (Code 1008), die App verbindet neu |
+| Unbekannte Raumcodes hintereinander | 10 | `max_unknown_codes` | Verbindung wird geschlossen; ein Treffer setzt den Zähler zurück |
+| Offene Räume pro Adresse | 10 | `max_rooms_per_address` | Fehler `error.rooms.tooManyFromAddress` |
+| Größe einer Nachricht | 8 KB | `max_message_bytes` | Server beendet die Verbindung |
+| Stille Verbindung | 2 Minuten | `idle_timeout` | Server beendet die Verbindung (die App pingt alle 25 s) |
 
-- **Wo im Code:** `backend/.../ws/ConnectionGuard.java`, `GameSocketHandler` (`closeForAbuse`,
-  `clientAddress`), `RoomRegistry.createRoom(address)`, `AppConfig.webSocketContainer()`,
-  `application.properties`.
+- **Wo im Code:** `backend/src/server/guard.rs`, `hub.rs` (`close_for_abuse`), `socket.rs`
+  (`client_address`, Größe und Leerlauf), `RoomRegistry::create_room`, alle Werte in
+  `backend/src/config.rs`.
 
 ### 4.1 Warum 20 Nachrichten pro Sekunde
 
@@ -261,8 +262,8 @@ gebremst. Längere Codes wären sicherer, sind am Tisch aber schlechter vorzules
   Bilder von `*.googleapis.com` und `*.gstatic.com` (Bilder auch von `*.google.com`, `*.ggpht.com`,
   `*.googleusercontent.com`). `'unsafe-eval'` steht bewusst nicht drin. Mit dem echten Schlüssel im
   Release-Build prüfen, ob die Konsole CSP-Fehler zeigt, und nur dann gezielt nachtragen.
-- **Wo im Code:** `backend/.../game/StreetViewBudget.java`, `StreetViewSource.java`,
-  `Room.streetViewSource()`, `app/lib/data/services/street_view/`.
+- **Wo im Code:** `backend/src/game/street_view.rs`, `Room::street_view_source` in `room/play.rs`,
+  `app/lib/data/services/street_view/`.
 
 ---
 
@@ -270,14 +271,57 @@ gebremst. Längere Codes wären sicherer, sind am Tisch aber schlechter vorzules
 
 - **Commits** nur unter dem Namen des Besitzers, **ohne** `Co-Authored-By`-Zeile für eine KI.
   Commit-Nachrichten auf Deutsch.
-- **Java und Maven** sind nicht im PATH: Java 21 unter `C:\Users\Richa\.jdks\temurin-21.0.12.1`,
-  Maven unter `C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.3\plugins\maven-plugin\lib\maven3\bin\mvn.cmd`.
+- **Rust** kommt über rustup, die Version steht in `backend/rust-toolchain.toml`. Docker nutzt dieselbe
+  (`backend/Dockerfile`), beim Aktualisieren beide ändern.
 - **Port 5173** gehört oft dem eigenen `flutter run` des Besitzers; nicht beenden. Für eigene Tests ein
   Backend auf einem anderen Port starten (z. B. `PORT=8099`) und die gebaute App über die
   Konfiguration `app-build` (Port 5180) aus `.claude/launch.json` ansehen.
-- **Prüfen vor dem Abschluss:** `flutter analyze` und `flutter test` in `app/`, `mvn test` in `backend/`,
-  `npx tsc --noEmit` und `npm test` in `frontend/`. Ändert sich das Protokoll, die Fixtures mit
-  `dart run tool/record_states.dart` neu aufnehmen (siehe 4.1).
+- **Prüfen vor dem Abschluss:** `flutter analyze` und `flutter test` in `app/`, in `backend/`
+  `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` und `cargo test`. Ändert sich das
+  Protokoll, die Fixtures mit `dart run tool/record_states.dart` neu aufnehmen (siehe 4.1).
 - **Neue Texte:** In beide ARB-Dateien (App) bzw. beide `messages*.properties` (Server) und bei
   Spielinhalten in beide JSON-Dateien. Die Tests prüfen das.
-- **Geo-Bingo** ist mit `app.locked-games` (`LOCKED_GAMES`) als „Bald verfügbar“ gesperrt.
+- **Geo-Bingo** ist mit `LOCKED_GAMES` (Vorgabe in `backend/src/config.rs`) als „Bald verfügbar“
+  gesperrt.
+
+---
+
+## 7. Server in Rust
+
+- **Entscheidung:** Der Server ist in Rust geschrieben (Axum und Tokio) und verhält sich nach außen wie
+  der frühere Java-Server: gleiche Adressen, Nachrichten, Texte und Einstellungen über die Umgebung.
+- **Grund:** Wunsch des Besitzers. Das Programm kommt ohne Java-Laufzeit aus (Render Free hat 512 MB).
+- **Wo im Code:** `backend/src/game/` (Räume und Spiele, ohne Netz), `backend/src/server/` (Netz).
+
+### 7.1 Ein Schloss für alle Räume
+
+`Hub` liegt hinter einem `std::sync::Mutex`. Die Spiellogik wartet nie auf das Netz: Gesendet wird in
+eine begrenzte Warteschlange pro Verbindung, und das Schloss wird nie über ein `.await` gehalten. So
+empfiehlt es [Tokio](https://tokio.rs/tokio/tutorial/shared-state). Bei höchstens 200 Räumen reicht ein
+Schloss, und Abläufe über mehrere Räume (Raum wechseln) können sich nicht verhaken.
+
+### 7.2 Befolgte Regeln
+
+Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/checklist.html) und
+[Microsoft Pragmatic Rust Guidelines](https://microsoft.github.io/rust-guidelines/).
+
+| Regel | Umsetzung |
+|---|---|
+| Kein `unsafe`, kein `unwrap` | in `Cargo.toml` unter `[lints]` verboten, dazu Clippy `pedantic` |
+| Eigene Typen statt Zeichenketten | `PlayerId`, `RoomCode`, `GameType`, `Command` |
+| Fehler | `GameError` für Spieler (`thiserror`), `anyhow` nur in `main.rs` |
+| Geheimes nie ins Log | `Player` gibt in `Debug` weder Name noch Geheimnis aus |
+| Ordentlich beenden | `SIGTERM` und Strg+C schließen offene Verbindungen |
+| Abhängigkeiten prüfen | `deny.toml`, `cargo deny` auf GitHub, `Cargo.lock` eingecheckt |
+| Kleines Image ohne Root | mehrstufiges Dockerfile, `distroless`, Benutzer `nonroot` |
+
+### 7.3 Bewusst abgewichen
+
+| Empfehlung | Warum nicht |
+|---|---|
+| `mimalloc` als Speicherverwaltung (M-MIMALLOC-APPS) | Bringt C-Code in den Bau, ein Engpass ist nicht gemessen. |
+| `panic = "abort"` (M-PANIC-IS-STOP) | Ein Fehler in einer Verbindung soll nicht alle Räume löschen. Die Verbindung bricht ab, die App verbindet neu. |
+
+- **Achtung:** Der Zeitgeber für Geo-Bingo verhält sich wie früher in Java: Werden zwei Funde kurz
+  nacheinander gemeldet und der erste vorzeitig entschieden, endet die Abstimmung über den zweiten erst
+  mit der nächsten Meldung oder Stimme oder mit dem Spielende.

@@ -211,7 +211,7 @@ void main() {
 
     testWidgets('Tabu: Punkte zählen, Zeit läuft ab', (tester) async {
       final local = await open(tester);
-      await tap(tester, find.text('Tabu'));
+      await tap(tester, find.byKey(const ValueKey(GameType.tabu)));
       await tap(tester, button('Karten verteilen'));
       await tester.ensureVisible(button('Uhr starten (60 s)'));
       await tester.pumpAndSettle();
@@ -231,7 +231,7 @@ void main() {
 
     testWidgets('Nobody is Perfect: ein ganzes Spiel', (tester) async {
       final local = await open(tester);
-      await tap(tester, find.text('Nobody is Perfect'));
+      await tap(tester, find.byKey(const ValueKey(GameType.nobodyIsPerfect)));
       while (local.setup.playerCount > 3) {
         await tap(tester, find.bySemanticsLabel('Spieler verringern'));
       }

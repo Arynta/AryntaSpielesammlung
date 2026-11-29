@@ -1,0 +1,439 @@
+//! Spielstart und Aktionen während eines Spiels.
+
+use chrono::{DateTime, Utc};
+use rand::Rng;
+use rand::seq::SliceRandom;
+
+use crate::error::{GameError, GameResult};
+use crate::game::{
+    BuzzerGame, Game, GameType, GeoBingoGame, ImpostorGame, NobodyIsPerfectGame, PlayerId, SecretWord, Spot,
+    StreetViewSource, TabuGame, WerwolfGame, geo_bingo, questions,
+};
+use crate::i18n::{Language, Text};
+
+use super::Room;
+use super::lobby::locked_hint;
+
+/// Holt das laufende Spiel einer Art heraus, sonst ist die Aktion gerade nicht möglich.
+macro_rules! running {
+    ($room:expr, $variant:ident) => {
+        match &mut $room.game {
+            Some(Game::$variant(game)) => Ok(game),
+            _ => Err(GameError::new("error.room.notNow")),
+        }
+    };
+}
+
+impl Room {
+    pub fn start(&mut self, requester: &PlayerId, rng: &mut impl Rng) -> GameResult {
+        self.require_host(requester)?;
+        if self.game.is_some() {
+            return Err(GameError::new("error.room.alreadyStarted"));
+        }
+        self.require_startable()?;
+        let game = self.new_game(self.selected_game, 1, rng)?;
+        self.begin(game);
+        Ok(())
+    }
+
+    /// Impostor: neue Runde mit neuem Wort. Tabu, Nobody is Perfect: neues Spiel. Alles erst, wenn alle
+    /// bereit sind.
+    pub fn next_round(&mut self, requester: &PlayerId, rng: &mut impl Rng) -> GameResult {
+        self.require_host(requester)?;
+        let Some(finished) = self.game.as_ref().filter(|game| game.between_rounds()) else {
+            return Err(GameError::new("error.room.roundNotOver"));
+        };
+        let (kind, round) = match finished {
+            Game::Impostor(game) => (GameType::Impostor, game.round() + 1),
+            Game::Tabu(_) => (GameType::Tabu, 1),
+            Game::NobodyIsPerfect(_) => (GameType::NobodyIsPerfect, 1),
+            Game::GeoBingo(game) => (GameType::GeoBingo, game.round() + 1),
+            Game::Werwolf(_) | Game::Buzzer(_) => return Err(GameError::new("error.room.notNow")),
+        };
+        self.require_startable()?;
+        let game = self.new_game(kind, round, rng)?;
+        self.begin(game);
+        Ok(())
+    }
+
+    /// Zurück in die Lobby, z. B. um ein anderes Spiel zu wählen.
+    pub fn back_to_lobby(&mut self, requester: &PlayerId) -> GameResult {
+        self.require_host(requester)?;
+        self.players.retain(|_, player| player.connected);
+        for player in self.players.values_mut() {
+            player.alive = true;
+        }
+        if self
+            .host_id
+            .as_ref()
+            .is_none_or(|host| !self.players.contains_key(host))
+        {
+            self.host_id = self.players.keys().next().cloned();
+        }
+        self.game = None;
+        self.reset_ready();
+        self.touch();
+        Ok(())
+    }
+
+    // ---- Werwolf -------------------------------------------------------
+
+    /// Zwischen Nacht und Tag umschalten.
+    pub fn next_phase(&mut self, requester: &PlayerId) -> GameResult {
+        self.require_host(requester)?;
+        running!(self, Werwolf)?.next_phase();
+        self.touch();
+        Ok(())
+    }
+
+    // ---- Impostor ------------------------------------------------------
+
+    /// Hinweise sind gegeben, jetzt wird abgestimmt.
+    pub fn start_voting(&mut self, requester: &PlayerId) -> GameResult {
+        self.require_host(requester)?;
+        running!(self, Impostor)?.start_voting(&self.players)?;
+        self.touch();
+        Ok(())
+    }
+
+    pub fn vote(&mut self, voter: &PlayerId, target: &PlayerId) -> GameResult {
+        self.require(voter)?;
+        running!(self, Impostor)?.vote(voter, target, &self.players)?;
+        self.touch();
+        Ok(())
+    }
+
+    // ---- Nobody is Perfect ---------------------------------------------
+
+    pub fn submit_answer(&mut self, requester: &PlayerId, answer: &str) -> GameResult {
+        self.require(requester)?;
+        running!(self, NobodyIsPerfect)?.submit_answer(requester, answer, &self.players)?;
+        self.touch();
+        Ok(())
+    }
+
+    pub fn guess_answer(&mut self, requester: &PlayerId, choice_id: &str) -> GameResult {
+        self.require(requester)?;
+        running!(self, NobodyIsPerfect)?.guess(requester, choice_id, &self.players)?;
+        self.touch();
+        Ok(())
+    }
+
+    /// Spielleitung: nicht länger auf die warten, die noch schreiben oder tippen.
+    pub fn skip_waiting(&mut self, requester: &PlayerId) -> GameResult {
+        self.require_host(requester)?;
+        running!(self, NobodyIsPerfect)?.skip_waiting()?;
+        self.touch();
+        Ok(())
+    }
+
+    pub fn next_question(&mut self, requester: &PlayerId) -> GameResult {
+        self.require_host(requester)?;
+        running!(self, NobodyIsPerfect)?.next_question()?;
+        self.touch();
+        Ok(())
+    }
+
+    // ---- Buzzer --------------------------------------------------------
+
+    pub fn press_buzzer(&mut self, requester: &PlayerId) -> GameResult {
+        self.require(requester)?;
+        let now = self.clock.now();
+        running!(self, Buzzer)?.press(requester, now)?;
+        self.touch();
+        Ok(())
+    }
+
+    /// Spielleitung: Liste leeren, alle dürfen wieder drücken.
+    pub fn release_buzzer(&mut self, requester: &PlayerId) -> GameResult {
+        self.require_host(requester)?;
+        running!(self, Buzzer)?.release();
+        self.touch();
+        Ok(())
+    }
+
+    // ---- Geo-Bingo -----------------------------------------------------
+
+    pub fn claim_geo_bingo_field(&mut self, requester: &PlayerId, field: i32, spot: Spot) -> GameResult {
+        self.require(requester)?;
+        let now = self.clock.now();
+        let game = running!(self, GeoBingo)?;
+        // Erst abgelaufene Fristen abarbeiten, damit niemand nach Spielende noch etwas meldet
+        game.expire(now);
+        game.claim(requester, field, spot, now, &self.players)?;
+        self.touch();
+        Ok(())
+    }
+
+    pub fn vote_geo_bingo(&mut self, requester: &PlayerId, claim_id: &str, accept: bool) -> GameResult {
+        self.require(requester)?;
+        let now = self.clock.now();
+        let game = running!(self, GeoBingo)?;
+        game.expire(now);
+        game.vote(requester, claim_id, accept, &self.players)?;
+        self.touch();
+        Ok(())
+    }
+
+    /// Für die Uhr im Server: beendet Abstimmungen und das Spiel pünktlich. `true`, wenn sich etwas
+    /// geändert hat.
+    pub fn expire_geo_bingo(&mut self) -> bool {
+        let now = self.clock.now();
+        running!(self, GeoBingo).is_ok_and(|game| game.expire(now))
+    }
+
+    /// Wann sich im laufenden Geo-Bingo als Nächstes von selbst etwas ändert.
+    pub fn geo_bingo_deadline(&self) -> Option<DateTime<Utc>> {
+        match &self.game {
+            Some(Game::GeoBingo(game)) => game.next_deadline(),
+            _ => None,
+        }
+    }
+
+    // ---- Tabu ----------------------------------------------------------
+
+    pub fn start_turn(&mut self, requester: &PlayerId) -> GameResult {
+        self.require(requester)?;
+        let is_host = self.host_id.as_ref() == Some(requester);
+        let now = self.clock.now();
+        running!(self, Tabu)?.start_turn(requester, is_host, now)?;
+        self.touch();
+        Ok(())
+    }
+
+    pub fn word_correct(&mut self, requester: &PlayerId) -> GameResult {
+        self.running_tabu(requester)?
+            .map_or(Ok(()), |game| game.correct(requester))
+    }
+
+    pub fn word_skip(&mut self, requester: &PlayerId) -> GameResult {
+        self.running_tabu(requester)?
+            .map_or(Ok(()), |game| game.skip(requester))
+    }
+
+    pub fn buzz(&mut self, requester: &PlayerId) -> GameResult {
+        self.running_tabu(requester)?
+            .map_or(Ok(()), |game| game.buzz(requester))
+    }
+
+    /// Für die Uhr im Server: beendet den Zug, wenn die Zeit um ist. `true`, wenn sich etwas geändert hat.
+    pub fn expire_tabu_turn(&mut self) -> bool {
+        let now = self.clock.now();
+        running!(self, Tabu).is_ok_and(|game| game.expire_turn(now))
+    }
+
+    /// Wann der laufende Zug endet, falls gerade einer läuft.
+    pub fn tabu_turn_ends_at(&self) -> Option<DateTime<Utc>> {
+        match &self.game {
+            Some(Game::Tabu(game)) => game.turn_ends_at(),
+            _ => None,
+        }
+    }
+
+    /// Ist die Zeit schon um, endet zuerst der Zug und der Knopfdruck kommt zu spät (`None`). Sonst gibt
+    /// es das Spiel zurück, damit die Aktion ausgeführt wird.
+    fn running_tabu(&mut self, requester: &PlayerId) -> GameResult<Option<&mut TabuGame>> {
+        self.require(requester)?;
+        running!(self, Tabu)?;
+        self.touch();
+        let now = self.clock.now();
+        let game = running!(self, Tabu)?;
+        Ok((!game.expire_turn(now)).then_some(&mut **game))
+    }
+
+    // ---- Start ---------------------------------------------------------
+
+    /// Warum noch nicht gestartet werden kann.
+    pub(super) fn start_blocker(&self) -> Option<Text> {
+        // Falls das voreingestellte Spiel selbst gesperrt ist
+        if self.settings.locked_games.contains(&self.selected_game) {
+            return Some(locked_hint(self.selected_game));
+        }
+        let host_sits_out = self.host_sits_out(self.selected_game);
+        let playing = self.players.len().saturating_sub(usize::from(host_sits_out));
+        let min_players = self.selected_game.min_players();
+        if playing < min_players {
+            let key = if host_sits_out {
+                "hint.missingPlayersWithoutGameMaster"
+            } else {
+                "hint.missingPlayers"
+            };
+            return Some(Text::new(key).arg(min_players - playing));
+        }
+        let settings_problem = match self.selected_game {
+            GameType::Werwolf => {
+                crate::game::role_distribution::problem(playing, self.werewolf_count, &self.werwolf_roles)
+            }
+            GameType::Impostor => self.impostor_options.problem(playing),
+            GameType::Tabu => self.tabu_problem(),
+            GameType::NobodyIsPerfect | GameType::Buzzer | GameType::GeoBingo => None,
+        };
+        if settings_problem.is_some() {
+            return settings_problem;
+        }
+        let online = self.players.values().filter(|p| p.connected).count();
+        let ready = self.players.values().filter(|p| p.connected && p.ready).count();
+        (ready < online).then(|| Text::new("hint.waitForReady").arg(ready).arg(online))
+    }
+
+    fn require_startable(&self) -> GameResult {
+        self.start_blocker().map_or(Ok(()), |blocker| Err(blocker.into()))
+    }
+
+    /// Spielt der Host nicht mit, weil er ein eigenes Wort gewählt hat, Werwolf leitet oder den Buzzer
+    /// bedient?
+    fn host_sits_out(&self, game: GameType) -> bool {
+        match game {
+            GameType::Impostor => self.custom_word.is_some(),
+            GameType::Werwolf => self.werwolf_host_is_game_master,
+            GameType::Buzzer => true,
+            GameType::Tabu | GameType::NobodyIsPerfect | GameType::GeoBingo => false,
+        }
+    }
+
+    fn begin(&mut self, game: Game) {
+        self.game = Some(game);
+        self.reset_ready();
+        self.touch();
+    }
+
+    fn new_game(&mut self, kind: GameType, round: u32, rng: &mut impl Rng) -> GameResult<Game> {
+        let game_master = self.host_id.clone().filter(|_| self.host_sits_out(kind));
+        let participants: Vec<PlayerId> = self
+            .players
+            .keys()
+            .filter(|id| game_master.as_ref() != Some(*id))
+            .cloned()
+            .collect();
+        Ok(match kind {
+            GameType::Werwolf => Game::Werwolf(WerwolfGame::new(
+                participants,
+                game_master,
+                self.werewolf_count,
+                &self.werwolf_roles,
+                rng,
+            )?),
+            GameType::Impostor => Game::Impostor(self.new_impostor_round(participants, game_master, round, rng)?),
+            GameType::Tabu => {
+                let teams = self.tabu_teams(rng);
+                let language = self.content_language();
+                Game::Tabu(Box::new(TabuGame::new(teams, self.tabu_options, language, rng)?))
+            }
+            GameType::NobodyIsPerfect => {
+                let count = self.nobody_is_perfect_options.question_count();
+                let picked = questions::pick(self.content_language(), count, &self.used_questions, rng);
+                self.used_questions.extend(picked.iter().map(|q| q.question.clone()));
+                Game::NobodyIsPerfect(Box::new(NobodyIsPerfectGame::new(participants, picked, rng)?))
+            }
+            GameType::Buzzer => Game::Buzzer(BuzzerGame::new(participants, self.buzzer_lockout)),
+            GameType::GeoBingo => Game::GeoBingo(self.new_geo_bingo(participants, round, rng)),
+        })
+    }
+
+    /// Wörter, Karten, Fragen und Orte kommen in der Sprache der Spielleitung, damit alle dasselbe sehen.
+    fn content_language(&self) -> Language {
+        self.host_id
+            .as_ref()
+            .and_then(|host| self.players.get(host))
+            .map_or_else(Language::default, |host| host.language)
+    }
+
+    fn new_impostor_round(
+        &mut self,
+        participants: Vec<PlayerId>,
+        game_master: Option<PlayerId>,
+        round: u32,
+        rng: &mut impl Rng,
+    ) -> GameResult<ImpostorGame> {
+        let secret = match &self.custom_word {
+            Some(word) => SecretWord {
+                word: word.clone(),
+                category: None,
+            },
+            None => SecretWord::pick(
+                self.content_language(),
+                &self.impostor_categories,
+                &self.used_words,
+                rng,
+            )?,
+        };
+        let word = secret.word.clone();
+        let next = ImpostorGame::new(participants, game_master, secret, self.impostor_options, round, rng)?;
+        // Ein eigenes Wort gilt nur für eine Runde, danach spielt der Host wieder mit
+        self.custom_word = None;
+        self.used_words.push(word);
+        Ok(next)
+    }
+
+    fn new_geo_bingo(&mut self, participants: Vec<PlayerId>, round: u32, rng: &mut impl Rng) -> GeoBingoGame {
+        let language = self.content_language();
+        let place = geo_bingo::data::pick_place(language, &self.used_places, rng);
+        self.used_places.push(place.name.clone());
+        let size = self.geo_bingo_options.size();
+        let board = geo_bingo::data::pick_motifs(language, self.geo_bingo_options.motifs(), size * size, rng);
+        let setup = geo_bingo::Setup {
+            participants,
+            place,
+            source: self.street_view_source(),
+            board,
+            size,
+            minutes: self.geo_bingo_options.minutes(),
+            round,
+        };
+        GeoBingoGame::new(setup, self.clock.now())
+    }
+
+    /// Google, wenn das Tageslimit noch für alle reicht, die in diesem Raum noch keinen Google-Viewer
+    /// haben. Sonst Mapillary für die ganze Runde, damit alle dieselben Bilder sehen und Funde zeigen können.
+    fn street_view_source(&mut self) -> StreetViewSource {
+        let budget = &self.settings.street_view_budget;
+        if !budget.enabled() {
+            return StreetViewSource::Mapillary;
+        }
+        let fresh: Vec<PlayerId> = self
+            .players
+            .keys()
+            .filter(|id| !self.google_viewers.contains(*id))
+            .cloned()
+            .collect();
+        let count = u32::try_from(fresh.len()).unwrap_or(u32::MAX);
+        if count > 0 && !budget.reserve(count) {
+            return StreetViewSource::Mapillary;
+        }
+        self.google_viewers.extend(fresh);
+        StreetViewSource::Google
+    }
+
+    fn tabu_teams(&self, rng: &mut impl Rng) -> Vec<Vec<PlayerId>> {
+        let team_count = self.tabu_options.team_count();
+        if !self.tabu_options.auto_teams() {
+            return self.chosen_team_ids();
+        }
+        let mut all: Vec<PlayerId> = self.players.keys().cloned().collect();
+        all.shuffle(rng);
+        let mut teams = vec![Vec::new(); team_count];
+        for (i, player) in all.into_iter().enumerate() {
+            teams[i % team_count].push(player);
+        }
+        teams
+    }
+
+    /// Spieler-IDs pro Team, so wie sie gerade gewählt sind.
+    pub(super) fn chosen_team_ids(&self) -> Vec<Vec<PlayerId>> {
+        (0..self.tabu_options.team_count())
+            .map(|team| {
+                self.players
+                    .keys()
+                    .filter(|id| self.chosen_teams.get(*id) == Some(&team))
+                    .cloned()
+                    .collect()
+            })
+            .collect()
+    }
+
+    fn tabu_problem(&self) -> Option<Text> {
+        let sizes: Vec<usize> = self.chosen_team_ids().iter().map(Vec::len).collect();
+        let unassigned = self.players.len().saturating_sub(sizes.iter().sum());
+        self.tabu_options.problem(self.players.len(), &sizes, unassigned)
+    }
+}

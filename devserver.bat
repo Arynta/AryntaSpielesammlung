@@ -16,9 +16,16 @@ if errorlevel 1 (
     exit /b 1
 )
 
+rem Passt zur Voreinstellung von ALLOWED_ORIGINS im Backend
+set PORT=5173
+
 echo.
-echo === Flutter starten: http://localhost:5173 (beenden mit q) ===
+echo === Flutter starten: http://localhost:%PORT% (beenden mit q) ===
+rem Der Browser öffnet sich erst, wenn Flutter fertig gebaut hat: Flutter hält Anfragen so lange fest.
+rem Ein unsichtbares PowerShell fragt an, bis eine Antwort kommt. Läuft der Server noch nicht
+rem (ConnectFailure), versucht es das erneut. Bricht Flutter ab, hört es ohne Browser auf.
+start "" powershell -NoProfile -WindowStyle Hidden -Command "for ($i = 0; $i -lt 600; $i++) { try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 600 http://127.0.0.1:%PORT%/ | Out-Null; Start-Process http://localhost:%PORT%; break } catch { if ($_.Exception.Status -ne 'ConnectFailure') { break }; Start-Sleep 1 } }"
+
 rem Web-Server statt "-d chrome": Die Debug-Verbindung zu Chrome bricht auf diesem Rechner ab
-rem (AppConnectionException). Der Browser lädt die Seite, sobald Flutter fertig gebaut hat.
-start "" http://localhost:5173
-call flutter run -d web-server --web-port 5173 %*
+rem (AppConnectionException).
+call flutter run -d web-server --web-port %PORT% %*

@@ -6,7 +6,7 @@ name: GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["app/**", "backend/src/main/resources/games/**", "assets/**", ".github/workflows/pages.yml"]
+    paths: ["app/**", "backend/games/**", "assets/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:

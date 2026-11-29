@@ -8,13 +8,12 @@ Wer keinen Server braucht, spielt im lokalen Modus: ein Handy, das reihum weiter
 wird. Der läuft komplett im Browser.
 
 ```
-├── backend/     Spring Boot 4 (Java 21), WebSocket unter /ws
-│   └── src/main/resources/games/   Rollen, Wörter, Tabu-Karten, Fragen (JSON)
-├── frontend/    Vite + TypeScript, ohne Framework (ist online)
-├── app/         Dieselbe Oberfläche in Flutter (noch nicht online, siehe app/README.md)
+├── backend/     Server in Rust (Axum), WebSocket unter /ws
+│   └── games/   Rollen, Wörter, Tabu-Karten, Fragen (JSON)
+├── app/         Oberfläche in Flutter, siehe app/README.md
 ├── assets/      Bilder: Werwolf-Karte, Startbild, Bilder für Impostor
 ├── render.yaml  Deployment des Backends auf Render (Free)
-└── devserver.bat  Startet den Frontend-Dev-Server unter Windows
+└── devserver.bat  Startet die App unter Windows
 ```
 
 ## Spiele
@@ -38,39 +37,16 @@ Was für alle Spiele gilt:
 
 ## Lokal starten
 
-Backend (braucht Java 21 und Maven, oder einfach in IntelliJ öffnen):
+Backend (braucht [Rust](https://rustup.rs), unter Windows mit den Visual Studio Build Tools;
+die passende Version holt rustup selbst, sie steht in `backend/rust-toolchain.toml`):
 
 ```bash
 cd backend
-mvn spring-boot:run
+cargo run
 ```
 
-Frontend:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Unter Windows erledigt `.\devserver.bat` im Projektordner beide Frontend-Schritte.
-
-Dann http://localhost:5173 öffnen. `npm run dev` startet mit `--host`, damit du die
-Seite auch vom Handy im selben WLAN aufrufen kannst (Adresse steht im Terminal).
-Dafür musst du in `frontend/.env.local` die IP deines Rechners eintragen,
-z. B. `VITE_BACKEND_URL=ws://192.168.0.23:8080/ws`, und beim Backend
-`ALLOWED_ORIGINS=http://192.168.0.23:5173` setzen.
-
-Zum Testen mit mehreren Spielern reichen mehrere private Browserfenster.
-
-## Flutter-Version (`app/`)
-
-Die Seite wird gerade nach Flutter übertragen. Online ist weiterhin `frontend/`. Bis zur
-Umstellung gehören Änderungen an der Oberfläche in beide Ordner. Wie die App aufgebaut ist
-und wo du dort weiterbaust, steht in [app/README.md](app/README.md).
-
-Spieldaten und Bilder bleiben, wo sie sind. Ein Skript kopiert sie vor dem
-Starten, Testen und Bauen nach `app/assets/game/` (steht in `.gitignore`). Nach einer
+App (braucht Flutter). Spieldaten und Bilder bleiben, wo sie sind. Ein Skript kopiert sie vor
+dem Starten, Testen und Bauen nach `app/assets/game/` (steht in `.gitignore`). Nach einer
 Änderung an den JSON-Dateien oder Bildern also erneut aufrufen:
 
 ```bash
@@ -80,9 +56,34 @@ dart run tool/sync_assets.dart
 flutter run -d chrome --web-port 5173
 ```
 
+Unter Windows erledigt `.\devserver.bat` im Projektordner Kopieren und Starten.
+
 Das Backend muss laufen. Mit `--web-port 5173` passt die Adresse zur Voreinstellung von
 `ALLOWED_ORIGINS`. Eine andere Backend-Adresse setzt du mit
 `--dart-define=BACKEND_URL=wss://…/ws`.
+
+Auch vom Handy im selben WLAN testen: die App mit `-d web-server --web-hostname 0.0.0.0` und
+`--dart-define=BACKEND_URL=ws://192.168.0.23:8080/ws` (IP deines Rechners) starten und beim
+Backend `ALLOWED_ORIGINS=http://192.168.0.23:5173` setzen.
+
+Zum Testen mit mehreren Spielern reichen mehrere private Browserfenster.
+
+## Einstellungen des Servers
+
+Alle Einstellungen kommen aus Umgebungsvariablen, die Vorgaben stehen in
+`backend/src/config.rs`.
+
+| Variable | Vorgabe | Wofür |
+| --- | --- | --- |
+| `PORT` | 8080 | Port, Render gibt ihn vor |
+| `ALLOWED_ORIGINS` | `localhost:5173`, `127.0.0.1:5173` | Seiten, die sich verbinden dürfen, kommagetrennt, `*` als Platzhalter |
+| `LOCKED_GAMES` | `GEO_BINGO` | Gesperrte Spiele, leer schaltet alle frei |
+| `STREET_VIEW_DAILY_LIMIT` | 0 | Google-Street-View-Viewer pro Tag |
+| `CLIENT_IP_HEADER` | leer | Kopfzeile mit der echten Adresse hinter einem Proxy |
+| `MAX_MESSAGES_PER_SECOND` | 20 | Bremse gegen Skripte |
+| `RUST_LOG` | `info` | Wie viel der Server protokolliert |
+
+## App bauen und testen
 
 Geo-Bingo braucht für die Straßenbilder einen kostenlosen Client-Schlüssel von
 [mapillary.com/developer](https://www.mapillary.com/developer):
@@ -105,20 +106,24 @@ flutter build web --release --no-web-resources-cdn --dart-define=BACKEND_URL=wss
 nichts von Google nachlädt. Liegt sie in einem Unterordner (GitHub Pages), kommt noch
 `--base-href /Ordnername/` dazu.
 
-Tests:
+`app/test/ui/views_test.dart` arbeitet mit Server-Antworten aus
+`app/test/fixtures/states.json`. Ändert sich das Protokoll, erzeugst du sie bei laufendem
+Backend neu. Das Skript spielt dabei alle Spiele einmal durch. Es schickt viel schneller als
+ein Mensch, und Geo-Bingo muss wählbar sein, deshalb das Backend dafür so starten
+(PowerShell, das Komma heißt „nichts gesperrt“):
 
-```bash
-flutter test
+```powershell
+cd backend; $env:MAX_MESSAGES_PER_SECOND="1000"; $env:LOCKED_GAMES=","; cargo run
 ```
 
-`test/ui/views_test.dart` arbeitet mit Server-Antworten aus `test/fixtures/states.json`.
-Ändert sich das Protokoll, erzeugst du sie bei laufendem Backend neu. Das Skript spielt
-dabei alle Spiele einmal durch. Es schickt viel schneller als ein Mensch, deshalb das Backend
-dafür mit `MAX_MESSAGES_PER_SECOND=1000` und `LOCKED_GAMES=` (leer, sonst fehlt Geo-Bingo) starten:
+Dann in `app/`:
 
 ```bash
 dart run tool/record_states.dart ws://localhost:8080/ws
 ```
+
+Die Antworten sind zufällig. Landet beim Tippen in Nobody is Perfect die eigene Antwort der
+Spielleitung an letzter Stelle, schlägt ein Test fehl; dann einfach neu aufnehmen.
 
 Noch offen: Emoji und nicht-lateinische Schriften (z. B. Kyrillisch) erscheinen als
 Kästchen, weil die Seite keine Ersatzschriften von Google nachlädt. Screenreader müssen
@@ -131,19 +136,19 @@ bei Flutter Web die Bedienhilfen erst über den unsichtbaren Knopf der Seite ein
    Dockerfile in `backend/`. Danach hast du eine Adresse wie
    `https://arynta-spielesammlung.onrender.com`. Neue Versionen deployt Render erst,
    wenn die Tests auf GitHub grün sind.
-3. **Frontend auf GitHub Pages:** Unter Settings → Pages als Quelle "GitHub Actions"
+3. **App auf GitHub Pages:** Unter Settings → Pages als Quelle "GitHub Actions"
    wählen. Unter Settings → Secrets and variables → Actions → Variables die Variable
-   `VITE_BACKEND_URL` anlegen, z. B. `wss://arynta-spielesammlung.onrender.com/ws`.
+   `VITE_BACKEND_URL` anlegen (der Name stammt von der früheren Seite), z. B.
+   `wss://arynta-spielesammlung.onrender.com/ws`.
    Für Geo-Bingo dort auch `MAPILLARY_TOKEN` mit dem Mapillary-Client-Schlüssel anlegen,
    für Google Street View zusätzlich `GOOGLE_MAPS_KEY` (siehe Schritt 6).
-   Der Workflow `.github/workflows/pages.yml` baut und veröffentlicht das Frontend bei
-   jedem Push auf `main`, der das Frontend, die Spieldaten oder die Bilder ändert.
-4. Bei Render unter Environment `ALLOWED_ORIGINS` auf die Adresse des Frontends
+   Der Workflow `.github/workflows/pages.yml` baut und veröffentlicht die App bei
+   jedem Push auf `main`, der die App, die Spieldaten oder die Bilder ändert.
+4. Bei Render unter Environment `ALLOWED_ORIGINS` auf die Adresse der App
    setzen (die steht nach dem ersten Lauf unter Settings → Pages) und neu deployen.
    Mehrere Adressen gehen kommagetrennt.
-5. Geo-Bingo ist in der Lobby vorerst mit „Bald verfügbar“ gesperrt
-   (`app.locked-games=GEO_BINGO`). Zum Freischalten bei Render unter Environment
-   `LOCKED_GAMES` mit leerem Wert anlegen und neu deployen.
+5. Geo-Bingo ist in der Lobby vorerst mit „Bald verfügbar“ gesperrt. Zum Freischalten bei
+   Render unter Environment `LOCKED_GAMES` mit leerem Wert anlegen und neu deployen.
 6. **Google Street View für Geo-Bingo (optional, bleibt kostenlos):**
    1. In der [Google Cloud Console](https://console.cloud.google.com/) ein Projekt anlegen und
       ein Rechnungskonto verknüpfen (Google verlangt eine Karte, berechnet wird aber nichts,
@@ -173,35 +178,45 @@ Warum Dinge so gebaut sind (Sprachen, Sicherheitsgrenzen, Layout) und was bewuss
 
 | Was | Wo |
 | --- | --- |
-| Rollen, Impostor-Wörter, Tabu-Karten, Fragen | JSON-Dateien in `backend/src/main/resources/games/`. Das Frontend liest dieselben Dateien (`gameData.ts`), es gibt also nur eine Liste. |
-| Englische Fassung | Spieldaten: dieselben Dateien mit `-en` (`tabu-cards-en.json` usw.). Texte der Flutter-App: `app/lib/l10n/app_de.arb` und `app_en.arb`. Meldungen des Servers: `backend/src/main/resources/i18n/messages*.properties`. Impressum und Datenschutz: `app/lib/ui/legal/content/`, maßgeblich ist die deutsche Fassung. Die Flagge oben rechts schaltet um. |
-| Regeln der Werwolf-Verteilung | `RoleDistribution.java`, `WerwolfRoles.java` |
-| Ablauf eines Spiels | die Klasse des Spiels, z. B. `TabuGame.java`, und die passenden Methoden in `Room` |
-| Nachrichten zwischen Handy und Server | `ClientMessage.java`, `GameSocketHandler.handle()` und `types.ts` (beide Seiten gleich halten) |
-| Lokaler Modus | `localGames.ts` (Regeln, mit Tests) und `localMode.ts` (Ansicht) |
-| Aussehen | `frontend/src/style.css`, die Farben hängen an `body[data-phase=…]` |
+| Rollen, Impostor-Wörter, Tabu-Karten, Fragen | JSON-Dateien in `backend/games/`. Die App liest dieselben Dateien, es gibt also nur eine Liste. |
+| Englische Fassung | Spieldaten: dieselben Dateien mit `-en` (`tabu-cards-en.json` usw.). Texte der App: `app/lib/l10n/app_de.arb` und `app_en.arb`. Meldungen des Servers: `backend/i18n/messages*.properties`. Impressum und Datenschutz: `app/lib/ui/legal/content/`, maßgeblich ist die deutsche Fassung. Die Flagge oben rechts schaltet um. |
+| Regeln der Werwolf-Verteilung | `backend/src/game/werwolf.rs` |
+| Ablauf eines Spiels | die Datei des Spiels in `backend/src/game/`, z. B. `tabu.rs`, und die passenden Methoden in `room/play.rs` |
+| Nachrichten zwischen Handy und Server | `backend/src/server/message.rs`, `hub.rs` und `app/lib/domain/models/messages.dart` (beide Seiten gleich halten) |
+| Lokaler Modus | `app/lib/domain/rules/` (Regeln) und `app/lib/ui/local/` (Ansicht) |
+| Aussehen | `app/lib/ui/core/themes/theme.dart` |
 
 Ein neues Spiel einbauen:
 
-1. In `GameType` einen Eintrag mit Name, Mindestzahl an Spielern und Beschreibung anlegen.
-2. Eine Klasse schreiben, die `Game` implementiert, und sie in `Game` bei `permits`
-   ergänzen. In `Room.start()` den neuen Fall einbauen.
-3. Für jede Aktion eine Methode in `Room` schreiben und testen (`TabuTest.java` oder
-   `BuzzerTest.java` zeigen, wie), dann in `GameSocketHandler.handle()` einen Fall
-   `case "…" ->` ergänzen. Neue Felder kommen in `ClientMessage` und in `types.ts`.
-4. Die Ansicht pro Spieler in `RoomView` und `Room.viewFor()` ergänzen.
-5. Im Frontend eine Datei wie `onlineBuzzer.ts` anlegen, Knöpfe mit `data-action`
-   einbauen und in `act()` in `main.ts` die Nachricht senden.
+1. In `GameType` (`backend/src/game/mod.rs`) eine Variante mit ID und Mindestzahl an Spielern
+   anlegen, in `ALL` aufnehmen, Name und Beschreibung in beide `messages*.properties`.
+2. Eine Datei für das Spiel schreiben, eine Variante in `Game` ergänzen und den neuen Fall in
+   `new_game` (`room/play.rs`) einbauen. Der Compiler zeigt alle weiteren Stellen.
+3. Für jede Aktion eine Methode in `room/play.rs` schreiben und testen (`backend/tests/tabu.rs`
+   oder `buzzer.rs` zeigen, wie), dann eine Variante in `Command` (`server/message.rs`) und den
+   Fall in `Hub::handle` ergänzen. Dieselbe Nachricht kommt in `messages.dart`.
+4. Die Ansicht pro Spieler in `room/view.rs` und `room/projection.rs` ergänzen.
+5. In der App die Schritte aus [app/README.md](app/README.md), „Wo du weiterbaust“.
 
-`Room.viewFor()` baut die Ansicht für jeden Spieler einzeln. Alles Geheime gehört nur
+`Room::view_for` baut die Ansicht für jeden Spieler einzeln. Alles Geheime gehört nur
 in die Teile, die für genau diesen Spieler gebaut werden (das Feld `you` und das
-`viewFor(playerId)` des jeweiligen Spiels), damit es nie bei anderen Spielern landet.
+`view_for` des jeweiligen Spiels), damit es nie bei anderen Spielern landet.
 
 ## Tests
 
 ```bash
-cd backend && mvn test
-cd frontend && npm test
+cd backend
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
 ```
 
-Beide laufen auch auf GitHub bei jedem Push (`.github/workflows/tests.yml`).
+```bash
+cd app
+dart run tool/sync_assets.dart
+flutter analyze
+flutter test
+```
+
+Alles läuft auch auf GitHub bei jedem Push (`.github/workflows/tests.yml`), dazu der Bau des
+Docker-Images und `cargo deny` für die Abhängigkeiten.

@@ -1,8 +1,8 @@
 # Arynta als Flutter-App
 
-Hier liegt dieselbe Seite wie in `frontend/`, nur in Flutter geschrieben. Sie läuft im
+Hier liegt die Oberfläche der Spielesammlung, in Flutter geschrieben. Sie läuft im
 Browser und soll später auch als App für Android und iOS gebaut werden. Starten, testen
-und bauen steht im [README im Projektordner](../README.md#flutter-version-app).
+und bauen steht im [README im Projektordner](../README.md#lokal-starten).
 
 ## Ordner
 
@@ -83,8 +83,8 @@ Browser und App brauchen an ein paar Stellen unterschiedlichen Code. `storage.da
 Browser, `*_io.dart` für Android und iOS.
 
 `storage.dart` speichert kleine Werte wie den Namen. Im Browser landet das im
-localStorage, unter denselben Schlüsseln wie bei der alten Seite. Wer von `frontend/`
-auf die Flutter-Seite wechselt, behält also seinen Namen. `device.dart` kümmert sich um
+localStorage, unter denselben Schlüsseln wie bei der früheren TypeScript-Seite. Wer sie
+benutzt hat, behält also seinen Namen. `device.dart` kümmert sich um
 die Adresszeile, das Teilen des Raumlinks und E-Mail-Links.
 
 ## ui/
@@ -100,7 +100,7 @@ die Adresszeile, das Teilen des Raumlinks und E-Mail-Links.
 | `lobby/widgets/lobby.dart` | Lobby mit Raumcode, Spielauswahl und Einstellungen. |
 | `local/widgets/` | Ansichten des lokalen Modus. `local.dart` wählt die Ansicht, dazu `local_setup`, `local_cards`, `local_tabu` und `local_nobody_is_perfect`. |
 | `core/widgets/players.dart` | Mitspielerliste und Bereit-Knopf. |
-| `legal/widgets/` | `impressum.dart` und `datenschutz.dart`, gemeinsamer Aufbau in `legal_layout.dart`. Der Text steht auch in `frontend/` und in `web/`, Änderungen also an allen Stellen machen. |
+| `legal/widgets/` | `impressum.dart` und `datenschutz.dart`, gemeinsamer Aufbau in `legal_layout.dart`. Der Text steht auch in `web/`, Änderungen also an beiden Stellen machen. |
 | `games/widgets/` | Je eine Datei pro Spiel mit den Online-Ansichten während des Spiels. |
 
 ### Startseite im TV-Stil
@@ -163,7 +163,7 @@ also immer als Datei einbinden, nie über ein Paket wie google_fonts.
 | `ui/app_flow_test.dart` | Startseite, Wiedereinstieg, gespeicherte Daten, Impressum und Datenschutz, lokaler Modus |
 | `ui/views_test.dart` | Jede Ansicht aus `fixtures/states.json` auf 320 × 640, 390 × 844 und 1280 × 800, ohne Überlauf |
 | `data/services/connection_test.dart` | Verbindung, Ping und Wiederaufbau gegen einen kleinen WebSocket-Server auf dem Rechner |
-| `domain/rules/local_games_test.dart` | Regeln des lokalen Modus, übertragen aus `frontend/src/localGames.test.ts` |
+| `domain/rules/local_games_test.dart` | Regeln des lokalen Modus, die Fälle stammen von der früheren TypeScript-Seite |
 | `helpers/harness.dart` | Gemeinsames: Nachbau der Verbindung (`FakeLink`), echte Schriften, Handygröße |
 
 Die Tests laden die echten Schriften. Kommt eine neue Schrift dazu, gehört sie auch in
@@ -185,4 +185,4 @@ aus `app/build/web` auf Port 5180, vorher also `flutter build web` aufrufen.
 | Regeln im lokalen Modus | Datei des Spiels in `domain/rules/` mit Tests in `test/domain/rules/local_games_test.dart`, Ansicht in `ui/local/widgets/` |
 | Farben | `Palette` in `ui/core/themes/theme.dart`, Hintergrund der Startseite in `showcaseBackground` in `showcase/showcase_layout.dart` |
 | Bilder | siehe Abschnitt „Bilder“ |
-| Texte von Impressum und Datenschutz | `impressum.dart` und `datenschutz.dart`, `web/impressum.html`, `web/datenschutz.html` und die Dateien in `frontend/` |
+| Texte von Impressum und Datenschutz | `impressum.dart` und `datenschutz.dart`, `web/impressum.html` und `web/datenschutz.html` |

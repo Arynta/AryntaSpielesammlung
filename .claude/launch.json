@@ -2,15 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "frontend-preview",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "preview", "--", "--port", "4173", "--strictPort"],
-      "port": 4173
-    },
-    {
       "name": "backend",
-      "runtimeExecutable": "C:/Users/Richa/.jdks/temurin-21.0.12.1/bin/java.exe",
-      "runtimeArgs": ["-jar", "backend/target/app.jar", "--app.allowed-origins=http://localhost:4173,http://localhost:5173"],
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set ALLOWED_ORIGINS=http://localhost:5173,http://localhost:5180&& cd backend && cargo run"],
       "port": 8080
     },
     {
