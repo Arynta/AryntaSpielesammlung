@@ -1,0 +1,149 @@
+//! Das Protokoll zwischen Handy und Server. Die App spiegelt es in `app/lib/domain/models/messages.dart`.
+
+use serde::{Deserialize, Serialize};
+
+use crate::game::RoomView;
+
+/// Felder, die jede Nachricht tragen kann.
+#[derive(Debug, Deserialize)]
+pub(super) struct Envelope {
+    #[serde(rename = "type")]
+    pub kind: Option<String>,
+    /// `de` oder `en`, auch ohne Raum.
+    pub language: Option<String>,
+}
+
+/// Nachricht vom Handy an den Server. Fehlende Angaben beantwortet der Server mit einem eigenen Text,
+/// deshalb sind sie hier optional.
+#[derive(Debug, Deserialize)]
+#[serde(tag = "type", rename_all = "camelCase", rename_all_fields = "camelCase")]
+pub(super) enum Command {
+    Ping,
+    Create {
+        name: Option<String>,
+    },
+    Join {
+        code: Option<String>,
+        name: Option<String>,
+    },
+    /// Nach dem Neuladen der Seite.
+    Rejoin {
+        code: Option<String>,
+        secret: Option<String>,
+    },
+    Leave,
+    SetLanguage,
+    SelectGame {
+        game: Option<String>,
+    },
+    SetReady {
+        ready: Option<bool>,
+    },
+    ConfigureImpostor {
+        impostor_sees_category: Option<bool>,
+        /// Leer = Wortliste.
+        custom_word: Option<String>,
+    },
+    SetImpostorCategories {
+        categories: Option<Vec<String>>,
+    },
+    SetImpostorOptions {
+        impostor_count: Option<i32>,
+        random_start_player: Option<bool>,
+    },
+    ConfigureWerwolf {
+        /// Fehlt = automatisch.
+        werewolf_count: Option<i32>,
+        roles: Option<Vec<String>>,
+        host_is_game_master: Option<bool>,
+    },
+    ConfigureTabu {
+        turn_seconds: Option<i32>,
+        auto_teams: Option<bool>,
+        team_count: Option<i32>,
+        target_score: Option<i32>,
+    },
+    ChooseTeam {
+        team: Option<i32>,
+        /// Nur der Host, um andere zu verschieben.
+        target_id: Option<String>,
+    },
+    StartTurn,
+    WordCorrect,
+    WordSkip,
+    Buzz,
+    ConfigureNobodyIsPerfect {
+        question_count: Option<i32>,
+    },
+    SubmitAnswer {
+        answer: Option<String>,
+    },
+    GuessAnswer {
+        /// Buchstabe der Antwort.
+        choice: Option<String>,
+    },
+    SkipWaiting,
+    NextQuestion,
+    ConfigureBuzzer {
+        lockout: Option<bool>,
+    },
+    PressBuzzer,
+    ReleaseBuzzer,
+    ConfigureGeoBingo {
+        minutes: Option<i32>,
+        /// Felder pro Reihe.
+        size: Option<i32>,
+    },
+    SetGeoBingoMotifs {
+        /// Leere Liste = nur Standardliste.
+        motifs: Option<Vec<String>>,
+    },
+    /// Die gemeldete Ansicht.
+    ClaimGeoBingoField {
+        field: Option<i32>,
+        image_id: Option<String>,
+        x: Option<f64>,
+        y: Option<f64>,
+        zoom: Option<f64>,
+    },
+    VoteGeoBingo {
+        claim_id: Option<String>,
+        accept: Option<bool>,
+    },
+    SetPlayerLimit {
+        player_limit: Option<i32>,
+    },
+    Kick {
+        target_id: Option<String>,
+    },
+    Start,
+    NextPhase,
+    StartVoting,
+    Vote {
+        target_id: Option<String>,
+    },
+    NextRound,
+    BackToLobby,
+    #[serde(other)]
+    Unknown,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(tag = "type", rename_all = "camelCase")]
+pub(super) enum ServerMessage<'a> {
+    Pong,
+    Joined {
+        code: &'a str,
+        secret: &'a str,
+    },
+    State {
+        state: Box<RoomView>,
+    },
+    Left,
+    Kicked,
+    Error {
+        message: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        key: Option<&'a str>,
+    },
+}

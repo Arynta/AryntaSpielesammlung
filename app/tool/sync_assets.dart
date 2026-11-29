@@ -4,14 +4,14 @@
 import 'dart:io';
 
 final sources = [
-  '../backend/src/main/resources/games/impostor-words.json',
-  '../backend/src/main/resources/games/werwolf-roles.json',
-  '../backend/src/main/resources/games/tabu-cards.json',
-  '../backend/src/main/resources/games/nobody-is-perfect-questions.json',
-  '../backend/src/main/resources/games/impostor-words-en.json',
-  '../backend/src/main/resources/games/werwolf-roles-en.json',
-  '../backend/src/main/resources/games/tabu-cards-en.json',
-  '../backend/src/main/resources/games/nobody-is-perfect-questions-en.json',
+  '../backend/games/impostor-words.json',
+  '../backend/games/werwolf-roles.json',
+  '../backend/games/tabu-cards.json',
+  '../backend/games/nobody-is-perfect-questions.json',
+  '../backend/games/impostor-words-en.json',
+  '../backend/games/werwolf-roles-en.json',
+  '../backend/games/tabu-cards-en.json',
+  '../backend/games/nobody-is-perfect-questions-en.json',
   '../assets/images/Werwolf/Werwolf_werwolf1.png',
   '../assets/images/Werwolf/Werwolf_vertical_deutsch.jpg',
   '../assets/images/Werwolf/Werwolf_vertical_english.jpg',
@@ -20,6 +20,8 @@ final sources = [
   '../assets/images/Impostor/Imposter_vertical_german.jpg',
   '../assets/images/Impostor/Imposter_vertical_english.jpg',
   '../assets/images/Impostor/Imposter_horizontal_neutral.jpg',
+  '../assets/images/Tabu/Tabu_vertical_neutral.jpg',
+  '../assets/images/Nobody is perfect/NIP_vertical_english.jpg',
   for (var i = 1; i <= 6; i++) ...[
     '../assets/images/Impostor/Imposter_playerCard_man$i.jpg',
     '../assets/images/Impostor/Imposter_playerCard_woman$i.jpg',

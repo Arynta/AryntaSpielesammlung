@@ -1,0 +1,155 @@
+//! Baut die Ansicht für genau einen Spieler. Fremde Rollen und Wörter stehen hier nie drin.
+
+use crate::error::GameResult;
+use crate::game::{
+    BuzzerSettings, Game, GameOption, GameType, GeoBingoOptions, GeoBingoSettings, ImpostorOptions, ImpostorSettings,
+    NobodyIsPerfectSettings, Phase, PlayerId, PlayerLimit, PlayerView, RoleCard, RoomView, TabuSettings,
+    WerwolfSettings, You, impostor_words, role_distribution, roles,
+};
+use crate::i18n::Language;
+
+use super::{MAX_PLAYERS, Room};
+
+impl Room {
+    pub fn phase(&self) -> Phase {
+        self.game.as_ref().map_or(Phase::Lobby, Game::phase)
+    }
+
+    pub fn round(&self) -> u32 {
+        self.game.as_ref().map_or(0, Game::round)
+    }
+
+    pub fn view_for(&self, player: &PlayerId) -> GameResult<RoomView> {
+        let me = self.require(player)?;
+        let language = me.language();
+        let is_host = self.host_id.as_ref() == Some(player);
+        let now = self.clock.now();
+
+        let can_choose_next = self.game.as_ref().is_none_or(Game::between_rounds);
+        let start_hint = can_choose_next.then(|| self.start_blocker()).flatten();
+
+        let mut view = RoomView {
+            code: self.code.to_string(),
+            game: self.selected_game,
+            games: self.game_options(language),
+            impostor_settings: self.impostor_settings(language, is_host),
+            werwolf_settings: self.werwolf_settings(language),
+            tabu_settings: self.tabu_settings(),
+            nobody_is_perfect_settings: NobodyIsPerfectSettings {
+                question_count: self.nobody_is_perfect_options.question_count(),
+            },
+            buzzer_settings: BuzzerSettings {
+                lockout: self.buzzer_lockout,
+            },
+            geo_bingo_settings: self.geo_bingo_settings(),
+            player_limit: PlayerLimit {
+                value: self.player_limit,
+                min: self.lowest_player_limit(),
+                max: MAX_PLAYERS,
+            },
+            phase: self.phase(),
+            round: self.round(),
+            host_id: self.host_id.clone(),
+            players: self
+                .players
+                .values()
+                .map(|p| PlayerView {
+                    id: p.id().clone(),
+                    name: p.name().to_owned(),
+                    alive: p.alive(),
+                    connected: p.connected(),
+                    ready: p.ready(),
+                })
+                .collect(),
+            can_start: can_choose_next && start_hint.is_none(),
+            start_hint: start_hint.map(|hint| hint.in_language(language)),
+            you: You {
+                id: me.id().clone(),
+                name: me.name().to_owned(),
+                host: is_host,
+                ready: me.ready(),
+            },
+            werwolf: None,
+            impostor: None,
+            tabu: None,
+            nobody_is_perfect: None,
+            buzzer: None,
+            geo_bingo: None,
+        };
+        match &self.game {
+            None => {}
+            Some(Game::Werwolf(game)) => view.werwolf = game.view_for(player, &self.players, language),
+            Some(Game::Impostor(game)) => view.impostor = Some(game.view_for(player, &self.players)),
+            Some(Game::Tabu(game)) => view.tabu = Some(game.view_for(player, now, language)),
+            Some(Game::NobodyIsPerfect(game)) => view.nobody_is_perfect = Some(game.view_for(player)),
+            Some(Game::Buzzer(game)) => view.buzzer = Some(game.view_for(player, is_host)),
+            Some(Game::GeoBingo(game)) => view.geo_bingo = Some(game.view_for(player, now)),
+        }
+        Ok(view)
+    }
+
+    fn game_options(&self, language: Language) -> Vec<GameOption> {
+        GameType::ALL
+            .into_iter()
+            .map(|game| GameOption {
+                game,
+                name: game.display_name().in_language(language),
+                description: game.description().in_language(language),
+                min_players: game.min_players(),
+                locked: self.settings.locked_games.contains(&game),
+            })
+            .collect()
+    }
+
+    fn impostor_settings(&self, language: Language, is_host: bool) -> ImpostorSettings {
+        ImpostorSettings {
+            impostor_sees_category: self.impostor_options.impostor_sees_category(),
+            custom_word_set: self.custom_word.is_some(),
+            custom_word: self.custom_word.clone().filter(|_| is_host),
+            all_categories: impostor_words::category_ids(),
+            category_names: impostor_words::category_names(language),
+            selected_categories: self.impostor_categories.clone(),
+            impostor_count: self.impostor_options.impostor_count(),
+            max_impostor_count: ImpostorOptions::MAX_IMPOSTORS,
+            random_start_player: self.impostor_options.random_start_player(),
+        }
+    }
+
+    fn werwolf_settings(&self, language: Language) -> WerwolfSettings {
+        let game_masters = usize::from(self.werwolf_host_is_game_master);
+        let playing = self.players.len().saturating_sub(game_masters);
+        WerwolfSettings {
+            werewolf_count: self.werewolf_count,
+            effective_werewolf_count: role_distribution::werewolves(playing, self.werewolf_count),
+            all_roles: roles::special(Language::De)
+                .map(|role| RoleCard::new(role, language))
+                .collect(),
+            selected_roles: self.werwolf_roles.clone(),
+            host_is_game_master: self.werwolf_host_is_game_master,
+        }
+    }
+
+    fn tabu_settings(&self) -> TabuSettings {
+        TabuSettings {
+            turn_seconds: self.tabu_options.turn_seconds(),
+            auto_teams: self.tabu_options.auto_teams(),
+            team_count: self.tabu_options.team_count(),
+            target_score: self.tabu_options.target_score(),
+            teams: self.chosen_team_ids(),
+        }
+    }
+
+    fn geo_bingo_settings(&self) -> GeoBingoSettings {
+        GeoBingoSettings {
+            minutes: self.geo_bingo_options.minutes(),
+            min_minutes: GeoBingoOptions::MIN_MINUTES,
+            max_minutes: GeoBingoOptions::MAX_MINUTES,
+            size: self.geo_bingo_options.size(),
+            min_size: GeoBingoOptions::MIN_SIZE,
+            max_size: GeoBingoOptions::MAX_SIZE,
+            motifs: self.geo_bingo_options.motifs().to_vec(),
+            max_motifs: GeoBingoOptions::MAX_MOTIFS,
+            max_motif_length: GeoBingoOptions::MAX_MOTIF_LENGTH,
+        }
+    }
+}

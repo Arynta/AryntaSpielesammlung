@@ -1,0 +1,696 @@
+//! Wer sitzt an welcher Verbindung? Der Hub nimmt die Nachrichten der Handys entgegen und schickt nach
+//! jeder Änderung jedem Spieler im Raum seine eigene Ansicht. Er wartet nie auf das Netz: Gesendet wird in
+//! eine begrenzte Warteschlange pro Verbindung.
+
+use std::collections::HashMap;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+use chrono::{DateTime, Utc};
+use rand::rngs::StdRng;
+use tokio::sync::mpsc;
+use tracing::{debug, info, warn};
+
+use crate::clock::Clock;
+use crate::config::Config;
+use crate::error::{GameError, GameResult};
+use crate::game::{GameType, PlayerId, Room, RoomCode, RoomRegistry, RoomSettings, Spot, StreetViewBudget};
+use crate::i18n::{Language, Text};
+
+use super::guard::ConnectionGuard;
+use super::message::{Command, Envelope, ServerMessage};
+
+/// Räume ohne Aktivität werden nach dieser Zeit gelöscht.
+const MAX_ROOM_IDLE: Duration = Duration::from_hours(6);
+
+/// Was an eine Verbindung geht.
+#[derive(Debug, PartialEq, Eq)]
+pub(super) enum Outbound {
+    Text(String),
+    /// Die Verbindung wird wegen Missbrauchs geschlossen.
+    CloseForAbuse,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub(super) struct ConnectionId(u64);
+
+#[derive(Debug, Clone, Copy)]
+pub(super) enum TimerKind {
+    TabuTurn,
+    GeoBingo,
+}
+
+/// Ein Weckruf, damit Züge und Abstimmungen pünktlich enden, auch wenn niemand etwas drückt.
+#[derive(Debug)]
+pub(super) struct Timer {
+    room: RoomCode,
+    kind: TimerKind,
+    pub(super) at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+struct Seat {
+    room: RoomCode,
+    player: PlayerId,
+}
+
+#[derive(Debug)]
+struct Connection {
+    /// `None`, sobald die Verbindung geschlossen wird. Danach zählt nichts mehr, was von ihr kommt.
+    outbox: Option<mpsc::Sender<Outbound>>,
+    /// Sprache des Handys, für Fehlermeldungen auch ohne Raum.
+    language: Language,
+    seat: Option<Seat>,
+    /// Adresse des Handys, für das Raumlimit pro Adresse.
+    address: String,
+    guard: ConnectionGuard,
+}
+
+impl Connection {
+    /// Wer nicht mitkommt, verliert die Verbindung. Die App baut sie neu auf und holt sich den Stand.
+    fn push(&mut self, message: Outbound) {
+        let Some(outbox) = &self.outbox else {
+            return;
+        };
+        if let Err(error) = outbox.try_send(message) {
+            debug!(%error, "Konnte Nachricht nicht senden, Verbindung wird geschlossen");
+            self.outbox = None;
+        }
+    }
+
+    fn send(&mut self, message: &ServerMessage<'_>) {
+        match serde_json::to_string(message) {
+            Ok(json) => self.push(Outbound::Text(json)),
+            Err(error) => warn!(%error, "Nachricht nicht serialisierbar"),
+        }
+    }
+
+    fn send_error(&mut self, error: &GameError) {
+        let message = error.message_in(self.language);
+        self.send(&ServerMessage::Error {
+            message,
+            key: Some(error.key()),
+        });
+    }
+
+    fn send_unexpected_error(&mut self) {
+        let message = Text::new("error.unexpected").in_language(self.language);
+        self.send(&ServerMessage::Error { message, key: None });
+    }
+
+    fn close_for_abuse(&mut self) {
+        self.push(Outbound::CloseForAbuse);
+        self.outbox = None;
+    }
+}
+
+#[derive(Debug)]
+pub(super) struct Hub {
+    rooms: RoomRegistry,
+    rng: StdRng,
+    connections: HashMap<ConnectionId, Connection>,
+    /// Aktuelle Verbindung eines Spielers.
+    connection_by_seat: HashMap<Seat, ConnectionId>,
+    next_connection: u64,
+    max_messages_per_second: u32,
+    max_unknown_codes: u32,
+}
+
+impl Hub {
+    pub(super) fn new(config: &Config, clock: Arc<dyn Clock>) -> Self {
+        let mut rng = rand::make_rng::<StdRng>();
+        let settings = RoomSettings {
+            locked_games: config.locked_games.clone(),
+            street_view_budget: Arc::new(StreetViewBudget::new(
+                Arc::clone(&clock),
+                config.street_view_daily_limit,
+            )),
+        };
+        Self {
+            rooms: RoomRegistry::new(clock, &mut rng, settings, config.max_rooms_per_address),
+            rng,
+            connections: HashMap::new(),
+            connection_by_seat: HashMap::new(),
+            next_connection: 0,
+            max_messages_per_second: config.max_messages_per_second,
+            max_unknown_codes: config.max_unknown_codes,
+        }
+    }
+
+    pub(super) fn connect(&mut self, address: String, outbox: mpsc::Sender<Outbound>) -> ConnectionId {
+        let id = ConnectionId(self.next_connection);
+        self.next_connection += 1;
+        let guard = ConnectionGuard::new(self.max_messages_per_second, self.max_unknown_codes, Instant::now());
+        self.connections.insert(
+            id,
+            Connection {
+                outbox: Some(outbox),
+                language: Language::default(),
+                seat: None,
+                address,
+                guard,
+            },
+        );
+        id
+    }
+
+    pub(super) fn disconnect(&mut self, id: ConnectionId) {
+        let Some(seat) = self.connections.remove(&id).and_then(|c| c.seat) else {
+            return;
+        };
+        // Nur offline markieren, wenn der Spieler nicht schon mit einer neuen Verbindung zurück ist
+        if self.connection_by_seat.get(&seat) == Some(&id) {
+            self.connection_by_seat.remove(&seat);
+            if let Some(room) = self.rooms.get_mut(&seat.room) {
+                room.set_connected(&seat.player, false);
+                self.broadcast(&seat.room);
+            }
+        }
+    }
+
+    /// Verarbeitet eine Nachricht und liefert die Weckrufe, die dafür nötig sind.
+    pub(super) fn handle_text(&mut self, id: ConnectionId, raw: &str) -> Option<Timer> {
+        let connection = self.connections.get_mut(&id).filter(|c| c.outbox.is_some())?;
+        if !connection.guard.allow_message(Instant::now()) {
+            warn!("Verbindung wegen zu vieler Nachrichten geschlossen");
+            connection.close_for_abuse();
+            return None;
+        }
+        let parsed = serde_json::from_str::<Envelope>(raw).and_then(|envelope| {
+            let command = match envelope.kind {
+                Some(_) => serde_json::from_str(raw)?,
+                None => Command::Unknown,
+            };
+            Ok((envelope, command))
+        });
+        let Ok((envelope, command)) = parsed else {
+            // Weder Inhalt noch Fehlermeldung loggen: beides kann Spielernamen enthalten
+            warn!(length = raw.len(), "Unlesbare Nachricht verworfen");
+            connection.send_unexpected_error();
+            return None;
+        };
+        if let Some(language) = &envelope.language {
+            connection.language = Language::parse(Some(language));
+        }
+        let kind = envelope.kind.unwrap_or_default();
+        match self.handle(id, command, &kind) {
+            Ok(timer) => timer,
+            Err(error) => {
+                self.report(id, &error);
+                None
+            }
+        }
+    }
+
+    /// Ein Weckruf ist fällig. Doppelte Weckrufe schaden nicht, weil sich dann nichts ändert.
+    pub(super) fn expire(&mut self, timer: &Timer) -> Option<Timer> {
+        let room = self.rooms.get_mut(&timer.room)?;
+        let changed = match timer.kind {
+            TimerKind::TabuTurn => room.expire_tabu_turn(),
+            TimerKind::GeoBingo => room.expire_geo_bingo(),
+        };
+        if !changed {
+            return None;
+        }
+        self.broadcast(&timer.room);
+        match timer.kind {
+            TimerKind::TabuTurn => None,
+            TimerKind::GeoBingo => self.geo_bingo_timer(&timer.room),
+        }
+    }
+
+    pub(super) fn remove_idle_rooms(&mut self) {
+        let removed = self.rooms.remove_idle_rooms(MAX_ROOM_IDLE);
+        if removed > 0 {
+            info!(removed, open = self.rooms.len(), "Alte Räume entfernt");
+        }
+    }
+
+    fn report(&mut self, id: ConnectionId, error: &GameError) {
+        let Some(connection) = self.connections.get_mut(&id) else {
+            return;
+        };
+        connection.send_error(error);
+        if error.key() == "error.rooms.unknown" && !connection.guard.allow_unknown_code() {
+            warn!("Verbindung wegen zu vieler unbekannter Raumcodes geschlossen");
+            connection.close_for_abuse();
+        }
+    }
+
+    #[expect(clippy::too_many_lines, reason = "eine Zeile pro Nachricht des Protokolls")]
+    fn handle(&mut self, id: ConnectionId, command: Command, kind: &str) -> GameResult<Option<Timer>> {
+        let missing = |key| GameError::new(key);
+        let flag = |value: Option<bool>| value.unwrap_or(false);
+        match command {
+            Command::Ping => self.send(id, &ServerMessage::Pong),
+            Command::Create { name } => self.create(id, name.as_deref().unwrap_or_default())?,
+            Command::Join { code, name } => {
+                let room = self.rooms.require(code.as_deref().unwrap_or_default())?;
+                let code = room.code().clone();
+                let player = room.add_player(name.as_deref().unwrap_or_default())?.id().clone();
+                self.sit_down(id, Seat { room: code, player })?;
+            }
+            Command::Rejoin { code, secret } => {
+                let room = self.rooms.require(code.as_deref().unwrap_or_default())?;
+                let player = secret
+                    .and_then(|secret| room.find_by_secret(&secret))
+                    .map(|player| player.id().clone())
+                    .ok_or_else(|| missing("error.room.notInRoom"))?;
+                room.set_connected(&player, true);
+                let code = room.code().clone();
+                self.sit_down(id, Seat { room: code, player })?;
+            }
+            Command::Leave => self.leave(id)?,
+            Command::SetLanguage => {
+                // Auf der Startseite gibt es noch keinen Raum, dann reicht die gemerkte Sprache
+                if let Some(connection) = self.connections.get(&id).filter(|c| c.seat.is_some()) {
+                    let language = connection.language;
+                    self.with_room(id, |room, player| room.set_language(player, language))?;
+                }
+            }
+            Command::SelectGame { game } => {
+                let game: GameType = game.unwrap_or_default().parse()?;
+                self.with_room(id, |room, player| room.select_game(player, game))?;
+            }
+            Command::SetReady { ready } => {
+                self.with_room(id, |room, player| room.set_ready(player, flag(ready)))?;
+            }
+            Command::ConfigureImpostor {
+                impostor_sees_category,
+                custom_word,
+            } => self.with_room(id, |room, player| {
+                let word = custom_word.unwrap_or_default();
+                room.configure_impostor(player, flag(impostor_sees_category), &word)
+            })?,
+            Command::SetImpostorCategories { categories } => self.with_room(id, |room, player| {
+                room.set_impostor_categories(player, &categories.unwrap_or_default())
+            })?,
+            Command::SetImpostorOptions {
+                impostor_count,
+                random_start_player,
+            } => {
+                let count = impostor_count.ok_or_else(|| missing("error.impostor.countMissing"))?;
+                self.with_room(id, |room, player| {
+                    room.set_impostor_options(player, count, flag(random_start_player))
+                })?;
+            }
+            Command::ConfigureWerwolf {
+                werewolf_count,
+                roles,
+                host_is_game_master,
+            } => self.with_room(id, |room, player| {
+                room.configure_werwolf(player, werewolf_count, roles.as_deref(), flag(host_is_game_master))
+            })?,
+            Command::ConfigureTabu {
+                turn_seconds,
+                auto_teams,
+                team_count,
+                target_score,
+            } => {
+                let (Some(seconds), Some(teams), Some(score)) = (turn_seconds, team_count, target_score) else {
+                    return Err(missing("error.tabu.settingsMissing"));
+                };
+                self.with_room(id, |room, player| {
+                    room.configure_tabu(player, seconds, flag(auto_teams), teams, score)
+                })?;
+            }
+            Command::ChooseTeam { team, target_id } => {
+                let team = team.ok_or_else(|| missing("error.tabu.teamMissing"))?;
+                let target = target_id.map(PlayerId::from);
+                self.with_room(id, |room, player| room.choose_team(player, target.as_ref(), team))?;
+            }
+            Command::StartTurn => {
+                let code = self.with_room(id, |room, player| {
+                    room.start_turn(player)?;
+                    Ok(room.code().clone())
+                })?;
+                return Ok(self.tabu_timer(&code));
+            }
+            Command::WordCorrect => self.with_room(id, Room::word_correct)?,
+            Command::WordSkip => self.with_room(id, Room::word_skip)?,
+            Command::Buzz => self.with_room(id, Room::buzz)?,
+            Command::ConfigureNobodyIsPerfect { question_count } => {
+                let count = question_count.ok_or_else(|| missing("error.nip.countMissing"))?;
+                self.with_room(id, |room, player| room.configure_nobody_is_perfect(player, count))?;
+            }
+            Command::SubmitAnswer { answer } => self.with_room(id, |room, player| {
+                room.submit_answer(player, &answer.unwrap_or_default())
+            })?,
+            Command::GuessAnswer { choice } => self.with_room(id, |room, player| {
+                room.guess_answer(player, &choice.unwrap_or_default())
+            })?,
+            Command::SkipWaiting => self.with_room(id, Room::skip_waiting)?,
+            Command::NextQuestion => self.with_room(id, Room::next_question)?,
+            Command::ConfigureBuzzer { lockout } => {
+                self.with_room(id, |room, player| room.configure_buzzer(player, flag(lockout)))?;
+            }
+            Command::PressBuzzer => self.with_room(id, Room::press_buzzer)?,
+            Command::ReleaseBuzzer => self.with_room(id, Room::release_buzzer)?,
+            Command::ConfigureGeoBingo { minutes, size } => {
+                let (Some(minutes), Some(size)) = (minutes, size) else {
+                    return Err(missing("error.geoBingo.optionsMissing"));
+                };
+                self.with_room(id, |room, player| room.configure_geo_bingo(player, minutes, size))?;
+            }
+            Command::SetGeoBingoMotifs { motifs } => {
+                let motifs = motifs.ok_or_else(|| missing("error.geoBingo.motifsMissing"))?;
+                self.with_room(id, |room, player| room.set_geo_bingo_motifs(player, &motifs))?;
+            }
+            Command::ClaimGeoBingoField {
+                field,
+                image_id,
+                x,
+                y,
+                zoom,
+            } => {
+                let (Some(field), Some(x), Some(y), Some(zoom)) = (field, x, y, zoom) else {
+                    return Err(missing("error.geoBingo.claimMissing"));
+                };
+                let spot = Spot::new(image_id.unwrap_or_default(), x, y, zoom)?;
+                let code = self.with_room(id, |room, player| {
+                    room.claim_geo_bingo_field(player, field, spot)?;
+                    Ok(room.code().clone())
+                })?;
+                return Ok(self.geo_bingo_timer(&code));
+            }
+            Command::VoteGeoBingo { claim_id, accept } => {
+                let accept = accept.ok_or_else(|| missing("error.geoBingo.voteMissing"))?;
+                self.with_room(id, |room, player| {
+                    room.vote_geo_bingo(player, &claim_id.unwrap_or_default(), accept)
+                })?;
+            }
+            Command::SetPlayerLimit { player_limit } => {
+                let limit = player_limit.ok_or_else(|| missing("error.room.playerLimitMissing"))?;
+                self.with_room(id, |room, player| room.set_player_limit(player, limit))?;
+            }
+            Command::Kick { target_id } => self.kick(id, &PlayerId::from(target_id.unwrap_or_default()))?,
+            Command::Start => return self.start_round(id, false),
+            Command::NextPhase => self.with_room(id, Room::next_phase)?,
+            Command::StartVoting => self.with_room(id, Room::start_voting)?,
+            Command::Vote { target_id } => {
+                let target = PlayerId::from(target_id.unwrap_or_default());
+                self.with_room(id, |room, player| room.vote(player, &target))?;
+            }
+            Command::NextRound => return self.start_round(id, true),
+            Command::BackToLobby => self.with_room(id, Room::back_to_lobby)?,
+            Command::Unknown => return Err(Text::new("error.unknownAction").arg(kind).into()),
+        }
+        Ok(None)
+    }
+
+    fn create(&mut self, id: ConnectionId, name: &str) -> GameResult {
+        let address = self.connections.get(&id).map(|c| c.address.as_str());
+        let room = self.rooms.create_room(address)?;
+        let code = room.code().clone();
+        match room.add_player(name).map(|player| player.id().clone()) {
+            Ok(player) => self.sit_down(id, Seat { room: code, player }),
+            Err(error) => {
+                self.rooms.remove_if_empty(&code);
+                Err(error)
+            }
+        }
+    }
+
+    fn leave(&mut self, id: ConnectionId) -> GameResult {
+        let seat = self.require_seat(id)?;
+        self.require_room(&seat.room)?.leave(&seat.player)?;
+        self.stand_up(id);
+        self.send(id, &ServerMessage::Left);
+        self.rooms.remove_if_empty(&seat.room);
+        self.broadcast(&seat.room);
+        Ok(())
+    }
+
+    /// Meldet die Verbindung eines gekickten Spielers ab, damit sein Handy auf die Startseite geht.
+    fn kick(&mut self, id: ConnectionId, target: &PlayerId) -> GameResult {
+        let seat = self.require_seat(id)?;
+        self.require_room(&seat.room)?.kick(&seat.player, target)?;
+        let kicked = Seat {
+            room: seat.room.clone(),
+            player: target.clone(),
+        };
+        if let Some(&connection) = self.connection_by_seat.get(&kicked) {
+            self.stand_up(connection);
+            self.send(connection, &ServerMessage::Kicked);
+        }
+        self.broadcast(&seat.room);
+        Ok(())
+    }
+
+    fn start_round(&mut self, id: ConnectionId, next: bool) -> GameResult<Option<Timer>> {
+        let seat = self.require_seat(id)?;
+        let room = self
+            .rooms
+            .get_mut(&seat.room)
+            .ok_or_else(|| GameError::new("error.rooms.unknown"))?;
+        if next {
+            room.next_round(&seat.player, &mut self.rng)?;
+        } else {
+            room.start(&seat.player, &mut self.rng)?;
+        }
+        self.broadcast(&seat.room);
+        Ok(self.geo_bingo_timer(&seat.room))
+    }
+
+    /// Führt eine Aktion im Raum der Verbindung aus und schickt allen den neuen Stand.
+    fn with_room<T>(
+        &mut self,
+        id: ConnectionId,
+        action: impl FnOnce(&mut Room, &PlayerId) -> GameResult<T>,
+    ) -> GameResult<T> {
+        let seat = self.require_seat(id)?;
+        let result = action(self.require_room(&seat.room)?, &seat.player)?;
+        self.broadcast(&seat.room);
+        Ok(result)
+    }
+
+    fn sit_down(&mut self, id: ConnectionId, seat: Seat) -> GameResult {
+        if let Some(connection) = self.connections.get_mut(&id) {
+            connection.guard.joined();
+        }
+        self.leave_previous_room(id, &seat.room);
+        self.stand_up(id);
+        let language = self.connections.get(&id).map(|c| c.language).unwrap_or_default();
+        let room = self.require_room(&seat.room)?;
+        room.set_language(&seat.player, language)?;
+        let secret = room
+            .players()
+            .find(|p| p.id() == &seat.player)
+            .map(|p| p.secret().to_owned())
+            .ok_or_else(|| GameError::new("error.room.notInRoom"))?;
+        if let Some(connection) = self.connections.get_mut(&id) {
+            connection.seat = Some(seat.clone());
+            connection.send(&ServerMessage::Joined {
+                code: seat.room.as_str(),
+                secret: &secret,
+            });
+        }
+        let code = seat.room.clone();
+        self.connection_by_seat.insert(seat, id);
+        self.broadcast(&code);
+        Ok(())
+    }
+
+    /// Wechselt eine Verbindung in einen anderen Raum, verlässt sie den alten. Sonst bliebe dort ein
+    /// Spieler zurück, der als online gilt, nie bereit wird und den Raum nie leer werden lässt.
+    fn leave_previous_room(&mut self, id: ConnectionId, next: &RoomCode) {
+        let Ok(previous) = self.require_seat(id) else {
+            return;
+        };
+        if &previous.room == next {
+            return;
+        }
+        let Some(room) = self.rooms.get_mut(&previous.room) else {
+            return;
+        };
+        if let Err(error) = room.leave(&previous.player) {
+            debug!(%error, "Spieler war schon nicht mehr im alten Raum");
+        }
+        self.stand_up(id);
+        self.rooms.remove_if_empty(&previous.room);
+        self.broadcast(&previous.room);
+    }
+
+    fn stand_up(&mut self, id: ConnectionId) {
+        let Some(seat) = self.connections.get_mut(&id).and_then(|c| c.seat.take()) else {
+            return;
+        };
+        if self.connection_by_seat.get(&seat) == Some(&id) {
+            self.connection_by_seat.remove(&seat);
+        }
+    }
+
+    fn require_seat(&self, id: ConnectionId) -> GameResult<Seat> {
+        self.connections
+            .get(&id)
+            .and_then(|c| c.seat.clone())
+            .ok_or_else(|| GameError::new("error.noRoom"))
+    }
+
+    fn require_room(&mut self, code: &RoomCode) -> GameResult<&mut Room> {
+        self.rooms
+            .get_mut(code)
+            .ok_or_else(|| GameError::new("error.rooms.unknown"))
+    }
+
+    fn send(&mut self, id: ConnectionId, message: &ServerMessage<'_>) {
+        if let Some(connection) = self.connections.get_mut(&id) {
+            connection.send(message);
+        }
+    }
+
+    /// Schickt jedem verbundenen Spieler im Raum seine persönliche Ansicht.
+    fn broadcast(&mut self, code: &RoomCode) {
+        let Some(room) = self.rooms.get_mut(code) else {
+            return;
+        };
+        for player in room.players() {
+            let seat = Seat {
+                room: code.clone(),
+                player: player.id().clone(),
+            };
+            let Some(connection) = self
+                .connection_by_seat
+                .get(&seat)
+                .and_then(|id| self.connections.get_mut(id))
+            else {
+                continue;
+            };
+            match room.view_for(player.id()) {
+                Ok(view) => connection.send(&ServerMessage::State { state: Box::new(view) }),
+                Err(error) => warn!(%error, "Ansicht nicht erstellbar"),
+            }
+        }
+    }
+
+    fn tabu_timer(&mut self, code: &RoomCode) -> Option<Timer> {
+        let at = self.rooms.get_mut(code)?.tabu_turn_ends_at()?;
+        Some(Timer {
+            room: code.clone(),
+            kind: TimerKind::TabuTurn,
+            at,
+        })
+    }
+
+    fn geo_bingo_timer(&mut self, code: &RoomCode) -> Option<Timer> {
+        let at = self.rooms.get_mut(code)?.geo_bingo_deadline()?;
+        Some(Timer {
+            room: code.clone(),
+            kind: TimerKind::GeoBingo,
+            at,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::{Value, json};
+
+    use crate::clock::ManualClock;
+
+    use super::*;
+
+    struct Phone {
+        id: ConnectionId,
+        inbox: mpsc::Receiver<Outbound>,
+    }
+
+    impl Phone {
+        fn new(hub: &mut Hub) -> Self {
+            let (outbox, inbox) = mpsc::channel(256);
+            Self {
+                id: hub.connect("1.1.1.1".to_owned(), outbox),
+                inbox,
+            }
+        }
+
+        fn send(&self, hub: &mut Hub, message: &Value) -> Option<Timer> {
+            hub.handle_text(self.id, &message.to_string())
+        }
+
+        /// Die zuletzt empfangene Ansicht.
+        fn latest_state(&mut self) -> Option<Value> {
+            let mut latest = None;
+            while let Ok(Outbound::Text(text)) = self.inbox.try_recv() {
+                let message: Value = serde_json::from_str(&text).expect("JSON");
+                if message["type"] == "state" {
+                    latest = Some(message["state"].clone());
+                }
+            }
+            latest
+        }
+    }
+
+    /// Raum mit so vielen Spielern, wie `game` braucht, alle bereit. Der erste ist Host.
+    fn ready_room(clock: &Arc<ManualClock>, game: &str, players: usize) -> (Hub, Vec<Phone>) {
+        let mut config = Config::from_lookup(|_| None).expect("Vorgaben");
+        config.locked_games.clear();
+        config.max_messages_per_second = 1000;
+        let mut hub = Hub::new(&config, Arc::<ManualClock>::clone(clock));
+        let mut phones: Vec<Phone> = (0..players).map(|_| Phone::new(&mut hub)).collect();
+        phones[0].send(&mut hub, &json!({"type": "create", "name": "p0"}));
+        let code = phones[0].latest_state().expect("Raum")["code"].clone();
+        for (i, phone) in phones.iter().enumerate().skip(1) {
+            phone.send(
+                &mut hub,
+                &json!({"type": "join", "code": code, "name": format!("p{i}")}),
+            );
+        }
+        phones[0].send(&mut hub, &json!({"type": "selectGame", "game": game}));
+        for phone in &phones {
+            phone.send(&mut hub, &json!({"type": "setReady", "ready": true}));
+        }
+        (hub, phones)
+    }
+
+    fn clock() -> Arc<ManualClock> {
+        Arc::new(ManualClock::new("2026-11-29T18:00:00Z".parse().expect("Zeit")))
+    }
+
+    #[test]
+    fn der_weckruf_beendet_den_tabu_zug() {
+        let clock = clock();
+        let (mut hub, mut phones) = ready_room(&clock, "TABU", 4);
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        let timer = phones[0]
+            .send(&mut hub, &json!({"type": "startTurn"}))
+            .expect("Weckruf für das Zugende");
+        assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "TURN");
+        assert!(hub.expire(&timer).is_none());
+        assert!(phones[0].latest_state().is_none(), "zu früh ändert nichts");
+        clock.advance(Duration::from_mins(1));
+        assert!(hub.expire(&timer).is_none());
+        assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "TURN_READY");
+    }
+
+    #[test]
+    fn geo_bingo_plant_bis_zum_spielende() {
+        let clock = clock();
+        let (mut hub, mut phones) = ready_room(&clock, "GEO_BINGO", 2);
+        let end = phones[0]
+            .send(&mut hub, &json!({"type": "start"}))
+            .expect("Weckruf für das Spielende");
+        let claim = json!({"type": "claimGeoBingoField", "field": 0, "imageId": "1", "x": 0.5, "y": 0.5, "zoom": 0});
+        let vote = phones[0].send(&mut hub, &claim).expect("Weckruf für die Abstimmung");
+        assert!(vote.at < end.at);
+        clock.advance(Duration::from_secs(20));
+        let next = hub.expire(&vote).expect("danach zählt wieder das Spielende");
+        assert_eq!(next.at, end.at);
+        clock.advance(Duration::from_mins(10));
+        assert!(hub.expire(&next).is_none());
+        assert_eq!(phones[1].latest_state().expect("Stand")["phase"], "RESULT");
+    }
+
+    #[test]
+    fn eine_verstopfte_verbindung_wird_aufgegeben() {
+        let config = Config::from_lookup(|_| None).expect("Vorgaben");
+        let mut hub = Hub::new(&config, clock());
+        let (outbox, mut inbox) = mpsc::channel(1);
+        let id = hub.connect("1.1.1.1".to_owned(), outbox);
+        for _ in 0..2 {
+            hub.handle_text(id, r#"{"type":"ping"}"#);
+        }
+        inbox.try_recv().unwrap();
+        assert_eq!(inbox.try_recv(), Err(mpsc::error::TryRecvError::Disconnected));
+    }
+}

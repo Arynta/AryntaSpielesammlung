@@ -1,4 +1,4 @@
-// Übertragen aus frontend/src/localGames.test.ts.
+// Regeln des lokalen Modus.
 import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/domain/rules/local_games.dart';
 import 'package:arynta/domain/models/models.dart';

@@ -1,11 +1,9 @@
-# Java
+# Rust
 backend/target/
 *.iml
 .idea/
 
-# Node
-frontend/node_modules/
-frontend/dist/
-frontend/.env.local
+# Reste der alten TypeScript-Seite (node_modules, dist). Der Ordner kann gelöscht werden.
+frontend/
 
 .DS_Store

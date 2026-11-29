@@ -1,0 +1,381 @@
+//! Impostor: Alle kennen dasselbe Wort, nur die Impostor nicht. Hinweise und Diskussion laufen am Tisch,
+//! abgestimmt wird im Handy.
+
+use std::collections::HashMap;
+
+use indexmap::IndexMap;
+use rand::seq::{IndexedRandom, SliceRandom};
+use rand::{Rng, RngExt};
+use serde::Serialize;
+
+use crate::error::{GameError, GameResult};
+use crate::i18n::{Language, Text};
+
+use super::player::{PlayerId, Roster, is_connected, name_of};
+use super::{GameType, ImpostorResult, ImpostorView, MAX_PLAYERS, Phase, VoteCount};
+
+/// Die eingebaute Wortliste. Kategorien heißen in jeder Sprache anders, deshalb wählt der Host sie
+/// über ihre ID.
+pub mod impostor_words {
+    use std::sync::LazyLock;
+
+    use serde::Deserialize;
+
+    use crate::game::data::{PerLanguage, game_data};
+    use crate::i18n::Language;
+
+    use super::SecretWord;
+
+    #[derive(Debug, Deserialize)]
+    struct Category {
+        id: String,
+        name: String,
+        words: Vec<String>,
+    }
+
+    #[derive(Debug, Deserialize)]
+    struct WordFile {
+        categories: Vec<Category>,
+    }
+
+    static FILES: LazyLock<PerLanguage<WordFile>> = game_data!("impostor-words");
+
+    /// Alle Kategorien in fester Reihenfolge, so wie sie der Host zur Auswahl sieht.
+    pub fn category_ids() -> Vec<String> {
+        FILES
+            .get(Language::De)
+            .categories
+            .iter()
+            .map(|c| c.id.clone())
+            .collect()
+    }
+
+    /// Die Namen zu [`category_ids`] in derselben Reihenfolge.
+    pub fn category_names(language: Language) -> Vec<String> {
+        FILES.get(language).categories.iter().map(|c| c.name.clone()).collect()
+    }
+
+    pub fn words_in(language: Language, category_ids: &[String]) -> Vec<SecretWord> {
+        FILES
+            .get(language)
+            .categories
+            .iter()
+            .filter(|category| category_ids.contains(&category.id))
+            .flat_map(|category| {
+                category.words.iter().map(|word| SecretWord {
+                    word: word.clone(),
+                    category: Some(category.name.clone()),
+                })
+            })
+            .collect()
+    }
+}
+
+/// Ein geheimes Wort. `category` fehlt, wenn der Host es selbst eingegeben hat.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SecretWord {
+    pub word: String,
+    pub category: Option<String>,
+}
+
+impl SecretWord {
+    /// Ein zufälliges Wort aus den gewählten Kategorien, das noch nicht in `already_used` steht.
+    /// Sind dort alle verbraucht, geht es in diesen Kategorien von vorne los.
+    pub(super) fn pick(
+        language: Language,
+        category_ids: &[String],
+        already_used: &[String],
+        rng: &mut impl Rng,
+    ) -> GameResult<Self> {
+        let all = impostor_words::words_in(language, category_ids);
+        let unused: Vec<&Self> = all.iter().filter(|w| !already_used.contains(&w.word)).collect();
+        let candidates = if unused.is_empty() {
+            all.iter().collect()
+        } else {
+            unused
+        };
+        candidates
+            .choose(rng)
+            .map(|&word| word.clone())
+            .ok_or_else(|| GameError::new("error.impostor.noCategory"))
+    }
+}
+
+/// Einstellungen einer Runde, die der Host in der Lobby wählt.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ImpostorOptions {
+    impostor_count: usize,
+    pub(super) impostor_sees_category: bool,
+    random_start_player: bool,
+}
+
+impl Default for ImpostorOptions {
+    fn default() -> Self {
+        Self {
+            impostor_count: 1,
+            impostor_sees_category: true,
+            random_start_player: true,
+        }
+    }
+}
+
+impl ImpostorOptions {
+    /// Mehr gibt es auch bei vollem Raum nicht.
+    pub const MAX_IMPOSTORS: usize = MAX_PLAYERS / 2 - 1;
+
+    pub fn new(impostor_count: i32, impostor_sees_category: bool, random_start_player: bool) -> GameResult<Self> {
+        let impostor_count = usize::try_from(impostor_count)
+            .ok()
+            .filter(|count| (1..=Self::MAX_IMPOSTORS).contains(count))
+            .ok_or_else(|| GameError::from(Text::new("error.impostor.count").arg(Self::MAX_IMPOSTORS)))?;
+        Ok(Self {
+            impostor_count,
+            impostor_sees_category,
+            random_start_player,
+        })
+    }
+
+    pub fn impostor_count(self) -> usize {
+        self.impostor_count
+    }
+
+    pub fn impostor_sees_category(self) -> bool {
+        self.impostor_sees_category
+    }
+
+    pub fn random_start_player(self) -> bool {
+        self.random_start_player
+    }
+
+    /// Ab 2 Impostorn muss die Crew mindestens zwei mehr sein, sonst ist sie chancenlos.
+    pub fn min_participants(self) -> usize {
+        let min_players = GameType::Impostor.min_players();
+        match self.impostor_count {
+            1 => min_players,
+            count => min_players.max(2 * count + 2),
+        }
+    }
+
+    /// Warum mit so vielen Mitspielern nicht gespielt werden kann.
+    pub(super) fn problem(self, participants: usize) -> Option<Text> {
+        let needed = self.min_participants();
+        if participants >= needed {
+            return None;
+        }
+        Some(match self.impostor_count {
+            1 => Text::new("hint.impostor.minPlayers").arg(needed),
+            count => Text::new("hint.impostor.minPlayersFor").arg(count).arg(needed),
+        })
+    }
+}
+
+/// Was ein Spieler in dieser Runde ist.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum Part {
+    Crew,
+    Impostor,
+    /// Der Host hat ein eigenes Wort vorgegeben und spielt deshalb nicht mit.
+    GameMaster,
+}
+
+#[derive(Debug)]
+pub struct ImpostorGame {
+    participants: Vec<PlayerId>,
+    game_master: Option<PlayerId>,
+    impostors: Vec<PlayerId>,
+    start_player: Option<PlayerId>,
+    secret: SecretWord,
+    impostor_sees_category: bool,
+    round: u32,
+    /// Wähler → Ziel, in der Reihenfolge der ersten Stimme.
+    votes: IndexMap<PlayerId, PlayerId>,
+    phase: Phase,
+}
+
+impl ImpostorGame {
+    /// `participants` sind alle, die mitspielen (ohne Spielleitung).
+    pub(super) fn new(
+        participants: Vec<PlayerId>,
+        game_master: Option<PlayerId>,
+        secret: SecretWord,
+        options: ImpostorOptions,
+        round: u32,
+        rng: &mut impl Rng,
+    ) -> GameResult<Self> {
+        if let Some(problem) = options.problem(participants.len()) {
+            return Err(problem.into());
+        }
+        let mut shuffled = participants.clone();
+        shuffled.shuffle(rng);
+        let (impostors, crew) = shuffled.split_at(options.impostor_count);
+        // Ein Impostor als Erster hätte gar keinen Hinweis, deshalb fängt immer jemand aus der Crew an
+        let start_player = if options.random_start_player {
+            crew.get(rng.random_range(0..crew.len())).cloned()
+        } else {
+            None
+        };
+        Ok(Self {
+            impostors: impostors.to_vec(),
+            participants,
+            game_master,
+            start_player,
+            secret,
+            impostor_sees_category: options.impostor_sees_category,
+            round,
+            votes: IndexMap::new(),
+            phase: Phase::Word,
+        })
+    }
+
+    pub fn phase(&self) -> Phase {
+        self.phase
+    }
+
+    pub fn round(&self) -> u32 {
+        self.round
+    }
+
+    pub fn impostors(&self) -> &[PlayerId] {
+        &self.impostors
+    }
+
+    pub fn start_player(&self) -> Option<&PlayerId> {
+        self.start_player.as_ref()
+    }
+
+    pub fn secret(&self) -> &SecretWord {
+        &self.secret
+    }
+
+    pub(super) fn start_voting(&mut self, roster: &Roster) -> GameResult {
+        if self.phase != Phase::Word {
+            return Err(GameError::new("error.impostor.votingStarted"));
+        }
+        self.phase = Phase::Voting;
+        self.close_voting_if_complete(roster);
+        Ok(())
+    }
+
+    /// Eine Stimme abgeben oder ändern. Sind alle verbundenen Mitspieler fertig, folgt die Auflösung.
+    pub(super) fn vote(&mut self, voter: &PlayerId, target: &PlayerId, roster: &Roster) -> GameResult {
+        if self.phase != Phase::Voting {
+            return Err(GameError::new("error.impostor.noVoting"));
+        }
+        if !self.participants.contains(voter) {
+            return Err(GameError::new("error.notInRound"));
+        }
+        if voter == target {
+            return Err(GameError::new("error.impostor.selfVote"));
+        }
+        if !self.participants.contains(target) {
+            return Err(GameError::new("error.impostor.unknownTarget"));
+        }
+        self.votes.insert(voter.clone(), target.clone());
+        self.close_voting_if_complete(roster);
+        Ok(())
+    }
+
+    /// Auch aufrufen, wenn jemand offline geht: Auf ihn wird dann nicht mehr gewartet.
+    pub(super) fn close_voting_if_complete(&mut self, roster: &Roster) {
+        if self.phase != Phase::Voting || self.votes.is_empty() {
+            return;
+        }
+        let everyone_voted = self
+            .participants
+            .iter()
+            .filter(|id| is_connected(roster, id))
+            .all(|id| self.votes.contains_key(id));
+        if everyone_voted {
+            self.phase = Phase::Result;
+        }
+    }
+
+    /// Die Crew gewinnt nur, wenn ein Impostor allein die meisten Stimmen hat. Ein Gleichstand hilft
+    /// den Impostorn.
+    pub fn impostor_caught(&self) -> bool {
+        let votes = self.votes_per_target();
+        let most = votes.values().copied().max().unwrap_or(0);
+        let mut leaders = votes.iter().filter(|(_, count)| **count == most).map(|(id, _)| *id);
+        match (leaders.next(), leaders.next()) {
+            (Some(leader), None) => self.impostors.contains(leader),
+            _ => false,
+        }
+    }
+
+    pub(super) fn view_for(&self, player: &PlayerId, roster: &Roster) -> ImpostorView {
+        let part = self.part_of(player);
+        let is_impostor = part == Part::Impostor;
+        let fellow_impostors = if is_impostor {
+            self.participants
+                .iter()
+                .filter(|id| self.impostors.contains(id) && *id != player)
+                .map(|id| name_of(roster, id))
+                .collect()
+        } else {
+            Vec::new()
+        };
+        ImpostorView {
+            part,
+            word: (!is_impostor).then(|| self.secret.word.clone()),
+            category: self
+                .secret
+                .category
+                .clone()
+                .filter(|_| !is_impostor || self.impostor_sees_category),
+            fellow_impostors,
+            start_player_id: self.start_player.clone(),
+            game_master_id: self.game_master.clone(),
+            participant_ids: self.participants.clone(),
+            voted_ids: self.votes.keys().cloned().collect(),
+            your_vote: self.votes.get(player).cloned(),
+            result: (self.phase == Phase::Result).then(|| self.result(roster)),
+        }
+    }
+
+    fn result(&self, roster: &Roster) -> ImpostorResult {
+        let votes = self.votes_per_target();
+        let mut tally: Vec<VoteCount> = self
+            .participants
+            .iter()
+            .map(|id| VoteCount {
+                player_id: id.clone(),
+                name: name_of(roster, id),
+                votes: votes.get(id).copied().unwrap_or(0),
+            })
+            .collect();
+        tally.sort_by_key(|entry| std::cmp::Reverse(entry.votes));
+        let impostors: Vec<PlayerId> = self
+            .participants
+            .iter()
+            .filter(|id| self.impostors.contains(id))
+            .cloned()
+            .collect();
+        ImpostorResult {
+            impostor_names: impostors.iter().map(|id| name_of(roster, id)).collect(),
+            impostor_ids: impostors,
+            word: self.secret.word.clone(),
+            category: self.secret.category.clone(),
+            impostor_caught: self.impostor_caught(),
+            votes: tally,
+        }
+    }
+
+    fn votes_per_target(&self) -> HashMap<&PlayerId, usize> {
+        let mut votes = HashMap::new();
+        for target in self.votes.values() {
+            *votes.entry(target).or_insert(0) += 1;
+        }
+        votes
+    }
+
+    fn part_of(&self, player: &PlayerId) -> Part {
+        if self.game_master.as_ref() == Some(player) {
+            Part::GameMaster
+        } else if self.impostors.contains(player) {
+            Part::Impostor
+        } else {
+            Part::Crew
+        }
+    }
+}
