@@ -15,11 +15,14 @@ class ShowcaseBackdrop extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final wide = size.width >= 700;
+    final ratio = MediaQuery.devicePixelRatioOf(context);
+    // Endet das Bild mitten in einem Bildschirmpixel, bleibt dort ein Strich stehen, den der Auslauf nicht wegnimmt
+    double onWholePixel(double length) => (length * ratio).roundToDouble() / ratio;
     return Positioned(
       top: 0,
       right: 0,
-      width: wide ? size.width * 0.68 : size.width,
-      height: wide ? (size.height * 0.85).clamp(420.0, 900.0) : 420,
+      left: wide ? onWholePixel(size.width * 0.32) : 0,
+      height: onWholePixel(wide ? (size.height * 0.85).clamp(420.0, 900.0) : 420),
       child: IgnorePointer(
         child: ExcludeSemantics(
           child: Opacity(
