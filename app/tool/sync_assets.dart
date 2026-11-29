@@ -21,7 +21,9 @@ final sources = [
   '../assets/images/Impostor/Imposter_vertical_english.jpg',
   '../assets/images/Impostor/Imposter_horizontal_neutral.jpg',
   '../assets/images/Tabu/Tabu_vertical_neutral.jpg',
+  '../assets/images/Tabu/Tabu_horizontal_neutral.jpg',
   '../assets/images/Nobody is perfect/NIP_vertical_english.jpg',
+  '../assets/images/Nobody is perfect/NIP_horizontal_neutral.jpg',
   for (var i = 1; i <= 6; i++) ...[
     '../assets/images/Impostor/Imposter_playerCard_man$i.jpg',
     '../assets/images/Impostor/Imposter_playerCard_woman$i.jpg',

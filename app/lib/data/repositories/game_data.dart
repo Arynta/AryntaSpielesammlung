@@ -171,6 +171,8 @@ Map<GameType, String> get gamePosters => {
 const gameHeroes = {
   GameType.werwolf: 'assets/game/Werwolf_horizontal_neutral.jpg',
   GameType.impostor: 'assets/game/Imposter_horizontal_neutral.jpg',
+  GameType.tabu: 'assets/game/Tabu_horizontal_neutral.jpg',
+  GameType.nobodyIsPerfect: 'assets/game/NIP_horizontal_neutral.jpg',
 };
 
 /// Figuren für das Cover der Impostor-Karte.
