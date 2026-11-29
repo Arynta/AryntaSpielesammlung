@@ -209,12 +209,13 @@ impl Hub {
             TimerKind::TabuTurn => room.expire_tabu_turn(),
             TimerKind::GeoBingo => room.expire_geo_bingo(),
         };
-        if !changed {
-            return None;
+        if changed {
+            self.broadcast(&timer.room);
         }
-        self.broadcast(&timer.room);
         match timer.kind {
             TimerKind::TabuTurn => None,
+            // Auch ohne Änderung: War diese Abstimmung schon früher entschieden, braucht die nächste Frist
+            // trotzdem einen Weckruf
             TimerKind::GeoBingo => self.geo_bingo_timer(&timer.room),
         }
     }
@@ -367,7 +368,7 @@ impl Hub {
                     return Err(missing("error.geoBingo.claimMissing"));
                 };
                 let spot = Spot::new(image_id.unwrap_or_default(), x, y, zoom)?;
-                let code = self.with_room(id, |room, player| {
+                let code = self.with_room_always_broadcast(id, |room, player| {
                     room.claim_geo_bingo_field(player, field, spot)?;
                     Ok(room.code().clone())
                 })?;
@@ -375,7 +376,7 @@ impl Hub {
             }
             Command::VoteGeoBingo { claim_id, accept } => {
                 let accept = accept.ok_or_else(|| missing("error.geoBingo.voteMissing"))?;
-                self.with_room(id, |room, player| {
+                self.with_room_always_broadcast(id, |room, player| {
                     room.vote_geo_bingo(player, &claim_id.unwrap_or_default(), accept)
                 })?;
             }
@@ -464,11 +465,24 @@ impl Hub {
         Ok(result)
     }
 
+    /// Wie `with_room`, schickt den Stand aber auch bei einem Fehler: Die Aktion arbeitet zuerst abgelaufene
+    /// Fristen ab und kann den Raum so schon geändert haben.
+    fn with_room_always_broadcast<T>(
+        &mut self,
+        id: ConnectionId,
+        action: impl FnOnce(&mut Room, &PlayerId) -> GameResult<T>,
+    ) -> GameResult<T> {
+        let seat = self.require_seat(id)?;
+        let result = action(self.require_room(&seat.room)?, &seat.player);
+        self.broadcast(&seat.room);
+        result
+    }
+
     fn sit_down(&mut self, id: ConnectionId, seat: Seat) -> GameResult {
         if let Some(connection) = self.connections.get_mut(&id) {
             connection.guard.joined();
         }
-        self.leave_previous_room(id, &seat.room);
+        self.leave_previous_seat(id, &seat);
         self.stand_up(id);
         let language = self.connections.get(&id).map(|c| c.language).unwrap_or_default();
         let room = self.require_room(&seat.room)?;
@@ -491,13 +505,13 @@ impl Hub {
         Ok(())
     }
 
-    /// Wechselt eine Verbindung in einen anderen Raum, verlässt sie den alten. Sonst bliebe dort ein
-    /// Spieler zurück, der als online gilt, nie bereit wird und den Raum nie leer werden lässt.
-    fn leave_previous_room(&mut self, id: ConnectionId, next: &RoomCode) {
+    /// Wechselt eine Verbindung auf einen anderen Platz, auch im selben Raum, gibt sie den alten auf. Sonst
+    /// bliebe dort ein Spieler zurück, der als online gilt, nie bereit wird und den Raum nie leer werden lässt.
+    fn leave_previous_seat(&mut self, id: ConnectionId, next: &Seat) {
         let Ok(previous) = self.require_seat(id) else {
             return;
         };
-        if &previous.room == next {
+        if &previous == next {
             return;
         }
         let Some(room) = self.rooms.get_mut(&previous.room) else {
@@ -663,6 +677,14 @@ mod tests {
         assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "TURN_READY");
     }
 
+    fn claim() -> Value {
+        json!({"type": "claimGeoBingoField", "field": 0, "imageId": "1", "x": 0.5, "y": 0.5, "zoom": 0})
+    }
+
+    fn vote_for_first_claim() -> Value {
+        json!({"type": "voteGeoBingo", "claimId": "c1", "accept": true})
+    }
+
     #[test]
     fn geo_bingo_plant_bis_zum_spielende() {
         let clock = clock();
@@ -670,8 +692,7 @@ mod tests {
         let end = phones[0]
             .send(&mut hub, &json!({"type": "start"}))
             .expect("Weckruf für das Spielende");
-        let claim = json!({"type": "claimGeoBingoField", "field": 0, "imageId": "1", "x": 0.5, "y": 0.5, "zoom": 0});
-        let vote = phones[0].send(&mut hub, &claim).expect("Weckruf für die Abstimmung");
+        let vote = phones[0].send(&mut hub, &claim()).expect("Weckruf für die Abstimmung");
         assert!(vote.at < end.at);
         clock.advance(Duration::from_secs(20));
         let next = hub.expire(&vote).expect("danach zählt wieder das Spielende");
@@ -679,6 +700,67 @@ mod tests {
         clock.advance(Duration::from_mins(10));
         assert!(hub.expire(&next).is_none());
         assert_eq!(phones[1].latest_state().expect("Stand")["phase"], "RESULT");
+    }
+
+    #[test]
+    fn frueh_entschiedene_abstimmung_nimmt_der_naechsten_nicht_den_weckruf() {
+        let clock = clock();
+        let (mut hub, mut phones) = ready_room(&clock, "GEO_BINGO", 3);
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        let first = phones[0].send(&mut hub, &claim()).expect("Weckruf");
+        clock.advance(Duration::from_secs(5));
+        phones[1].send(&mut hub, &claim());
+        phones[1].send(&mut hub, &vote_for_first_claim());
+        phones[2].send(&mut hub, &vote_for_first_claim());
+        clock.advance(Duration::from_secs(15));
+        let second = hub.expire(&first).expect("Weckruf für die zweite Abstimmung");
+        clock.advance(Duration::from_secs(5));
+        hub.expire(&second);
+        assert_eq!(
+            phones[2].latest_state().expect("Stand")["geoBingo"]["claims"],
+            json!([])
+        );
+    }
+
+    #[test]
+    fn zu_spaete_stimme_zeigt_allen_den_neuen_stand() {
+        let clock = clock();
+        let (mut hub, mut phones) = ready_room(&clock, "GEO_BINGO", 3);
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        phones[0].send(&mut hub, &claim());
+        clock.advance(Duration::from_secs(21));
+        phones[2].latest_state();
+        phones[1].send(&mut hub, &vote_for_first_claim());
+        assert_eq!(
+            phones[2].latest_state().expect("Stand")["geoBingo"]["claims"],
+            json!([])
+        );
+    }
+
+    #[test]
+    fn zu_spaete_meldung_zeigt_allen_das_ergebnis() {
+        let clock = clock();
+        let (mut hub, mut phones) = ready_room(&clock, "GEO_BINGO", 2);
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        clock.advance(Duration::from_mins(10));
+        phones[1].latest_state();
+        phones[0].send(&mut hub, &claim());
+        assert_eq!(phones[1].latest_state().expect("Stand")["phase"], "RESULT");
+    }
+
+    #[test]
+    fn erneuter_beitritt_zum_eigenen_raum_ersetzt_den_alten_spieler() {
+        let config = Config::from_lookup(|_| None).expect("Vorgaben");
+        let mut hub = Hub::new(&config, clock());
+        let mut phone = Phone::new(&mut hub);
+        phone.send(&mut hub, &json!({"type": "create", "name": "Anna"}));
+        let code = phone.latest_state().expect("Raum")["code"].clone();
+        phone.send(&mut hub, &json!({"type": "join", "code": code, "name": "Ben"}));
+        let state = phone.latest_state().expect("Stand");
+        let players = state["players"].as_array().expect("Spieler");
+        assert_eq!(players.len(), 1);
+        assert_eq!(players[0]["name"], "Ben");
+        assert_eq!(state["hostId"], players[0]["id"]);
     }
 
     #[test]
