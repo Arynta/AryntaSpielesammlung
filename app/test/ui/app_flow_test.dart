@@ -194,6 +194,21 @@ void main() {
       expect(find.textContaining(local.impostor!.word, findRichText: true), findsOneWidget);
     });
 
+    for (final (device, size, besideHeading) in [
+      ('Handy', const Size(383, 717), true),
+      ('Desktop', const Size(1000, 800), false),
+    ]) {
+      testWidgets('Karte ($device): Flagge neben der Überschrift nur auf dem Handy', (tester) async {
+        await pumpApp(tester, size: size);
+        await tap(tester, find.text('Lokal'));
+        await tap(tester, button('Karten verteilen'));
+        final heading = tester.getRect(find.text('KARTE 1 VON 5'));
+        final flag = tester.getRect(find.byKey(const ValueKey('language')));
+        expect(flag.top < heading.center.dy && heading.center.dy < flag.bottom, besideHeading);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     testWidgets('Werwolf: Übersicht erst nach Rückfrage', (tester) async {
       await open(tester);
       await tap(tester, find.byKey(const ValueKey(GameType.werwolf)));

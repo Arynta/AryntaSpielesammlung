@@ -102,6 +102,8 @@ class _AryntaAppState extends State<AryntaApp> {
 class GameScreen extends StatelessWidget {
   const GameScreen(this.controller, {super.key});
 
+  static const _phoneMaxWidth = 600.0;
+
   final AppController controller;
 
   @override
@@ -138,28 +140,43 @@ class GameScreen extends StatelessWidget {
     },
   );
 
-  Widget _narrow(BuildContext context, EdgeInsets padding) => SingleChildScrollView(
-    padding: EdgeInsets.fromLTRB(
-      16 + padding.left,
-      padding.top > 24 ? padding.top : 24,
-      16 + padding.right,
-      padding.bottom > 32 ? padding.bottom : 32,
-    ),
-    child: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 448),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 20,
-          children: [
-            Align(alignment: Alignment.centerRight, child: LanguageFlag(controller)),
-            ..._body(context),
-            Footer(controller),
-          ],
+  Widget _narrow(BuildContext context, EdgeInsets padding) {
+    final body = _body(context);
+    final flag = LanguageFlag(controller);
+    // Auf dem Handy teilt sich die Flagge die Zeile mit der Kartenüberschrift, damit der Knopf im Bild bleibt
+    final flagBesideHeading =
+        controller.local?.stage == Stage.card && MediaQuery.sizeOf(context).width < _phoneMaxWidth;
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(
+        16 + padding.left,
+        padding.top > 24 ? padding.top : 24,
+        16 + padding.right,
+        padding.bottom > 32 ? padding.bottom : 32,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 448),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 20,
+            children: [
+              if (flagBesideHeading)
+                Row(
+                  children: [
+                    Expanded(child: body.first),
+                    flag,
+                  ],
+                )
+              else
+                Align(alignment: Alignment.centerRight, child: flag),
+              ...body.skip(flagBesideHeading ? 1 : 0),
+              Footer(controller),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
   /// Eine laufende Geo-Bingo-Runde füllt den ganzen Bildschirm mit dem Straßenbild, ohne Fußzeile.
   Widget? _fullscreen() {
