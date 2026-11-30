@@ -124,7 +124,7 @@ const minPlayers = {
   GameType.buzzer: 2,
   GameType.geoBingo: 2,
 };
-const maxImpostorsOverall = maxPlayers ~/ 2 - 1;
+const maxImpostorsOverall = maxPlayers;
 
 /// Länge eines eigenen Impostor-Worts.
 const maxCustomWordLength = 30;

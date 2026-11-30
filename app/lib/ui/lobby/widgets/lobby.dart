@@ -232,6 +232,7 @@ class _Settings extends StatelessWidget {
       maxImpostorCount: s.maxImpostorCount,
       seesCategory: s.impostorSeesCategory,
       randomStartPlayer: s.randomStartPlayer,
+      impostorsSeeEachOther: s.impostorsSeeEachOther,
       allCategories: s.allCategories,
       categoryNames: s.categoryNames,
       selectedCategories: s.selectedCategories,
@@ -250,6 +251,7 @@ class _Settings extends StatelessWidget {
           onCount: controller.changeImpostorCount,
           onSeesCategory: (value) => controller.configureImpostor(seesCategory: value),
           onRandomStart: (value) => controller.setImpostorOptions(randomStartPlayer: value),
+          onSeeEachOther: (value) => controller.setImpostorOptions(impostorsSeeEachOther: value),
           onCategory: controller.toggleCategory,
         ),
         SettingsGroup(

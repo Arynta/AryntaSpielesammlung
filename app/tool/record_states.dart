@@ -104,7 +104,10 @@ Future<void> main(List<String> args) async {
   check(host.room.playerLimit.value == 8, 'Spielerlimit');
 
   // ---- Impostor ----
-  await act(host, ClientMessage.setImpostorOptions(impostorCount: 1, randomStartPlayer: true));
+  await act(
+    host,
+    ClientMessage.setImpostorOptions(impostorCount: 1, randomStartPlayer: true, impostorsSeeEachOther: true),
+  );
   await act(host, ClientMessage.setImpostorCategories(['animals', 'places']));
   await act(host, ClientMessage.configureImpostor(impostorSeesCategory: true, customWord: ''));
   keep('lobby_impostor_host', host);

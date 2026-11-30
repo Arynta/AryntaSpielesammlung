@@ -100,12 +100,19 @@ void main() {
   });
 
   group('Impostor', () {
-    test('braucht ab zwei Impostorn genug Mitspieler', () {
+    test('braucht für jeden Impostor einen Mitspieler', () {
       expect(impostorProblem(3, 1), isNull);
       expect(impostorProblem(2, 1), 'Für Impostor braucht es mindestens 3 Mitspieler.');
-      expect(impostorProblem(5, 2), 'Für 2 Impostor braucht es mindestens 6 Mitspieler.');
-      expect(impostorProblem(6, 2), isNull);
+      expect(impostorProblem(5, 6), 'Für 6 Impostor braucht es mindestens 6 Mitspieler.');
+      expect(impostorProblem(5, 5), isNull);
       expect(impostorProblem(20, maxImpostorsOverall + 1), isNotNull);
+    });
+
+    test('alle können Impostor sein, der Startspieler kommt dann aus allen', () {
+      final options = ImpostorOptions(impostorCount: 5, randomStartPlayer: true, categories: gameData.categoryIds);
+      final deal = dealImpostor(5, options, [], seeded(1));
+      expect(deal.impostors, [0, 1, 2, 3, 4]);
+      expect(deal.startPlayer, isIn(deal.impostors));
     });
 
     test('lost die gewünschte Zahl Impostor und einen Startspieler aus der Crew', () {

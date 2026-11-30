@@ -73,6 +73,10 @@ pub struct GameOption {
 /// Kategorien werden über ihre ID gewählt, `category_names` sind die Namen in derselben Reihenfolge.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "jedes Häkchen der Lobby ist ein Feld des Protokolls"
+)]
 pub struct ImpostorSettings {
     pub impostor_sees_category: bool,
     pub custom_word_set: bool,
@@ -83,6 +87,7 @@ pub struct ImpostorSettings {
     pub impostor_count: usize,
     pub max_impostor_count: usize,
     pub random_start_player: bool,
+    pub impostors_see_each_other: bool,
 }
 
 /// `werewolf_count` fehlt bei automatischer Anzahl. `effective_werewolf_count` sagt, wie viele es mit

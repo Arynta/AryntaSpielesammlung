@@ -50,6 +50,8 @@ pub(super) enum Command {
     SetImpostorOptions {
         impostor_count: Option<i32>,
         random_start_player: Option<bool>,
+        /// Fehlt bei älteren Apps, dann sehen sie sich.
+        impostors_see_each_other: Option<bool>,
     },
     ConfigureWerwolf {
         /// Fehlt = automatisch.

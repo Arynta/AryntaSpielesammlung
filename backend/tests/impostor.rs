@@ -443,7 +443,7 @@ fn started_with_options(impostors: i32, random_start: bool, seed: u64, names: &[
     let mut room = lobby(names);
     room.set_player_limit(&id("p1"), i32::try_from(MAX_PLAYERS).expect("passt"))
         .expect("Host");
-    room.set_impostor_options(&id("p1"), impostors, random_start)
+    room.set_impostor_options(&id("p1"), impostors, random_start, true)
         .expect("Host");
     start(&mut room, seed);
     room
@@ -468,15 +468,58 @@ fn mehrere_impostor_kennen_sich_gegenseitig() {
 }
 
 #[test]
-fn zwei_impostor_brauchen_sechs_mitspieler() {
+fn nicht_mehr_impostor_als_mitspieler() {
     let mut room = lobby(&["A", "B", "C", "D", "E"]);
-    room.set_impostor_options(&id("p1"), 2, true).expect("Host");
+    room.set_impostor_options(&id("p1"), 6, true, true).expect("Host");
     all_ready(&mut room);
     assert_eq!(
         room.view_for(&id("p1")).expect("Ansicht").start_hint.as_deref(),
-        Some("Für 2 Impostor braucht es mindestens 6 Mitspieler.")
+        Some("Für 6 Impostor braucht es mindestens 6 Mitspieler.")
     );
     assert_error(room.start(&id("p1"), &mut rng(1)), "hint.impostor.minPlayersFor");
+}
+
+#[test]
+fn alle_koennen_impostor_sein() {
+    let room = started_with_options(5, true, 3, &["A", "B", "C", "D", "E"]);
+    for player in ids(&room) {
+        let view = view(&room, &player);
+        assert_eq!(view.part, Part::Impostor);
+        assert_eq!(view.word, None);
+    }
+    // Ohne Crew wird der Startspieler unter allen gelost
+    assert!(game(&room).start_player().is_some());
+}
+
+#[test]
+fn ausgeschaltet_sehen_sich_impostor_nicht() {
+    let mut room = lobby(&SIX);
+    room.set_impostor_options(&id("p1"), 2, true, false).expect("Host");
+    assert!(
+        !room
+            .view_for(&id("p2"))
+            .expect("Ansicht")
+            .impostor_settings
+            .impostors_see_each_other
+    );
+    start(&mut room, 3);
+    for player in ids(&room) {
+        assert!(view(&room, &player).fellow_impostors.is_empty());
+    }
+}
+
+#[test]
+fn hoechstzahl_ist_die_zahl_der_mitspieler() {
+    let max = |room: &Room| {
+        room.view_for(&id("p1"))
+            .expect("Ansicht")
+            .impostor_settings
+            .max_impostor_count
+    };
+    let mut room = lobby(&["A", "B", "C", "D"]);
+    assert_eq!(max(&room), 4);
+    room.configure_impostor(&id("p1"), true, "Leuchtturm").expect("Host");
+    assert_eq!(max(&room), 3, "Die Spielleitung spielt nicht mit");
 }
 
 #[test]
@@ -485,18 +528,21 @@ fn impostor_anzahl_hat_grenzen() {
     let too_many = i32::try_from(ImpostorOptions::MAX_IMPOSTORS).expect("passt") + 1;
     for count in [-1, 0, too_many] {
         assert_error(
-            room.set_impostor_options(&id("p1"), count, true),
+            room.set_impostor_options(&id("p1"), count, true, true),
             "error.impostor.count",
         );
     }
-    assert_error(room.set_impostor_options(&id("p2"), 1, true), "error.room.hostOnly");
+    assert_error(
+        room.set_impostor_options(&id("p2"), 1, true, true),
+        "error.room.hostOnly",
+    );
 }
 
 #[test]
 fn impostor_optionen_setzen_bereit_zurueck() {
     let mut room = lobby(&["A", "B", "C"]);
     all_ready(&mut room);
-    room.set_impostor_options(&id("p1"), 1, false).expect("Host");
+    room.set_impostor_options(&id("p1"), 1, false, true).expect("Host");
     assert_all_ready(&room, false);
     assert!(
         !room

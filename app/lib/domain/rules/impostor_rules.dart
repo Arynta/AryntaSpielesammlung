@@ -6,11 +6,8 @@ import '../../l10n/l10n.dart';
 import '../models/models.dart';
 import 'common.dart';
 
-/// Ab 2 Impostorn muss die Crew mindestens zwei mehr sein, sonst ist sie chancenlos.
-int minImpostorParticipants(int impostorCount) {
-  final minimum = minPlayers[GameType.impostor]!;
-  return impostorCount == 1 ? minimum : math.max(minimum, 2 * impostorCount + 2);
-}
+/// Jeder Impostor braucht einen Platz, auch alle dürfen es sein.
+int minImpostorParticipants(int impostorCount) => math.max(minPlayers[GameType.impostor]!, impostorCount);
 
 String? impostorProblem(int playerCount, int impostorCount) {
   if (impostorCount < 1 || impostorCount > maxImpostorsOverall) {
@@ -38,7 +35,7 @@ class ImpostorDeal {
   /// Plätze (Index in der Namensliste) der Impostor.
   final List<int> impostors;
 
-  /// Wer anfängt, oder null. Nie ein Impostor, der hätte ja gar keinen Hinweis.
+  /// Wer anfängt, oder null. Nur ohne Crew ein Impostor, der hat ja gar keinen Hinweis.
   final int? startPlayer;
 }
 
@@ -68,6 +65,7 @@ ImpostorDeal dealImpostor(int playerCount, ImpostorOptions options, List<String>
   final seats = shuffled(List.generate(playerCount, (i) => i), random);
   final impostors = seats.sublist(0, options.impostorCount)..sort();
   final crew = seats.sublist(options.impostorCount);
-  final startPlayer = options.randomStartPlayer ? crew[(random() * crew.length).floor()] : null;
+  final starters = crew.isEmpty ? impostors : crew;
+  final startPlayer = options.randomStartPlayer ? starters[(random() * starters.length).floor()] : null;
   return ImpostorDeal(word: picked.word, category: picked.category, impostors: impostors, startPlayer: startPlayer);
 }

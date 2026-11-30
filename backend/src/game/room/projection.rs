@@ -2,7 +2,7 @@
 
 use crate::error::GameResult;
 use crate::game::{
-    BuzzerSettings, Game, GameOption, GameType, GeoBingoOptions, GeoBingoSettings, ImpostorOptions, ImpostorSettings,
+    BuzzerSettings, Game, GameOption, GameType, GeoBingoOptions, GeoBingoSettings, ImpostorSettings,
     NobodyIsPerfectSettings, Phase, PlayerId, PlayerLimit, PlayerView, RoleCard, RoomView, TabuSettings,
     WerwolfSettings, You, impostor_words, role_distribution, roles,
 };
@@ -110,8 +110,9 @@ impl Room {
             category_names: impostor_words::category_names(language),
             selected_categories: self.impostor_categories.clone(),
             impostor_count: self.impostor_options.impostor_count(),
-            max_impostor_count: ImpostorOptions::MAX_IMPOSTORS,
+            max_impostor_count: self.playing(GameType::Impostor),
             random_start_player: self.impostor_options.random_start_player(),
+            impostors_see_each_other: self.impostor_options.impostors_see_each_other(),
         }
     }
 

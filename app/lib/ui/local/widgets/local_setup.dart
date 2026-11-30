@@ -131,6 +131,7 @@ Widget _gameSettings(LocalController local) {
           maxImpostorCount: setup.maxImpostors,
           seesCategory: setup.seesCategory,
           randomStartPlayer: setup.randomStartPlayer,
+          impostorsSeeEachOther: setup.impostorsSeeEachOther,
           allCategories: gameData.categoryIds,
           categoryNames: [for (final c in gameData.categories) c.name],
           selectedCategories: setup.categories,
@@ -139,6 +140,7 @@ Widget _gameSettings(LocalController local) {
         onCount: local.changeImpostorCount,
         onSeesCategory: (value) => local.configure((s) => s.seesCategory = value),
         onRandomStart: (value) => local.configure((s) => s.randomStartPlayer = value),
+        onSeeEachOther: (value) => local.configure((s) => s.impostorsSeeEachOther = value),
         onCategory: local.toggleCategory,
       );
     case GameType.werwolf:

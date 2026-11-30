@@ -250,7 +250,7 @@ impl Room {
             return Some(locked_hint(self.selected_game));
         }
         let host_sits_out = self.host_sits_out(self.selected_game);
-        let playing = self.players.len().saturating_sub(usize::from(host_sits_out));
+        let playing = self.playing(self.selected_game);
         let min_players = self.selected_game.min_players();
         if playing < min_players {
             let key = if host_sits_out {
@@ -278,6 +278,11 @@ impl Room {
 
     fn require_startable(&self) -> GameResult {
         self.start_blocker().map_or(Ok(()), |blocker| Err(blocker.into()))
+    }
+
+    /// Wie viele bei diesem Spiel mitspielen würden, also alle ohne Spielleitung.
+    pub(super) fn playing(&self, game: GameType) -> usize {
+        self.players.len().saturating_sub(usize::from(self.host_sits_out(game)))
     }
 
     /// Spielt der Host nicht mit, weil er ein eigenes Wort gewählt hat, Werwolf leitet oder den Buzzer

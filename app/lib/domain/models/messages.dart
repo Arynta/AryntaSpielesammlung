@@ -77,8 +77,15 @@ class ClientMessage {
   ClientMessage.setPlayerLimit(int playerLimit) : this._('setPlayerLimit', {'playerLimit': playerLimit});
   ClientMessage.setImpostorCategories(List<String> categories)
     : this._('setImpostorCategories', {'categories': categories});
-  ClientMessage.setImpostorOptions({required int impostorCount, required bool randomStartPlayer})
-    : this._('setImpostorOptions', {'impostorCount': impostorCount, 'randomStartPlayer': randomStartPlayer});
+  ClientMessage.setImpostorOptions({
+    required int impostorCount,
+    required bool randomStartPlayer,
+    required bool impostorsSeeEachOther,
+  }) : this._('setImpostorOptions', {
+         'impostorCount': impostorCount,
+         'randomStartPlayer': randomStartPlayer,
+         'impostorsSeeEachOther': impostorsSeeEachOther,
+       });
   ClientMessage.configureWerwolf({
     required int? werewolfCount,
     required List<String> roles,

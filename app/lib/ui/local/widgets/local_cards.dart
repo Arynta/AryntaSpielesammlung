@@ -44,7 +44,7 @@ List<Widget> localCardView(LocalController local) {
           word: impostor.word,
           category: !isImpostor || local.setup.seesCategory ? impostor.category : null,
           fellowImpostors: [
-            if (isImpostor)
+            if (isImpostor && local.setup.impostorsSeeEachOther)
               for (final seat in impostor.impostors)
                 if (seat != local.index) local.players[seat],
           ],

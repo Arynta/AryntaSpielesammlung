@@ -194,6 +194,30 @@ void main() {
       expect(find.textContaining(local.impostor!.word, findRichText: true), findsOneWidget);
     });
 
+    testWidgets('Impostor: alle wählbar, „sehen sich“ erst ab zwei und abschaltbar', (tester) async {
+      final local = await open(tester);
+      AppCheck seeEachOther() => tester.widget<AppCheck>(
+        find.byWidgetPredicate((w) => w is AppCheck && w.label == 'Impostor sehen sich'),
+      );
+      expect(seeEachOther().onChanged, isNull);
+
+      local.changeImpostorCount(99);
+      await tester.pumpAndSettle();
+      expect(local.setup.impostorCount, 5);
+      await tap(tester, find.text('Impostor sehen sich'));
+      expect(local.setup.impostorsSeeEachOther, isFalse);
+
+      await tap(tester, button('Karten verteilen'));
+      final lift = await tester.startGesture(tester.getCenter(find.byType(ImpostorCard)));
+      await lift.moveBy(const Offset(0, -200));
+      await tester.pump();
+      final card = tester.widget<ImpostorCardContent>(find.byType(ImpostorCardContent));
+      expect(card.isImpostor, isTrue);
+      expect(card.fellowImpostors, isEmpty);
+      await lift.up();
+      await tester.pumpAndSettle();
+    });
+
     for (final (device, size, besideHeading) in [
       ('Handy', const Size(383, 717), true),
       ('Desktop', const Size(1000, 800), false),

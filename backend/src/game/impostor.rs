@@ -4,8 +4,8 @@
 use std::collections::HashMap;
 
 use indexmap::IndexMap;
+use rand::Rng;
 use rand::seq::{IndexedRandom, SliceRandom};
-use rand::{Rng, RngExt};
 use serde::Serialize;
 
 use crate::error::{GameError, GameResult};
@@ -107,6 +107,7 @@ pub struct ImpostorOptions {
     impostor_count: usize,
     pub(super) impostor_sees_category: bool,
     random_start_player: bool,
+    pub(super) impostors_see_each_other: bool,
 }
 
 impl Default for ImpostorOptions {
@@ -115,13 +116,14 @@ impl Default for ImpostorOptions {
             impostor_count: 1,
             impostor_sees_category: true,
             random_start_player: true,
+            impostors_see_each_other: true,
         }
     }
 }
 
 impl ImpostorOptions {
-    /// Mehr gibt es auch bei vollem Raum nicht.
-    pub const MAX_IMPOSTORS: usize = MAX_PLAYERS / 2 - 1;
+    /// Im vollen Raum können alle Impostor sein.
+    pub const MAX_IMPOSTORS: usize = MAX_PLAYERS;
 
     pub fn new(impostor_count: i32, impostor_sees_category: bool, random_start_player: bool) -> GameResult<Self> {
         let impostor_count = usize::try_from(impostor_count)
@@ -132,6 +134,7 @@ impl ImpostorOptions {
             impostor_count,
             impostor_sees_category,
             random_start_player,
+            impostors_see_each_other: true,
         })
     }
 
@@ -147,13 +150,13 @@ impl ImpostorOptions {
         self.random_start_player
     }
 
-    /// Ab 2 Impostorn muss die Crew mindestens zwei mehr sein, sonst ist sie chancenlos.
+    pub fn impostors_see_each_other(self) -> bool {
+        self.impostors_see_each_other
+    }
+
+    /// Jeder Impostor braucht einen Platz, auch alle dürfen es sein.
     pub fn min_participants(self) -> usize {
-        let min_players = GameType::Impostor.min_players();
-        match self.impostor_count {
-            1 => min_players,
-            count => min_players.max(2 * count + 2),
-        }
+        GameType::Impostor.min_players().max(self.impostor_count)
     }
 
     /// Warum mit so vielen Mitspielern nicht gespielt werden kann.
@@ -187,6 +190,7 @@ pub struct ImpostorGame {
     start_player: Option<PlayerId>,
     secret: SecretWord,
     impostor_sees_category: bool,
+    impostors_see_each_other: bool,
     round: u32,
     /// Wähler → Ziel, in der Reihenfolge der ersten Stimme.
     votes: IndexMap<PlayerId, PlayerId>,
@@ -209,9 +213,11 @@ impl ImpostorGame {
         let mut shuffled = participants.clone();
         shuffled.shuffle(rng);
         let (impostors, crew) = shuffled.split_at(options.impostor_count);
-        // Ein Impostor als Erster hätte gar keinen Hinweis, deshalb fängt immer jemand aus der Crew an
+        // Ein Impostor als Erster hätte gar keinen Hinweis, deshalb fängt jemand aus der Crew an,
+        // solange es eine gibt
+        let starters = if crew.is_empty() { impostors } else { crew };
         let start_player = if options.random_start_player {
-            crew.get(rng.random_range(0..crew.len())).cloned()
+            starters.choose(rng).cloned()
         } else {
             None
         };
@@ -222,6 +228,7 @@ impl ImpostorGame {
             start_player,
             secret,
             impostor_sees_category: options.impostor_sees_category,
+            impostors_see_each_other: options.impostors_see_each_other,
             round,
             votes: IndexMap::new(),
             phase: Phase::Word,
@@ -306,7 +313,7 @@ impl ImpostorGame {
     pub(super) fn view_for(&self, player: &PlayerId, roster: &Roster) -> ImpostorView {
         let part = self.part_of(player);
         let is_impostor = part == Part::Impostor;
-        let fellow_impostors = if is_impostor {
+        let fellow_impostors = if is_impostor && self.impostors_see_each_other {
             self.participants
                 .iter()
                 .filter(|id| self.impostors.contains(id) && *id != player)

@@ -41,6 +41,7 @@ class ImpostorForm {
     required this.maxImpostorCount,
     required this.seesCategory,
     required this.randomStartPlayer,
+    required this.impostorsSeeEachOther,
     required this.allCategories,
     required this.categoryNames,
     required this.selectedCategories,
@@ -50,6 +51,9 @@ class ImpostorForm {
   final int maxImpostorCount;
   final bool seesCategory;
   final bool randomStartPlayer;
+  final bool impostorsSeeEachOther;
+  /// Ein einzelner Impostor hat niemanden, den er sehen könnte.
+  bool get hasSeveralImpostors => impostorCount > 1;
   /// IDs, dazu [categoryNames] in derselben Reihenfolge.
   final List<String> allCategories;
   final List<String> categoryNames;
@@ -60,6 +64,7 @@ class ImpostorForm {
 
   List<List<Object>> get summary => [
     ['${texts.impostorCount}: ', Strong('$impostorCount')],
+    if (hasSeveralImpostors) ['${texts.impostorsSeeEachOther}: ', Strong(impostorsSeeEachOther ? texts.on : texts.off)],
     ['${texts.impostorSeesCategory}: ', Strong(seesCategory ? texts.on : texts.off)],
     ['${texts.randomStartPlayer}: ', Strong(randomStartPlayer ? texts.on : texts.off)],
     [
@@ -80,6 +85,7 @@ class ImpostorOptionsView extends StatelessWidget {
     required this.onCount,
     required this.onSeesCategory,
     required this.onRandomStart,
+    required this.onSeeEachOther,
     required this.onCategory,
   });
 
@@ -87,6 +93,7 @@ class ImpostorOptionsView extends StatelessWidget {
   final ValueChanged<int> onCount;
   final ValueChanged<bool> onSeesCategory;
   final ValueChanged<bool> onRandomStart;
+  final ValueChanged<bool> onSeeEachOther;
   final void Function(String id, bool selected) onCategory;
 
   @override
@@ -102,6 +109,11 @@ class ImpostorOptionsView extends StatelessWidget {
               min: 1,
               max: form.maxImpostorCount,
               onStep: onCount,
+            ),
+            AppCheck(
+              value: form.impostorsSeeEachOther,
+              onChanged: form.hasSeveralImpostors ? onSeeEachOther : null,
+              label: texts.impostorsSeeEachOther,
             ),
             AppCheck(value: form.seesCategory, onChanged: onSeesCategory, label: texts.impostorSeesCategory),
             AppCheck(value: form.randomStartPlayer, onChanged: onRandomStart, label: texts.randomStartPlayer),

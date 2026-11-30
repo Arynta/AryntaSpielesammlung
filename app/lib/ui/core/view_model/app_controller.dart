@@ -307,13 +307,14 @@ class AppController extends ChangeNotifier {
     configureImpostor(customWord: '');
   }
 
-  void setImpostorOptions({int? impostorCount, bool? randomStartPlayer}) {
+  void setImpostorOptions({int? impostorCount, bool? randomStartPlayer, bool? impostorsSeeEachOther}) {
     final current = room?.impostorSettings;
     if (current == null) return;
     _send(
       ClientMessage.setImpostorOptions(
         impostorCount: impostorCount ?? current.impostorCount,
         randomStartPlayer: randomStartPlayer ?? current.randomStartPlayer,
+        impostorsSeeEachOther: impostorsSeeEachOther ?? current.impostorsSeeEachOther,
       ),
     );
   }

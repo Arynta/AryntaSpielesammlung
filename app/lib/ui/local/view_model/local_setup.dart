@@ -31,6 +31,7 @@ class LocalSetup {
     setup.impostorCount = number('impostorCount', 1, 1, maxImpostorsOverall);
     setup.seesCategory = saved['seesCategory'] != false;
     setup.randomStartPlayer = saved['randomStartPlayer'] != false;
+    setup.impostorsSeeEachOther = saved['impostorsSeeEachOther'] != false;
     final categories = [
       for (final c in gameData.categoryIds)
         if (list('categories').contains(c)) c,
@@ -61,6 +62,7 @@ class LocalSetup {
   int impostorCount = 1;
   bool seesCategory = true;
   bool randomStartPlayer = true;
+  bool impostorsSeeEachOther = true;
   /// IDs der Kategorien, gleich in allen Sprachen.
   List<String> categories;
 
@@ -83,6 +85,7 @@ class LocalSetup {
     'impostorCount': impostorCount,
     'seesCategory': seesCategory,
     'randomStartPlayer': randomStartPlayer,
+    'impostorsSeeEachOther': impostorsSeeEachOther,
     'categories': categories,
     'werewolfCount': werewolfCount,
     'roles': roles,
@@ -105,5 +108,5 @@ class LocalSetup {
     };
   }
 
-  int get maxImpostors => (playerCount ~/ 2 - 1).clamp(1, maxImpostorsOverall);
+  int get maxImpostors => playerCount;
 }

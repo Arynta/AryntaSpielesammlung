@@ -21,7 +21,9 @@ class ImpostorSettings {
       selectedCategories = parseStrings(j['selectedCategories']),
       impostorCount = j['impostorCount'] as int,
       maxImpostorCount = j['maxImpostorCount'] as int,
-      randomStartPlayer = j['randomStartPlayer'] as bool;
+      randomStartPlayer = j['randomStartPlayer'] as bool,
+      // Fehlt bei einem älteren Server, dort sehen sie sich immer
+      impostorsSeeEachOther = j['impostorsSeeEachOther'] as bool? ?? true;
   final bool impostorSeesCategory;
   final bool customWordSet;
 
@@ -34,6 +36,7 @@ class ImpostorSettings {
   final int impostorCount;
   final int maxImpostorCount;
   final bool randomStartPlayer;
+  final bool impostorsSeeEachOther;
 }
 
 class VoteCount {
