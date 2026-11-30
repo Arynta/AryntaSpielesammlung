@@ -15,12 +15,13 @@ use crate::i18n::Text;
 use super::player::{PlayerId, Roster, is_connected};
 use super::{Phase, QuizDuelChoice, QuizDuelGuess, QuizDuelScore, QuizDuelView};
 
-/// Eine Frage mit der richtigen und drei falschen Antworten.
+/// Eine Frage mit der richtigen und drei falschen Antworten und der Begründung zur richtigen.
 #[derive(Debug, PartialEq, Eq, Deserialize)]
 pub struct QuizQuestion {
     pub question: String,
     pub answer: String,
     pub wrong: [String; 3],
+    pub explanation: String,
 }
 
 /// Die eingebauten Fragen. Gewählt werden die Kategorien wie beim Impostor über ihre ID.
@@ -292,6 +293,7 @@ impl QuizDuelGame {
             question: self.question().question.clone(),
             choices: self.choices.clone(),
             correct_id: self.correct_id().filter(|_| revealed).map(str::to_owned),
+            explanation: revealed.then(|| self.question().explanation.clone()),
             participant_ids: self.participants.clone(),
             guessed_ids: self.guesses.keys().cloned().collect(),
             your_guess: self.guesses.get(player).cloned(),

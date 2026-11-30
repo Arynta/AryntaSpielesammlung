@@ -35,19 +35,21 @@ class QuizChoiceList extends StatelessWidget {
   );
 }
 
-/// Auflösung in der Reihenfolge A bis D. [guessers] nennt je Buchstabe, wer darauf getippt hat.
-/// [yourId] markiert den eigenen Tipp.
+/// Auflösung in der Reihenfolge A bis D, darunter die Begründung. [guessers] nennt je Buchstabe, wer
+/// darauf getippt hat. [yourId] markiert den eigenen Tipp.
 class QuizRevealList extends StatelessWidget {
   const QuizRevealList({
     super.key,
     required this.choices,
     required this.correctId,
+    required this.explanation,
     this.yourId,
     this.guessers = const {},
   });
 
   final List<QuizDuelChoice> choices;
   final String correctId;
+  final String explanation;
   final String? yourId;
   final Map<String, List<String>> guessers;
 
@@ -87,6 +89,7 @@ class QuizRevealList extends StatelessWidget {
               ],
             ),
           ),
+        Padding(padding: const EdgeInsets.only(top: 12), child: Hint(explanation)),
       ],
     );
   }

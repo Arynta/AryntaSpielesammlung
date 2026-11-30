@@ -39,6 +39,7 @@ List<Widget> quizDuelView(AppController controller, RoomView room, QuizDuelView 
   final reveal = QuizRevealList(
     choices: game.choices,
     correctId: game.correctId!,
+    explanation: game.explanation!,
     yourId: game.yourGuess,
     guessers: {
       for (final c in game.choices)

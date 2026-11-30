@@ -49,10 +49,12 @@ class QuizQuestion {
   QuizQuestion.fromJson(Json j)
     : question = j['question'] as String,
       answer = j['answer'] as String,
-      wrong = List<String>.from(j['wrong'] as List);
+      wrong = List<String>.from(j['wrong'] as List),
+      explanation = j['explanation'] as String;
   final String question;
   final String answer;
   final List<String> wrong;
+  final String explanation;
 }
 
 class QuizCategory {

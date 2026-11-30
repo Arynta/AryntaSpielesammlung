@@ -1,6 +1,6 @@
 {
  "lobby_impostor_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -361,7 +361,7 @@
   "geoBingo": null
  },
  "lobby_impostor_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -722,7 +722,7 @@
   "geoBingo": null
  },
  "impostor_word_crew": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1077,7 +1077,7 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Flughafen",
+   "word": "Zoo",
    "category": "Orte",
    "fellowImpostors": [],
    "startPlayerId": "p3",
@@ -1100,7 +1100,7 @@
   "geoBingo": null
  },
  "impostor_word_impostor": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1447,8 +1447,8 @@
   "canStart": false,
   "startHint": null,
   "you": {
-   "id": "p4",
-   "name": "Dana",
+   "id": "p2",
+   "name": "Ben",
    "host": false,
    "ready": false
   },
@@ -1478,7 +1478,7 @@
   "geoBingo": null
  },
  "impostor_voting": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1833,7 +1833,7 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Flughafen",
+   "word": "Zoo",
    "category": "Orte",
    "fellowImpostors": [],
    "startPlayerId": "p3",
@@ -1848,7 +1848,7 @@
    "votedIds": [
     "p1"
    ],
-   "yourVote": "p4",
+   "yourVote": "p2",
    "result": null
   },
   "tabu": null,
@@ -1858,7 +1858,7 @@
   "geoBingo": null
  },
  "impostor_result_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -2213,7 +2213,7 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Flughafen",
+   "word": "Zoo",
    "category": "Orte",
    "fellowImpostors": [],
    "startPlayerId": "p3",
@@ -2232,21 +2232,21 @@
     "p4",
     "p5"
    ],
-   "yourVote": "p4",
+   "yourVote": "p2",
    "result": {
     "impostorIds": [
-     "p4"
+     "p2"
     ],
     "impostorNames": [
-     "Dana"
+     "Ben"
     ],
-    "word": "Flughafen",
+    "word": "Zoo",
     "category": "Orte",
     "impostorCaught": true,
     "votes": [
      {
-      "playerId": "p4",
-      "name": "Dana",
+      "playerId": "p2",
+      "name": "Ben",
       "votes": 4
      },
      {
@@ -2255,13 +2255,13 @@
       "votes": 1
      },
      {
-      "playerId": "p2",
-      "name": "Ben",
+      "playerId": "p3",
+      "name": "Cem",
       "votes": 0
      },
      {
-      "playerId": "p3",
-      "name": "Cem",
+      "playerId": "p4",
+      "name": "Dana",
       "votes": 0
      },
      {
@@ -2279,7 +2279,7 @@
   "geoBingo": null
  },
  "impostor_result_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -2633,8 +2633,8 @@
   },
   "werwolf": null,
   "impostor": {
-   "part": "CREW",
-   "word": "Flughafen",
+   "part": "IMPOSTOR",
+   "word": null,
    "category": "Orte",
    "fellowImpostors": [],
    "startPlayerId": "p3",
@@ -2653,21 +2653,21 @@
     "p4",
     "p5"
    ],
-   "yourVote": "p4",
+   "yourVote": "p1",
    "result": {
     "impostorIds": [
-     "p4"
+     "p2"
     ],
     "impostorNames": [
-     "Dana"
+     "Ben"
     ],
-    "word": "Flughafen",
+    "word": "Zoo",
     "category": "Orte",
     "impostorCaught": true,
     "votes": [
      {
-      "playerId": "p4",
-      "name": "Dana",
+      "playerId": "p2",
+      "name": "Ben",
       "votes": 4
      },
      {
@@ -2676,13 +2676,13 @@
       "votes": 1
      },
      {
-      "playerId": "p2",
-      "name": "Ben",
+      "playerId": "p3",
+      "name": "Cem",
       "votes": 0
      },
      {
-      "playerId": "p3",
-      "name": "Cem",
+      "playerId": "p4",
+      "name": "Dana",
       "votes": 0
      },
      {
@@ -2700,7 +2700,7 @@
   "geoBingo": null
  },
  "lobby_impostor_custom_word": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -3061,7 +3061,7 @@
   "geoBingo": null
  },
  "impostor_game_master": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -3438,7 +3438,7 @@
   "geoBingo": null
  },
  "impostor_voting_game_master": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -3815,7 +3815,7 @@
   "geoBingo": null
  },
  "lobby_werwolf_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "WERWOLF",
   "games": [
    {
@@ -4177,7 +4177,7 @@
   "geoBingo": null
  },
  "lobby_werwolf_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "WERWOLF",
   "games": [
    {
@@ -4539,7 +4539,7 @@
   "geoBingo": null
  },
  "werwolf_night_game_master": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "WERWOLF",
   "games": [
    {
@@ -4898,7 +4898,7 @@
    "knownWolves": [],
    "leftoverRoles": [
     "Dorfbewohner",
-    "Dorfbewohner"
+    "Seherin"
    ],
    "overview": [
     {
@@ -4916,33 +4916,33 @@
      "playerId": "p3",
      "playerName": "Cem",
      "role": {
-      "id": "DIEB",
-      "name": "Dieb",
+      "id": "DORFBEWOHNER",
+      "name": "Dorfbewohner",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
      }
     },
     {
      "playerId": "p4",
      "playerName": "Dana",
      "role": {
-      "id": "SEHERIN",
-      "name": "Seherin",
+      "id": "DORFBEWOHNER",
+      "name": "Dorfbewohner",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
      }
     },
     {
      "playerId": "p5",
      "playerName": "Elif",
      "role": {
-      "id": "DORFBEWOHNER",
-      "name": "Dorfbewohner",
+      "id": "DIEB",
+      "name": "Dieb",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
+      "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
      }
     }
    ]
@@ -4955,7 +4955,7 @@
   "geoBingo": null
  },
  "werwolf_night_player": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "WERWOLF",
   "games": [
    {
@@ -5329,7 +5329,7 @@
   "geoBingo": null
  },
  "werwolf_day_game_master": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "WERWOLF",
   "games": [
    {
@@ -5688,7 +5688,7 @@
    "knownWolves": [],
    "leftoverRoles": [
     "Dorfbewohner",
-    "Dorfbewohner"
+    "Seherin"
    ],
    "overview": [
     {
@@ -5706,33 +5706,33 @@
      "playerId": "p3",
      "playerName": "Cem",
      "role": {
-      "id": "DIEB",
-      "name": "Dieb",
+      "id": "DORFBEWOHNER",
+      "name": "Dorfbewohner",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
      }
     },
     {
      "playerId": "p4",
      "playerName": "Dana",
      "role": {
-      "id": "SEHERIN",
-      "name": "Seherin",
+      "id": "DORFBEWOHNER",
+      "name": "Dorfbewohner",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
      }
     },
     {
      "playerId": "p5",
      "playerName": "Elif",
      "role": {
-      "id": "DORFBEWOHNER",
-      "name": "Dorfbewohner",
+      "id": "DIEB",
+      "name": "Dieb",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
+      "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
      }
     }
    ]
@@ -5745,7 +5745,7 @@
   "geoBingo": null
  },
  "werwolf_day_player": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "WERWOLF",
   "games": [
    {
@@ -6119,7 +6119,7 @@
   "geoBingo": null
  },
  "werwolf_night_wolf": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "WERWOLF",
   "games": [
    {
@@ -6466,8 +6466,8 @@
   "canStart": false,
   "startHint": null,
   "you": {
-   "id": "p4",
-   "name": "Dana",
+   "id": "p2",
+   "name": "Ben",
    "host": false,
    "ready": false
   },
@@ -6492,7 +6492,7 @@
   "geoBingo": null
  },
  "lobby_tabu_teams_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -6857,7 +6857,7 @@
   "geoBingo": null
  },
  "lobby_tabu_teams_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -7222,7 +7222,7 @@
   "geoBingo": null
  },
  "tabu_ready_explainer": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -7622,7 +7622,7 @@
   "geoBingo": null
  },
  "tabu_ready_watcher": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -8022,7 +8022,7 @@
   "geoBingo": null
  },
  "tabu_ready_other": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -8422,7 +8422,7 @@
   "geoBingo": null
  },
  "tabu_turn_explainer": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -8808,32 +8808,32 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 0,
-   "remainingMs": 179980,
+   "remainingMs": 179986,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": {
-    "word": "Spiegel",
+    "word": "Drache",
     "forbidden": [
-     "sehen",
-     "Bild",
-     "Glas",
-     "Bad",
-     "Spieglein"
+     "Feuer",
+     "fliegen",
+     "Märchen",
+     "spucken",
+     "Schuppen"
     ]
    },
    "turnResults": [
     {
-     "word": "Rakete",
+     "word": "Hausaufgaben",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Schneemann",
+     "word": "Boxen",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Skifahren",
+     "word": "Burg",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -8847,7 +8847,7 @@
   "geoBingo": null
  },
  "tabu_turn_watcher": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -9233,32 +9233,32 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 1,
-   "remainingMs": 179980,
+   "remainingMs": 179986,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": {
-    "word": "Spiegel",
+    "word": "Drache",
     "forbidden": [
-     "sehen",
-     "Bild",
-     "Glas",
-     "Bad",
-     "Spieglein"
+     "Feuer",
+     "fliegen",
+     "Märchen",
+     "spucken",
+     "Schuppen"
     ]
    },
    "turnResults": [
     {
-     "word": "Rakete",
+     "word": "Hausaufgaben",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Schneemann",
+     "word": "Boxen",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Skifahren",
+     "word": "Burg",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -9272,7 +9272,7 @@
   "geoBingo": null
  },
  "tabu_turn_guesser": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -9658,23 +9658,23 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 0,
-   "remainingMs": 179979,
+   "remainingMs": 179985,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": null,
    "turnResults": [
     {
-     "word": "Rakete",
+     "word": "Hausaufgaben",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Schneemann",
+     "word": "Boxen",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Skifahren",
+     "word": "Burg",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -9688,7 +9688,7 @@
   "geoBingo": null
  },
  "tabu_turn_other": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -10074,23 +10074,23 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 1,
-   "remainingMs": 179978,
+   "remainingMs": 179985,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": null,
    "turnResults": [
     {
-     "word": "Rakete",
+     "word": "Hausaufgaben",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Schneemann",
+     "word": "Boxen",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Skifahren",
+     "word": "Burg",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -10104,7 +10104,7 @@
   "geoBingo": null
  },
  "tabu_over_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -10497,52 +10497,32 @@
    "turnResults": [],
    "lastTurn": [
     {
-     "word": "Rakete",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Schneemann",
-     "outcome": "SKIPPED",
-     "scoringTeam": null
-    },
-    {
-     "word": "Skifahren",
-     "outcome": "BUZZED",
-     "scoringTeam": null
-    },
-    {
-     "word": "Spiegel",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Delfin",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Pilot",
+     "word": "Hausaufgaben",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
      "word": "Boxen",
+     "outcome": "SKIPPED",
+     "scoringTeam": null
+    },
+    {
+     "word": "Burg",
+     "outcome": "BUZZED",
+     "scoringTeam": null
+    },
+    {
+     "word": "Drache",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Fernbedienung",
+     "word": "Friseur",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Zahnfee",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Flohmarkt",
+     "word": "Clown",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
@@ -10552,7 +10532,27 @@
      "scoringTeam": 0
     },
     {
-     "word": "Heißluftballon",
+     "word": "Brille",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Hochzeit",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Roboter",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Schnecke",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Spinne",
      "outcome": "CORRECT",
      "scoringTeam": 0
     }
@@ -10565,7 +10565,7 @@
   "geoBingo": null
  },
  "tabu_over_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "TABU",
   "games": [
    {
@@ -10958,52 +10958,32 @@
    "turnResults": [],
    "lastTurn": [
     {
-     "word": "Rakete",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Schneemann",
-     "outcome": "SKIPPED",
-     "scoringTeam": null
-    },
-    {
-     "word": "Skifahren",
-     "outcome": "BUZZED",
-     "scoringTeam": null
-    },
-    {
-     "word": "Spiegel",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Delfin",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Pilot",
+     "word": "Hausaufgaben",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
      "word": "Boxen",
+     "outcome": "SKIPPED",
+     "scoringTeam": null
+    },
+    {
+     "word": "Burg",
+     "outcome": "BUZZED",
+     "scoringTeam": null
+    },
+    {
+     "word": "Drache",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Fernbedienung",
+     "word": "Friseur",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Zahnfee",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Flohmarkt",
+     "word": "Clown",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
@@ -11013,7 +10993,27 @@
      "scoringTeam": 0
     },
     {
-     "word": "Heißluftballon",
+     "word": "Brille",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Hochzeit",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Roboter",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Schnecke",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Spinne",
      "outcome": "CORRECT",
      "scoringTeam": 0
     }
@@ -11026,7 +11026,7 @@
   "geoBingo": null
  },
  "lobby_nobody_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -11394,7 +11394,7 @@
   "geoBingo": null
  },
  "lobby_nobody_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -11762,7 +11762,7 @@
   "geoBingo": null
  },
  "nobody_writing_submitted": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -12127,7 +12127,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist der Streisand-Effekt?",
+   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -12178,7 +12178,7 @@
   "geoBingo": null
  },
  "nobody_writing_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -12543,7 +12543,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist der Streisand-Effekt?",
+   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -12594,7 +12594,7 @@
   "geoBingo": null
  },
  "nobody_guessing": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -12959,7 +12959,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist der Streisand-Effekt?",
+   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -12979,34 +12979,34 @@
    "choices": [
     {
      "id": "A",
-     "text": "Wer eine Information unterdrücken will, macht sie dadurch erst richtig bekannt"
+     "text": "Erfunden von Ben 1"
     },
     {
      "id": "B",
-     "text": "Erfunden von Anna 1"
-    },
-    {
-     "id": "C",
-     "text": "Erfunden von Elif 1"
-    },
-    {
-     "id": "D",
-     "text": "Erfunden von Dana 1"
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Cem 1"
     },
     {
+     "id": "C",
+     "text": "Erfunden von Anna 1"
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Elif 1"
+    },
+    {
+     "id": "E",
+     "text": "Als Tapete mit Struktur"
+    },
+    {
      "id": "F",
-     "text": "Erfunden von Ben 1"
+     "text": "Erfunden von Dana 1"
     }
    ],
-   "yourChoiceId": "B",
+   "yourChoiceId": "C",
    "guessedIds": [
     "p1"
    ],
-   "yourGuess": "F",
+   "yourGuess": "A",
    "reveal": [],
    "scores": [
     {
@@ -13041,7 +13041,7 @@
   "geoBingo": null
  },
  "nobody_reveal_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -13406,8 +13406,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist der Streisand-Effekt?",
-   "answer": "Wer eine Information unterdrücken will, macht sie dadurch erst richtig bekannt",
+   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
+   "answer": "Als Tapete mit Struktur",
    "participantIds": [
     "p1",
     "p2",
@@ -13426,30 +13426,30 @@
    "choices": [
     {
      "id": "A",
-     "text": "Wer eine Information unterdrücken will, macht sie dadurch erst richtig bekannt"
+     "text": "Erfunden von Ben 1"
     },
     {
      "id": "B",
-     "text": "Erfunden von Anna 1"
-    },
-    {
-     "id": "C",
-     "text": "Erfunden von Elif 1"
-    },
-    {
-     "id": "D",
-     "text": "Erfunden von Dana 1"
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Cem 1"
     },
     {
+     "id": "C",
+     "text": "Erfunden von Anna 1"
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Elif 1"
+    },
+    {
+     "id": "E",
+     "text": "Als Tapete mit Struktur"
+    },
+    {
      "id": "F",
-     "text": "Erfunden von Ben 1"
+     "text": "Erfunden von Dana 1"
     }
    ],
-   "yourChoiceId": "B",
+   "yourChoiceId": "C",
    "guessedIds": [
     "p1",
     "p2",
@@ -13457,15 +13457,15 @@
     "p4",
     "p5"
    ],
-   "yourGuess": "F",
+   "yourGuess": "A",
    "reveal": [
     {
      "id": "A",
-     "text": "Wer eine Information unterdrücken will, macht sie dadurch erst richtig bekannt",
-     "correct": true,
-     "authorId": null,
+     "text": "Erfunden von Ben 1",
+     "correct": false,
+     "authorId": "p2",
      "guesserIds": [
-      "p2",
+      "p1",
       "p3",
       "p4",
       "p5"
@@ -13473,40 +13473,40 @@
     },
     {
      "id": "B",
+     "text": "Erfunden von Cem 1",
+     "correct": false,
+     "authorId": "p3",
+     "guesserIds": [
+      "p2"
+     ]
+    },
+    {
+     "id": "C",
      "text": "Erfunden von Anna 1",
      "correct": false,
      "authorId": "p1",
      "guesserIds": []
     },
     {
-     "id": "C",
+     "id": "D",
      "text": "Erfunden von Elif 1",
      "correct": false,
      "authorId": "p5",
      "guesserIds": []
     },
     {
-     "id": "D",
-     "text": "Erfunden von Dana 1",
-     "correct": false,
-     "authorId": "p4",
-     "guesserIds": []
-    },
-    {
      "id": "E",
-     "text": "Erfunden von Cem 1",
-     "correct": false,
-     "authorId": "p3",
+     "text": "Als Tapete mit Struktur",
+     "correct": true,
+     "authorId": null,
      "guesserIds": []
     },
     {
      "id": "F",
-     "text": "Erfunden von Ben 1",
+     "text": "Erfunden von Dana 1",
      "correct": false,
-     "authorId": "p2",
-     "guesserIds": [
-      "p1"
-     ]
+     "authorId": "p4",
+     "guesserIds": []
     }
    ],
    "scores": [
@@ -13517,8 +13517,8 @@
     },
     {
      "playerId": "p2",
-     "score": 2,
-     "gained": 2
+     "score": 4,
+     "gained": 4
     },
     {
      "playerId": "p3",
@@ -13527,13 +13527,13 @@
     },
     {
      "playerId": "p4",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     }
    ]
   },
@@ -13542,7 +13542,7 @@
   "geoBingo": null
  },
  "nobody_reveal_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -13907,8 +13907,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist der Streisand-Effekt?",
-   "answer": "Wer eine Information unterdrücken will, macht sie dadurch erst richtig bekannt",
+   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
+   "answer": "Als Tapete mit Struktur",
    "participantIds": [
     "p1",
     "p2",
@@ -13927,30 +13927,30 @@
    "choices": [
     {
      "id": "A",
-     "text": "Wer eine Information unterdrücken will, macht sie dadurch erst richtig bekannt"
+     "text": "Erfunden von Ben 1"
     },
     {
      "id": "B",
-     "text": "Erfunden von Anna 1"
-    },
-    {
-     "id": "C",
-     "text": "Erfunden von Elif 1"
-    },
-    {
-     "id": "D",
-     "text": "Erfunden von Dana 1"
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Cem 1"
     },
     {
+     "id": "C",
+     "text": "Erfunden von Anna 1"
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Elif 1"
+    },
+    {
+     "id": "E",
+     "text": "Als Tapete mit Struktur"
+    },
+    {
      "id": "F",
-     "text": "Erfunden von Ben 1"
+     "text": "Erfunden von Dana 1"
     }
    ],
-   "yourChoiceId": "F",
+   "yourChoiceId": "A",
    "guessedIds": [
     "p1",
     "p2",
@@ -13958,15 +13958,15 @@
     "p4",
     "p5"
    ],
-   "yourGuess": "A",
+   "yourGuess": "B",
    "reveal": [
     {
      "id": "A",
-     "text": "Wer eine Information unterdrücken will, macht sie dadurch erst richtig bekannt",
-     "correct": true,
-     "authorId": null,
+     "text": "Erfunden von Ben 1",
+     "correct": false,
+     "authorId": "p2",
      "guesserIds": [
-      "p2",
+      "p1",
       "p3",
       "p4",
       "p5"
@@ -13974,40 +13974,40 @@
     },
     {
      "id": "B",
+     "text": "Erfunden von Cem 1",
+     "correct": false,
+     "authorId": "p3",
+     "guesserIds": [
+      "p2"
+     ]
+    },
+    {
+     "id": "C",
      "text": "Erfunden von Anna 1",
      "correct": false,
      "authorId": "p1",
      "guesserIds": []
     },
     {
-     "id": "C",
+     "id": "D",
      "text": "Erfunden von Elif 1",
      "correct": false,
      "authorId": "p5",
      "guesserIds": []
     },
     {
-     "id": "D",
-     "text": "Erfunden von Dana 1",
-     "correct": false,
-     "authorId": "p4",
-     "guesserIds": []
-    },
-    {
      "id": "E",
-     "text": "Erfunden von Cem 1",
-     "correct": false,
-     "authorId": "p3",
+     "text": "Als Tapete mit Struktur",
+     "correct": true,
+     "authorId": null,
      "guesserIds": []
     },
     {
      "id": "F",
-     "text": "Erfunden von Ben 1",
+     "text": "Erfunden von Dana 1",
      "correct": false,
-     "authorId": "p2",
-     "guesserIds": [
-      "p1"
-     ]
+     "authorId": "p4",
+     "guesserIds": []
     }
    ],
    "scores": [
@@ -14018,8 +14018,8 @@
     },
     {
      "playerId": "p2",
-     "score": 2,
-     "gained": 2
+     "score": 4,
+     "gained": 4
     },
     {
      "playerId": "p3",
@@ -14028,13 +14028,13 @@
     },
     {
      "playerId": "p4",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     }
    ]
   },
@@ -14043,7 +14043,7 @@
   "geoBingo": null
  },
  "nobody_over_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -14408,8 +14408,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 3,
    "questionCount": 3,
-   "question": "Was ist Casu Marzu?",
-   "answer": "Ein sardischer Schafskäse mit lebenden Fliegenmaden",
+   "question": "Was ist das Sankt-Florian-Prinzip?",
+   "answer": "Probleme von sich auf andere abwälzen",
    "participantIds": [
     "p1",
     "p2",
@@ -14432,7 +14432,7 @@
     },
     {
      "id": "B",
-     "text": "Ein sardischer Schafskäse mit lebenden Fliegenmaden"
+     "text": "Erfunden von Ben 3"
     },
     {
      "id": "C",
@@ -14440,15 +14440,15 @@
     },
     {
      "id": "D",
-     "text": "Erfunden von Elif 3"
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Dana 3"
     },
     {
+     "id": "E",
+     "text": "Probleme von sich auf andere abwälzen"
+    },
+    {
      "id": "F",
-     "text": "Erfunden von Ben 3"
+     "text": "Erfunden von Elif 3"
     }
    ],
    "yourChoiceId": "C",
@@ -14459,7 +14459,7 @@
     "p4",
     "p5"
    ],
-   "yourGuess": "F",
+   "yourGuess": "B",
    "reveal": [
     {
      "id": "A",
@@ -14474,10 +14474,11 @@
     },
     {
      "id": "B",
-     "text": "Ein sardischer Schafskäse mit lebenden Fliegenmaden",
-     "correct": true,
-     "authorId": null,
+     "text": "Erfunden von Ben 3",
+     "correct": false,
+     "authorId": "p2",
      "guesserIds": [
+      "p1",
       "p3"
      ]
     },
@@ -14490,26 +14491,24 @@
     },
     {
      "id": "D",
-     "text": "Erfunden von Elif 3",
-     "correct": false,
-     "authorId": "p5",
-     "guesserIds": []
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Dana 3",
      "correct": false,
      "authorId": "p4",
      "guesserIds": []
     },
     {
+     "id": "E",
+     "text": "Probleme von sich auf andere abwälzen",
+     "correct": true,
+     "authorId": null,
+     "guesserIds": []
+    },
+    {
      "id": "F",
-     "text": "Erfunden von Ben 3",
+     "text": "Erfunden von Elif 3",
      "correct": false,
-     "authorId": "p2",
-     "guesserIds": [
-      "p1"
-     ]
+     "authorId": "p5",
+     "guesserIds": []
     }
    ],
    "scores": [
@@ -14520,22 +14519,22 @@
     },
     {
      "playerId": "p2",
-     "score": 4,
-     "gained": 1
+     "score": 7,
+     "gained": 2
     },
     {
      "playerId": "p3",
-     "score": 5,
-     "gained": 4
+     "score": 4,
+     "gained": 3
     },
     {
      "playerId": "p4",
-     "score": 1,
+     "score": 0,
      "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
+     "score": 0,
      "gained": 0
     }
    ]
@@ -14545,7 +14544,7 @@
   "geoBingo": null
  },
  "nobody_over_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -14910,8 +14909,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 3,
    "questionCount": 3,
-   "question": "Was ist Casu Marzu?",
-   "answer": "Ein sardischer Schafskäse mit lebenden Fliegenmaden",
+   "question": "Was ist das Sankt-Florian-Prinzip?",
+   "answer": "Probleme von sich auf andere abwälzen",
    "participantIds": [
     "p1",
     "p2",
@@ -14934,7 +14933,7 @@
     },
     {
      "id": "B",
-     "text": "Ein sardischer Schafskäse mit lebenden Fliegenmaden"
+     "text": "Erfunden von Ben 3"
     },
     {
      "id": "C",
@@ -14942,18 +14941,18 @@
     },
     {
      "id": "D",
-     "text": "Erfunden von Elif 3"
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Dana 3"
     },
     {
+     "id": "E",
+     "text": "Probleme von sich auf andere abwälzen"
+    },
+    {
      "id": "F",
-     "text": "Erfunden von Ben 3"
+     "text": "Erfunden von Elif 3"
     }
    ],
-   "yourChoiceId": "F",
+   "yourChoiceId": "B",
    "guessedIds": [
     "p1",
     "p2",
@@ -14976,10 +14975,11 @@
     },
     {
      "id": "B",
-     "text": "Ein sardischer Schafskäse mit lebenden Fliegenmaden",
-     "correct": true,
-     "authorId": null,
+     "text": "Erfunden von Ben 3",
+     "correct": false,
+     "authorId": "p2",
      "guesserIds": [
+      "p1",
       "p3"
      ]
     },
@@ -14992,26 +14992,24 @@
     },
     {
      "id": "D",
-     "text": "Erfunden von Elif 3",
-     "correct": false,
-     "authorId": "p5",
-     "guesserIds": []
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Dana 3",
      "correct": false,
      "authorId": "p4",
      "guesserIds": []
     },
     {
+     "id": "E",
+     "text": "Probleme von sich auf andere abwälzen",
+     "correct": true,
+     "authorId": null,
+     "guesserIds": []
+    },
+    {
      "id": "F",
-     "text": "Erfunden von Ben 3",
+     "text": "Erfunden von Elif 3",
      "correct": false,
-     "authorId": "p2",
-     "guesserIds": [
-      "p1"
-     ]
+     "authorId": "p5",
+     "guesserIds": []
     }
    ],
    "scores": [
@@ -15022,22 +15020,22 @@
     },
     {
      "playerId": "p2",
-     "score": 4,
-     "gained": 1
+     "score": 7,
+     "gained": 2
     },
     {
      "playerId": "p3",
-     "score": 5,
-     "gained": 4
+     "score": 4,
+     "gained": 3
     },
     {
      "playerId": "p4",
-     "score": 1,
+     "score": 0,
      "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
+     "score": 0,
      "gained": 0
     }
    ]
@@ -15047,7 +15045,7 @@
   "geoBingo": null
  },
  "lobby_quiz_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -15407,7 +15405,7 @@
   "geoBingo": null
  },
  "lobby_quiz_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -15767,7 +15765,7 @@
   "geoBingo": null
  },
  "quiz_guessing": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -16125,26 +16123,27 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Wer formulierte die drei Gesetze der Planetenbewegung?",
+   "question": "Welcher Fluss in Deutschland entspringt im Fichtelgebirge und mündet bei Mainz in den Rhein?",
    "choices": [
     {
      "id": "A",
-     "text": "Isaac Newton"
+     "text": "Neckar"
     },
     {
      "id": "B",
-     "text": "Johannes Kepler"
+     "text": "Main"
     },
     {
      "id": "C",
-     "text": "Nikolaus Kopernikus"
+     "text": "Mosel"
     },
     {
      "id": "D",
-     "text": "Galileo Galilei"
+     "text": "Saale"
     }
    ],
    "correctId": null,
+   "explanation": null,
    "participantIds": [
     "p1",
     "p2",
@@ -16189,7 +16188,7 @@
   "geoBingo": null
  },
  "quiz_reveal_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -16547,26 +16546,27 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Wer formulierte die drei Gesetze der Planetenbewegung?",
+   "question": "Welcher Fluss in Deutschland entspringt im Fichtelgebirge und mündet bei Mainz in den Rhein?",
    "choices": [
     {
      "id": "A",
-     "text": "Isaac Newton"
+     "text": "Neckar"
     },
     {
      "id": "B",
-     "text": "Johannes Kepler"
+     "text": "Main"
     },
     {
      "id": "C",
-     "text": "Nikolaus Kopernikus"
+     "text": "Mosel"
     },
     {
      "id": "D",
-     "text": "Galileo Galilei"
+     "text": "Saale"
     }
    ],
    "correctId": "B",
+   "explanation": "Der Weiße Main entspringt im Fichtelgebirge und vereinigt sich bei Kulmbach mit dem Roten Main. Bei Mainz fließt er in den Rhein.",
    "participantIds": [
     "p1",
     "p2",
@@ -16636,7 +16636,7 @@
   "geoBingo": null
  },
  "quiz_reveal_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -16994,26 +16994,27 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Wer formulierte die drei Gesetze der Planetenbewegung?",
+   "question": "Welcher Fluss in Deutschland entspringt im Fichtelgebirge und mündet bei Mainz in den Rhein?",
    "choices": [
     {
      "id": "A",
-     "text": "Isaac Newton"
+     "text": "Neckar"
     },
     {
      "id": "B",
-     "text": "Johannes Kepler"
+     "text": "Main"
     },
     {
      "id": "C",
-     "text": "Nikolaus Kopernikus"
+     "text": "Mosel"
     },
     {
      "id": "D",
-     "text": "Galileo Galilei"
+     "text": "Saale"
     }
    ],
    "correctId": "B",
+   "explanation": "Der Weiße Main entspringt im Fichtelgebirge und vereinigt sich bei Kulmbach mit dem Roten Main. Bei Mainz fließt er in den Rhein.",
    "participantIds": [
     "p1",
     "p2",
@@ -17083,7 +17084,7 @@
   "geoBingo": null
  },
  "quiz_over_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -17441,26 +17442,27 @@
   "quizDuel": {
    "questionNumber": 5,
    "questionCount": 5,
-   "question": "Welcher afrikanische Fluss überquert den Äquator zweimal und hat das zweitgrößte Einzugsgebiet der Erde?",
+   "question": "Wie nennt man den sonnennächsten Punkt auf der Umlaufbahn eines Körpers um die Sonne?",
    "choices": [
     {
      "id": "A",
-     "text": "Nil"
+     "text": "Perihel"
     },
     {
      "id": "B",
-     "text": "Sambesi"
+     "text": "Aphel"
     },
     {
      "id": "C",
-     "text": "Niger"
+     "text": "Perigäum"
     },
     {
      "id": "D",
-     "text": "Kongo"
+     "text": "Apogäum"
     }
    ],
-   "correctId": "D",
+   "correctId": "A",
+   "explanation": "Peri heißt auf Griechisch nahe, helios Sonne. Das Aphel ist der sonnenfernste Punkt, Perigäum und Apogäum beziehen sich auf die Erde.",
    "participantIds": [
     "p1",
     "p2",
@@ -17501,27 +17503,27 @@
    "scores": [
     {
      "playerId": "p1",
+     "score": 2,
+     "gained": 1
+    },
+    {
+     "playerId": "p2",
      "score": 1,
      "gained": 0
     },
     {
-     "playerId": "p2",
-     "score": 2,
-     "gained": 0
-    },
-    {
      "playerId": "p3",
-     "score": 2,
+     "score": 1,
      "gained": 0
     },
     {
      "playerId": "p4",
-     "score": 2,
+     "score": 1,
      "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 2,
+     "score": 1,
      "gained": 0
     }
    ]
@@ -17530,7 +17532,7 @@
   "geoBingo": null
  },
  "quiz_over_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -17888,26 +17890,27 @@
   "quizDuel": {
    "questionNumber": 5,
    "questionCount": 5,
-   "question": "Welcher afrikanische Fluss überquert den Äquator zweimal und hat das zweitgrößte Einzugsgebiet der Erde?",
+   "question": "Wie nennt man den sonnennächsten Punkt auf der Umlaufbahn eines Körpers um die Sonne?",
    "choices": [
     {
      "id": "A",
-     "text": "Nil"
+     "text": "Perihel"
     },
     {
      "id": "B",
-     "text": "Sambesi"
+     "text": "Aphel"
     },
     {
      "id": "C",
-     "text": "Niger"
+     "text": "Perigäum"
     },
     {
      "id": "D",
-     "text": "Kongo"
+     "text": "Apogäum"
     }
    ],
-   "correctId": "D",
+   "correctId": "A",
+   "explanation": "Peri heißt auf Griechisch nahe, helios Sonne. Das Aphel ist der sonnenfernste Punkt, Perigäum und Apogäum beziehen sich auf die Erde.",
    "participantIds": [
     "p1",
     "p2",
@@ -17948,27 +17951,27 @@
    "scores": [
     {
      "playerId": "p1",
+     "score": 2,
+     "gained": 1
+    },
+    {
+     "playerId": "p2",
      "score": 1,
      "gained": 0
     },
     {
-     "playerId": "p2",
-     "score": 2,
-     "gained": 0
-    },
-    {
      "playerId": "p3",
-     "score": 2,
+     "score": 1,
      "gained": 0
     },
     {
      "playerId": "p4",
-     "score": 2,
+     "score": 1,
      "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 2,
+     "score": 1,
      "gained": 0
     }
    ]
@@ -17977,7 +17980,7 @@
   "geoBingo": null
  },
  "lobby_buzzer_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "BUZZER",
   "games": [
    {
@@ -18337,7 +18340,7 @@
   "geoBingo": null
  },
  "lobby_buzzer_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "BUZZER",
   "games": [
    {
@@ -18697,7 +18700,7 @@
   "geoBingo": null
  },
  "buzzer_host_empty": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "BUZZER",
   "games": [
    {
@@ -19062,7 +19065,7 @@
   "geoBingo": null
  },
  "buzzer_player_open": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "BUZZER",
   "games": [
    {
@@ -19427,7 +19430,7 @@
   "geoBingo": null
  },
  "buzzer_host_pressed": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "BUZZER",
   "games": [
    {
@@ -19794,7 +19797,7 @@
     {
      "playerId": "p3",
      "rank": 2,
-     "offsetMs": 6
+     "offsetMs": 3
     }
    ],
    "yourRank": null,
@@ -19803,7 +19806,7 @@
   "geoBingo": null
  },
  "buzzer_player_first": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "BUZZER",
   "games": [
    {
@@ -20168,7 +20171,7 @@
   "geoBingo": null
  },
  "buzzer_player_second": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "BUZZER",
   "games": [
    {
@@ -20533,7 +20536,7 @@
   "geoBingo": null
  },
  "lobby_geo_bingo_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -20893,7 +20896,7 @@
   "geoBingo": null
  },
  "lobby_geo_bingo_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -21253,7 +21256,7 @@
   "geoBingo": null
  },
  "geo_bingo_start": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -21611,20 +21614,20 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Barcelona, Barri Gòtic",
-   "lat": 41.3833,
-   "lng": 2.1777,
+   "place": "Florenz, Piazza della Signoria",
+   "lat": 43.7696,
+   "lng": 11.2558,
    "source": "MAPILLARY",
    "board": [
-    "Hund",
-    "Lieferwagen",
-    "Straßenbahn",
-    "Ampel",
-    "Fahne",
-    "Kopfsteinpflaster",
-    "Stoppschild",
-    "Brunnen",
-    "Statue"
+    "Baum",
+    "Statue",
+    "Fensterläden",
+    "Baustelle",
+    "Café-Tische",
+    "Fahrrad",
+    "Briefkasten",
+    "Motorroller",
+    "Graffiti"
    ],
    "remainingMs": 899999,
    "scores": [
@@ -21656,7 +21659,7 @@
   }
  },
  "geo_bingo_claimer": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -22014,22 +22017,22 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Barcelona, Barri Gòtic",
-   "lat": 41.3833,
-   "lng": 2.1777,
+   "place": "Florenz, Piazza della Signoria",
+   "lat": 43.7696,
+   "lng": 11.2558,
    "source": "MAPILLARY",
    "board": [
-    "Hund",
-    "Lieferwagen",
-    "Straßenbahn",
-    "Ampel",
-    "Fahne",
-    "Kopfsteinpflaster",
-    "Stoppschild",
-    "Brunnen",
-    "Statue"
+    "Baum",
+    "Statue",
+    "Fensterläden",
+    "Baustelle",
+    "Café-Tische",
+    "Fahrrad",
+    "Briefkasten",
+    "Motorroller",
+    "Graffiti"
    ],
-   "remainingMs": 899952,
+   "remainingMs": 899973,
    "scores": [
     {
      "playerId": "p1",
@@ -22080,7 +22083,7 @@
   }
  },
  "geo_bingo_vote": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -22438,22 +22441,22 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Barcelona, Barri Gòtic",
-   "lat": 41.3833,
-   "lng": 2.1777,
+   "place": "Florenz, Piazza della Signoria",
+   "lat": 43.7696,
+   "lng": 11.2558,
    "source": "MAPILLARY",
    "board": [
-    "Hund",
-    "Lieferwagen",
-    "Straßenbahn",
-    "Ampel",
-    "Fahne",
-    "Kopfsteinpflaster",
-    "Stoppschild",
-    "Brunnen",
-    "Statue"
+    "Baum",
+    "Statue",
+    "Fensterläden",
+    "Baustelle",
+    "Café-Tische",
+    "Fahrrad",
+    "Briefkasten",
+    "Motorroller",
+    "Graffiti"
    ],
-   "remainingMs": 899953,
+   "remainingMs": 899973,
    "scores": [
     {
      "playerId": "p1",
@@ -22504,7 +22507,7 @@
   }
  },
  "geo_bingo_over_host": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -22862,22 +22865,22 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Barcelona, Barri Gòtic",
-   "lat": 41.3833,
-   "lng": 2.1777,
+   "place": "Florenz, Piazza della Signoria",
+   "lat": 43.7696,
+   "lng": 11.2558,
    "source": "MAPILLARY",
    "board": [
-    "Hund",
-    "Lieferwagen",
-    "Straßenbahn",
-    "Ampel",
-    "Fahne",
-    "Kopfsteinpflaster",
-    "Stoppschild",
-    "Brunnen",
-    "Statue"
+    "Baum",
+    "Statue",
+    "Fensterläden",
+    "Baustelle",
+    "Café-Tische",
+    "Fahrrad",
+    "Briefkasten",
+    "Motorroller",
+    "Graffiti"
    ],
-   "remainingMs": 899901,
+   "remainingMs": 899936,
    "scores": [
     {
      "playerId": "p1",
@@ -22933,7 +22936,7 @@
   }
  },
  "geo_bingo_over_guest": {
-  "code": "VCU9",
+  "code": "QMAY",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -23291,22 +23294,22 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Barcelona, Barri Gòtic",
-   "lat": 41.3833,
-   "lng": 2.1777,
+   "place": "Florenz, Piazza della Signoria",
+   "lat": 43.7696,
+   "lng": 11.2558,
    "source": "MAPILLARY",
    "board": [
-    "Hund",
-    "Lieferwagen",
-    "Straßenbahn",
-    "Ampel",
-    "Fahne",
-    "Kopfsteinpflaster",
-    "Stoppschild",
-    "Brunnen",
-    "Statue"
+    "Baum",
+    "Statue",
+    "Fensterläden",
+    "Baustelle",
+    "Café-Tische",
+    "Fahrrad",
+    "Briefkasten",
+    "Motorroller",
+    "Graffiti"
    ],
-   "remainingMs": 899900,
+   "remainingMs": 899935,
    "scores": [
     {
      "playerId": "p1",

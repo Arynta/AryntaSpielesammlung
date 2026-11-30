@@ -230,6 +230,7 @@ void main() {
     app.show(fixtures['quiz_reveal_host']!);
     await tester.pumpAndSettle();
     expect(find.textContaining('Richtige Antwort'), findsOneWidget);
+    expect(find.text(app.controller.room!.quizDuel!.explanation!), findsOneWidget);
     await tap(tester, button('Nächste Frage'));
     expect(app.link.types.last, 'nextQuestion');
   });

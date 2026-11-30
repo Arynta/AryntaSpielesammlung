@@ -57,6 +57,7 @@ List<Widget> localQuizReveal(LocalController local, QuizDuelMatch match) {
   final reveal = QuizRevealList(
     choices: match.choices,
     correctId: match.correctId,
+    explanation: match.question.explanation,
     yourId: solo ? match.guesses.first : null,
     guessers: solo
         ? const {}

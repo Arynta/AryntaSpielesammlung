@@ -54,6 +54,7 @@ fn vier_antworten_und_die_richtige_erst_nach_der_aufloesung() {
     assert_eq!(room.phase(), Phase::Guessing);
     assert_eq!(before.choices.len(), 4);
     assert_eq!(before.correct_id, None);
+    assert_eq!(before.explanation, None);
 
     let right = choice(&room, true);
     room.guess_answer(&id("p1"), &right).expect("tippen");
@@ -67,6 +68,7 @@ fn vier_antworten_und_die_richtige_erst_nach_der_aufloesung() {
     let revealed = view(&room, "p2");
     assert_eq!(room.phase(), Phase::Reveal);
     assert_eq!(revealed.correct_id, Some(right));
+    assert_eq!(revealed.explanation.as_ref(), Some(&game(&room).question().explanation));
     assert_eq!(revealed.guesses.len(), 2);
     assert_eq!((game(&room).score(&id("p1")), game(&room).score(&id("p2"))), (1, 0));
 }
@@ -169,6 +171,7 @@ fn beide_sprachen_haben_dieselben_kategorien_und_vollstaendige_fragen() {
             let answers: HashSet<&String> = q.wrong.iter().chain([&q.answer]).collect();
             assert_eq!(answers.len(), 4, "{}", q.question);
             assert!(answers.iter().all(|a| !a.trim().is_empty()), "{}", q.question);
+            assert!(!q.explanation.trim().is_empty(), "{}", q.question);
         }
     }
 }

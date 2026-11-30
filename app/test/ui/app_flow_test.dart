@@ -279,8 +279,10 @@ void main() {
       }
       await tap(tester, button('Los geht\'s'));
       for (var question = 1; question <= 5; question++) {
-        final right = local.quiz!.question.answer;
-        await tap(tester, find.text(right));
+        final asked = local.quiz!.question;
+        expect(find.text(asked.explanation), findsNothing);
+        await tap(tester, find.text(asked.answer));
+        expect(find.text(asked.explanation), findsOneWidget);
         expect(tester.takeException(), isNull);
         if (question < 5) await tap(tester, button('Nächste Frage'));
       }
@@ -308,6 +310,7 @@ void main() {
       }
       expect(match.scores, [1, 0]);
       expect(find.text('Richtige Antwort · Getippt: Spieler 1'), findsOneWidget);
+      expect(find.text(match.question.explanation), findsOneWidget);
     });
 
     testWidgets('Nobody is Perfect: ein ganzes Spiel', (tester) async {

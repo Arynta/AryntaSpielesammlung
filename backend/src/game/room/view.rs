@@ -228,7 +228,8 @@ pub struct QuizDuelScore {
     pub gained: u32,
 }
 
-/// `correct_id` und `guesses` gibt es erst nach der Auflösung, vorher nur, wer schon getippt hat.
+/// `correct_id`, `explanation` und `guesses` gibt es erst nach der Auflösung, vorher nur, wer schon
+/// getippt hat.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct QuizDuelView {
@@ -237,6 +238,7 @@ pub struct QuizDuelView {
     pub question: String,
     pub choices: Vec<QuizDuelChoice>,
     pub correct_id: Option<String>,
+    pub explanation: Option<String>,
     pub participant_ids: Vec<PlayerId>,
     pub guessed_ids: Vec<PlayerId>,
     pub your_guess: Option<String>,

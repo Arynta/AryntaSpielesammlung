@@ -352,8 +352,9 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 
 - **Grund:** Allein soll man sich selbst herausfordern können, dann gibt es niemanden zum Weitergeben.
 - **Wo im Code:** `QuizDuelGame::guess`, `LocalController.guessQuiz`.
-- **Achtung:** Die richtige Antwort und die Tipps der anderen schickt der Server erst mit der Auflösung
-  (`QuizDuelGame::view_for`). Vorher sieht jedes Handy nur den eigenen Tipp und wer schon getippt hat.
+- **Achtung:** Die richtige Antwort, ihre Begründung und die Tipps der anderen schickt der Server erst
+  mit der Auflösung (`QuizDuelGame::view_for`). Vorher sieht jedes Handy nur den eigenen Tipp und wer
+  schon getippt hat.
 
 ### 8.3 Fragen und Kategorien
 
@@ -368,5 +369,8 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
     verlässt.
   - Jede Kategorie hat 20 Fragen. Mit nur einer Kategorie hat eine Runde deshalb höchstens 20 Fragen,
     auch wenn 30 eingestellt sind.
-  - Die 200 Fragen stammen vom Besitzer, einige wurden berichtigt oder gekürzt. Die falschen Antworten
-    und die englische Fassung hat eine KI geschrieben; sie sind noch nicht gegengelesen.
+  - Die 200 Fragen stammen vom Besitzer, einige wurden berichtigt oder gekürzt. Die falschen Antworten,
+    die Begründungen und die englische Fassung hat eine KI geschrieben; sie sind noch nicht
+    gegengelesen oder mit Quellen geprüft.
+  - Jede Frage braucht eine Begründung (`explanation`, höchstens zwei Sätze) in beiden Dateien. Sie
+    steht beim Auflösen unter den Antworten.

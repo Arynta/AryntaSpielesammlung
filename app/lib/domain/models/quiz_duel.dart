@@ -40,7 +40,7 @@ class QuizDuelScore {
   final int gained;
 }
 
-/// correctId und guesses erst nach der Auflösung.
+/// correctId, explanation und guesses erst nach der Auflösung.
 class QuizDuelView {
   QuizDuelView.fromJson(Json j)
     : questionNumber = j['questionNumber'] as int,
@@ -48,6 +48,7 @@ class QuizDuelView {
       question = j['question'] as String,
       choices = parseList(j['choices'], QuizDuelChoice.fromJson),
       correctId = j['correctId'] as String?,
+      explanation = j['explanation'] as String?,
       participantIds = parseStrings(j['participantIds']),
       guessedIds = parseStrings(j['guessedIds']),
       yourGuess = j['yourGuess'] as String?,
@@ -58,6 +59,7 @@ class QuizDuelView {
   final String question;
   final List<QuizDuelChoice> choices;
   final String? correctId;
+  final String? explanation;
   final List<String> participantIds;
   final List<String> guessedIds;
   final String? yourGuess;
