@@ -3,8 +3,8 @@
 
 use crate::error::{GameError, GameResult};
 use crate::game::{
-    GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, PlayerId, TabuOptions, impostor_words, roles,
-    text,
+    GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, PlayerId, QuizDuelOptions, TabuOptions,
+    impostor_words, quiz_questions, roles, text,
 };
 use crate::i18n::Text;
 
@@ -179,6 +179,33 @@ impl Room {
         let options = NobodyIsPerfectOptions::new(question_count)?;
         let changed = options != self.nobody_is_perfect_options;
         self.nobody_is_perfect_options = options;
+        self.apply(changed);
+        Ok(())
+    }
+
+    pub fn configure_quiz_duel(&mut self, requester: &PlayerId, question_count: i32) -> GameResult {
+        self.require_host(requester)?;
+        self.require_lobby()?;
+        let options = QuizDuelOptions::new(question_count)?;
+        let changed = options != self.quiz_duel_options;
+        self.quiz_duel_options = options;
+        self.apply(changed);
+        Ok(())
+    }
+
+    pub fn set_quiz_duel_categories(&mut self, requester: &PlayerId, categories: &[String]) -> GameResult {
+        self.require_host(requester)?;
+        self.require_lobby()?;
+        if categories.is_empty() {
+            return Err(GameError::new("error.quiz.noCategory"));
+        }
+        let mut selected = quiz_questions::category_ids();
+        if categories.iter().any(|category| !selected.contains(category)) {
+            return Err(GameError::new("error.quiz.unknownCategory"));
+        }
+        selected.retain(|id| categories.contains(id));
+        let changed = selected != self.quiz_categories;
+        self.quiz_categories = selected;
         self.apply(changed);
         Ok(())
     }

@@ -86,6 +86,12 @@ pub(super) enum Command {
     },
     SkipWaiting,
     NextQuestion,
+    ConfigureQuizDuel {
+        question_count: Option<i32>,
+    },
+    SetQuizDuelCategories {
+        categories: Option<Vec<String>>,
+    },
     ConfigureBuzzer {
         lockout: Option<bool>,
     },

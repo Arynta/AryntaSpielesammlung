@@ -12,6 +12,7 @@ import '../games/widgets/geo_bingo.dart';
 import '../games/widgets/geo_bingo_play.dart';
 import '../games/widgets/impostor.dart';
 import '../games/widgets/nobody_is_perfect.dart';
+import '../games/widgets/quiz_duel.dart';
 import '../games/widgets/tabu.dart';
 import '../games/widgets/werwolf.dart';
 import '../home/widgets/home.dart';
@@ -274,6 +275,7 @@ class GameScreen extends StatelessWidget {
     if (room.werwolf case final werwolf?) return werwolfView(controller, room, werwolf);
     if (room.tabu case final tabu?) return tabuView(controller, room, tabu);
     if (room.nobodyIsPerfect case final game?) return nobodyIsPerfectView(controller, room, game);
+    if (room.quizDuel case final game?) return quizDuelView(controller, room, game);
     if (room.buzzer case final buzzer?) return buzzerView(controller, room, buzzer);
     if (room.geoBingo case final geoBingo?) return geoBingoView(controller, room, geoBingo);
     if (room.impostor case final impostor?) return impostorView(controller, room, impostor);

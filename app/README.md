@@ -94,11 +94,11 @@ die Adresszeile, das Teilen des Raumlinks und E-Mail-Links.
 | `core/app.dart` | Rahmen der App: Thema je nach Phase und die Wahl der Ansicht. Daneben `app_frame.dart` (Statuszeile, Meldungen, Fußzeile) und `confirm_dialog.dart`. |
 | `core/themes/theme.dart` | Farben und Schriften. Dunkelrot für Start und Lobby, eigene Farben für Nacht und Tag bei Werwolf. |
 | `core/widgets/basics/` | Allgemeine Bausteine: `buttons`, `inputs` (Feld, Häkchen, Stepper), `texts` (Überschriften) und `layout` (Kästen, Raster, Aufklappen). |
-| `core/widgets/game_parts/` | Bausteine, die online und lokal gleich aussehen: `game_options` (Einstellungen), `cards` (Rollen- und Wortkarte), `impostor_card` (Cover hochziehen, darunter das Wort), `tabu_board`, `nobody_is_perfect_board`. |
+| `core/widgets/game_parts/` | Bausteine, die online und lokal gleich aussehen: `game_options` (Einstellungen), `cards` (Rollen- und Wortkarte), `impostor_card` (Cover hochziehen, darunter das Wort), `tabu_board`, `nobody_is_perfect_board`, `quiz_duel_board`. |
 | `core/widgets/showcase/` | TV-Oberfläche von Start, Lobby und lokaler Einrichtung (siehe unten): `showcase_bar`, `game_hero`, `game_row`, `backdrop` und `showcase_layout`. |
 | `home/widgets/home.dart` | Startseite und die Ansicht beim Wiedereinstieg in einen Raum. |
 | `lobby/widgets/lobby.dart` | Lobby mit Raumcode, Spielauswahl und Einstellungen. |
-| `local/widgets/` | Ansichten des lokalen Modus. `local.dart` wählt die Ansicht, dazu `local_setup`, `local_cards`, `local_tabu` und `local_nobody_is_perfect`. |
+| `local/widgets/` | Ansichten des lokalen Modus. `local.dart` wählt die Ansicht, dazu `local_setup`, `local_cards`, `local_tabu`, `local_nobody_is_perfect` und `local_quiz_duel`. |
 | `core/widgets/players.dart` | Mitspielerliste und Bereit-Knopf. |
 | `legal/widgets/` | `impressum.dart` und `datenschutz.dart`, gemeinsamer Aufbau in `legal_layout.dart`. Der Text steht auch in `web/`, Änderungen also an beiden Stellen machen. |
 | `games/widgets/` | Je eine Datei pro Spiel mit den Online-Ansichten während des Spiels. |

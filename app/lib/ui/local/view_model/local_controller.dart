@@ -17,7 +17,13 @@ const localSetupKey = 'arynta.local';
 const defaultLocalPlayers = 5;
 
 /// Spiele, die es auch lokal gibt.
-const localGameTypes = [GameType.impostor, GameType.werwolf, GameType.tabu, GameType.nobodyIsPerfect];
+const localGameTypes = [
+  GameType.impostor,
+  GameType.werwolf,
+  GameType.tabu,
+  GameType.nobodyIsPerfect,
+  GameType.quizDuel,
+];
 
 /// Löscht die gespeicherte Einrichtung (für „Meine Daten löschen“).
 void forgetLocalSetup(Storage storage) => storage.write(localSetupKey, null);
@@ -36,6 +42,10 @@ enum Stage {
   fibGuess,
   fibReveal,
   fibOver,
+  quizPass,
+  quizGuess,
+  quizReveal,
+  quizOver,
 }
 
 class LocalController extends ChangeNotifier {
@@ -75,6 +85,8 @@ class LocalController extends ChangeNotifier {
   DateTime? deadline;
   rules.NobodyIsPerfectMatch? fib;
   final List<String> _usedQuestions = [];
+  rules.QuizDuelMatch? quiz;
+  final List<String> _usedQuizQuestions = [];
 
   /// Was gerade im Antwortfeld steht.
   final answerInput = TextEditingController();
@@ -103,8 +115,14 @@ class LocalController extends ChangeNotifier {
     _changed();
   }
 
+  /// Wer allein gequizzt hat, braucht für die anderen Spiele wieder mehr Plätze.
+  void selectGame(GameType game) => configure((s) {
+    s.game = game;
+    s.playerCount = s.playerCount.clamp(s.fewestPlayers, maxPlayers);
+  });
+
   void changePlayers(int step) =>
-      configure((s) => s.playerCount = (s.playerCount + step).clamp(minPlayers[GameType.impostor]!, maxPlayers));
+      configure((s) => s.playerCount = (s.playerCount + step).clamp(s.fewestPlayers, maxPlayers));
 
   void changeImpostorCount(int step) =>
       configure((s) => s.impostorCount = (s.impostorCount + step).clamp(1, s.maxImpostors));
@@ -133,6 +151,20 @@ class LocalController extends ChangeNotifier {
       NobodyIsPerfectRules.minQuestions,
       NobodyIsPerfectRules.maxQuestions,
     ),
+  );
+
+  void changeQuizQuestionCount(int step) => configure(
+    (s) => s.quizQuestionCount = (s.quizQuestionCount + step).clamp(
+      QuizDuelRules.minQuestions,
+      QuizDuelRules.maxQuestions,
+    ),
+  );
+
+  void toggleQuizCategory(String id, bool selected) => configure(
+    (s) => s.quizCategories = [
+      for (final c in gameData.quizCategoryIds)
+        if (c == id ? selected : s.quizCategories.contains(c)) c,
+    ],
   );
 
   void chooseTeam(int seat, int team) => configure((s) {
@@ -176,6 +208,15 @@ class LocalController extends ChangeNotifier {
         answerInput.clear();
         index = 0;
         stage = Stage.fibPass;
+      case GameType.quizDuel:
+        final questions = rules.pickQuizQuestions(
+          setup.quizCategories,
+          setup.quizQuestionCount,
+          _usedQuizQuestions,
+          _random,
+        );
+        quiz = rules.QuizDuelMatch(setup.playerCount, questions, _random);
+        _startQuizQuestion();
       case GameType.tabu:
         final teams = rules.makeTeams(setup.playerCount, setup.teamCount, setup.autoTeams, setup.teams, _random);
         match = rules.TabuMatch(teams, setup.targetScore);
@@ -265,7 +306,7 @@ class LocalController extends ChangeNotifier {
 
   /// Zurück zu den Einstellungen. Mitten in einer Runde erst nachfragen.
   Future<void> backToSetup() async {
-    if (const [Stage.setup, Stage.reveal, Stage.tabuOver, Stage.fibOver].contains(stage)) {
+    if (const [Stage.setup, Stage.reveal, Stage.tabuOver, Stage.fibOver, Stage.quizOver].contains(stage)) {
       _toSetup();
       _changed();
       return;
@@ -313,6 +354,55 @@ class LocalController extends ChangeNotifier {
       deadline = null;
       stage = Stage.tabuOver;
     }
+    _changed();
+  }
+
+  // ---- Quiz-Duell ------------------------------------------------------
+
+  bool get soloQuiz => players.length == 1;
+
+  /// Allein braucht es keinen Zwischenschirm zum Weitergeben.
+  void _startQuizQuestion() {
+    index = 0;
+    stage = soloQuiz ? Stage.quizGuess : Stage.quizPass;
+  }
+
+  void showQuizTurn() {
+    stage = Stage.quizGuess;
+    _changed();
+  }
+
+  /// Allein zählt der erste Tipp, zu mehreren lässt er sich bis zum Weitergeben ändern.
+  void guessQuiz(String id) {
+    quiz!.guesses[index] = id;
+    if (soloQuiz) {
+      _revealQuiz();
+    }
+    _changed();
+  }
+
+  void finishQuizGuess() {
+    if (quiz!.guesses[index] == null) {
+      toast(texts.toastPickAnswer);
+      return;
+    }
+    index++;
+    if (index < players.length) {
+      stage = Stage.quizPass;
+    } else {
+      _revealQuiz();
+    }
+    _changed();
+  }
+
+  void _revealQuiz() {
+    rules.revealQuizQuestion(quiz!);
+    stage = rules.isLastQuizQuestion(quiz!) ? Stage.quizOver : Stage.quizReveal;
+  }
+
+  void nextQuizQuestion() {
+    rules.nextQuizQuestion(quiz!, _random);
+    _startQuizQuestion();
     _changed();
   }
 

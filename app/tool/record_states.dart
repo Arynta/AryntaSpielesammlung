@@ -235,6 +235,29 @@ Future<void> main(List<String> args) async {
   keep('nobody_over_guest', ben);
   await act(host, ClientMessage.backToLobby());
 
+  // ---- Quiz-Duell ----
+  await act(host, ClientMessage.selectGame(GameType.quizDuel));
+  await act(host, ClientMessage.configureQuizDuel(5));
+  await act(host, ClientMessage.setQuizDuelCategories(['rivers', 'space']));
+  keep('lobby_quiz_host', host);
+  keep('lobby_quiz_guest', ben);
+  await readyAll();
+  await act(host, ClientMessage.start());
+  for (var question = 1; question <= 5; question++) {
+    await act(host, ClientMessage.guessAnswer('A'));
+    if (question == 1) keep('quiz_guessing', host);
+    for (final c in all.where((c) => c != host)) {
+      await act(c, ClientMessage.guessAnswer('B'));
+    }
+    if (question == 1) keep('quiz_reveal_host', host);
+    if (question == 1) keep('quiz_reveal_guest', ben);
+    if (question < 5) await act(host, ClientMessage.nextQuestion());
+  }
+  check(host.room.phase == Phase.result, 'Quiz-Ergebnis');
+  keep('quiz_over_host', host);
+  keep('quiz_over_guest', ben);
+  await act(host, ClientMessage.backToLobby());
+
   // ---- Buzzer ----
   await act(host, ClientMessage.selectGame(GameType.buzzer));
   await act(host, ClientMessage.configureBuzzer(false));

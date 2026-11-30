@@ -6,11 +6,13 @@ import 'local_setup.dart';
 import 'local_cards.dart';
 import 'local_tabu.dart';
 import 'local_nobody_is_perfect.dart';
+import 'local_quiz_duel.dart';
 
 export 'local_setup.dart';
 export 'local_cards.dart';
 export 'local_tabu.dart';
 export 'local_nobody_is_perfect.dart';
+export 'local_quiz_duel.dart';
 
 List<Widget> localView(BuildContext context, LocalController local) => switch (local.stage) {
   Stage.setup => localSetupView(context, local),
@@ -25,4 +27,7 @@ List<Widget> localView(BuildContext context, LocalController local) => switch (l
   Stage.fibWrite => localFibWrite(local, local.fib!),
   Stage.fibGuess => localFibGuess(local, local.fib!),
   Stage.fibReveal || Stage.fibOver => localFibReveal(local, local.fib!),
+  Stage.quizPass => localQuizPass(local, local.quiz!),
+  Stage.quizGuess => localQuizGuess(local, local.quiz!),
+  Stage.quizReveal || Stage.quizOver => localQuizReveal(local, local.quiz!),
 };

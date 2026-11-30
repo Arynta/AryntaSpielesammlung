@@ -202,6 +202,20 @@ class _Settings extends StatelessWidget {
           ]);
         }
         return NobodyIsPerfectOptionsView(questionCount: count, onCount: controller.changeQuestionCount);
+      case GameType.quizDuel:
+        final s = room.quizDuelSettings;
+        final form = QuizDuelForm(
+          questionCount: s.questionCount,
+          allCategories: s.allCategories,
+          categoryNames: s.categoryNames,
+          selectedCategories: s.selectedCategories,
+        );
+        if (!host) return SettingsSummary(form.summary);
+        return QuizDuelOptionsView(
+          form: form,
+          onCount: controller.changeQuizQuestionCount,
+          onCategory: controller.toggleQuizCategory,
+        );
       case GameType.buzzer:
         return BuzzerSettingsView(controller: controller, room: room);
       case GameType.geoBingo:

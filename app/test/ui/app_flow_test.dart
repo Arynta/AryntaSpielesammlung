@@ -268,6 +268,48 @@ void main() {
       expect(find.text('Letzter Zug'), findsOneWidget);
     });
 
+    testWidgets('Quiz-Duell allein: ein Tipp löst sofort auf', (tester) async {
+      final local = await open(tester);
+      await tap(tester, find.byKey(const ValueKey(GameType.quizDuel)));
+      while (local.setup.playerCount > 1) {
+        await tap(tester, find.bySemanticsLabel('Spieler verringern'));
+      }
+      while (local.setup.quizQuestionCount > 5) {
+        await tap(tester, find.bySemanticsLabel('Fragen verringern'));
+      }
+      await tap(tester, button('Los geht\'s'));
+      for (var question = 1; question <= 5; question++) {
+        final right = local.quiz!.question.answer;
+        await tap(tester, find.text(right));
+        expect(tester.takeException(), isNull);
+        if (question < 5) await tap(tester, button('Nächste Frage'));
+      }
+      expect(find.text('5 von 5 richtig'), findsOneWidget);
+
+      await tap(tester, button('Einstellungen ändern'));
+      await tap(tester, find.byKey(const ValueKey(GameType.impostor)));
+      expect(local.setup.playerCount, 3);
+    });
+
+    testWidgets('Quiz-Duell zu zweit: erst nach beiden wird aufgelöst', (tester) async {
+      final local = await open(tester);
+      await tap(tester, find.byKey(const ValueKey(GameType.quizDuel)));
+      while (local.setup.playerCount > 2) {
+        await tap(tester, find.bySemanticsLabel('Spieler verringern'));
+      }
+      await tap(tester, button('Los geht\'s'));
+      final match = local.quiz!;
+      final wrong = match.choices.firstWhere((c) => c.id != match.correctId);
+      for (final (seat, text) in [(1, match.question.answer), (2, wrong.text)]) {
+        await tap(tester, button('Ich bin Spieler $seat, Frage zeigen'));
+        await tap(tester, find.text(text));
+        await tap(tester, button('Tipp abgeben und weitergeben'));
+        expect(tester.takeException(), isNull);
+      }
+      expect(match.scores, [1, 0]);
+      expect(find.text('Richtige Antwort · Getippt: Spieler 1'), findsOneWidget);
+    });
+
     testWidgets('Nobody is Perfect: ein ganzes Spiel', (tester) async {
       final local = await open(tester);
       await tap(tester, find.byKey(const ValueKey(GameType.nobodyIsPerfect)));

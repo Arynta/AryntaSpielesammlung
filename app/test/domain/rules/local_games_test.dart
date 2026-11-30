@@ -20,6 +20,46 @@ int count(List<String> ids, String id) => ids.where((x) => x == id).length;
 void main() {
   setUpAll(loadGameData);
 
+  group('Quiz-Duell', () {
+    test('zieht nur aus den gewählten Kategorien und wiederholt erst, wenn alle dran waren', () {
+      final used = <String>[];
+      final random = seeded(3);
+      final space = {for (final q in gameData.quizCategories.firstWhere((c) => c.id == 'space').questions) q.question};
+      final first = [for (final q in pickQuizQuestions(['space'], space.length - 5, used, random)) q.question];
+      final second = [for (final q in pickQuizQuestions(['space'], 10, used, random)) q.question];
+      expect(space.containsAll([...first, ...second]), isTrue);
+      expect({...first, ...second}, space);
+      expect(second.toSet(), hasLength(10));
+    });
+
+    test('mischt vier Antworten und gibt für die richtige einen Punkt', () {
+      final random = seeded(4);
+      final match = QuizDuelMatch(2, pickQuizQuestions(['rivers'], 5, [], random), random);
+      expect([for (final c in match.choices) c.id], ['A', 'B', 'C', 'D']);
+      expect({for (final c in match.choices) c.text}, {match.question.answer, ...match.question.wrong});
+
+      match.guesses[0] = match.correctId;
+      match.guesses[1] = match.choices.firstWhere((c) => c.id != match.correctId).id;
+      revealQuizQuestion(match);
+      expect(match.scores, [1, 0]);
+
+      nextQuizQuestion(match, random);
+      expect(match.guesses, [null, null]);
+    });
+
+    test('jede Kategorie hat in beiden Sprachen gleich viele vollständige Fragen', () {
+      final german = gameDataByLanguage[Language.de]!.quizCategories;
+      final english = gameDataByLanguage[Language.en]!.quizCategories;
+      expect([for (final c in english) c.id], [for (final c in german) c.id]);
+      for (var i = 0; i < german.length; i++) {
+        expect(english[i].questions, hasLength(german[i].questions.length));
+        for (final q in [...german[i].questions, ...english[i].questions]) {
+          expect({q.answer, ...q.wrong}, hasLength(4), reason: q.question);
+        }
+      }
+    });
+  });
+
   group('Namen', () {
     test('füllt leere Felder mit Spieler-Nummern', () {
       expect(playerNames(4, ['Anna', '  ', '', 'Ben']), ['Anna', 'Spieler 2', 'Spieler 3', 'Ben']);

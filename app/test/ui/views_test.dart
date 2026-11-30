@@ -210,6 +210,30 @@ void main() {
     expect(app.link.types.last, 'guessAnswer');
   });
 
+  testWidgets('Quiz-Duell: Host wählt Kategorien, Spieler tippen eine Antwort', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['lobby_quiz_host']!);
+    app.controller.setSettingsOpen(true);
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Geschichte'));
+    expect(app.link.sent.last, {
+      'type': 'setQuizDuelCategories',
+      'categories': ['rivers', 'history', 'space'],
+    });
+
+    app.show(fixtures['quiz_guessing']!);
+    await tester.pumpAndSettle();
+    expect(find.text('Richtige Antwort'), findsNothing);
+    await tap(tester, find.byType(VoteOption).last);
+    expect(app.link.sent.last, {'type': 'guessAnswer', 'choice': 'D'});
+
+    app.show(fixtures['quiz_reveal_host']!);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Richtige Antwort'), findsOneWidget);
+    await tap(tester, button('Nächste Frage'));
+    expect(app.link.types.last, 'nextQuestion');
+  });
+
   testWidgets('Buzzer zählt schon beim Antippen', (tester) async {
     final app = await pumpApp(tester);
     app.show(fixtures['buzzer_player_open']!);

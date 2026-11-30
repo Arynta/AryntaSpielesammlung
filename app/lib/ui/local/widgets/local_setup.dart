@@ -36,6 +36,12 @@ List<ShowcaseGame> get _games => [
     description: texts.localNipDescription,
     minPlayers: minPlayers[GameType.nobodyIsPerfect]!,
   ),
+  (
+    type: GameType.quizDuel,
+    name: texts.quizDuel,
+    description: texts.localQuizDescription,
+    minPlayers: minLocalQuizPlayers,
+  ),
 ];
 
 List<Widget> localSetupView(BuildContext context, LocalController local) {
@@ -52,7 +58,7 @@ List<Widget> localSetupView(BuildContext context, LocalController local) {
       count: _games.length,
       index: index,
     ),
-    GameRow(games: _games, selected: setup.game, onSelect: (type) => local.configure((s) => s.game = type)),
+    GameRow(games: _games, selected: setup.game, onSelect: local.selectGame),
     Narrow(
       children: [
         CustomPaint(
@@ -65,12 +71,13 @@ List<Widget> localSetupView(BuildContext context, LocalController local) {
                 AppStepper(
                   label: texts.playerCount,
                   value: setup.playerCount,
-                  min: minPlayers[GameType.impostor]!,
+                  min: setup.fewestPlayers,
                   max: maxPlayers,
                   onStep: local.changePlayers,
                 ),
                 if (setup.game == GameType.werwolf)
                   Hint(texts.localGameMasterNoCard),
+                if (setup.game == GameType.quizDuel) Hint(texts.localQuizSoloHint),
                 SettingsGroup(
                   key: const ValueKey('names'),
                   children: [
@@ -92,7 +99,7 @@ List<Widget> localSetupView(BuildContext context, LocalController local) {
         ActionColumn(
           children: [
             AppButton.primary(
-              setup.game == GameType.nobodyIsPerfect ? texts.letsGo : texts.dealCards,
+              const [GameType.nobodyIsPerfect, GameType.quizDuel].contains(setup.game) ? texts.letsGo : texts.dealCards,
               onPressed: problem == null ? local.startRound : null,
             ),
             if (problem != null) Hint(problem),
@@ -108,6 +115,17 @@ Widget _gameSettings(LocalController local) {
   switch (setup.game) {
     case GameType.nobodyIsPerfect:
       return NobodyIsPerfectOptionsView(questionCount: setup.questionCount, onCount: local.changeQuestionCount);
+    case GameType.quizDuel:
+      return QuizDuelOptionsView(
+        form: QuizDuelForm(
+          questionCount: setup.quizQuestionCount,
+          allCategories: gameData.quizCategoryIds,
+          categoryNames: [for (final c in gameData.quizCategories) c.name],
+          selectedCategories: setup.quizCategories,
+        ),
+        onCount: local.changeQuizQuestionCount,
+        onCategory: local.toggleQuizCategory,
+      );
     case GameType.tabu:
       return Gap(
         children: [

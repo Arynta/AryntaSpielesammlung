@@ -117,6 +117,10 @@ class ClientMessage {
   ClientMessage.guessAnswer(String choice) : this._('guessAnswer', {'choice': choice});
   ClientMessage.skipWaiting() : this._('skipWaiting');
   ClientMessage.nextQuestion() : this._('nextQuestion');
+  ClientMessage.configureQuizDuel(int questionCount)
+    : this._('configureQuizDuel', {'questionCount': questionCount});
+  ClientMessage.setQuizDuelCategories(List<String> categories)
+    : this._('setQuizDuelCategories', {'categories': categories});
   ClientMessage.configureBuzzer(bool lockout) : this._('configureBuzzer', {'lockout': lockout});
   ClientMessage.pressBuzzer() : this._('pressBuzzer');
   ClientMessage.releaseBuzzer() : this._('releaseBuzzer');

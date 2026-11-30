@@ -24,6 +24,7 @@ wird. Der läuft komplett im Browser.
 | Impostor | 3 | Alle kennen dasselbe Wort, nur der Impostor nicht. Danach wird abgestimmt. |
 | Tabu | 4 | Zwei Teams, Begriffe erklären ohne die verbotenen Wörter, mit Zeitlimit und Buzzer. |
 | Nobody is Perfect | 3 | Jeder erfindet eine Antwort auf eine kuriose Frage, dann wird die echte gesucht. |
+| Quiz-Duell | 2 (lokal 1) | Fragen mit vier Antworten aus wählbaren Kategorien, richtig getippt gibt einen Punkt. Lokal auch allein. |
 | Buzzer | 2 | Werkzeug fürs Quiz: Wer zuerst drückt, ist dran. |
 
 Was für alle Spiele gilt:
@@ -178,7 +179,7 @@ Warum Dinge so gebaut sind (Sprachen, Sicherheitsgrenzen, Layout) und was bewuss
 
 | Was | Wo |
 | --- | --- |
-| Rollen, Impostor-Wörter, Tabu-Karten, Fragen | JSON-Dateien in `backend/games/`. Die App liest dieselben Dateien, es gibt also nur eine Liste. |
+| Rollen, Impostor-Wörter, Tabu-Karten, Fragen, Quiz-Fragen | JSON-Dateien in `backend/games/`. Die App liest dieselben Dateien, es gibt also nur eine Liste. |
 | Englische Fassung | Spieldaten: dieselben Dateien mit `-en` (`tabu-cards-en.json` usw.). Texte der App: `app/lib/l10n/app_de.arb` und `app_en.arb`. Meldungen des Servers: `backend/i18n/messages*.properties`. Impressum und Datenschutz: `app/lib/ui/legal/content/`, maßgeblich ist die deutsche Fassung. Die Flagge oben rechts schaltet um. |
 | Regeln der Werwolf-Verteilung | `backend/src/game/werwolf.rs` |
 | Ablauf eines Spiels | die Datei des Spiels in `backend/src/game/`, z. B. `tabu.rs`, und die passenden Methoden in `room/play.rs` |

@@ -54,8 +54,8 @@ Servers, Spielinhalte und die Rechtsseiten.
 
 ### 1.4 Spielinhalte in der Sprache der Spielleitung
 
-- **Entscheidung:** Wörter, Tabu-Karten, Nobody-is-Perfect-Fragen und Geo-Bingo-Motive und -Orte
-  kommen beim Spielstart in der Sprache des Hosts. Oberfläche, Hinweise und Werwolf-Rollen folgen
+- **Entscheidung:** Wörter, Tabu-Karten, Nobody-is-Perfect- und Quiz-Fragen sowie Geo-Bingo-Motive
+  und -Orte kommen beim Spielstart in der Sprache des Hosts. Oberfläche, Hinweise und Werwolf-Rollen folgen
   dagegen dem eigenen Handy.
 - **Grund:** Beim Impostor müssen alle dasselbe Wort haben, und bei Tabu wird am Tisch in einer Sprache
   geraten. Rollen sind nur eine ID, die kann jedes Handy in seiner Sprache anzeigen.
@@ -325,3 +325,48 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Achtung:** Der Zeitgeber für Geo-Bingo verhält sich wie früher in Java: Werden zwei Funde kurz
   nacheinander gemeldet und der erste vorzeitig entschieden, endet die Abstimmung über den zweiten erst
   mit der nächsten Meldung oder Stimme oder mit dem Spielende.
+
+---
+
+## 8. Quiz-Duell
+
+### 8.1 Vier Antworten, ein Punkt
+
+- **Entscheidung:** Jede Frage hat eine richtige und drei falsche Antworten in gemischter Reihenfolge
+  (A bis D). Richtig getippt gibt einen Punkt. Eine Runde hat 5 bis 30 Fragen, voreingestellt sind 10.
+- **Grund:** Antippen ist am Handy schnell, und niemand muss beurteilen, ob eine getippte Antwort
+  zählt.
+- **Wo im Code:** `backend/src/game/quiz_duel.rs`, `app/lib/domain/rules/quiz_duel_rules.dart`.
+- **Achtung:** Die Grenzen 5, 30 und 10 stehen im Server (`QuizDuelOptions`) und in der App
+  (`QuizDuelRules` in `game_data.dart`). Beim Ändern beide anpassen.
+
+### 8.2 Online gleichzeitig, lokal auch allein
+
+- **Entscheidung:**
+
+  | Modus | Spieler | Wann zählt der Tipp |
+  | --- | --- | --- |
+  | Online | ab 2, alle bekommen dieselbe Frage | Änderbar bis zur Auflösung. Sie kommt, sobald alle Verbundenen getippt haben oder die Spielleitung nicht mehr wartet. |
+  | Lokal, mehrere | reihum an einem Handy | Änderbar bis zum Weitergeben. Nach dem Letzten wird aufgelöst. |
+  | Lokal, allein | 1 | Der erste Tipp zählt und löst sofort auf. |
+
+- **Grund:** Allein soll man sich selbst herausfordern können, dann gibt es niemanden zum Weitergeben.
+- **Wo im Code:** `QuizDuelGame::guess`, `LocalController.guessQuiz`.
+- **Achtung:** Die richtige Antwort und die Tipps der anderen schickt der Server erst mit der Auflösung
+  (`QuizDuelGame::view_for`). Vorher sieht jedes Handy nur den eigenen Tipp und wer schon getippt hat.
+
+### 8.3 Fragen und Kategorien
+
+- **Entscheidung:** Die Spielleitung wählt Kategorien wie beim Impostor über feste IDs (siehe 1.5).
+  Gestellte Fragen werden gemerkt. Reichen die neuen nicht mehr, kommen zuerst die restlichen neuen
+  und dann alte.
+- **Grund:** Im selben Raum soll sich nichts wiederholen, solange noch neue Fragen da sind.
+- **Wo im Code:** `backend/games/quiz-duell-questions.json` und `-en.json`, `quiz_questions::pick`,
+  `pickQuizQuestions`.
+- **Achtung:**
+  - Gemerkt wird online pro Raum, lokal nur bis zum Neuladen der Seite oder bis man den lokalen Modus
+    verlässt.
+  - Jede Kategorie hat 20 Fragen. Mit nur einer Kategorie hat eine Runde deshalb höchstens 20 Fragen,
+    auch wenn 30 eingestellt sind.
+  - Die 200 Fragen stammen vom Besitzer, einige wurden berichtigt oder gekürzt. Die falschen Antworten
+    und die englische Fassung hat eine KI geschrieben; sie sind noch nicht gegengelesen.

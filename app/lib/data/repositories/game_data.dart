@@ -45,13 +45,42 @@ class NobodyIsPerfectQuestion {
   final String answer;
 }
 
+class QuizQuestion {
+  QuizQuestion.fromJson(Json j)
+    : question = j['question'] as String,
+      answer = j['answer'] as String,
+      wrong = List<String>.from(j['wrong'] as List);
+  final String question;
+  final String answer;
+  final List<String> wrong;
+}
+
+class QuizCategory {
+  QuizCategory.fromJson(Json j)
+    : id = j['id'] as String,
+      name = j['name'] as String,
+      questions = [for (final q in j['questions'] as List) QuizQuestion.fromJson(q as Json)];
+
+  /// Gleich in allen Sprachen.
+  final String id;
+  final String name;
+  final List<QuizQuestion> questions;
+}
+
 class GameData {
-  GameData({required Json roleFile, required Json wordFile, required Json cardFile, required Json questionFile})
+  GameData({
+    required Json roleFile,
+    required Json wordFile,
+    required Json cardFile,
+    required Json questionFile,
+    required Json quizFile,
+  })
     : roles = [for (final r in roleFile['roles'] as List) RoleData.fromJson(r as Json)],
       teamNames = {for (final t in roleFile['teams'] as List) (t as Json)['id'] as String: t['name'] as String},
       categories = [for (final c in wordFile['categories'] as List) WordCategory.fromJson(c as Json)],
       tabuCards = [for (final c in cardFile['cards'] as List) TabuCard.fromJson(c as Json)],
-      questions = [for (final q in questionFile['questions'] as List) NobodyIsPerfectQuestion.fromJson(q as Json)];
+      questions = [for (final q in questionFile['questions'] as List) NobodyIsPerfectQuestion.fromJson(q as Json)],
+      quizCategories = [for (final c in quizFile['categories'] as List) QuizCategory.fromJson(c as Json)];
 
   final List<RoleData> roles;
 
@@ -60,6 +89,9 @@ class GameData {
   final List<WordCategory> categories;
   final List<TabuCard> tabuCards;
   final List<NobodyIsPerfectQuestion> questions;
+  final List<QuizCategory> quizCategories;
+
+  List<String> get quizCategoryIds => [for (final c in quizCategories) c.id];
 
   List<String> get categoryIds => [for (final c in categories) c.id];
 
@@ -92,6 +124,7 @@ class GameData {
       wordFile: await json('impostor-words'),
       cardFile: await json('tabu-cards'),
       questionFile: await json('nobody-is-perfect-questions'),
+      quizFile: await json('quiz-duell-questions'),
     );
   }
 
@@ -121,6 +154,7 @@ const minPlayers = {
   GameType.impostor: 3,
   GameType.tabu: 4,
   GameType.nobodyIsPerfect: 3,
+  GameType.quizDuel: 2,
   GameType.buzzer: 2,
   GameType.geoBingo: 2,
 };
@@ -149,6 +183,16 @@ abstract final class NobodyIsPerfectRules {
   static const defaultQuestions = 8;
   static const maxAnswerLength = 100;
 }
+
+// Gleiche Werte wie im Backend (QuizDuelOptions)
+abstract final class QuizDuelRules {
+  static const minQuestions = 5;
+  static const maxQuestions = 30;
+  static const defaultQuestions = 10;
+}
+
+/// Lokal kann man das Quiz-Duell auch allein spielen.
+const minLocalQuizPlayers = 1;
 
 /// Kartenbilder für Rollen. Hat eine Rolle ein Bild, zeigt die Karte das Bild statt des Rollennamens.
 const roleImages = {werewolf: 'assets/game/Werwolf_werwolf1.png'};

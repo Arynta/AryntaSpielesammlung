@@ -344,6 +344,13 @@ impl Hub {
             })?,
             Command::SkipWaiting => self.with_room(id, Room::skip_waiting)?,
             Command::NextQuestion => self.with_room(id, Room::next_question)?,
+            Command::ConfigureQuizDuel { question_count } => {
+                let count = question_count.ok_or_else(|| missing("error.quiz.countMissing"))?;
+                self.with_room(id, |room, player| room.configure_quiz_duel(player, count))?;
+            }
+            Command::SetQuizDuelCategories { categories } => self.with_room(id, |room, player| {
+                room.set_quiz_duel_categories(player, &categories.unwrap_or_default())
+            })?,
             Command::ConfigureBuzzer { lockout } => {
                 self.with_room(id, |room, player| room.configure_buzzer(player, flag(lockout)))?;
             }

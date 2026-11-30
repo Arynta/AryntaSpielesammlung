@@ -5,6 +5,7 @@ import 'impostor.dart';
 import 'tabu.dart';
 import 'werwolf.dart';
 import 'nobody_is_perfect.dart';
+import 'quiz_duel.dart';
 import 'buzzer.dart';
 import 'geo_bingo.dart';
 
@@ -68,6 +69,7 @@ class RoomView {
       werwolfSettings = WerwolfSettings.fromJson(j['werwolfSettings'] as Json),
       tabuSettings = TabuSettings.fromJson(j['tabuSettings'] as Json),
       nobodyIsPerfectSettings = NobodyIsPerfectSettings.fromJson(j['nobodyIsPerfectSettings'] as Json),
+      quizDuelSettings = QuizDuelSettings.fromJson(j['quizDuelSettings'] as Json),
       buzzerSettings = BuzzerSettings.fromJson(j['buzzerSettings'] as Json),
       geoBingoSettings = GeoBingoSettings.fromJson(j['geoBingoSettings'] as Json),
       playerLimit = PlayerLimit.fromJson(j['playerLimit'] as Json),
@@ -82,6 +84,7 @@ class RoomView {
       impostor = parseOptional(j['impostor'], ImpostorView.fromJson),
       tabu = parseOptional(j['tabu'], TabuView.fromJson),
       nobodyIsPerfect = parseOptional(j['nobodyIsPerfect'], NobodyIsPerfectView.fromJson),
+      quizDuel = parseOptional(j['quizDuel'], QuizDuelView.fromJson),
       buzzer = parseOptional(j['buzzer'], BuzzerView.fromJson),
       geoBingo = parseOptional(j['geoBingo'], GeoBingoView.fromJson);
   final String code;
@@ -91,6 +94,7 @@ class RoomView {
   final WerwolfSettings werwolfSettings;
   final TabuSettings tabuSettings;
   final NobodyIsPerfectSettings nobodyIsPerfectSettings;
+  final QuizDuelSettings quizDuelSettings;
   final BuzzerSettings buzzerSettings;
   final GeoBingoSettings geoBingoSettings;
   final PlayerLimit playerLimit;
@@ -105,6 +109,7 @@ class RoomView {
   final ImpostorView? impostor;
   final TabuView? tabu;
   final NobodyIsPerfectView? nobodyIsPerfect;
+  final QuizDuelView? quizDuel;
   final BuzzerView? buzzer;
   final GeoBingoView? geoBingo;
 

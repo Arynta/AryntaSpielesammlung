@@ -19,8 +19,8 @@ use crate::i18n::{Language, Text};
 
 use super::player::{Player, PlayerId, Roster};
 use super::{
-    Game, GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, StreetViewBudget, TabuOptions,
-    impostor_words, roles, text,
+    Game, GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, QuizDuelOptions, StreetViewBudget,
+    TabuOptions, impostor_words, quiz_questions, roles, text,
 };
 
 pub const MAX_PLAYERS: usize = 20;
@@ -91,6 +91,10 @@ pub struct Room {
     chosen_teams: HashMap<PlayerId, usize>,
     nobody_is_perfect_options: NobodyIsPerfectOptions,
     used_questions: Vec<String>,
+    quiz_duel_options: QuizDuelOptions,
+    /// IDs der Kategorien, aus denen die Quiz-Fragen kommen. Reihenfolge wie in der Fragendatei.
+    quiz_categories: Vec<String>,
+    used_quiz_questions: Vec<String>,
     buzzer_lockout: bool,
     geo_bingo_options: GeoBingoOptions,
     used_places: Vec<String>,
@@ -129,6 +133,9 @@ impl Room {
             chosen_teams: HashMap::new(),
             nobody_is_perfect_options: NobodyIsPerfectOptions::default(),
             used_questions: Vec::new(),
+            quiz_duel_options: QuizDuelOptions::default(),
+            quiz_categories: quiz_questions::category_ids(),
+            used_quiz_questions: Vec::new(),
             buzzer_lockout: true,
             geo_bingo_options: GeoBingoOptions::default(),
             used_places: Vec::new(),
@@ -228,6 +235,7 @@ impl Room {
         match &mut self.game {
             Some(Game::Impostor(game)) => game.close_voting_if_complete(&self.players),
             Some(Game::NobodyIsPerfect(game)) => game.close_stage_if_complete(&self.players),
+            Some(Game::QuizDuel(game)) => game.close_stage_if_complete(&self.players),
             Some(Game::GeoBingo(game)) => game.resolve_complete_claims(&self.players),
             _ => {}
         }

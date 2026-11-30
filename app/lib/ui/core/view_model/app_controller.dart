@@ -411,6 +411,22 @@ class AppController extends ChangeNotifier {
     if (current != null) _send(ClientMessage.configureNobodyIsPerfect(current.questionCount + step));
   }
 
+  void changeQuizQuestionCount(int step) {
+    final current = room?.quizDuelSettings;
+    if (current != null) _send(ClientMessage.configureQuizDuel(current.questionCount + step));
+  }
+
+  void toggleQuizCategory(String id, bool selected) {
+    final current = room?.quizDuelSettings;
+    if (current == null) return;
+    _send(
+      ClientMessage.setQuizDuelCategories([
+        for (final c in current.allCategories)
+          if (c == id ? selected : current.selectedCategories.contains(c)) c,
+      ]),
+    );
+  }
+
   void setBuzzerLockout(bool lockout) => _send(ClientMessage.configureBuzzer(lockout));
 
   /// In Schritten von 5 Minuten.

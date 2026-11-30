@@ -7,7 +7,7 @@ import '../../../domain/models/models.dart';
 import 'local_controller.dart';
 
 class LocalSetup {
-  LocalSetup() : categories = gameData.categoryIds, roles = [seer];
+  LocalSetup() : categories = gameData.categoryIds, quizCategories = gameData.quizCategoryIds, roles = [seer];
 
   /// Gespeicherte Werte können von einer älteren Version stammen, deshalb absichern.
   factory LocalSetup.load(Storage storage) {
@@ -26,7 +26,7 @@ class LocalSetup {
     }
 
     setup.game = localGameTypes.where((g) => g.wire == saved['game']).firstOrNull ?? GameType.impostor;
-    setup.playerCount = number('playerCount', defaultLocalPlayers, minPlayers[GameType.impostor]!, maxPlayers);
+    setup.playerCount = number('playerCount', defaultLocalPlayers, setup.fewestPlayers, maxPlayers);
     setup.names = [for (final n in list('names')) n?.toString() ?? ''];
     setup.impostorCount = number('impostorCount', 1, 1, maxImpostorsOverall);
     setup.seesCategory = saved['seesCategory'] != false;
@@ -50,6 +50,17 @@ class LocalSetup {
       NobodyIsPerfectRules.defaultQuestions,
       NobodyIsPerfectRules.minQuestions,
       NobodyIsPerfectRules.maxQuestions,
+    );
+    final quizCategories = [
+      for (final c in gameData.quizCategoryIds)
+        if (list('quizCategories').contains(c)) c,
+    ];
+    if (quizCategories.isNotEmpty) setup.quizCategories = quizCategories;
+    setup.quizQuestionCount = number(
+      'quizQuestionCount',
+      QuizDuelRules.defaultQuestions,
+      QuizDuelRules.minQuestions,
+      QuizDuelRules.maxQuestions,
     );
     return setup;
   }
@@ -77,6 +88,11 @@ class LocalSetup {
   /// Pro Platz das selbst gewählte Team, null = noch keins.
   List<int?> teams = [];
   int questionCount = NobodyIsPerfectRules.defaultQuestions;
+  List<String> quizCategories;
+  int quizQuestionCount = QuizDuelRules.defaultQuestions;
+
+  /// Weniger Plätze lassen sich beim gewählten Spiel nicht einstellen.
+  int get fewestPlayers => game == GameType.quizDuel ? minLocalQuizPlayers : minPlayers[GameType.impostor]!;
 
   void save(Storage storage) => storage.writeJson(localSetupKey, {
     'game': game.wire,
@@ -95,6 +111,8 @@ class LocalSetup {
     'targetScore': targetScore,
     'teams': teams,
     'questionCount': questionCount,
+    'quizCategories': quizCategories,
+    'quizQuestionCount': quizQuestionCount,
   });
 
   String? get problem {
@@ -102,7 +120,7 @@ class LocalSetup {
     if (duplicate != null) return texts.duplicateName(duplicate);
     return switch (game) {
       GameType.tabu => rules.tabuProblem(playerCount, teamCount, autoTeams, teams),
-      GameType.nobodyIsPerfect => null,
+      GameType.nobodyIsPerfect || GameType.quizDuel => null,
       GameType.impostor => rules.impostorProblem(playerCount, impostorCount),
       _ => rules.werwolfProblem(playerCount, werewolfCount, roles),
     };

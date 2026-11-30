@@ -6,6 +6,7 @@ enum GameType {
   impostor('IMPOSTOR'),
   tabu('TABU'),
   nobodyIsPerfect('NOBODY_IS_PERFECT'),
+  quizDuel('QUIZ_DUEL'),
   buzzer('BUZZER'),
   geoBingo('GEO_BINGO');
 

@@ -6,8 +6,8 @@ use serde::Serialize;
 use crate::game::{CardResult, Decision, GameType, Part, Phase, PlayerId, Role, StreetViewSource, TabuCard, roles};
 use crate::i18n::Language;
 
-/// `werwolf`, `impostor`, `tabu`, `nobody_is_perfect`, `buzzer` bzw. `geo_bingo` ist nur gefüllt, solange
-/// das jeweilige Spiel läuft.
+/// `werwolf`, `impostor`, `tabu`, `nobody_is_perfect`, `quiz_duel`, `buzzer` bzw. `geo_bingo` ist nur
+/// gefüllt, solange das jeweilige Spiel läuft.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RoomView {
@@ -18,6 +18,7 @@ pub struct RoomView {
     pub werwolf_settings: WerwolfSettings,
     pub tabu_settings: TabuSettings,
     pub nobody_is_perfect_settings: NobodyIsPerfectSettings,
+    pub quiz_duel_settings: QuizDuelSettings,
     pub buzzer_settings: BuzzerSettings,
     pub geo_bingo_settings: GeoBingoSettings,
     pub player_limit: PlayerLimit,
@@ -32,6 +33,7 @@ pub struct RoomView {
     pub impostor: Option<ImpostorView>,
     pub tabu: Option<TabuView>,
     pub nobody_is_perfect: Option<NobodyIsPerfectView>,
+    pub quiz_duel: Option<QuizDuelView>,
     pub buzzer: Option<BuzzerView>,
     pub geo_bingo: Option<GeoBingoView>,
 }
@@ -191,6 +193,55 @@ pub struct NobodyIsPerfectView {
     pub your_guess: Option<String>,
     pub reveal: Vec<NobodyIsPerfectReveal>,
     pub scores: Vec<NobodyIsPerfectScore>,
+}
+
+/// Kategorien wie bei [`ImpostorSettings`].
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct QuizDuelSettings {
+    pub question_count: usize,
+    pub all_categories: Vec<String>,
+    pub category_names: Vec<String>,
+    pub selected_categories: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct QuizDuelChoice {
+    pub id: String,
+    pub text: String,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct QuizDuelGuess {
+    pub player_id: PlayerId,
+    pub choice_id: String,
+}
+
+/// `gained`: Punkte für die gerade aufgelöste Frage.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct QuizDuelScore {
+    pub player_id: PlayerId,
+    pub score: u32,
+    pub gained: u32,
+}
+
+/// `correct_id` und `guesses` gibt es erst nach der Auflösung, vorher nur, wer schon getippt hat.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct QuizDuelView {
+    pub question_number: u32,
+    pub question_count: usize,
+    pub question: String,
+    pub choices: Vec<QuizDuelChoice>,
+    pub correct_id: Option<String>,
+    pub participant_ids: Vec<PlayerId>,
+    pub guessed_ids: Vec<PlayerId>,
+    pub your_guess: Option<String>,
+    pub guesses: Vec<QuizDuelGuess>,
+    pub scores: Vec<QuizDuelScore>,
 }
 
 #[derive(Debug, Serialize)]

@@ -6,6 +6,7 @@ mod geo_bingo;
 mod impostor;
 mod nobody_is_perfect;
 mod player;
+mod quiz_duel;
 mod registry;
 mod room;
 mod street_view;
@@ -26,6 +27,7 @@ pub use geo_bingo::{Decision, GeoBingoGame, GeoBingoOptions, Spot, VOTE_TIME};
 pub use impostor::{ImpostorGame, ImpostorOptions, Part, SecretWord, impostor_words};
 pub use nobody_is_perfect::{Choice, NobodyIsPerfectGame, NobodyIsPerfectOptions, Question, questions};
 pub use player::{Player, PlayerId, Roster};
+pub use quiz_duel::{QuizDuelGame, QuizDuelOptions, QuizQuestion, quiz_questions};
 pub use registry::{MAX_ROOMS, RoomRegistry};
 pub use room::view::*;
 pub use room::{
@@ -43,17 +45,19 @@ pub enum GameType {
     Impostor,
     Tabu,
     NobodyIsPerfect,
+    QuizDuel,
     Buzzer,
     GeoBingo,
 }
 
 impl GameType {
     /// In der Reihenfolge, in der die Lobby sie zeigt.
-    pub const ALL: [Self; 6] = [
+    pub const ALL: [Self; 7] = [
         Self::Werwolf,
         Self::Impostor,
         Self::Tabu,
         Self::NobodyIsPerfect,
+        Self::QuizDuel,
         Self::Buzzer,
         Self::GeoBingo,
     ];
@@ -65,6 +69,7 @@ impl GameType {
             Self::Impostor => "IMPOSTOR",
             Self::Tabu => "TABU",
             Self::NobodyIsPerfect => "NOBODY_IS_PERFECT",
+            Self::QuizDuel => "QUIZ_DUEL",
             Self::Buzzer => "BUZZER",
             Self::GeoBingo => "GEO_BINGO",
         }
@@ -74,7 +79,7 @@ impl GameType {
         match self {
             Self::Werwolf | Self::Tabu => 4,
             Self::Impostor | Self::NobodyIsPerfect => 3,
-            Self::Buzzer | Self::GeoBingo => 2,
+            Self::QuizDuel | Self::Buzzer | Self::GeoBingo => 2,
         }
     }
 
@@ -146,6 +151,7 @@ pub enum Game {
     Impostor(ImpostorGame),
     Tabu(Box<TabuGame>),
     NobodyIsPerfect(Box<NobodyIsPerfectGame>),
+    QuizDuel(Box<QuizDuelGame>),
     Buzzer(BuzzerGame),
     GeoBingo(GeoBingoGame),
 }
@@ -157,6 +163,7 @@ impl Game {
             Self::Impostor(game) => game.phase(),
             Self::Tabu(game) => game.phase(),
             Self::NobodyIsPerfect(game) => game.phase(),
+            Self::QuizDuel(game) => game.phase(),
             Self::Buzzer(_) => Phase::Buzzer,
             Self::GeoBingo(game) => game.phase(),
         }
@@ -168,6 +175,7 @@ impl Game {
             Self::Impostor(game) => game.round(),
             Self::Tabu(game) => game.round(),
             Self::NobodyIsPerfect(game) => game.round(),
+            Self::QuizDuel(game) => game.round(),
             Self::Buzzer(game) => game.round(),
             Self::GeoBingo(game) => game.round(),
         }
@@ -177,7 +185,7 @@ impl Game {
     pub fn between_rounds(&self) -> bool {
         match self {
             Self::Werwolf(_) | Self::Buzzer(_) => false,
-            Self::Impostor(_) | Self::Tabu(_) | Self::NobodyIsPerfect(_) | Self::GeoBingo(_) => {
+            Self::Impostor(_) | Self::Tabu(_) | Self::NobodyIsPerfect(_) | Self::QuizDuel(_) | Self::GeoBingo(_) => {
                 self.phase() == Phase::Result
             }
         }

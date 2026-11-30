@@ -98,7 +98,6 @@ class ImpostorOptionsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selected = form.selectedCategories.toSet();
     return Gap(
       children: [
         SettingsGroup(
@@ -119,28 +118,61 @@ class ImpostorOptionsView extends StatelessWidget {
             AppCheck(value: form.randomStartPlayer, onChanged: onRandomStart, label: texts.randomStartPlayer),
           ],
         ),
-        SettingsGroup(
+        CategoryPicker(
+          allCategories: form.allCategories,
+          categoryNames: form.categoryNames,
+          selectedCategories: form.selectedCategories,
+          hint: form.categoryHint,
+          onCategory: onCategory,
+        ),
+      ],
+    );
+  }
+}
+
+/// Häkchen je Kategorie, für Impostor und Quiz-Duell.
+class CategoryPicker extends StatelessWidget {
+  const CategoryPicker({
+    super.key,
+    required this.allCategories,
+    required this.categoryNames,
+    required this.selectedCategories,
+    required this.hint,
+    required this.onCategory,
+    this.columnWidth = 152,
+  });
+
+  /// IDs, dazu [categoryNames] in derselben Reihenfolge.
+  final List<String> allCategories;
+  final List<String> categoryNames;
+  final List<String> selectedCategories;
+  final String hint;
+  final void Function(String id, bool selected) onCategory;
+
+  /// Schmaler wird keine Spalte, sonst reißen lange Namen mitten im Wort um.
+  final double columnWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = selectedCategories.toSet();
+    return SettingsGroup(
+      children: [
+        Text(texts.categories, style: const TextStyle(fontWeight: FontWeight.w700)),
+        AutoGrid(
+          minWidth: columnWidth,
           children: [
-            Text(texts.categories, style: const TextStyle(fontWeight: FontWeight.w700)),
-            AutoGrid(
-              minWidth: 152,
-              children: [
-                for (final id in form.allCategories)
-                  AppCheck(
-                    key: ValueKey(id),
-                    value: selected.contains(id),
-                    bold: false,
-                    label: form.nameOf(id),
-                    // Die letzte angekreuzte Kategorie lässt sich nicht abwählen, ohne Kategorie gäbe es kein Wort
-                    onChanged: selected.contains(id) && selected.length == 1
-                        ? null
-                        : (value) => onCategory(id, value),
-                  ),
-              ],
-            ),
-            Hint(form.categoryHint),
+            for (final (index, id) in allCategories.indexed)
+              AppCheck(
+                key: ValueKey(id),
+                value: selected.contains(id),
+                bold: false,
+                label: categoryNames[index],
+                // Die letzte angekreuzte Kategorie lässt sich nicht abwählen, ohne Kategorie gäbe es nichts zu ziehen
+                onChanged: selected.contains(id) && selected.length == 1 ? null : (value) => onCategory(id, value),
+              ),
           ],
         ),
+        Hint(hint),
       ],
     );
   }
@@ -324,6 +356,67 @@ class TabuOptionsView extends StatelessWidget {
             autoTeams ? texts.teamsAutoMixHint : texts.teamsChosenHint,
           ),
         ],
+      ),
+    ],
+  );
+}
+
+class QuizDuelForm {
+  const QuizDuelForm({
+    required this.questionCount,
+    required this.allCategories,
+    required this.categoryNames,
+    required this.selectedCategories,
+  });
+  final int questionCount;
+
+  /// IDs, dazu [categoryNames] in derselben Reihenfolge.
+  final List<String> allCategories;
+  final List<String> categoryNames;
+  final List<String> selectedCategories;
+
+  List<List<Object>> get summary => [
+    ['${texts.questions}: ', Strong('$questionCount')],
+    [
+      '${texts.categories}: ',
+      Strong(
+        selectedCategories.length == allCategories.length
+            ? texts.categoriesAll
+            : selectedCategories.map((id) => categoryNames[allCategories.indexOf(id)]).join(', '),
+      ),
+    ],
+  ];
+}
+
+class QuizDuelOptionsView extends StatelessWidget {
+  const QuizDuelOptionsView({super.key, required this.form, required this.onCount, required this.onCategory});
+
+  final QuizDuelForm form;
+  final ValueChanged<int> onCount;
+  final void Function(String id, bool selected) onCategory;
+
+  @override
+  Widget build(BuildContext context) => Gap(
+    children: [
+      SettingsGroup(
+        children: [
+          AppStepper(
+            label: texts.questions,
+            value: form.questionCount,
+            min: QuizDuelRules.minQuestions,
+            max: QuizDuelRules.maxQuestions,
+            onStep: onCount,
+          ),
+          Hint(texts.quizScoringHint),
+        ],
+      ),
+      CategoryPicker(
+        allCategories: form.allCategories,
+        categoryNames: form.categoryNames,
+        selectedCategories: form.selectedCategories,
+        hint: texts.quizCategoriesHint,
+        onCategory: onCategory,
+        columnWidth: 232,
       ),
     ],
   );
