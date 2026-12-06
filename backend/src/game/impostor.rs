@@ -257,17 +257,15 @@ impl ImpostorGame {
         }
         let mut shuffled = participants.clone();
         shuffled.shuffle(rng);
-        let (impostors, crew) = shuffled.split_at(options.impostor_count);
-        // Ein Impostor als Erster hätte gar keinen Hinweis, deshalb fängt jemand aus der Crew an,
-        // solange es eine gibt
-        let starters = if crew.is_empty() { impostors } else { crew };
+        let impostors = shuffled[..options.impostor_count].to_vec();
+        // Aus allen, sonst wüsste jeder: Wer anfängt, ist kein Impostor
         let start_player = if options.random_start_player {
-            starters.choose(rng).cloned()
+            participants.choose(rng).cloned()
         } else {
             None
         };
         Ok(Self {
-            impostors: impostors.to_vec(),
+            impostors,
             participants,
             game_master,
             start_player,

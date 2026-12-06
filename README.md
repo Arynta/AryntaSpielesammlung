@@ -52,7 +52,8 @@ Impostor2 läuft wie Impostor, auch online und lokal. Anders ist nur, was die Im
 | Auflösung | Impostor und das Wort | Impostor und beide Wörter |
 
 Anzahl der Impostor, Startspieler und Kategorien teilen sich beide Spiele in der Lobby. Wer
-umschaltet, behält seine Einstellungen.
+umschaltet, behält seine Einstellungen. Der Startspieler wird bei beiden aus allen Mitspielern
+gelost, auch ein Impostor kann anfangen.
 
 ## Lokal starten
 

@@ -82,6 +82,15 @@ fn aufloesung_zeigt_beide_woerter() {
 }
 
 #[test]
+fn startspieler_kann_auch_ein_impostor_sein() {
+    let impostor_started = (0..40).any(|seed| {
+        let room = started(&["A", "B", "C"], seed);
+        game(&room).start_player() == Some(&impostor_of(&room))
+    });
+    assert!(impostor_started, "Wer anfängt, darf nicht wissen, dass er Crew ist");
+}
+
+#[test]
 fn naechste_runde_bleibt_impostor2() {
     let mut room = started(&["A", "B", "C"], 5);
     finish_voting(&mut room);

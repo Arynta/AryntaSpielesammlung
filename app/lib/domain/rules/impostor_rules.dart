@@ -52,7 +52,7 @@ class ImpostorDeal {
   /// Plätze (Index in der Namensliste) der Impostor.
   final List<int> impostors;
 
-  /// Wer anfängt, oder null. Nur ohne Crew ein Impostor, der hat ja gar keinen Hinweis.
+  /// Wer anfängt, oder null. Kann auch ein Impostor sein.
   final int? startPlayer;
 
   /// Bei Impostor2 halten sich die Impostor für Crew.
@@ -100,9 +100,8 @@ ImpostorDeal dealImpostor(int playerCount, ImpostorOptions options, List<String>
       : pickWord(options.categories, usedWords, random);
   final seats = shuffled(List.generate(playerCount, (i) => i), random);
   final impostors = seats.sublist(0, options.impostorCount)..sort();
-  final crew = seats.sublist(options.impostorCount);
-  final starters = crew.isEmpty ? impostors : crew;
-  final startPlayer = options.randomStartPlayer ? starters[(random() * starters.length).floor()] : null;
+  // Aus allen, sonst wüsste jeder: Wer anfängt, ist kein Impostor
+  final startPlayer = options.randomStartPlayer ? (random() * playerCount).floor() : null;
   return ImpostorDeal(
     word: picked.word,
     impostorWord: picked.impostorWord,

@@ -560,14 +560,17 @@ fn impostor_optionen_setzen_bereit_zurueck() {
     );
 }
 
+/// Käme der Startspieler nur aus der Crew, wüssten alle: Wer anfängt, ist kein Impostor.
 #[test]
-fn startspieler_ist_nie_ein_impostor() {
+fn startspieler_kann_auch_ein_impostor_sein() {
+    let mut impostor_started = false;
     for seed in 0..40 {
         let room = started_with_options(2, true, seed, &SIX);
         let start = game(&room).start_player().expect("gelost").clone();
-        assert!(!game(&room).impostors().contains(&start));
+        impostor_started |= game(&room).impostors().contains(&start);
         assert_eq!(view(&room, &id("p2")).start_player_id, Some(start));
     }
+    assert!(impostor_started, "Auch ein Impostor muss mal anfangen");
 }
 
 #[test]

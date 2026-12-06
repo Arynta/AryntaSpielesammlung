@@ -155,15 +155,25 @@ void main() {
       expect(deal.startPlayer, isIn(deal.impostors));
     });
 
-    test('lost die gewünschte Zahl Impostor und einen Startspieler aus der Crew', () {
-      for (var seed = 0; seed < 50; seed++) {
-        final options = ImpostorOptions(impostorCount: 2, randomStartPlayer: true, categories: gameData.categoryIds);
-        final deal = dealImpostor(6, options, [], seeded(seed));
-        expect(deal.impostors.toSet(), hasLength(2));
-        expect(deal.startPlayer, isNotNull);
-        expect(deal.impostors, isNot(contains(deal.startPlayer)));
-      }
-    });
+    // Käme der Startspieler nur aus der Crew, wüssten alle: Wer anfängt, ist kein Impostor.
+    for (final wordPairs in [false, true]) {
+      test('lost die gewünschte Zahl Impostor und einen Startspieler aus allen (Wortpaare: $wordPairs)', () {
+        var impostorStarted = false;
+        for (var seed = 0; seed < 50; seed++) {
+          final options = ImpostorOptions(
+            impostorCount: 2,
+            randomStartPlayer: true,
+            categories: gameData.categoryIds,
+            wordPairs: wordPairs,
+          );
+          final deal = dealImpostor(6, options, [], seeded(seed));
+          expect(deal.impostors.toSet(), hasLength(2));
+          expect(deal.startPlayer, isNotNull);
+          impostorStarted |= deal.impostors.contains(deal.startPlayer);
+        }
+        expect(impostorStarted, isTrue, reason: 'Auch ein Impostor muss mal anfangen');
+      });
+    }
 
     test('lost keinen Startspieler, wenn ausgeschaltet', () {
       final options = ImpostorOptions(impostorCount: 1, randomStartPlayer: false, categories: gameData.categoryIds);

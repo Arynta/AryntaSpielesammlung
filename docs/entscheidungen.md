@@ -426,6 +426,14 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   Die Kennung `IMPOSTOR2` auf der Leitung und in gespeicherten Einstellungen bleibt beim Umbenennen gleich.
 - Eigene Bilder fehlen: Lobby und lokale Einrichtung zeigen das Impostor-Bild, die Spielkarte einen
   Farbverlauf. Die Überschrift im Spiel lautet weiter „Impostor · Runde …“.
-- **Lücke:** Der Startspieler kommt wie bei Impostor immer aus der Crew. Bei Impostor2 erfährt der
-  Startspieler dadurch, dass er nicht Impostor ist. Gelöst wäre das, wenn bei Impostor2 alle Startspieler
-  werden können (`ImpostorGame::new`, `dealImpostor`).
+
+### 9.5 Startspieler aus allen Mitspielern (Impostor und Impostor2)
+
+- **Entscheidung:** Ist „Startspieler auslosen“ an, kommt der Startspieler bei beiden Spielen aus allen
+  Mitspielern, auch aus den Impostorn. Früher kam er immer aus der Crew.
+- **Grund:** Kam er nur aus der Crew, wussten alle: Wer anfängt, ist kein Impostor. Bei Impostor2
+  erfuhr der Startspieler zusätzlich, dass er selbst Crew ist.
+- **Wo im Code:** `ImpostorGame::new`, `dealImpostor`. Tests:
+  `startspieler_kann_auch_ein_impostor_sein` in `backend/tests/impostor.rs` und `impostor2.rs`.
+- **Achtung:** Beim normalen Impostor kann jetzt ein Impostor anfangen, der kein Wort kennt. Er muss
+  dann mit einem allgemeinen Hinweis bluffen.
