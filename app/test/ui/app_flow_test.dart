@@ -218,6 +218,29 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    testWidgets('Impostor2: niemand sieht „Impostor“ auf seiner Karte', (tester) async {
+      final local = await open(tester);
+      await tap(tester, find.byKey(const ValueKey(GameType.impostor2)));
+      expect(find.text('Impostor sieht die Kategorie'), findsNothing);
+      await tap(tester, button('Karten verteilen'));
+      final deal = local.impostor!;
+      expect(deal.impostorWord, isNotNull);
+      for (var seat = 0; seat < local.players.length; seat++) {
+        final lift = await tester.startGesture(tester.getCenter(find.byType(ImpostorCard)));
+        await lift.moveBy(const Offset(0, -200));
+        await tester.pump();
+        final card = tester.widget<ImpostorCardContent>(find.byType(ImpostorCardContent));
+        expect(card.isImpostor, isFalse);
+        expect(card.word, deal.wordFor(seat));
+        await lift.up();
+        await tester.pumpAndSettle();
+        await tap(tester, button('Weitergeben'));
+      }
+      await tap(tester, button('Auflösen'));
+      await tap(tester, button('Ja, auflösen'));
+      expect(find.text('Das Wort der Impostor war'), findsOneWidget);
+    });
+
     for (final (device, size, besideHeading) in [
       ('Handy', const Size(383, 717), true),
       ('Desktop', const Size(1000, 800), false),

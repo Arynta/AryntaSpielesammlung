@@ -144,7 +144,9 @@ fn impostor_sieht_kategorie_nur_wenn_eingeschaltet() {
     assert!(view(&with_category, &impostor_of(&with_category)).category.is_some());
 
     let mut without_category = lobby(&["A", "B", "C"]);
-    without_category.configure_impostor(&id("p1"), false, "").expect("Host");
+    without_category
+        .configure_impostor(&id("p1"), false, "", "")
+        .expect("Host");
     start(&mut without_category, 3);
     assert_eq!(view(&without_category, &impostor_of(&without_category)).category, None);
 }
@@ -154,7 +156,8 @@ fn impostor_sieht_kategorie_nur_wenn_eingeschaltet() {
 #[test]
 fn eigenes_wort_sieht_nur_der_host() {
     let mut room = lobby(&["A", "B", "C", "D"]);
-    room.configure_impostor(&id("p1"), true, "  Leuchtturm ").expect("Host");
+    room.configure_impostor(&id("p1"), true, "  Leuchtturm ", "")
+        .expect("Host");
     let host = room.view_for(&id("p1")).expect("Ansicht").impostor_settings;
     assert_eq!(host.custom_word.as_deref(), Some("Leuchtturm"));
     let other = room.view_for(&id("p2")).expect("Ansicht").impostor_settings;
@@ -165,7 +168,8 @@ fn eigenes_wort_sieht_nur_der_host() {
 #[test]
 fn mit_eigenem_wort_spielt_der_host_nicht_mit() {
     let mut room = lobby(&["A", "B", "C", "D"]);
-    room.configure_impostor(&id("p1"), true, "Leuchtturm").expect("Host");
+    room.configure_impostor(&id("p1"), true, "Leuchtturm", "")
+        .expect("Host");
     start(&mut room, 3);
     let host = view(&room, &id("p1"));
     assert_eq!(host.part, Part::GameMaster);
@@ -177,7 +181,8 @@ fn mit_eigenem_wort_spielt_der_host_nicht_mit() {
 #[test]
 fn mit_eigenem_wort_braucht_es_drei_spieler_ohne_host() {
     let mut room = lobby(&["A", "B", "C"]);
-    room.configure_impostor(&id("p1"), true, "Leuchtturm").expect("Host");
+    room.configure_impostor(&id("p1"), true, "Leuchtturm", "")
+        .expect("Host");
     all_ready(&mut room);
     assert_eq!(
         room.view_for(&id("p1")).expect("Ansicht").start_hint.as_deref(),
@@ -192,7 +197,8 @@ fn mit_eigenem_wort_braucht_es_drei_spieler_ohne_host() {
 #[test]
 fn eigenes_wort_gilt_nur_eine_runde() {
     let mut room = lobby(&["A", "B", "C", "D"]);
-    room.configure_impostor(&id("p1"), true, "Leuchtturm").expect("Host");
+    room.configure_impostor(&id("p1"), true, "Leuchtturm", "")
+        .expect("Host");
     start(&mut room, 3);
     let settings = room.view_for(&id("p1")).expect("Ansicht").impostor_settings;
     assert_eq!(settings.custom_word, None);
@@ -202,7 +208,7 @@ fn eigenes_wort_gilt_nur_eine_runde() {
 fn zu_langes_wort_wird_abgelehnt() {
     let mut room = lobby(&["A", "B", "C"]);
     assert_error(
-        room.configure_impostor(&id("p1"), true, &"x".repeat(MAX_WORD_LENGTH + 1)),
+        room.configure_impostor(&id("p1"), true, &"x".repeat(MAX_WORD_LENGTH + 1), ""),
         "error.impostor.wordTooLong",
     );
 }
@@ -211,7 +217,7 @@ fn zu_langes_wort_wird_abgelehnt() {
 fn einstellung_aendern_setzt_bereit_zurueck() {
     let mut room = lobby(&["A", "B", "C"]);
     all_ready(&mut room);
-    room.configure_impostor(&id("p1"), false, "").expect("Host");
+    room.configure_impostor(&id("p1"), false, "", "").expect("Host");
     assert_all_ready(&room, false);
 }
 
@@ -518,7 +524,8 @@ fn hoechstzahl_ist_die_zahl_der_mitspieler() {
     };
     let mut room = lobby(&["A", "B", "C", "D"]);
     assert_eq!(max(&room), 4);
-    room.configure_impostor(&id("p1"), true, "Leuchtturm").expect("Host");
+    room.configure_impostor(&id("p1"), true, "Leuchtturm", "")
+        .expect("Host");
     assert_eq!(max(&room), 3, "Die Spielleitung spielt nicht mit");
 }
 

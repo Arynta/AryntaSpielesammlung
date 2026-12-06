@@ -374,3 +374,58 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
     gegengelesen oder mit Quellen geprüft.
   - Jede Frage braucht eine Begründung (`explanation`, höchstens zwei Sätze) in beiden Dateien. Sie
     steht beim Auflösen unter den Antworten.
+
+## 9. Impostor2
+
+### 9.1 Ähnliches Wort statt keinem, Impostor wissen nichts
+
+- **Entscheidung:** Impostor2 ist ein eigenes Spiel in der Lobby und lokal, läuft aber mit derselben
+  Spiellogik wie Impostor (`ImpostorGame`). Der Unterschied ist nur `SecretWord::impostor_word`: Ist es
+  gesetzt, bekommen die Impostor dieses Wort, und ihre Karte sagt bis zur Auflösung `CREW`. Die
+  Auflösung zeigt beide Wörter.
+- **Grund:** Abstimmung, Startspieler und Anzahl der Impostor sind gleich. Eine Kopie der Regeln müsste
+  man doppelt pflegen.
+- **Wo im Code:** `ImpostorGame::visible_part`, `ImpostorGame::word_for`, `ImpostorDeal.wordFor`,
+  `ImpostorDeal.knowsIsImpostor`.
+- **Achtung:** Die Häkchen „Impostor sehen sich“ und „Impostor sieht die Kategorie“ sind bei Impostor2
+  ausgeblendet und wirken nicht. Die Kategorie sehen alle, beide Wörter gehören dazu.
+
+### 9.2 Wortpaare in der Impostor-Wortliste
+
+- **Entscheidung:** Jede Kategorie in `backend/games/impostor-words.json` (und `-en.json`) hat neben
+  `words` auch `pairs` mit ähnlichen Wörtern. Welches Wort eines Paares die Crew bekommt, wird pro
+  Runde gelost. Impostor und Impostor2 teilen sich Kategorien und Einstellungen in der Lobby.
+- **Grund:** Die Kategorien stehen so nur an einer Stelle.
+- **Wo im Code:** `impostor_words::pairs_in`, `SecretWord::pick_pair` (Backend), `pickPair` (lokal).
+- **Achtung:**
+  - Die Wortpaare hat eine KI geschrieben, sie sind noch nicht gegengelesen.
+  - Benutzte Wörter merkt sich der Raum gemeinsam für Impostor und Impostor2. Ein Paar gilt als
+    benutzt, wenn sein erstes Wort schon dran war.
+  - Jede Kategorie braucht in beiden Sprachen gleich viele Paare (Test
+    `jede_kategorie_hat_gleich_viele_paare_in_beiden_sprachen`).
+
+### 9.3 Eigenes Wortpaar der Spielleitung
+
+- **Entscheidung:** Bei Impostor2 gibt die Spielleitung zwei Wörter ein: eins für alle und eins für
+  die Impostor. Über die Leitung geht das zweite Wort als `customImpostorWord` in `configureImpostor`.
+  Wie beim eigenen Wort bei Impostor spielt die Spielleitung dann nicht mit, und das Paar gilt nur
+  für eine Runde.
+- **Grund:** Ein zufälliges zweites Wort zu einem frei eingegebenen Wort gibt es nicht.
+- **Wo im Code:** `Room::configure_impostor`, `Room::next_secret`, `AppController.saveWord`.
+- **Achtung:**
+  - Abgelehnt wird ein Impostor-Wort ohne Wort für alle (`error.impostor2.crewWordMissing`) und zwei
+    gleiche Wörter, Groß- und Kleinschreibung egal (`error.impostor2.sameWords`).
+  - Ist nur das Wort für alle gesetzt, startet Impostor2 nicht (`hint.impostor2.impostorWordMissing`).
+    Impostor dagegen startet und ignoriert das zweite Wort.
+  - `customImpostorWord` ist optional. Ältere Apps schicken es nicht und verhalten sich wie vorher.
+
+### 9.4 Bewusst offen
+
+- Der Name „Impostor2“ ist ein Arbeitstitel. Er steht in `game.IMPOSTOR2.name`
+  (`backend/i18n/messages*.properties`) und in `_games` (`app/lib/ui/local/widgets/local_setup.dart`).
+  Die Kennung `IMPOSTOR2` auf der Leitung und in gespeicherten Einstellungen bleibt beim Umbenennen gleich.
+- Eigene Bilder fehlen: Lobby und lokale Einrichtung zeigen das Impostor-Bild, die Spielkarte einen
+  Farbverlauf. Die Überschrift im Spiel lautet weiter „Impostor · Runde …“.
+- **Lücke:** Der Startspieler kommt wie bei Impostor immer aus der Crew. Bei Impostor2 erfährt der
+  Startspieler dadurch, dass er nicht Impostor ist. Gelöst wäre das, wenn bei Impostor2 alle Startspieler
+  werden können (`ImpostorGame::new`, `dealImpostor`).

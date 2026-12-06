@@ -44,7 +44,7 @@ impl Room {
             return Err(GameError::new("error.room.roundNotOver"));
         };
         let (kind, round) = match finished {
-            Game::Impostor(game) => (GameType::Impostor, game.round() + 1),
+            Game::Impostor(game) => (game.game_type(), game.round() + 1),
             Game::Tabu(_) => (GameType::Tabu, 1),
             Game::NobodyIsPerfect(_) => (GameType::NobodyIsPerfect, 1),
             Game::QuizDuel(_) => (GameType::QuizDuel, 1),
@@ -278,6 +278,10 @@ impl Room {
                 crate::game::role_distribution::problem(playing, self.werewolf_count, &self.werwolf_roles)
             }
             GameType::Impostor => self.impostor_options.problem(playing),
+            GameType::Impostor2 => self
+                .impostor_options
+                .problem(playing)
+                .or_else(|| self.custom_impostor_word_missing().then(impostor_word_missing)),
             GameType::Tabu => self.tabu_problem(),
             GameType::NobodyIsPerfect | GameType::QuizDuel | GameType::Buzzer | GameType::GeoBingo => None,
         };
@@ -302,7 +306,7 @@ impl Room {
     /// bedient?
     fn host_sits_out(&self, game: GameType) -> bool {
         match game {
-            GameType::Impostor => self.custom_word.is_some(),
+            GameType::Impostor | GameType::Impostor2 => self.custom_word.is_some(),
             GameType::Werwolf => self.werwolf_host_is_game_master,
             GameType::Buzzer => true,
             GameType::Tabu | GameType::NobodyIsPerfect | GameType::QuizDuel | GameType::GeoBingo => false,
@@ -331,7 +335,10 @@ impl Room {
                 &self.werwolf_roles,
                 rng,
             )?),
-            GameType::Impostor => Game::Impostor(self.new_impostor_round(participants, game_master, round, rng)?),
+            GameType::Impostor | GameType::Impostor2 => {
+                let secret = self.next_secret(kind, rng)?;
+                Game::Impostor(self.new_impostor_round(participants, game_master, secret, round, rng)?)
+            }
             GameType::Tabu => {
                 let teams = self.tabu_teams(rng);
                 let language = self.content_language();
@@ -367,30 +374,49 @@ impl Room {
             .map_or_else(Language::default, |host| host.language)
     }
 
+    fn custom_impostor_word_missing(&self) -> bool {
+        self.custom_word.is_some() && self.custom_impostor_word.is_none()
+    }
+
+    /// Das eigene Wort des Hosts, sonst eins aus der Liste. Bei Impostor2 ein Wortpaar.
+    fn next_secret(&self, kind: GameType, rng: &mut impl Rng) -> GameResult<SecretWord> {
+        let with_pair = kind == GameType::Impostor2;
+        if let Some(word) = &self.custom_word {
+            let impostor_word = if with_pair {
+                Some(self.custom_impostor_word.clone().ok_or_else(impostor_word_missing)?)
+            } else {
+                None
+            };
+            return Ok(SecretWord {
+                word: word.clone(),
+                category: None,
+                impostor_word,
+            });
+        }
+        let language = self.content_language();
+        if with_pair {
+            SecretWord::pick_pair(language, &self.impostor_categories, &self.used_words, rng)
+        } else {
+            SecretWord::pick(language, &self.impostor_categories, &self.used_words, rng)
+        }
+    }
+
     fn new_impostor_round(
         &mut self,
         participants: Vec<PlayerId>,
         game_master: Option<PlayerId>,
+        secret: SecretWord,
         round: u32,
         rng: &mut impl Rng,
     ) -> GameResult<ImpostorGame> {
-        let secret = match &self.custom_word {
-            Some(word) => SecretWord {
-                word: word.clone(),
-                category: None,
-            },
-            None => SecretWord::pick(
-                self.content_language(),
-                &self.impostor_categories,
-                &self.used_words,
-                rng,
-            )?,
-        };
-        let word = secret.word.clone();
+        let words: Vec<String> = std::iter::once(secret.word.clone())
+            .chain(secret.impostor_word.clone())
+            .collect();
         let next = ImpostorGame::new(participants, game_master, secret, self.impostor_options, round, rng)?;
         // Ein eigenes Wort gilt nur für eine Runde, danach spielt der Host wieder mit
         self.custom_word = None;
-        self.used_words.push(word);
+        self.custom_impostor_word = None;
+        self.used_words.extend(words);
         Ok(next)
     }
 
@@ -465,4 +491,8 @@ impl Room {
         let unassigned = self.players.len().saturating_sub(sizes.iter().sum());
         self.tabu_options.problem(self.players.len(), &sizes, unassigned)
     }
+}
+
+fn impostor_word_missing() -> Text {
+    Text::new("hint.impostor2.impostorWordMissing")
 }

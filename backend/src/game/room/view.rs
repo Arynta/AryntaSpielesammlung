@@ -83,6 +83,7 @@ pub struct ImpostorSettings {
     pub impostor_sees_category: bool,
     pub custom_word_set: bool,
     pub custom_word: Option<String>,
+    pub custom_impostor_word: Option<String>,
     pub all_categories: Vec<String>,
     pub category_names: Vec<String>,
     pub selected_categories: Vec<String>,
@@ -382,7 +383,7 @@ pub struct WerwolfView {
     pub overview: Option<Vec<RoleAssignment>>,
 }
 
-/// `word` fehlt bei Impostorn. `category` bekommen sie nur, wenn der Host das eingestellt hat. `result`
+/// `word` fehlt bei Impostorn, bei Impostor2 ist es ihr eigenes Wort und `part` sagt bis zur Auflösung `CREW`. `category` bekommen sie nur, wenn der Host das eingestellt hat. `result`
 /// gibt es erst nach der Abstimmung, vorher erfährt niemand, wer Impostor ist.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -405,6 +406,8 @@ pub struct ImpostorResult {
     pub impostor_ids: Vec<PlayerId>,
     pub impostor_names: Vec<String>,
     pub word: String,
+    /// Nur bei Impostor2.
+    pub impostor_word: Option<String>,
     pub category: Option<String>,
     pub impostor_caught: bool,
     pub votes: Vec<VoteCount>,

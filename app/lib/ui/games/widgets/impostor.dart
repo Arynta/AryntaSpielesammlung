@@ -1,4 +1,4 @@
-// Online-Ansichten für Impostor: Hinweise, Abstimmung und Ergebnis.
+// Online-Ansichten für Impostor und Impostor2: Hinweise, Abstimmung und Ergebnis.
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/view_model/app_controller.dart';
@@ -147,6 +147,7 @@ List<Widget> _result(AppController controller, RoomView room, ImpostorResult res
   return [
     PhaseHead(title: title, lead: lead),
     ResultWord(intro: texts.theWordWas, word: result.word, category: result.category),
+    if (result.impostorWord case final impostorWord?) ResultWord(intro: texts.impostorWordWas, word: impostorWord),
     PlayerList(
       room: room,
       showReady: true,

@@ -183,6 +183,7 @@ aus `app/build/web` auf Port 5180, vorher also `flutter build web` aufrufen.
 | Neues Feld vom Server | Datei des Spiels in `domain/models/`, danach `tool/record_states.dart` laufen lassen und die Fixtures neu schreiben |
 | Neues Spiel | Eintrag in `GameType` in `domain/models/game.dart`, Ansicht in `ui/games/widgets/`, Fall in `GameScreen._body()`, Farbe in `gameTints` in `showcase/showcase_layout.dart` |
 | Regeln im lokalen Modus | Datei des Spiels in `domain/rules/` mit Tests in `test/domain/rules/local_games_test.dart`, Ansicht in `ui/local/widgets/` |
+| Impostor2 | Keine eigene Ansichts- oder Regeldatei, es nutzt die von Impostor: `ImpostorDeal.wordFor` und `knowsIsImpostor` in `domain/rules/impostor_rules.dart`, `ImpostorForm.wordPairs` in `game_options.dart` (blendet Häkchen aus), zweites Wortfeld in `lobby/widgets/lobby.dart`. Online kommt das Wort der Impostor als `ImpostorResult.impostorWord` erst mit der Auflösung. |
 | Farben | `Palette` in `ui/core/themes/theme.dart`, Hintergrund der Startseite in `showcaseBackground` in `showcase/showcase_layout.dart` |
 | Bilder | siehe Abschnitt „Bilder“ |
 | Texte von Impressum und Datenschutz | `impressum.dart` und `datenschutz.dart`, `web/impressum.html` und `web/datenschutz.html` |

@@ -2,43 +2,53 @@
   "categories": [
     {
       "id": "animals", "name": "Animals",
-      "words": ["Elephant", "Penguin", "Giraffe", "Crocodile", "Squirrel", "Dolphin", "Cow", "Bat", "Snail", "Parrot", "Kangaroo", "Hedgehog", "Shark", "Bee", "Owl"]
+      "words": ["Elephant", "Penguin", "Giraffe", "Crocodile", "Squirrel", "Dolphin", "Cow", "Bat", "Snail", "Parrot", "Kangaroo", "Hedgehog", "Shark", "Bee", "Owl"],
+      "pairs": [["Dog", "Wolf"], ["Cat", "Lion"], ["Horse", "Donkey"], ["Crocodile", "Lizard"], ["Dolphin", "Whale"], ["Bee", "Wasp"], ["Owl", "Eagle"], ["Hare", "Rabbit"], ["Frog", "Toad"], ["Sheep", "Goat"]]
     },
     {
       "id": "food", "name": "Food and Drink",
-      "words": ["Pizza", "Spaghetti", "Kebab", "Pancake", "Sushi", "Pretzel", "Popcorn", "Strawberry", "Chocolate", "Coffee", "Sausage", "Cheese", "Banana", "Ice cream", "Soup"]
+      "words": ["Pizza", "Spaghetti", "Kebab", "Pancake", "Sushi", "Pretzel", "Popcorn", "Strawberry", "Chocolate", "Coffee", "Sausage", "Cheese", "Banana", "Ice cream", "Soup"],
+      "pairs": [["Coffee", "Tea"], ["Pizza", "Flatbread"], ["Butter", "Margarine"], ["Kebab", "Burger"], ["Spaghetti", "Lasagne"], ["Apple", "Pear"], ["Ice cream", "Yoghurt"], ["Pretzel", "Bread roll"], ["Beer", "Wine"], ["Ketchup", "Mustard"]]
     },
     {
       "id": "places", "name": "Places",
-      "words": ["Beach", "Hospital", "Airport", "School", "Cinema", "Train station", "Zoo", "Library", "Supermarket", "Petrol station", "Swimming pool", "Church", "Bakery", "Theme park", "Campsite"]
+      "words": ["Beach", "Hospital", "Airport", "School", "Cinema", "Train station", "Zoo", "Library", "Supermarket", "Petrol station", "Swimming pool", "Church", "Bakery", "Theme park", "Campsite"],
+      "pairs": [["Cinema", "Theatre"], ["Beach", "Swimming pool"], ["Airport", "Train station"], ["Hospital", "Doctor's office"], ["Supermarket", "Corner shop"], ["School", "University"], ["Zoo", "Farm"], ["Library", "Bookshop"], ["Church", "Cemetery"], ["Hotel", "Campsite"]]
     },
     {
       "id": "jobs", "name": "Jobs",
-      "words": ["Firefighter", "Doctor", "Teacher", "Pilot", "Cook", "Police officer", "Farmer", "Dentist", "Hairdresser", "Astronaut", "Baker", "Vet", "Postman", "Clown", "Detective"]
+      "words": ["Firefighter", "Doctor", "Teacher", "Pilot", "Cook", "Police officer", "Farmer", "Dentist", "Hairdresser", "Astronaut", "Baker", "Vet", "Postman", "Clown", "Detective"],
+      "pairs": [["Doctor", "Nurse"], ["Teacher", "Nursery teacher"], ["Police officer", "Detective"], ["Cook", "Baker"], ["Pilot", "Astronaut"], ["Hairdresser", "Beautician"], ["Farmer", "Gardener"], ["Firefighter", "Paramedic"], ["Dentist", "Vet"], ["Postman", "Delivery driver"]]
     },
     {
       "id": "household", "name": "Around the House",
-      "words": ["Fridge", "Vacuum cleaner", "Toaster", "Iron", "Washing machine", "Toothbrush", "Pillow", "Mirror", "Umbrella", "Alarm clock", "Candle", "Remote control", "Broom", "Fork", "Bathtub"]
+      "words": ["Fridge", "Vacuum cleaner", "Toaster", "Iron", "Washing machine", "Toothbrush", "Pillow", "Mirror", "Umbrella", "Alarm clock", "Candle", "Remote control", "Broom", "Fork", "Bathtub"],
+      "pairs": [["Fridge", "Freezer"], ["Fork", "Spoon"], ["Candle", "Lamp"], ["Broom", "Vacuum cleaner"], ["Bathtub", "Shower"], ["Toaster", "Microwave"], ["Pillow", "Duvet"], ["Toothbrush", "Comb"], ["Mirror", "Window"], ["Alarm clock", "Watch"]]
     },
     {
       "id": "sports", "name": "Sports",
-      "words": ["Football", "Tennis", "Swimming", "Skiing", "Boxing", "Basketball", "Golf", "Horse riding", "Climbing", "Bowling", "Volleyball", "Table tennis", "Surfing", "Marathon", "Chess"]
+      "words": ["Football", "Tennis", "Swimming", "Skiing", "Boxing", "Basketball", "Golf", "Horse riding", "Climbing", "Bowling", "Volleyball", "Table tennis", "Surfing", "Marathon", "Chess"],
+      "pairs": [["Football", "Handball"], ["Tennis", "Badminton"], ["Skiing", "Snowboarding"], ["Swimming", "Diving"], ["Golf", "Mini golf"], ["Boxing", "Wrestling"], ["Basketball", "Volleyball"], ["Climbing", "Hiking"], ["Table tennis", "Billiards"], ["Chess", "Draughts"]]
     },
     {
       "id": "vehicles", "name": "Vehicles",
-      "words": ["Bicycle", "Helicopter", "Submarine", "Tractor", "Fire engine", "Cruise ship", "Tram", "Rocket", "Skateboard", "Motorbike", "Hot-air balloon", "Ambulance", "Taxi", "Canoe", "Excavator"]
+      "words": ["Bicycle", "Helicopter", "Submarine", "Tractor", "Fire engine", "Cruise ship", "Tram", "Rocket", "Skateboard", "Motorbike", "Hot-air balloon", "Ambulance", "Taxi", "Canoe", "Excavator"],
+      "pairs": [["Bicycle", "Scooter"], ["Car", "Bus"], ["Motorbike", "Moped"], ["Helicopter", "Aeroplane"], ["Train", "Tram"], ["Submarine", "Ship"], ["Canoe", "Rowing boat"], ["Tractor", "Digger"], ["Taxi", "Ambulance"], ["Rocket", "Hot-air balloon"]]
     },
     {
       "id": "nature", "name": "Nature",
-      "words": ["Volcano", "Rainbow", "Waterfall", "Desert", "Thunderstorm", "Glacier", "Island", "Cave", "Sunset", "Forest", "Moon", "Snowman", "Cactus", "Mushroom", "Tornado"]
+      "words": ["Volcano", "Rainbow", "Waterfall", "Desert", "Thunderstorm", "Glacier", "Island", "Cave", "Sunset", "Forest", "Moon", "Snowman", "Cactus", "Mushroom", "Tornado"],
+      "pairs": [["Mountain", "Hill"], ["River", "Lake"], ["Forest", "Jungle"], ["Desert", "Beach"], ["Moon", "Sun"], ["Thunderstorm", "Storm"], ["Volcano", "Geyser"], ["Rainbow", "Northern lights"], ["Cave", "Tunnel"], ["Cactus", "Palm tree"]]
     },
     {
       "id": "leisure", "name": "Free Time",
-      "words": ["Birthday", "Wedding", "Camping", "Karaoke", "Roller coaster", "Picnic", "New Year's Eve", "Concert", "Flea market", "Barbecue", "Board game", "Christmas", "Circus", "Fishing", "Halloween"]
+      "words": ["Birthday", "Wedding", "Camping", "Karaoke", "Roller coaster", "Picnic", "New Year's Eve", "Concert", "Flea market", "Barbecue", "Board game", "Christmas", "Circus", "Fishing", "Halloween"],
+      "pairs": [["Birthday", "Wedding"], ["Christmas", "Easter"], ["Halloween", "Carnival"], ["Concert", "Festival"], ["Barbecue", "Picnic"], ["Camping", "Campervan"], ["Roller coaster", "Ferris wheel"], ["Karaoke", "Disco"], ["Board game", "Card game"], ["Fishing", "Hunting"]]
     },
     {
       "id": "clothing", "name": "Clothing",
-      "words": ["Wellies", "Tie", "Swimming trunks", "Pyjamas", "Sunglasses", "Gloves", "Hat", "Bathrobe", "Backpack", "Trainers", "Scarf", "Wedding dress", "Beanie", "Braces", "Jumper"]
+      "words": ["Wellies", "Tie", "Swimming trunks", "Pyjamas", "Sunglasses", "Gloves", "Hat", "Bathrobe", "Backpack", "Trainers", "Scarf", "Wedding dress", "Beanie", "Braces", "Jumper"],
+      "pairs": [["Beanie", "Hat"], ["Scarf", "Tie"], ["Jumper", "Jacket"], ["Trainers", "Wellies"], ["Gloves", "Socks"], ["Sunglasses", "Glasses"], ["Pyjamas", "Dressing gown"], ["Swimming trunks", "Bikini"], ["Backpack", "Handbag"], ["Jeans", "Skirt"]]
     }
   ]
 }

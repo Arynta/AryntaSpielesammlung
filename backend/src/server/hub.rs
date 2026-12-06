@@ -279,9 +279,11 @@ impl Hub {
             Command::ConfigureImpostor {
                 impostor_sees_category,
                 custom_word,
+                custom_impostor_word,
             } => self.with_room(id, |room, player| {
                 let word = custom_word.unwrap_or_default();
-                room.configure_impostor(player, flag(impostor_sees_category), &word)
+                let impostor_word = custom_impostor_word.unwrap_or_default();
+                room.configure_impostor(player, flag(impostor_sees_category), &word, &impostor_word)
             })?,
             Command::SetImpostorCategories { categories } => self.with_room(id, |room, player| {
                 room.set_impostor_categories(player, &categories.unwrap_or_default())

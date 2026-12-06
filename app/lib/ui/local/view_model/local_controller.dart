@@ -19,6 +19,7 @@ const defaultLocalPlayers = 5;
 /// Spiele, die es auch lokal gibt.
 const localGameTypes = [
   GameType.impostor,
+  GameType.impostor2,
   GameType.werwolf,
   GameType.tabu,
   GameType.nobodyIsPerfect,
@@ -223,17 +224,19 @@ class LocalController extends ChangeNotifier {
         deadline = null;
         stage = Stage.tabuReady;
       case GameType.impostor:
+      case GameType.impostor2:
         final deal = rules.dealImpostor(
           setup.playerCount,
           rules.ImpostorOptions(
             impostorCount: setup.impostorCount,
             randomStartPlayer: setup.randomStartPlayer,
             categories: setup.categories,
+            wordPairs: setup.game == GameType.impostor2,
           ),
           _usedWords,
           _random,
         );
-        _usedWords.add(deal.word);
+        _usedWords.addAll([deal.word, ?deal.impostorWord]);
         impostor = deal;
         werwolf = null;
         _startPassing();

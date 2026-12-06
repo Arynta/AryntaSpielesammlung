@@ -19,6 +19,7 @@ const showcaseBackground = BoxDecoration(
 const gameTints = {
   GameType.werwolf: Color(0xFF7A1622),
   GameType.impostor: Color(0xFF2B3F7A),
+  GameType.impostor2: Color(0xFF5A2B7A),
   GameType.tabu: Color(0xFFA6561C),
   GameType.nobodyIsPerfect: Color(0xFF1F6B57),
   GameType.quizDuel: Color(0xFF1E5F8A),

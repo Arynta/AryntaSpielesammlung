@@ -1,11 +1,12 @@
 //! Impostor: Alle kennen dasselbe Wort, nur die Impostor nicht. Hinweise und Diskussion laufen am Tisch,
-//! abgestimmt wird im Handy.
+//! abgestimmt wird im Handy. Impostor2 läuft genauso, nur bekommen die Impostor ein ähnliches Wort und
+//! wissen nicht, dass sie Impostor sind.
 
 use std::collections::HashMap;
 
 use indexmap::IndexMap;
-use rand::Rng;
 use rand::seq::{IndexedRandom, SliceRandom};
+use rand::{Rng, RngExt};
 use serde::Serialize;
 
 use crate::error::{GameError, GameResult};
@@ -31,6 +32,7 @@ pub mod impostor_words {
         id: String,
         name: String,
         words: Vec<String>,
+        pairs: Vec<(String, String)>,
     }
 
     #[derive(Debug, Deserialize)]
@@ -65,17 +67,37 @@ pub mod impostor_words {
                 category.words.iter().map(|word| SecretWord {
                     word: word.clone(),
                     category: Some(category.name.clone()),
+                    impostor_word: None,
+                })
+            })
+            .collect()
+    }
+
+    /// Die Wortpaare für Impostor2, das erste Wort jeweils für die Crew.
+    pub fn pairs_in(language: Language, category_ids: &[String]) -> Vec<SecretWord> {
+        FILES
+            .get(language)
+            .categories
+            .iter()
+            .filter(|category| category_ids.contains(&category.id))
+            .flat_map(|category| {
+                category.pairs.iter().map(|(word, impostor_word)| SecretWord {
+                    word: word.clone(),
+                    category: Some(category.name.clone()),
+                    impostor_word: Some(impostor_word.clone()),
                 })
             })
             .collect()
     }
 }
 
-/// Ein geheimes Wort. `category` fehlt, wenn der Host es selbst eingegeben hat.
+/// Ein geheimes Wort. `category` fehlt, wenn der Host es selbst eingegeben hat. `impostor_word` gibt es
+/// nur bei Impostor2.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SecretWord {
     pub word: String,
     pub category: Option<String>,
+    pub impostor_word: Option<String>,
 }
 
 impl SecretWord {
@@ -87,7 +109,24 @@ impl SecretWord {
         already_used: &[String],
         rng: &mut impl Rng,
     ) -> GameResult<Self> {
-        let all = impostor_words::words_in(language, category_ids);
+        Self::pick_unused(&impostor_words::words_in(language, category_ids), already_used, rng)
+    }
+
+    /// Wie [`Self::pick`], aber ein Wortpaar für Impostor2. Welches Wort die Crew bekommt, ist Zufall.
+    pub(super) fn pick_pair(
+        language: Language,
+        category_ids: &[String],
+        already_used: &[String],
+        rng: &mut impl Rng,
+    ) -> GameResult<Self> {
+        let mut pair = Self::pick_unused(&impostor_words::pairs_in(language, category_ids), already_used, rng)?;
+        if rng.random_bool(0.5) {
+            pair.swap_words();
+        }
+        Ok(pair)
+    }
+
+    fn pick_unused(all: &[Self], already_used: &[String], rng: &mut impl Rng) -> GameResult<Self> {
         let unused: Vec<&Self> = all.iter().filter(|w| !already_used.contains(&w.word)).collect();
         let candidates = if unused.is_empty() {
             all.iter().collect()
@@ -98,6 +137,12 @@ impl SecretWord {
             .choose(rng)
             .map(|&word| word.clone())
             .ok_or_else(|| GameError::new("error.impostor.noCategory"))
+    }
+
+    fn swap_words(&mut self) {
+        if let Some(impostor_word) = self.impostor_word.as_mut() {
+            std::mem::swap(&mut self.word, impostor_word);
+        }
     }
 }
 
@@ -255,6 +300,14 @@ impl ImpostorGame {
         &self.secret
     }
 
+    pub fn game_type(&self) -> GameType {
+        if self.secret.impostor_word.is_some() {
+            GameType::Impostor2
+        } else {
+            GameType::Impostor
+        }
+    }
+
     pub(super) fn start_voting(&mut self, roster: &Roster) -> GameResult {
         if self.phase != Phase::Word {
             return Err(GameError::new("error.impostor.votingStarted"));
@@ -311,7 +364,7 @@ impl ImpostorGame {
     }
 
     pub(super) fn view_for(&self, player: &PlayerId, roster: &Roster) -> ImpostorView {
-        let part = self.part_of(player);
+        let part = self.visible_part(player);
         let is_impostor = part == Part::Impostor;
         let fellow_impostors = if is_impostor && self.impostors_see_each_other {
             self.participants
@@ -324,7 +377,7 @@ impl ImpostorGame {
         };
         ImpostorView {
             part,
-            word: (!is_impostor).then(|| self.secret.word.clone()),
+            word: self.word_for(player),
             category: self
                 .secret
                 .category
@@ -362,6 +415,7 @@ impl ImpostorGame {
             impostor_names: impostors.iter().map(|id| name_of(roster, id)).collect(),
             impostor_ids: impostors,
             word: self.secret.word.clone(),
+            impostor_word: self.secret.impostor_word.clone(),
             category: self.secret.category.clone(),
             impostor_caught: self.impostor_caught(),
             votes: tally,
@@ -374,6 +428,22 @@ impl ImpostorGame {
             *votes.entry(target).or_insert(0) += 1;
         }
         votes
+    }
+
+    /// Bei Impostor2 halten sich die Impostor für Crew, bis abgestimmt ist.
+    fn visible_part(&self, player: &PlayerId) -> Part {
+        match self.part_of(player) {
+            Part::Impostor if self.secret.impostor_word.is_some() => Part::Crew,
+            part => part,
+        }
+    }
+
+    fn word_for(&self, player: &PlayerId) -> Option<String> {
+        if self.impostors.contains(player) {
+            self.secret.impostor_word.clone()
+        } else {
+            Some(self.secret.word.clone())
+        }
     }
 
     fn part_of(&self, player: &PlayerId) -> Part {

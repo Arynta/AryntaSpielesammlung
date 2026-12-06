@@ -61,7 +61,12 @@ void main() {
     await tap(tester, find.text('Spieleinstellungen'));
     expect(app.storage.values['arynta.settingsOpen'], 'true');
     await tap(tester, find.text('Impostor sieht die Kategorie'));
-    expect(app.link.sent.last, {'type': 'configureImpostor', 'impostorSeesCategory': false, 'customWord': ''});
+    expect(app.link.sent.last, {
+      'type': 'configureImpostor',
+      'impostorSeesCategory': false,
+      'customWord': '',
+      'customImpostorWord': '',
+    });
     await tap(tester, find.text('Essen und Trinken'));
     expect(app.link.sent.last, {
       'type': 'setImpostorCategories',
@@ -132,6 +137,58 @@ void main() {
     await lift.up();
     await tester.pumpAndSettle();
     expect(find.text(word), findsNothing);
+  });
+
+  testWidgets('Impostor2: Karte zeigt ein Wort, nie „Impostor“', (tester) async {
+    final app = await pumpApp(tester);
+    final state = fixtures['impostor2_word']!;
+    final word = (state['impostor'] as Json)['word'] as String;
+    app.show(state);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byType(ImpostorCard));
+    await tester.pumpAndSettle();
+    final lift = await tester.startGesture(tester.getCenter(find.byType(ImpostorCard)));
+    await lift.moveBy(const Offset(0, -200));
+    await tester.pump();
+    expect(find.text(word), findsOneWidget);
+    expect(tester.widget<ImpostorCardContent>(find.byType(ImpostorCardContent)).isImpostor, isFalse);
+    await lift.up();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('Impostor2: Auflösung zeigt beide Wörter', (tester) async {
+    final app = await pumpApp(tester);
+    final state = fixtures['impostor2_result_host']!;
+    final result = (state['impostor'] as Json)['result'] as Json;
+    app.show(state);
+    await tester.pumpAndSettle();
+    expect(find.text('Das Wort der Impostor war'), findsOneWidget);
+    expect(find.textContaining(result['word'] as String, findRichText: true), findsWidgets);
+    expect(find.textContaining(result['impostorWord'] as String, findRichText: true), findsWidgets);
+  });
+
+  testWidgets('Impostor2-Lobby: Wort für die Impostor statt Häkchen, die nichts bewirken', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['lobby_impostor2_host']!);
+    app.controller.setSettingsOpen(true);
+    await tester.pumpAndSettle();
+    expect(find.text('Impostor sieht die Kategorie'), findsNothing);
+    expect(find.text('Impostor sehen sich'), findsNothing);
+    final fields = find.byType(TextField);
+    await tester.ensureVisible(fields.last);
+    await tester.enterText(fields.at(fields.evaluate().length - 2), 'Friedrich Merz');
+    await tester.enterText(fields.last, 'KI');
+    await tap(tester, button('Wort übernehmen'));
+    expect(app.link.sent.last, {
+      'type': 'configureImpostor',
+      'impostorSeesCategory': false,
+      'customWord': 'Friedrich Merz',
+      'customImpostorWord': 'KI',
+    });
+
+    app.show(fixtures['lobby_impostor2_custom_words']!);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('KI', findRichText: true), findsWidgets);
   });
 
   testWidgets('Werwolf: Karte zeigt die eigene Rolle, die Spielleitung sieht alle', (tester) async {

@@ -1,6 +1,6 @@
 {
  "lobby_impostor_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -14,6 +14,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -57,6 +64,7 @@
    "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -361,7 +369,7 @@
   "geoBingo": null
  },
  "lobby_impostor_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -375,6 +383,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -418,6 +433,7 @@
    "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -722,7 +738,7 @@
   "geoBingo": null
  },
  "impostor_word_crew": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -736,6 +752,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -779,6 +802,7 @@
    "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -1077,10 +1101,10 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Zoo",
+   "word": "Supermarkt",
    "category": "Orte",
    "fellowImpostors": [],
-   "startPlayerId": "p3",
+   "startPlayerId": "p1",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -1100,7 +1124,7 @@
   "geoBingo": null
  },
  "impostor_word_impostor": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1114,6 +1138,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -1157,6 +1188,7 @@
    "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -1447,8 +1479,8 @@
   "canStart": false,
   "startHint": null,
   "you": {
-   "id": "p2",
-   "name": "Ben",
+   "id": "p4",
+   "name": "Dana",
    "host": false,
    "ready": false
   },
@@ -1458,7 +1490,7 @@
    "word": null,
    "category": "Orte",
    "fellowImpostors": [],
-   "startPlayerId": "p3",
+   "startPlayerId": "p1",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -1478,7 +1510,7 @@
   "geoBingo": null
  },
  "impostor_voting": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1492,6 +1524,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -1535,6 +1574,7 @@
    "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -1833,10 +1873,10 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Zoo",
+   "word": "Supermarkt",
    "category": "Orte",
    "fellowImpostors": [],
-   "startPlayerId": "p3",
+   "startPlayerId": "p1",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -1848,7 +1888,7 @@
    "votedIds": [
     "p1"
    ],
-   "yourVote": "p2",
+   "yourVote": "p4",
    "result": null
   },
   "tabu": null,
@@ -1858,7 +1898,7 @@
   "geoBingo": null
  },
  "impostor_result_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1872,6 +1912,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -1915,6 +1962,7 @@
    "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -2213,10 +2261,10 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Zoo",
+   "word": "Supermarkt",
    "category": "Orte",
    "fellowImpostors": [],
-   "startPlayerId": "p3",
+   "startPlayerId": "p1",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -2232,21 +2280,22 @@
     "p4",
     "p5"
    ],
-   "yourVote": "p2",
+   "yourVote": "p4",
    "result": {
     "impostorIds": [
-     "p2"
+     "p4"
     ],
     "impostorNames": [
-     "Ben"
+     "Dana"
     ],
-    "word": "Zoo",
+    "word": "Supermarkt",
+    "impostorWord": null,
     "category": "Orte",
     "impostorCaught": true,
     "votes": [
      {
-      "playerId": "p2",
-      "name": "Ben",
+      "playerId": "p4",
+      "name": "Dana",
       "votes": 4
      },
      {
@@ -2255,13 +2304,13 @@
       "votes": 1
      },
      {
-      "playerId": "p3",
-      "name": "Cem",
+      "playerId": "p2",
+      "name": "Ben",
       "votes": 0
      },
      {
-      "playerId": "p4",
-      "name": "Dana",
+      "playerId": "p3",
+      "name": "Cem",
       "votes": 0
      },
      {
@@ -2279,7 +2328,7 @@
   "geoBingo": null
  },
  "impostor_result_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -2293,6 +2342,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -2336,6 +2392,7 @@
    "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -2633,11 +2690,11 @@
   },
   "werwolf": null,
   "impostor": {
-   "part": "IMPOSTOR",
-   "word": null,
+   "part": "CREW",
+   "word": "Supermarkt",
    "category": "Orte",
    "fellowImpostors": [],
-   "startPlayerId": "p3",
+   "startPlayerId": "p1",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -2653,21 +2710,22 @@
     "p4",
     "p5"
    ],
-   "yourVote": "p1",
+   "yourVote": "p4",
    "result": {
     "impostorIds": [
-     "p2"
+     "p4"
     ],
     "impostorNames": [
-     "Ben"
+     "Dana"
     ],
-    "word": "Zoo",
+    "word": "Supermarkt",
+    "impostorWord": null,
     "category": "Orte",
     "impostorCaught": true,
     "votes": [
      {
-      "playerId": "p2",
-      "name": "Ben",
+      "playerId": "p4",
+      "name": "Dana",
       "votes": 4
      },
      {
@@ -2676,13 +2734,13 @@
       "votes": 1
      },
      {
-      "playerId": "p3",
-      "name": "Cem",
+      "playerId": "p2",
+      "name": "Ben",
       "votes": 0
      },
      {
-      "playerId": "p4",
-      "name": "Dana",
+      "playerId": "p3",
+      "name": "Cem",
       "votes": 0
      },
      {
@@ -2700,7 +2758,7 @@
   "geoBingo": null
  },
  "lobby_impostor_custom_word": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -2714,6 +2772,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -2757,6 +2822,7 @@
    "impostorSeesCategory": false,
    "customWordSet": true,
    "customWord": "Leuchtturm",
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -3061,7 +3127,7 @@
   "geoBingo": null
  },
  "impostor_game_master": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -3075,6 +3141,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -3118,6 +3191,7 @@
    "impostorSeesCategory": false,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -3419,7 +3493,7 @@
    "word": "Leuchtturm",
    "category": null,
    "fellowImpostors": [],
-   "startPlayerId": "p5",
+   "startPlayerId": "p4",
    "gameMasterId": "p1",
    "participantIds": [
     "p2",
@@ -3438,7 +3512,7 @@
   "geoBingo": null
  },
  "impostor_voting_game_master": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -3452,6 +3526,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -3495,6 +3576,7 @@
    "impostorSeesCategory": false,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -3796,7 +3878,7 @@
    "word": "Leuchtturm",
    "category": null,
    "fellowImpostors": [],
-   "startPlayerId": "p5",
+   "startPlayerId": "p4",
    "gameMasterId": "p1",
    "participantIds": [
     "p2",
@@ -3814,9 +3896,9 @@
   "buzzer": null,
   "geoBingo": null
  },
- "lobby_werwolf_host": {
-  "code": "QMAY",
-  "game": "WERWOLF",
+ "lobby_impostor2_host": {
+  "code": "6WR9",
+  "game": "IMPOSTOR2",
   "games": [
    {
     "type": "WERWOLF",
@@ -3829,6 +3911,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -3872,6 +3961,1561 @@
    "impostorSeesCategory": false,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing"
+   ],
+   "categoryNames": [
+    "Tiere",
+    "Essen und Trinken",
+    "Orte",
+    "Berufe",
+    "Im Haushalt",
+    "Sport",
+    "Fahrzeuge",
+    "Natur",
+    "Freizeit",
+    "Kleidung"
+   ],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [
+    {
+     "id": "SEHERIN",
+     "name": "Seherin",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+    },
+    {
+     "id": "HEXE",
+     "name": "Hexe",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hast einen Heiltrank, mit dem du ein Wolfsopfer retten kannst, und einen Gifttrank, mit dem du einen Spieler tötest."
+    },
+    {
+     "id": "JAEGER",
+     "name": "Jäger",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Stirbst du, darfst du sofort einen letzten Schuss abfeuern und einen beliebigen Spieler mitnehmen."
+    },
+    {
+     "id": "AMOR",
+     "name": "Amor",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "In der ersten Nacht bestimmst du zwei Verliebte. Stirbt einer von beiden, stirbt der andere aus Liebeskummer sofort mit."
+    },
+    {
+     "id": "LEIBWAECHTER",
+     "name": "Leibwächter",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du schützt jede Nacht einen Spieler vor dem Wolfsangriff, aber nicht zweimal hintereinander denselben."
+    },
+    {
+     "id": "KLEINES_MAEDCHEN",
+     "name": "Kleines Mädchen",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du darfst nachts heimlich blinzeln, um die Werwölfe zu beobachten."
+    },
+    {
+     "id": "ALTER_MANN",
+     "name": "Alter Mann",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hältst einen zusätzlichen Werwolf-Angriff aus. Stirbst du aber durch das Dorf, verliert das Dorf seine Spezialkräfte."
+    },
+    {
+     "id": "BAERENFUEHRER",
+     "name": "Bärenführer",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hast einen Bären. Knurrt er, sitzt mindestens ein Werwolf direkt neben dir."
+    },
+    {
+     "id": "RABE",
+     "name": "Rabe",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du markierst jede Nacht einen Spieler mit Rabenfedern. Er bekommt am nächsten Tag Zusatzstimmen gegen sich."
+    },
+    {
+     "id": "SUENDENBOCK",
+     "name": "Sündenbock",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Endet die Abstimmung am Tag unentschieden, stirbst immer du."
+    },
+    {
+     "id": "DIEB",
+     "name": "Dieb",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+    },
+    {
+     "id": "URWOLF",
+     "name": "Urwolf",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Einmal im Spiel darfst du ein Opfer nicht fressen, sondern in einen Werwolf verwandeln."
+    },
+    {
+     "id": "GROSSER_BOESER_WOLF",
+     "name": "Großer böser Wolf",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Solange noch kein Werwolf gestorben ist, darfst du jede Nacht ein zweites Opfer fressen."
+    },
+    {
+     "id": "WOLFSHUND",
+     "name": "Wolfshund",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "In der ersten Nacht entscheidest du, ob du ein normaler Dorfbewohner oder ein Werwolf bist."
+    },
+    {
+     "id": "WILDES_KIND",
+     "name": "Wildes Kind",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Du wählst ein Vorbild. Stirbt es, wirst du zum Werwolf."
+    },
+    {
+     "id": "GUENSTLING",
+     "name": "Günstling",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Du kennst die Werwölfe und hilfst ihnen zu gewinnen. Sie kennen dich nicht, und für die Seherin giltst du als Mensch."
+    },
+    {
+     "id": "WEISSER_WERWOLF",
+     "name": "Weißer Werwolf",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Du wachst mit den Wölfen auf, darfst aber jede zweite Nacht zusätzlich ein Opfer töten, gerne auch einen Wolf. Du gewinnst nur, wenn du als Letzter überlebst."
+    },
+    {
+     "id": "FLOETENSPIELER",
+     "name": "Flötenspieler",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Du verzauberst nachts Spieler. Sind alle noch lebenden Spieler verzaubert, gewinnst du allein."
+    },
+    {
+     "id": "ENGEL",
+     "name": "Engel",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Wirst du gleich in der ersten Runde vom Dorf gelyncht, gewinnst du sofort. Sonst wirst du ein normaler Dorfbewohner."
+    }
+   ],
+   "selectedRoles": [
+    "SEHERIN"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "turnSeconds": 60,
+   "autoTeams": true,
+   "teamCount": 2,
+   "targetScore": 30,
+   "teams": [
+    [],
+    []
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 8
+  },
+  "quizDuelSettings": {
+   "questionCount": 10,
+   "allCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ],
+   "categoryNames": [
+    "Flüsse",
+    "Geschichte",
+    "Geografie & Länder",
+    "Naturwissenschaften & Chemie",
+    "Biologie & Medizin",
+    "Weltraum & Astronomie",
+    "Literatur & Sprache",
+    "Kunst, Musik & Kultur",
+    "Politik, Wirtschaft & Gesellschaft",
+    "Sport, Technik & Alltag"
+   ],
+   "selectedCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ]
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "LOBBY",
+  "round": 0,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   }
+  ],
+  "canStart": false,
+  "startHint": "Warte, bis alle bereit sind (0 von 5).",
+  "you": {
+   "id": "p1",
+   "name": "Anna",
+   "host": true,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "impostor2_word": {
+  "code": "6WR9",
+  "game": "IMPOSTOR2",
+  "games": [
+   {
+    "type": "WERWOLF",
+    "name": "Werwolf",
+    "description": "Rollen werden geheim verteilt. Nachts jagen die Werwölfe, tagsüber sucht das Dorf sie.",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR",
+    "name": "Impostor",
+    "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "TABU",
+    "name": "Tabu",
+    "description": "Erklärt eurem Team Begriffe, ohne die verbotenen Wörter zu sagen. Ein Aufpasser hat den Buzzer.",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "NOBODY_IS_PERFECT",
+    "name": "Nobody is Perfect",
+    "description": "Zu kuriosen Fragen erfindet jeder eine glaubwürdige Antwort. Wer findet die echte, wer legt die anderen rein?",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "QUIZ_DUEL",
+    "name": "Quiz-Duell",
+    "description": "Alle bekommen dieselbe Frage mit vier Antworten. Wer weiß am meisten?",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "BUZZER",
+    "name": "Buzzer",
+    "description": "Kein Spiel, sondern ein Werkzeug fürs Quiz: Wer zuerst drückt, ist dran. Die Spielleitung sieht die Reihenfolge.",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "GEO_BINGO",
+    "name": "Geo-Bingo",
+    "description": "Ihr lauft durch Straßenbilder derselben Stadt und sucht die Motive eurer Bingo-Karte. Die anderen bestätigen jeden Fund.",
+    "minPlayers": 2,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": false,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing"
+   ],
+   "categoryNames": [
+    "Tiere",
+    "Essen und Trinken",
+    "Orte",
+    "Berufe",
+    "Im Haushalt",
+    "Sport",
+    "Fahrzeuge",
+    "Natur",
+    "Freizeit",
+    "Kleidung"
+   ],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [
+    {
+     "id": "SEHERIN",
+     "name": "Seherin",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+    },
+    {
+     "id": "HEXE",
+     "name": "Hexe",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hast einen Heiltrank, mit dem du ein Wolfsopfer retten kannst, und einen Gifttrank, mit dem du einen Spieler tötest."
+    },
+    {
+     "id": "JAEGER",
+     "name": "Jäger",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Stirbst du, darfst du sofort einen letzten Schuss abfeuern und einen beliebigen Spieler mitnehmen."
+    },
+    {
+     "id": "AMOR",
+     "name": "Amor",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "In der ersten Nacht bestimmst du zwei Verliebte. Stirbt einer von beiden, stirbt der andere aus Liebeskummer sofort mit."
+    },
+    {
+     "id": "LEIBWAECHTER",
+     "name": "Leibwächter",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du schützt jede Nacht einen Spieler vor dem Wolfsangriff, aber nicht zweimal hintereinander denselben."
+    },
+    {
+     "id": "KLEINES_MAEDCHEN",
+     "name": "Kleines Mädchen",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du darfst nachts heimlich blinzeln, um die Werwölfe zu beobachten."
+    },
+    {
+     "id": "ALTER_MANN",
+     "name": "Alter Mann",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hältst einen zusätzlichen Werwolf-Angriff aus. Stirbst du aber durch das Dorf, verliert das Dorf seine Spezialkräfte."
+    },
+    {
+     "id": "BAERENFUEHRER",
+     "name": "Bärenführer",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hast einen Bären. Knurrt er, sitzt mindestens ein Werwolf direkt neben dir."
+    },
+    {
+     "id": "RABE",
+     "name": "Rabe",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du markierst jede Nacht einen Spieler mit Rabenfedern. Er bekommt am nächsten Tag Zusatzstimmen gegen sich."
+    },
+    {
+     "id": "SUENDENBOCK",
+     "name": "Sündenbock",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Endet die Abstimmung am Tag unentschieden, stirbst immer du."
+    },
+    {
+     "id": "DIEB",
+     "name": "Dieb",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+    },
+    {
+     "id": "URWOLF",
+     "name": "Urwolf",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Einmal im Spiel darfst du ein Opfer nicht fressen, sondern in einen Werwolf verwandeln."
+    },
+    {
+     "id": "GROSSER_BOESER_WOLF",
+     "name": "Großer böser Wolf",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Solange noch kein Werwolf gestorben ist, darfst du jede Nacht ein zweites Opfer fressen."
+    },
+    {
+     "id": "WOLFSHUND",
+     "name": "Wolfshund",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "In der ersten Nacht entscheidest du, ob du ein normaler Dorfbewohner oder ein Werwolf bist."
+    },
+    {
+     "id": "WILDES_KIND",
+     "name": "Wildes Kind",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Du wählst ein Vorbild. Stirbt es, wirst du zum Werwolf."
+    },
+    {
+     "id": "GUENSTLING",
+     "name": "Günstling",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Du kennst die Werwölfe und hilfst ihnen zu gewinnen. Sie kennen dich nicht, und für die Seherin giltst du als Mensch."
+    },
+    {
+     "id": "WEISSER_WERWOLF",
+     "name": "Weißer Werwolf",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Du wachst mit den Wölfen auf, darfst aber jede zweite Nacht zusätzlich ein Opfer töten, gerne auch einen Wolf. Du gewinnst nur, wenn du als Letzter überlebst."
+    },
+    {
+     "id": "FLOETENSPIELER",
+     "name": "Flötenspieler",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Du verzauberst nachts Spieler. Sind alle noch lebenden Spieler verzaubert, gewinnst du allein."
+    },
+    {
+     "id": "ENGEL",
+     "name": "Engel",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Wirst du gleich in der ersten Runde vom Dorf gelyncht, gewinnst du sofort. Sonst wirst du ein normaler Dorfbewohner."
+    }
+   ],
+   "selectedRoles": [
+    "SEHERIN"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "turnSeconds": 60,
+   "autoTeams": true,
+   "teamCount": 2,
+   "targetScore": 30,
+   "teams": [
+    [],
+    []
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 8
+  },
+  "quizDuelSettings": {
+   "questionCount": 10,
+   "allCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ],
+   "categoryNames": [
+    "Flüsse",
+    "Geschichte",
+    "Geografie & Länder",
+    "Naturwissenschaften & Chemie",
+    "Biologie & Medizin",
+    "Weltraum & Astronomie",
+    "Literatur & Sprache",
+    "Kunst, Musik & Kultur",
+    "Politik, Wirtschaft & Gesellschaft",
+    "Sport, Technik & Alltag"
+   ],
+   "selectedCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ]
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "WORD",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p2",
+   "name": "Ben",
+   "host": false,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": {
+   "part": "CREW",
+   "word": "Campingplatz",
+   "category": "Orte",
+   "fellowImpostors": [],
+   "startPlayerId": "p5",
+   "gameMasterId": null,
+   "participantIds": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "votedIds": [],
+   "yourVote": null,
+   "result": null
+  },
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "impostor2_result_host": {
+  "code": "6WR9",
+  "game": "IMPOSTOR2",
+  "games": [
+   {
+    "type": "WERWOLF",
+    "name": "Werwolf",
+    "description": "Rollen werden geheim verteilt. Nachts jagen die Werwölfe, tagsüber sucht das Dorf sie.",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR",
+    "name": "Impostor",
+    "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "TABU",
+    "name": "Tabu",
+    "description": "Erklärt eurem Team Begriffe, ohne die verbotenen Wörter zu sagen. Ein Aufpasser hat den Buzzer.",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "NOBODY_IS_PERFECT",
+    "name": "Nobody is Perfect",
+    "description": "Zu kuriosen Fragen erfindet jeder eine glaubwürdige Antwort. Wer findet die echte, wer legt die anderen rein?",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "QUIZ_DUEL",
+    "name": "Quiz-Duell",
+    "description": "Alle bekommen dieselbe Frage mit vier Antworten. Wer weiß am meisten?",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "BUZZER",
+    "name": "Buzzer",
+    "description": "Kein Spiel, sondern ein Werkzeug fürs Quiz: Wer zuerst drückt, ist dran. Die Spielleitung sieht die Reihenfolge.",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "GEO_BINGO",
+    "name": "Geo-Bingo",
+    "description": "Ihr lauft durch Straßenbilder derselben Stadt und sucht die Motive eurer Bingo-Karte. Die anderen bestätigen jeden Fund.",
+    "minPlayers": 2,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": false,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing"
+   ],
+   "categoryNames": [
+    "Tiere",
+    "Essen und Trinken",
+    "Orte",
+    "Berufe",
+    "Im Haushalt",
+    "Sport",
+    "Fahrzeuge",
+    "Natur",
+    "Freizeit",
+    "Kleidung"
+   ],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [
+    {
+     "id": "SEHERIN",
+     "name": "Seherin",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+    },
+    {
+     "id": "HEXE",
+     "name": "Hexe",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hast einen Heiltrank, mit dem du ein Wolfsopfer retten kannst, und einen Gifttrank, mit dem du einen Spieler tötest."
+    },
+    {
+     "id": "JAEGER",
+     "name": "Jäger",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Stirbst du, darfst du sofort einen letzten Schuss abfeuern und einen beliebigen Spieler mitnehmen."
+    },
+    {
+     "id": "AMOR",
+     "name": "Amor",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "In der ersten Nacht bestimmst du zwei Verliebte. Stirbt einer von beiden, stirbt der andere aus Liebeskummer sofort mit."
+    },
+    {
+     "id": "LEIBWAECHTER",
+     "name": "Leibwächter",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du schützt jede Nacht einen Spieler vor dem Wolfsangriff, aber nicht zweimal hintereinander denselben."
+    },
+    {
+     "id": "KLEINES_MAEDCHEN",
+     "name": "Kleines Mädchen",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du darfst nachts heimlich blinzeln, um die Werwölfe zu beobachten."
+    },
+    {
+     "id": "ALTER_MANN",
+     "name": "Alter Mann",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hältst einen zusätzlichen Werwolf-Angriff aus. Stirbst du aber durch das Dorf, verliert das Dorf seine Spezialkräfte."
+    },
+    {
+     "id": "BAERENFUEHRER",
+     "name": "Bärenführer",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hast einen Bären. Knurrt er, sitzt mindestens ein Werwolf direkt neben dir."
+    },
+    {
+     "id": "RABE",
+     "name": "Rabe",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du markierst jede Nacht einen Spieler mit Rabenfedern. Er bekommt am nächsten Tag Zusatzstimmen gegen sich."
+    },
+    {
+     "id": "SUENDENBOCK",
+     "name": "Sündenbock",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Endet die Abstimmung am Tag unentschieden, stirbst immer du."
+    },
+    {
+     "id": "DIEB",
+     "name": "Dieb",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+    },
+    {
+     "id": "URWOLF",
+     "name": "Urwolf",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Einmal im Spiel darfst du ein Opfer nicht fressen, sondern in einen Werwolf verwandeln."
+    },
+    {
+     "id": "GROSSER_BOESER_WOLF",
+     "name": "Großer böser Wolf",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Solange noch kein Werwolf gestorben ist, darfst du jede Nacht ein zweites Opfer fressen."
+    },
+    {
+     "id": "WOLFSHUND",
+     "name": "Wolfshund",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "In der ersten Nacht entscheidest du, ob du ein normaler Dorfbewohner oder ein Werwolf bist."
+    },
+    {
+     "id": "WILDES_KIND",
+     "name": "Wildes Kind",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Du wählst ein Vorbild. Stirbt es, wirst du zum Werwolf."
+    },
+    {
+     "id": "GUENSTLING",
+     "name": "Günstling",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Du kennst die Werwölfe und hilfst ihnen zu gewinnen. Sie kennen dich nicht, und für die Seherin giltst du als Mensch."
+    },
+    {
+     "id": "WEISSER_WERWOLF",
+     "name": "Weißer Werwolf",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Du wachst mit den Wölfen auf, darfst aber jede zweite Nacht zusätzlich ein Opfer töten, gerne auch einen Wolf. Du gewinnst nur, wenn du als Letzter überlebst."
+    },
+    {
+     "id": "FLOETENSPIELER",
+     "name": "Flötenspieler",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Du verzauberst nachts Spieler. Sind alle noch lebenden Spieler verzaubert, gewinnst du allein."
+    },
+    {
+     "id": "ENGEL",
+     "name": "Engel",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Wirst du gleich in der ersten Runde vom Dorf gelyncht, gewinnst du sofort. Sonst wirst du ein normaler Dorfbewohner."
+    }
+   ],
+   "selectedRoles": [
+    "SEHERIN"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "turnSeconds": 60,
+   "autoTeams": true,
+   "teamCount": 2,
+   "targetScore": 30,
+   "teams": [
+    [],
+    []
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 8
+  },
+  "quizDuelSettings": {
+   "questionCount": 10,
+   "allCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ],
+   "categoryNames": [
+    "Flüsse",
+    "Geschichte",
+    "Geografie & Länder",
+    "Naturwissenschaften & Chemie",
+    "Biologie & Medizin",
+    "Weltraum & Astronomie",
+    "Literatur & Sprache",
+    "Kunst, Musik & Kultur",
+    "Politik, Wirtschaft & Gesellschaft",
+    "Sport, Technik & Alltag"
+   ],
+   "selectedCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ]
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "RESULT",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   }
+  ],
+  "canStart": false,
+  "startHint": "Warte, bis alle bereit sind (0 von 5).",
+  "you": {
+   "id": "p1",
+   "name": "Anna",
+   "host": true,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": {
+   "part": "CREW",
+   "word": "Campingplatz",
+   "category": "Orte",
+   "fellowImpostors": [],
+   "startPlayerId": "p5",
+   "gameMasterId": null,
+   "participantIds": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "votedIds": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "yourVote": "p2",
+   "result": {
+    "impostorIds": [
+     "p3"
+    ],
+    "impostorNames": [
+     "Cem"
+    ],
+    "word": "Campingplatz",
+    "impostorWord": "Hotel",
+    "category": "Orte",
+    "impostorCaught": false,
+    "votes": [
+     {
+      "playerId": "p1",
+      "name": "Anna",
+      "votes": 1
+     },
+     {
+      "playerId": "p2",
+      "name": "Ben",
+      "votes": 1
+     },
+     {
+      "playerId": "p3",
+      "name": "Cem",
+      "votes": 1
+     },
+     {
+      "playerId": "p4",
+      "name": "Dana",
+      "votes": 1
+     },
+     {
+      "playerId": "p5",
+      "name": "Elif",
+      "votes": 1
+     }
+    ]
+   }
+  },
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "lobby_impostor2_custom_words": {
+  "code": "6WR9",
+  "game": "IMPOSTOR2",
+  "games": [
+   {
+    "type": "WERWOLF",
+    "name": "Werwolf",
+    "description": "Rollen werden geheim verteilt. Nachts jagen die Werwölfe, tagsüber sucht das Dorf sie.",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR",
+    "name": "Impostor",
+    "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "TABU",
+    "name": "Tabu",
+    "description": "Erklärt eurem Team Begriffe, ohne die verbotenen Wörter zu sagen. Ein Aufpasser hat den Buzzer.",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "NOBODY_IS_PERFECT",
+    "name": "Nobody is Perfect",
+    "description": "Zu kuriosen Fragen erfindet jeder eine glaubwürdige Antwort. Wer findet die echte, wer legt die anderen rein?",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "QUIZ_DUEL",
+    "name": "Quiz-Duell",
+    "description": "Alle bekommen dieselbe Frage mit vier Antworten. Wer weiß am meisten?",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "BUZZER",
+    "name": "Buzzer",
+    "description": "Kein Spiel, sondern ein Werkzeug fürs Quiz: Wer zuerst drückt, ist dran. Die Spielleitung sieht die Reihenfolge.",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "GEO_BINGO",
+    "name": "Geo-Bingo",
+    "description": "Ihr lauft durch Straßenbilder derselben Stadt und sucht die Motive eurer Bingo-Karte. Die anderen bestätigen jeden Fund.",
+    "minPlayers": 2,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": true,
+   "customWord": "Friedrich Merz",
+   "customImpostorWord": "KI",
+   "allCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing"
+   ],
+   "categoryNames": [
+    "Tiere",
+    "Essen und Trinken",
+    "Orte",
+    "Berufe",
+    "Im Haushalt",
+    "Sport",
+    "Fahrzeuge",
+    "Natur",
+    "Freizeit",
+    "Kleidung"
+   ],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 4,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [
+    {
+     "id": "SEHERIN",
+     "name": "Seherin",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+    },
+    {
+     "id": "HEXE",
+     "name": "Hexe",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hast einen Heiltrank, mit dem du ein Wolfsopfer retten kannst, und einen Gifttrank, mit dem du einen Spieler tötest."
+    },
+    {
+     "id": "JAEGER",
+     "name": "Jäger",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Stirbst du, darfst du sofort einen letzten Schuss abfeuern und einen beliebigen Spieler mitnehmen."
+    },
+    {
+     "id": "AMOR",
+     "name": "Amor",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "In der ersten Nacht bestimmst du zwei Verliebte. Stirbt einer von beiden, stirbt der andere aus Liebeskummer sofort mit."
+    },
+    {
+     "id": "LEIBWAECHTER",
+     "name": "Leibwächter",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du schützt jede Nacht einen Spieler vor dem Wolfsangriff, aber nicht zweimal hintereinander denselben."
+    },
+    {
+     "id": "KLEINES_MAEDCHEN",
+     "name": "Kleines Mädchen",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du darfst nachts heimlich blinzeln, um die Werwölfe zu beobachten."
+    },
+    {
+     "id": "ALTER_MANN",
+     "name": "Alter Mann",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hältst einen zusätzlichen Werwolf-Angriff aus. Stirbst du aber durch das Dorf, verliert das Dorf seine Spezialkräfte."
+    },
+    {
+     "id": "BAERENFUEHRER",
+     "name": "Bärenführer",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du hast einen Bären. Knurrt er, sitzt mindestens ein Werwolf direkt neben dir."
+    },
+    {
+     "id": "RABE",
+     "name": "Rabe",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Du markierst jede Nacht einen Spieler mit Rabenfedern. Er bekommt am nächsten Tag Zusatzstimmen gegen sich."
+    },
+    {
+     "id": "SUENDENBOCK",
+     "name": "Sündenbock",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Endet die Abstimmung am Tag unentschieden, stirbst immer du."
+    },
+    {
+     "id": "DIEB",
+     "name": "Dieb",
+     "team": "DORF",
+     "teamName": "Das Dorf",
+     "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+    },
+    {
+     "id": "URWOLF",
+     "name": "Urwolf",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Einmal im Spiel darfst du ein Opfer nicht fressen, sondern in einen Werwolf verwandeln."
+    },
+    {
+     "id": "GROSSER_BOESER_WOLF",
+     "name": "Großer böser Wolf",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Solange noch kein Werwolf gestorben ist, darfst du jede Nacht ein zweites Opfer fressen."
+    },
+    {
+     "id": "WOLFSHUND",
+     "name": "Wolfshund",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "In der ersten Nacht entscheidest du, ob du ein normaler Dorfbewohner oder ein Werwolf bist."
+    },
+    {
+     "id": "WILDES_KIND",
+     "name": "Wildes Kind",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Du wählst ein Vorbild. Stirbt es, wirst du zum Werwolf."
+    },
+    {
+     "id": "GUENSTLING",
+     "name": "Günstling",
+     "team": "WOELFE",
+     "teamName": "Die Werwölfe",
+     "description": "Du kennst die Werwölfe und hilfst ihnen zu gewinnen. Sie kennen dich nicht, und für die Seherin giltst du als Mensch."
+    },
+    {
+     "id": "WEISSER_WERWOLF",
+     "name": "Weißer Werwolf",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Du wachst mit den Wölfen auf, darfst aber jede zweite Nacht zusätzlich ein Opfer töten, gerne auch einen Wolf. Du gewinnst nur, wenn du als Letzter überlebst."
+    },
+    {
+     "id": "FLOETENSPIELER",
+     "name": "Flötenspieler",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Du verzauberst nachts Spieler. Sind alle noch lebenden Spieler verzaubert, gewinnst du allein."
+    },
+    {
+     "id": "ENGEL",
+     "name": "Engel",
+     "team": "NEUTRAL",
+     "teamName": "Einzelspieler",
+     "description": "Wirst du gleich in der ersten Runde vom Dorf gelyncht, gewinnst du sofort. Sonst wirst du ein normaler Dorfbewohner."
+    }
+   ],
+   "selectedRoles": [
+    "SEHERIN"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "turnSeconds": 60,
+   "autoTeams": true,
+   "teamCount": 2,
+   "targetScore": 30,
+   "teams": [
+    [],
+    []
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 8
+  },
+  "quizDuelSettings": {
+   "questionCount": 10,
+   "allCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ],
+   "categoryNames": [
+    "Flüsse",
+    "Geschichte",
+    "Geografie & Länder",
+    "Naturwissenschaften & Chemie",
+    "Biologie & Medizin",
+    "Weltraum & Astronomie",
+    "Literatur & Sprache",
+    "Kunst, Musik & Kultur",
+    "Politik, Wirtschaft & Gesellschaft",
+    "Sport, Technik & Alltag"
+   ],
+   "selectedCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ]
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "LOBBY",
+  "round": 0,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false
+   }
+  ],
+  "canStart": false,
+  "startHint": "Warte, bis alle bereit sind (0 von 5).",
+  "you": {
+   "id": "p1",
+   "name": "Anna",
+   "host": true,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "lobby_werwolf_host": {
+  "code": "6WR9",
+  "game": "WERWOLF",
+  "games": [
+   {
+    "type": "WERWOLF",
+    "name": "Werwolf",
+    "description": "Rollen werden geheim verteilt. Nachts jagen die Werwölfe, tagsüber sucht das Dorf sie.",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR",
+    "name": "Impostor",
+    "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "TABU",
+    "name": "Tabu",
+    "description": "Erklärt eurem Team Begriffe, ohne die verbotenen Wörter zu sagen. Ein Aufpasser hat den Buzzer.",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "NOBODY_IS_PERFECT",
+    "name": "Nobody is Perfect",
+    "description": "Zu kuriosen Fragen erfindet jeder eine glaubwürdige Antwort. Wer findet die echte, wer legt die anderen rein?",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "QUIZ_DUEL",
+    "name": "Quiz-Duell",
+    "description": "Alle bekommen dieselbe Frage mit vier Antworten. Wer weiß am meisten?",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "BUZZER",
+    "name": "Buzzer",
+    "description": "Kein Spiel, sondern ein Werkzeug fürs Quiz: Wer zuerst drückt, ist dran. Die Spielleitung sieht die Reihenfolge.",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "GEO_BINGO",
+    "name": "Geo-Bingo",
+    "description": "Ihr lauft durch Straßenbilder derselben Stadt und sucht die Motive eurer Bingo-Karte. Die anderen bestätigen jeden Fund.",
+    "minPlayers": 2,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -4177,7 +5821,7 @@
   "geoBingo": null
  },
  "lobby_werwolf_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "WERWOLF",
   "games": [
    {
@@ -4191,6 +5835,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -4231,9 +5882,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -4539,7 +6191,7 @@
   "geoBingo": null
  },
  "werwolf_night_game_master": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "WERWOLF",
   "games": [
    {
@@ -4553,6 +6205,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -4593,9 +6252,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -4898,12 +6558,34 @@
    "knownWolves": [],
    "leftoverRoles": [
     "Dorfbewohner",
-    "Seherin"
+    "Dorfbewohner"
    ],
    "overview": [
     {
      "playerId": "p2",
      "playerName": "Ben",
+     "role": {
+      "id": "DORFBEWOHNER",
+      "name": "Dorfbewohner",
+      "team": "DORF",
+      "teamName": "Das Dorf",
+      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
+     }
+    },
+    {
+     "playerId": "p3",
+     "playerName": "Cem",
+     "role": {
+      "id": "DIEB",
+      "name": "Dieb",
+      "team": "DORF",
+      "teamName": "Das Dorf",
+      "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+     }
+    },
+    {
+     "playerId": "p4",
+     "playerName": "Dana",
      "role": {
       "id": "WERWOLF",
       "name": "Werwolf",
@@ -4913,36 +6595,14 @@
      }
     },
     {
-     "playerId": "p3",
-     "playerName": "Cem",
-     "role": {
-      "id": "DORFBEWOHNER",
-      "name": "Dorfbewohner",
-      "team": "DORF",
-      "teamName": "Das Dorf",
-      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
-     }
-    },
-    {
-     "playerId": "p4",
-     "playerName": "Dana",
-     "role": {
-      "id": "DORFBEWOHNER",
-      "name": "Dorfbewohner",
-      "team": "DORF",
-      "teamName": "Das Dorf",
-      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
-     }
-    },
-    {
      "playerId": "p5",
      "playerName": "Elif",
      "role": {
-      "id": "DIEB",
-      "name": "Dieb",
+      "id": "SEHERIN",
+      "name": "Seherin",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+      "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
      }
     }
    ]
@@ -4955,7 +6615,7 @@
   "geoBingo": null
  },
  "werwolf_night_player": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "WERWOLF",
   "games": [
    {
@@ -4969,6 +6629,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -5009,9 +6676,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -5311,11 +6979,11 @@
   "werwolf": {
    "gameMaster": false,
    "role": {
-    "id": "WERWOLF",
-    "name": "Werwolf",
-    "team": "WOELFE",
-    "teamName": "Die Werwölfe",
-    "description": "Du wachst nachts auf und tötest gemeinsam mit den anderen Wölfen einen Dorfbewohner."
+    "id": "DORFBEWOHNER",
+    "name": "Dorfbewohner",
+    "team": "DORF",
+    "teamName": "Das Dorf",
+    "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
    },
    "knownWolves": [],
    "leftoverRoles": [],
@@ -5329,7 +6997,7 @@
   "geoBingo": null
  },
  "werwolf_day_game_master": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "WERWOLF",
   "games": [
    {
@@ -5343,6 +7011,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -5383,9 +7058,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -5688,12 +7364,34 @@
    "knownWolves": [],
    "leftoverRoles": [
     "Dorfbewohner",
-    "Seherin"
+    "Dorfbewohner"
    ],
    "overview": [
     {
      "playerId": "p2",
      "playerName": "Ben",
+     "role": {
+      "id": "DORFBEWOHNER",
+      "name": "Dorfbewohner",
+      "team": "DORF",
+      "teamName": "Das Dorf",
+      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
+     }
+    },
+    {
+     "playerId": "p3",
+     "playerName": "Cem",
+     "role": {
+      "id": "DIEB",
+      "name": "Dieb",
+      "team": "DORF",
+      "teamName": "Das Dorf",
+      "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+     }
+    },
+    {
+     "playerId": "p4",
+     "playerName": "Dana",
      "role": {
       "id": "WERWOLF",
       "name": "Werwolf",
@@ -5703,36 +7401,14 @@
      }
     },
     {
-     "playerId": "p3",
-     "playerName": "Cem",
-     "role": {
-      "id": "DORFBEWOHNER",
-      "name": "Dorfbewohner",
-      "team": "DORF",
-      "teamName": "Das Dorf",
-      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
-     }
-    },
-    {
-     "playerId": "p4",
-     "playerName": "Dana",
-     "role": {
-      "id": "DORFBEWOHNER",
-      "name": "Dorfbewohner",
-      "team": "DORF",
-      "teamName": "Das Dorf",
-      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
-     }
-    },
-    {
      "playerId": "p5",
      "playerName": "Elif",
      "role": {
-      "id": "DIEB",
-      "name": "Dieb",
+      "id": "SEHERIN",
+      "name": "Seherin",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Zu Spielbeginn darfst du deine Karte gegen eine der zwei übrigen Karten tauschen."
+      "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
      }
     }
    ]
@@ -5745,7 +7421,7 @@
   "geoBingo": null
  },
  "werwolf_day_player": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "WERWOLF",
   "games": [
    {
@@ -5759,6 +7435,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -5799,9 +7482,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -6101,11 +7785,11 @@
   "werwolf": {
    "gameMaster": false,
    "role": {
-    "id": "WERWOLF",
-    "name": "Werwolf",
-    "team": "WOELFE",
-    "teamName": "Die Werwölfe",
-    "description": "Du wachst nachts auf und tötest gemeinsam mit den anderen Wölfen einen Dorfbewohner."
+    "id": "DORFBEWOHNER",
+    "name": "Dorfbewohner",
+    "team": "DORF",
+    "teamName": "Das Dorf",
+    "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
    },
    "knownWolves": [],
    "leftoverRoles": [],
@@ -6119,7 +7803,7 @@
   "geoBingo": null
  },
  "werwolf_night_wolf": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "WERWOLF",
   "games": [
    {
@@ -6133,6 +7817,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -6173,9 +7864,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -6466,8 +8158,8 @@
   "canStart": false,
   "startHint": null,
   "you": {
-   "id": "p2",
-   "name": "Ben",
+   "id": "p5",
+   "name": "Elif",
    "host": false,
    "ready": false
   },
@@ -6492,7 +8184,7 @@
   "geoBingo": null
  },
  "lobby_tabu_teams_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -6506,6 +8198,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -6546,9 +8245,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -6857,7 +8557,7 @@
   "geoBingo": null
  },
  "lobby_tabu_teams_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -6871,6 +8571,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -6911,9 +8618,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -7222,7 +8930,7 @@
   "geoBingo": null
  },
  "tabu_ready_explainer": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -7236,6 +8944,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -7276,9 +8991,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -7622,7 +9338,7 @@
   "geoBingo": null
  },
  "tabu_ready_watcher": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -7636,6 +9352,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -7676,9 +9399,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -8022,7 +9746,7 @@
   "geoBingo": null
  },
  "tabu_ready_other": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -8036,6 +9760,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -8076,9 +9807,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -8422,7 +10154,7 @@
   "geoBingo": null
  },
  "tabu_turn_explainer": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -8436,6 +10168,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -8476,9 +10215,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -8808,32 +10548,32 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 0,
-   "remainingMs": 179986,
+   "remainingMs": 179981,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": {
-    "word": "Drache",
+    "word": "Eule",
     "forbidden": [
-     "Feuer",
-     "fliegen",
-     "Märchen",
-     "spucken",
-     "Schuppen"
+     "Nacht",
+     "Vogel",
+     "Augen",
+     "weise",
+     "Uhu"
     ]
    },
    "turnResults": [
     {
-     "word": "Hausaufgaben",
+     "word": "Straßenbahn",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Boxen",
+     "word": "Klavier",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Burg",
+     "word": "Prinzessin",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -8847,7 +10587,7 @@
   "geoBingo": null
  },
  "tabu_turn_watcher": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -8861,6 +10601,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -8901,9 +10648,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -9233,32 +10981,32 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 1,
-   "remainingMs": 179986,
+   "remainingMs": 179980,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": {
-    "word": "Drache",
+    "word": "Eule",
     "forbidden": [
-     "Feuer",
-     "fliegen",
-     "Märchen",
-     "spucken",
-     "Schuppen"
+     "Nacht",
+     "Vogel",
+     "Augen",
+     "weise",
+     "Uhu"
     ]
    },
    "turnResults": [
     {
-     "word": "Hausaufgaben",
+     "word": "Straßenbahn",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Boxen",
+     "word": "Klavier",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Burg",
+     "word": "Prinzessin",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -9272,7 +11020,7 @@
   "geoBingo": null
  },
  "tabu_turn_guesser": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -9286,6 +11034,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -9326,9 +11081,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -9658,23 +11414,23 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 0,
-   "remainingMs": 179985,
+   "remainingMs": 179979,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": null,
    "turnResults": [
     {
-     "word": "Hausaufgaben",
+     "word": "Straßenbahn",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Boxen",
+     "word": "Klavier",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Burg",
+     "word": "Prinzessin",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -9688,7 +11444,7 @@
   "geoBingo": null
  },
  "tabu_turn_other": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -9702,6 +11458,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -9742,9 +11505,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -10074,23 +11838,23 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 1,
-   "remainingMs": 179985,
+   "remainingMs": 179979,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": null,
    "turnResults": [
     {
-     "word": "Hausaufgaben",
+     "word": "Straßenbahn",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Boxen",
+     "word": "Klavier",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Burg",
+     "word": "Prinzessin",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -10104,7 +11868,7 @@
   "geoBingo": null
  },
  "tabu_over_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -10118,6 +11882,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -10158,9 +11929,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -10497,47 +12269,52 @@
    "turnResults": [],
    "lastTurn": [
     {
-     "word": "Hausaufgaben",
+     "word": "Straßenbahn",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Boxen",
+     "word": "Klavier",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Burg",
+     "word": "Prinzessin",
      "outcome": "BUZZED",
      "scoringTeam": null
     },
     {
-     "word": "Drache",
+     "word": "Eule",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Friseur",
+     "word": "Flughafen",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Clown",
+     "word": "Bagger",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Zirkus",
+     "word": "Wüste",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Brille",
+     "word": "Brettspiel",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Hochzeit",
+     "word": "Kalender",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Schneeballschlacht",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
@@ -10547,12 +12324,7 @@
      "scoringTeam": 0
     },
     {
-     "word": "Schnecke",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Spinne",
+     "word": "Wecker",
      "outcome": "CORRECT",
      "scoringTeam": 0
     }
@@ -10565,7 +12337,7 @@
   "geoBingo": null
  },
  "tabu_over_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "TABU",
   "games": [
    {
@@ -10579,6 +12351,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -10619,9 +12398,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -10958,47 +12738,52 @@
    "turnResults": [],
    "lastTurn": [
     {
-     "word": "Hausaufgaben",
+     "word": "Straßenbahn",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Boxen",
+     "word": "Klavier",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Burg",
+     "word": "Prinzessin",
      "outcome": "BUZZED",
      "scoringTeam": null
     },
     {
-     "word": "Drache",
+     "word": "Eule",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Friseur",
+     "word": "Flughafen",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Clown",
+     "word": "Bagger",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Zirkus",
+     "word": "Wüste",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Brille",
+     "word": "Brettspiel",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Hochzeit",
+     "word": "Kalender",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Schneeballschlacht",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
@@ -11008,12 +12793,7 @@
      "scoringTeam": 0
     },
     {
-     "word": "Schnecke",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Spinne",
+     "word": "Wecker",
      "outcome": "CORRECT",
      "scoringTeam": 0
     }
@@ -11026,7 +12806,7 @@
   "geoBingo": null
  },
  "lobby_nobody_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -11040,6 +12820,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -11080,9 +12867,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -11394,7 +13182,7 @@
   "geoBingo": null
  },
  "lobby_nobody_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -11408,6 +13196,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -11448,9 +13243,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -11762,7 +13558,7 @@
   "geoBingo": null
  },
  "nobody_writing_submitted": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -11776,6 +13572,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -11816,9 +13619,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -12127,7 +13931,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
+   "question": "Was ist ein Hallodri?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -12178,7 +13982,7 @@
   "geoBingo": null
  },
  "nobody_writing_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -12192,6 +13996,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -12232,9 +14043,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -12543,7 +14355,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
+   "question": "Was ist ein Hallodri?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -12594,7 +14406,7 @@
   "geoBingo": null
  },
  "nobody_guessing": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -12608,6 +14420,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -12648,9 +14467,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -12959,7 +14779,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
+   "question": "Was ist ein Hallodri?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -12979,7 +14799,7 @@
    "choices": [
     {
      "id": "A",
-     "text": "Erfunden von Ben 1"
+     "text": "Erfunden von Dana 1"
     },
     {
      "id": "B",
@@ -12987,26 +14807,26 @@
     },
     {
      "id": "C",
-     "text": "Erfunden von Anna 1"
+     "text": "Erfunden von Ben 1"
     },
     {
      "id": "D",
-     "text": "Erfunden von Elif 1"
+     "text": "Ein leichtsinniger, unzuverlässiger Mensch"
     },
     {
      "id": "E",
-     "text": "Als Tapete mit Struktur"
+     "text": "Erfunden von Anna 1"
     },
     {
      "id": "F",
-     "text": "Erfunden von Dana 1"
+     "text": "Erfunden von Elif 1"
     }
    ],
-   "yourChoiceId": "C",
+   "yourChoiceId": "E",
    "guessedIds": [
     "p1"
    ],
-   "yourGuess": "A",
+   "yourGuess": "C",
    "reveal": [],
    "scores": [
     {
@@ -13041,7 +14861,7 @@
   "geoBingo": null
  },
  "nobody_reveal_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -13055,6 +14875,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -13095,9 +14922,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -13406,8 +15234,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
-   "answer": "Als Tapete mit Struktur",
+   "question": "Was ist ein Hallodri?",
+   "answer": "Ein leichtsinniger, unzuverlässiger Mensch",
    "participantIds": [
     "p1",
     "p2",
@@ -13426,7 +15254,7 @@
    "choices": [
     {
      "id": "A",
-     "text": "Erfunden von Ben 1"
+     "text": "Erfunden von Dana 1"
     },
     {
      "id": "B",
@@ -13434,22 +15262,22 @@
     },
     {
      "id": "C",
-     "text": "Erfunden von Anna 1"
+     "text": "Erfunden von Ben 1"
     },
     {
      "id": "D",
-     "text": "Erfunden von Elif 1"
+     "text": "Ein leichtsinniger, unzuverlässiger Mensch"
     },
     {
      "id": "E",
-     "text": "Als Tapete mit Struktur"
+     "text": "Erfunden von Anna 1"
     },
     {
      "id": "F",
-     "text": "Erfunden von Dana 1"
+     "text": "Erfunden von Elif 1"
     }
    ],
-   "yourChoiceId": "C",
+   "yourChoiceId": "E",
    "guessedIds": [
     "p1",
     "p2",
@@ -13457,17 +15285,16 @@
     "p4",
     "p5"
    ],
-   "yourGuess": "A",
+   "yourGuess": "C",
    "reveal": [
     {
      "id": "A",
-     "text": "Erfunden von Ben 1",
+     "text": "Erfunden von Dana 1",
      "correct": false,
-     "authorId": "p2",
+     "authorId": "p4",
      "guesserIds": [
-      "p1",
+      "p2",
       "p3",
-      "p4",
       "p5"
      ]
     },
@@ -13477,35 +15304,37 @@
      "correct": false,
      "authorId": "p3",
      "guesserIds": [
-      "p2"
+      "p4"
      ]
     },
     {
      "id": "C",
+     "text": "Erfunden von Ben 1",
+     "correct": false,
+     "authorId": "p2",
+     "guesserIds": [
+      "p1"
+     ]
+    },
+    {
+     "id": "D",
+     "text": "Ein leichtsinniger, unzuverlässiger Mensch",
+     "correct": true,
+     "authorId": null,
+     "guesserIds": []
+    },
+    {
+     "id": "E",
      "text": "Erfunden von Anna 1",
      "correct": false,
      "authorId": "p1",
      "guesserIds": []
     },
     {
-     "id": "D",
+     "id": "F",
      "text": "Erfunden von Elif 1",
      "correct": false,
      "authorId": "p5",
-     "guesserIds": []
-    },
-    {
-     "id": "E",
-     "text": "Als Tapete mit Struktur",
-     "correct": true,
-     "authorId": null,
-     "guesserIds": []
-    },
-    {
-     "id": "F",
-     "text": "Erfunden von Dana 1",
-     "correct": false,
-     "authorId": "p4",
      "guesserIds": []
     }
    ],
@@ -13517,8 +15346,8 @@
     },
     {
      "playerId": "p2",
-     "score": 4,
-     "gained": 4
+     "score": 1,
+     "gained": 1
     },
     {
      "playerId": "p3",
@@ -13527,8 +15356,8 @@
     },
     {
      "playerId": "p4",
-     "score": 0,
-     "gained": 0
+     "score": 3,
+     "gained": 3
     },
     {
      "playerId": "p5",
@@ -13542,7 +15371,7 @@
   "geoBingo": null
  },
  "nobody_reveal_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -13556,6 +15385,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -13596,9 +15432,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -13907,8 +15744,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Wofür wurde Luftpolsterfolie ursprünglich erfunden?",
-   "answer": "Als Tapete mit Struktur",
+   "question": "Was ist ein Hallodri?",
+   "answer": "Ein leichtsinniger, unzuverlässiger Mensch",
    "participantIds": [
     "p1",
     "p2",
@@ -13927,7 +15764,7 @@
    "choices": [
     {
      "id": "A",
-     "text": "Erfunden von Ben 1"
+     "text": "Erfunden von Dana 1"
     },
     {
      "id": "B",
@@ -13935,22 +15772,22 @@
     },
     {
      "id": "C",
-     "text": "Erfunden von Anna 1"
+     "text": "Erfunden von Ben 1"
     },
     {
      "id": "D",
-     "text": "Erfunden von Elif 1"
+     "text": "Ein leichtsinniger, unzuverlässiger Mensch"
     },
     {
      "id": "E",
-     "text": "Als Tapete mit Struktur"
+     "text": "Erfunden von Anna 1"
     },
     {
      "id": "F",
-     "text": "Erfunden von Dana 1"
+     "text": "Erfunden von Elif 1"
     }
    ],
-   "yourChoiceId": "A",
+   "yourChoiceId": "C",
    "guessedIds": [
     "p1",
     "p2",
@@ -13958,17 +15795,16 @@
     "p4",
     "p5"
    ],
-   "yourGuess": "B",
+   "yourGuess": "A",
    "reveal": [
     {
      "id": "A",
-     "text": "Erfunden von Ben 1",
+     "text": "Erfunden von Dana 1",
      "correct": false,
-     "authorId": "p2",
+     "authorId": "p4",
      "guesserIds": [
-      "p1",
+      "p2",
       "p3",
-      "p4",
       "p5"
      ]
     },
@@ -13978,35 +15814,37 @@
      "correct": false,
      "authorId": "p3",
      "guesserIds": [
-      "p2"
+      "p4"
      ]
     },
     {
      "id": "C",
+     "text": "Erfunden von Ben 1",
+     "correct": false,
+     "authorId": "p2",
+     "guesserIds": [
+      "p1"
+     ]
+    },
+    {
+     "id": "D",
+     "text": "Ein leichtsinniger, unzuverlässiger Mensch",
+     "correct": true,
+     "authorId": null,
+     "guesserIds": []
+    },
+    {
+     "id": "E",
      "text": "Erfunden von Anna 1",
      "correct": false,
      "authorId": "p1",
      "guesserIds": []
     },
     {
-     "id": "D",
+     "id": "F",
      "text": "Erfunden von Elif 1",
      "correct": false,
      "authorId": "p5",
-     "guesserIds": []
-    },
-    {
-     "id": "E",
-     "text": "Als Tapete mit Struktur",
-     "correct": true,
-     "authorId": null,
-     "guesserIds": []
-    },
-    {
-     "id": "F",
-     "text": "Erfunden von Dana 1",
-     "correct": false,
-     "authorId": "p4",
      "guesserIds": []
     }
    ],
@@ -14018,8 +15856,8 @@
     },
     {
      "playerId": "p2",
-     "score": 4,
-     "gained": 4
+     "score": 1,
+     "gained": 1
     },
     {
      "playerId": "p3",
@@ -14028,8 +15866,8 @@
     },
     {
      "playerId": "p4",
-     "score": 0,
-     "gained": 0
+     "score": 3,
+     "gained": 3
     },
     {
      "playerId": "p5",
@@ -14043,7 +15881,7 @@
   "geoBingo": null
  },
  "nobody_over_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -14057,6 +15895,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -14097,9 +15942,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -14408,8 +16254,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 3,
    "questionCount": 3,
-   "question": "Was ist das Sankt-Florian-Prinzip?",
-   "answer": "Probleme von sich auf andere abwälzen",
+   "question": "Was ist Pareidolie?",
+   "answer": "In zufälligen Mustern Gesichter oder Figuren erkennen",
    "participantIds": [
     "p1",
     "p2",
@@ -14428,30 +16274,30 @@
    "choices": [
     {
      "id": "A",
-     "text": "Erfunden von Cem 3"
+     "text": "In zufälligen Mustern Gesichter oder Figuren erkennen"
     },
     {
      "id": "B",
-     "text": "Erfunden von Ben 3"
-    },
-    {
-     "id": "C",
      "text": "Erfunden von Anna 3"
     },
     {
+     "id": "C",
+     "text": "Erfunden von Cem 3"
+    },
+    {
      "id": "D",
-     "text": "Erfunden von Dana 3"
+     "text": "Erfunden von Elif 3"
     },
     {
      "id": "E",
-     "text": "Probleme von sich auf andere abwälzen"
+     "text": "Erfunden von Ben 3"
     },
     {
      "id": "F",
-     "text": "Erfunden von Elif 3"
+     "text": "Erfunden von Dana 3"
     }
    ],
-   "yourChoiceId": "C",
+   "yourChoiceId": "B",
    "guessedIds": [
     "p1",
     "p2",
@@ -14459,55 +16305,55 @@
     "p4",
     "p5"
    ],
-   "yourGuess": "B",
+   "yourGuess": "E",
    "reveal": [
     {
      "id": "A",
-     "text": "Erfunden von Cem 3",
-     "correct": false,
-     "authorId": "p3",
+     "text": "In zufälligen Mustern Gesichter oder Figuren erkennen",
+     "correct": true,
+     "authorId": null,
      "guesserIds": [
       "p2",
+      "p3",
       "p4",
       "p5"
      ]
     },
     {
      "id": "B",
-     "text": "Erfunden von Ben 3",
-     "correct": false,
-     "authorId": "p2",
-     "guesserIds": [
-      "p1",
-      "p3"
-     ]
-    },
-    {
-     "id": "C",
      "text": "Erfunden von Anna 3",
      "correct": false,
      "authorId": "p1",
      "guesserIds": []
     },
     {
-     "id": "D",
-     "text": "Erfunden von Dana 3",
+     "id": "C",
+     "text": "Erfunden von Cem 3",
      "correct": false,
-     "authorId": "p4",
+     "authorId": "p3",
+     "guesserIds": []
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Elif 3",
+     "correct": false,
+     "authorId": "p5",
      "guesserIds": []
     },
     {
      "id": "E",
-     "text": "Probleme von sich auf andere abwälzen",
-     "correct": true,
-     "authorId": null,
-     "guesserIds": []
+     "text": "Erfunden von Ben 3",
+     "correct": false,
+     "authorId": "p2",
+     "guesserIds": [
+      "p1"
+     ]
     },
     {
      "id": "F",
-     "text": "Erfunden von Elif 3",
+     "text": "Erfunden von Dana 3",
      "correct": false,
-     "authorId": "p5",
+     "authorId": "p4",
      "guesserIds": []
     }
    ],
@@ -14519,23 +16365,23 @@
     },
     {
      "playerId": "p2",
-     "score": 7,
+     "score": 4,
      "gained": 2
     },
     {
      "playerId": "p3",
-     "score": 4,
-     "gained": 3
+     "score": 2,
+     "gained": 1
     },
     {
      "playerId": "p4",
-     "score": 0,
-     "gained": 0
+     "score": 4,
+     "gained": 1
     },
     {
      "playerId": "p5",
-     "score": 0,
-     "gained": 0
+     "score": 1,
+     "gained": 1
     }
    ]
   },
@@ -14544,7 +16390,7 @@
   "geoBingo": null
  },
  "nobody_over_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -14558,6 +16404,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -14598,9 +16451,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -14909,8 +16763,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 3,
    "questionCount": 3,
-   "question": "Was ist das Sankt-Florian-Prinzip?",
-   "answer": "Probleme von sich auf andere abwälzen",
+   "question": "Was ist Pareidolie?",
+   "answer": "In zufälligen Mustern Gesichter oder Figuren erkennen",
    "participantIds": [
     "p1",
     "p2",
@@ -14929,30 +16783,30 @@
    "choices": [
     {
      "id": "A",
-     "text": "Erfunden von Cem 3"
+     "text": "In zufälligen Mustern Gesichter oder Figuren erkennen"
     },
     {
      "id": "B",
-     "text": "Erfunden von Ben 3"
-    },
-    {
-     "id": "C",
      "text": "Erfunden von Anna 3"
     },
     {
+     "id": "C",
+     "text": "Erfunden von Cem 3"
+    },
+    {
      "id": "D",
-     "text": "Erfunden von Dana 3"
+     "text": "Erfunden von Elif 3"
     },
     {
      "id": "E",
-     "text": "Probleme von sich auf andere abwälzen"
+     "text": "Erfunden von Ben 3"
     },
     {
      "id": "F",
-     "text": "Erfunden von Elif 3"
+     "text": "Erfunden von Dana 3"
     }
    ],
-   "yourChoiceId": "B",
+   "yourChoiceId": "E",
    "guessedIds": [
     "p1",
     "p2",
@@ -14964,51 +16818,51 @@
    "reveal": [
     {
      "id": "A",
-     "text": "Erfunden von Cem 3",
-     "correct": false,
-     "authorId": "p3",
+     "text": "In zufälligen Mustern Gesichter oder Figuren erkennen",
+     "correct": true,
+     "authorId": null,
      "guesserIds": [
       "p2",
+      "p3",
       "p4",
       "p5"
      ]
     },
     {
      "id": "B",
-     "text": "Erfunden von Ben 3",
-     "correct": false,
-     "authorId": "p2",
-     "guesserIds": [
-      "p1",
-      "p3"
-     ]
-    },
-    {
-     "id": "C",
      "text": "Erfunden von Anna 3",
      "correct": false,
      "authorId": "p1",
      "guesserIds": []
     },
     {
-     "id": "D",
-     "text": "Erfunden von Dana 3",
+     "id": "C",
+     "text": "Erfunden von Cem 3",
      "correct": false,
-     "authorId": "p4",
+     "authorId": "p3",
+     "guesserIds": []
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Elif 3",
+     "correct": false,
+     "authorId": "p5",
      "guesserIds": []
     },
     {
      "id": "E",
-     "text": "Probleme von sich auf andere abwälzen",
-     "correct": true,
-     "authorId": null,
-     "guesserIds": []
+     "text": "Erfunden von Ben 3",
+     "correct": false,
+     "authorId": "p2",
+     "guesserIds": [
+      "p1"
+     ]
     },
     {
      "id": "F",
-     "text": "Erfunden von Elif 3",
+     "text": "Erfunden von Dana 3",
      "correct": false,
-     "authorId": "p5",
+     "authorId": "p4",
      "guesserIds": []
     }
    ],
@@ -15020,23 +16874,23 @@
     },
     {
      "playerId": "p2",
-     "score": 7,
+     "score": 4,
      "gained": 2
     },
     {
      "playerId": "p3",
-     "score": 4,
-     "gained": 3
+     "score": 2,
+     "gained": 1
     },
     {
      "playerId": "p4",
-     "score": 0,
-     "gained": 0
+     "score": 4,
+     "gained": 1
     },
     {
      "playerId": "p5",
-     "score": 0,
-     "gained": 0
+     "score": 1,
+     "gained": 1
     }
    ]
   },
@@ -15045,7 +16899,7 @@
   "geoBingo": null
  },
  "lobby_quiz_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -15059,6 +16913,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -15099,9 +16960,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -15405,7 +17267,7 @@
   "geoBingo": null
  },
  "lobby_quiz_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -15419,6 +17281,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -15459,9 +17328,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -15765,7 +17635,7 @@
   "geoBingo": null
  },
  "quiz_guessing": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -15779,6 +17649,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -15819,9 +17696,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -16123,23 +18001,23 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Welcher Fluss in Deutschland entspringt im Fichtelgebirge und mündet bei Mainz in den Rhein?",
+   "question": "Welcher nordamerikanische Strom entwässert die Großen Seen in den Atlantik?",
    "choices": [
     {
      "id": "A",
-     "text": "Neckar"
+     "text": "Hudson River"
     },
     {
      "id": "B",
-     "text": "Main"
+     "text": "Mackenzie River"
     },
     {
      "id": "C",
-     "text": "Mosel"
+     "text": "Sankt-Lorenz-Strom"
     },
     {
      "id": "D",
-     "text": "Saale"
+     "text": "Mississippi"
     }
    ],
    "correctId": null,
@@ -16188,7 +18066,7 @@
   "geoBingo": null
  },
  "quiz_reveal_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -16202,6 +18080,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -16242,9 +18127,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -16546,27 +18432,27 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Welcher Fluss in Deutschland entspringt im Fichtelgebirge und mündet bei Mainz in den Rhein?",
+   "question": "Welcher nordamerikanische Strom entwässert die Großen Seen in den Atlantik?",
    "choices": [
     {
      "id": "A",
-     "text": "Neckar"
+     "text": "Hudson River"
     },
     {
      "id": "B",
-     "text": "Main"
+     "text": "Mackenzie River"
     },
     {
      "id": "C",
-     "text": "Mosel"
+     "text": "Sankt-Lorenz-Strom"
     },
     {
      "id": "D",
-     "text": "Saale"
+     "text": "Mississippi"
     }
    ],
-   "correctId": "B",
-   "explanation": "Der Weiße Main entspringt im Fichtelgebirge und vereinigt sich bei Kulmbach mit dem Roten Main. Bei Mainz fließt er in den Rhein.",
+   "correctId": "C",
+   "explanation": "Er verlässt den Ontariosee, den letzten der Großen Seen, und fließt durch Kanada zum Sankt-Lorenz-Golf am Atlantik.",
    "participantIds": [
     "p1",
     "p2",
@@ -16612,23 +18498,23 @@
     },
     {
      "playerId": "p2",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p3",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p4",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     }
    ]
   },
@@ -16636,7 +18522,7 @@
   "geoBingo": null
  },
  "quiz_reveal_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -16650,6 +18536,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -16690,9 +18583,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -16994,27 +18888,27 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Welcher Fluss in Deutschland entspringt im Fichtelgebirge und mündet bei Mainz in den Rhein?",
+   "question": "Welcher nordamerikanische Strom entwässert die Großen Seen in den Atlantik?",
    "choices": [
     {
      "id": "A",
-     "text": "Neckar"
+     "text": "Hudson River"
     },
     {
      "id": "B",
-     "text": "Main"
+     "text": "Mackenzie River"
     },
     {
      "id": "C",
-     "text": "Mosel"
+     "text": "Sankt-Lorenz-Strom"
     },
     {
      "id": "D",
-     "text": "Saale"
+     "text": "Mississippi"
     }
    ],
-   "correctId": "B",
-   "explanation": "Der Weiße Main entspringt im Fichtelgebirge und vereinigt sich bei Kulmbach mit dem Roten Main. Bei Mainz fließt er in den Rhein.",
+   "correctId": "C",
+   "explanation": "Er verlässt den Ontariosee, den letzten der Großen Seen, und fließt durch Kanada zum Sankt-Lorenz-Golf am Atlantik.",
    "participantIds": [
     "p1",
     "p2",
@@ -17060,23 +18954,23 @@
     },
     {
      "playerId": "p2",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p3",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p4",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     }
    ]
   },
@@ -17084,7 +18978,7 @@
   "geoBingo": null
  },
  "quiz_over_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -17098,6 +18992,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -17138,9 +19039,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -17442,27 +19344,27 @@
   "quizDuel": {
    "questionNumber": 5,
    "questionCount": 5,
-   "question": "Wie nennt man den sonnennächsten Punkt auf der Umlaufbahn eines Körpers um die Sonne?",
+   "question": "Welcher Stern ist der Sonne am nächsten?",
    "choices": [
     {
      "id": "A",
-     "text": "Perihel"
+     "text": "Barnards Stern"
     },
     {
      "id": "B",
-     "text": "Aphel"
+     "text": "Wega"
     },
     {
      "id": "C",
-     "text": "Perigäum"
+     "text": "Sirius"
     },
     {
      "id": "D",
-     "text": "Apogäum"
+     "text": "Proxima Centauri"
     }
    ],
-   "correctId": "A",
-   "explanation": "Peri heißt auf Griechisch nahe, helios Sonne. Das Aphel ist der sonnenfernste Punkt, Perigäum und Apogäum beziehen sich auf die Erde.",
+   "correctId": "D",
+   "explanation": "Proxima Centauri ist etwa 4,2 Lichtjahre entfernt. Der schwache rote Stern ist mit bloßem Auge nicht zu sehen.",
    "participantIds": [
     "p1",
     "p2",
@@ -17503,27 +19405,27 @@
    "scores": [
     {
      "playerId": "p1",
-     "score": 2,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p2",
-     "score": 1,
+     "score": 2,
      "gained": 0
     },
     {
      "playerId": "p3",
-     "score": 1,
+     "score": 2,
      "gained": 0
     },
     {
      "playerId": "p4",
-     "score": 1,
+     "score": 2,
      "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
+     "score": 2,
      "gained": 0
     }
    ]
@@ -17532,7 +19434,7 @@
   "geoBingo": null
  },
  "quiz_over_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -17546,6 +19448,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -17586,9 +19495,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -17890,27 +19800,27 @@
   "quizDuel": {
    "questionNumber": 5,
    "questionCount": 5,
-   "question": "Wie nennt man den sonnennächsten Punkt auf der Umlaufbahn eines Körpers um die Sonne?",
+   "question": "Welcher Stern ist der Sonne am nächsten?",
    "choices": [
     {
      "id": "A",
-     "text": "Perihel"
+     "text": "Barnards Stern"
     },
     {
      "id": "B",
-     "text": "Aphel"
+     "text": "Wega"
     },
     {
      "id": "C",
-     "text": "Perigäum"
+     "text": "Sirius"
     },
     {
      "id": "D",
-     "text": "Apogäum"
+     "text": "Proxima Centauri"
     }
    ],
-   "correctId": "A",
-   "explanation": "Peri heißt auf Griechisch nahe, helios Sonne. Das Aphel ist der sonnenfernste Punkt, Perigäum und Apogäum beziehen sich auf die Erde.",
+   "correctId": "D",
+   "explanation": "Proxima Centauri ist etwa 4,2 Lichtjahre entfernt. Der schwache rote Stern ist mit bloßem Auge nicht zu sehen.",
    "participantIds": [
     "p1",
     "p2",
@@ -17951,27 +19861,27 @@
    "scores": [
     {
      "playerId": "p1",
-     "score": 2,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p2",
-     "score": 1,
+     "score": 2,
      "gained": 0
     },
     {
      "playerId": "p3",
-     "score": 1,
+     "score": 2,
      "gained": 0
     },
     {
      "playerId": "p4",
-     "score": 1,
+     "score": 2,
      "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
+     "score": 2,
      "gained": 0
     }
    ]
@@ -17980,7 +19890,7 @@
   "geoBingo": null
  },
  "lobby_buzzer_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "BUZZER",
   "games": [
    {
@@ -17998,6 +19908,13 @@
     "locked": false
    },
    {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
     "type": "TABU",
     "name": "Tabu",
     "description": "Erklärt eurem Team Begriffe, ohne die verbotenen Wörter zu sagen. Ein Aufpasser hat den Buzzer.",
@@ -18034,9 +19951,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -18340,7 +20258,7 @@
   "geoBingo": null
  },
  "lobby_buzzer_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "BUZZER",
   "games": [
    {
@@ -18354,6 +20272,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -18394,9 +20319,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -18700,7 +20626,7 @@
   "geoBingo": null
  },
  "buzzer_host_empty": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "BUZZER",
   "games": [
    {
@@ -18714,6 +20640,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -18754,9 +20687,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -19065,7 +20999,7 @@
   "geoBingo": null
  },
  "buzzer_player_open": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "BUZZER",
   "games": [
    {
@@ -19079,6 +21013,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -19119,9 +21060,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -19430,7 +21372,7 @@
   "geoBingo": null
  },
  "buzzer_host_pressed": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "BUZZER",
   "games": [
    {
@@ -19444,6 +21386,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -19484,9 +21433,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -19797,7 +21747,7 @@
     {
      "playerId": "p3",
      "rank": 2,
-     "offsetMs": 3
+     "offsetMs": 4
     }
    ],
    "yourRank": null,
@@ -19806,7 +21756,7 @@
   "geoBingo": null
  },
  "buzzer_player_first": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "BUZZER",
   "games": [
    {
@@ -19820,6 +21770,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -19860,9 +21817,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -20171,7 +22129,7 @@
   "geoBingo": null
  },
  "buzzer_player_second": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "BUZZER",
   "games": [
    {
@@ -20185,6 +22143,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -20225,9 +22190,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -20536,7 +22502,7 @@
   "geoBingo": null
  },
  "lobby_geo_bingo_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -20550,6 +22516,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -20590,9 +22563,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -20896,7 +22870,7 @@
   "geoBingo": null
  },
  "lobby_geo_bingo_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -20910,6 +22884,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -20950,9 +22931,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -21256,7 +23238,7 @@
   "geoBingo": null
  },
  "geo_bingo_start": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -21270,6 +23252,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -21310,9 +23299,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -21614,20 +23604,20 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Florenz, Piazza della Signoria",
-   "lat": 43.7696,
-   "lng": 11.2558,
+   "place": "Lissabon, Baixa",
+   "lat": 38.7104,
+   "lng": -9.1376,
    "source": "MAPILLARY",
    "board": [
-    "Baum",
+    "Ampel",
+    "Fahrradständer",
     "Statue",
-    "Fensterläden",
-    "Baustelle",
-    "Café-Tische",
-    "Fahrrad",
-    "Briefkasten",
-    "Motorroller",
-    "Graffiti"
+    "Turm",
+    "Baum",
+    "Graffiti",
+    "Palme",
+    "Parkbank",
+    "Hund"
    ],
    "remainingMs": 899999,
    "scores": [
@@ -21659,7 +23649,7 @@
   }
  },
  "geo_bingo_claimer": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -21673,6 +23663,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -21713,9 +23710,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -22017,22 +24015,22 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Florenz, Piazza della Signoria",
-   "lat": 43.7696,
-   "lng": 11.2558,
+   "place": "Lissabon, Baixa",
+   "lat": 38.7104,
+   "lng": -9.1376,
    "source": "MAPILLARY",
    "board": [
-    "Baum",
+    "Ampel",
+    "Fahrradständer",
     "Statue",
-    "Fensterläden",
-    "Baustelle",
-    "Café-Tische",
-    "Fahrrad",
-    "Briefkasten",
-    "Motorroller",
-    "Graffiti"
+    "Turm",
+    "Baum",
+    "Graffiti",
+    "Palme",
+    "Parkbank",
+    "Hund"
    ],
-   "remainingMs": 899973,
+   "remainingMs": 899954,
    "scores": [
     {
      "playerId": "p1",
@@ -22083,7 +24081,7 @@
   }
  },
  "geo_bingo_vote": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -22097,6 +24095,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -22137,9 +24142,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -22441,22 +24447,22 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Florenz, Piazza della Signoria",
-   "lat": 43.7696,
-   "lng": 11.2558,
+   "place": "Lissabon, Baixa",
+   "lat": 38.7104,
+   "lng": -9.1376,
    "source": "MAPILLARY",
    "board": [
-    "Baum",
+    "Ampel",
+    "Fahrradständer",
     "Statue",
-    "Fensterläden",
-    "Baustelle",
-    "Café-Tische",
-    "Fahrrad",
-    "Briefkasten",
-    "Motorroller",
-    "Graffiti"
+    "Turm",
+    "Baum",
+    "Graffiti",
+    "Palme",
+    "Parkbank",
+    "Hund"
    ],
-   "remainingMs": 899973,
+   "remainingMs": 899955,
    "scores": [
     {
      "playerId": "p1",
@@ -22507,7 +24513,7 @@
   }
  },
  "geo_bingo_over_host": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -22521,6 +24527,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -22561,9 +24574,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -22865,22 +24879,22 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Florenz, Piazza della Signoria",
-   "lat": 43.7696,
-   "lng": 11.2558,
+   "place": "Lissabon, Baixa",
+   "lat": 38.7104,
+   "lng": -9.1376,
    "source": "MAPILLARY",
    "board": [
-    "Baum",
+    "Ampel",
+    "Fahrradständer",
     "Statue",
-    "Fensterläden",
-    "Baustelle",
-    "Café-Tische",
-    "Fahrrad",
-    "Briefkasten",
-    "Motorroller",
-    "Graffiti"
+    "Turm",
+    "Baum",
+    "Graffiti",
+    "Palme",
+    "Parkbank",
+    "Hund"
    ],
-   "remainingMs": 899936,
+   "remainingMs": 899905,
    "scores": [
     {
      "playerId": "p1",
@@ -22936,7 +24950,7 @@
   }
  },
  "geo_bingo_over_guest": {
-  "code": "QMAY",
+  "code": "6WR9",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -22950,6 +24964,13 @@
     "type": "IMPOSTOR",
     "name": "Impostor",
     "description": "Alle kennen dasselbe geheime Wort, nur einer nicht. Findet ihn, bevor er sich durchmogelt.",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR2",
+    "name": "Impostor2",
+    "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
    },
@@ -22990,9 +25011,10 @@
    }
   ],
   "impostorSettings": {
-   "impostorSeesCategory": false,
+   "impostorSeesCategory": true,
    "customWordSet": false,
    "customWord": null,
+   "customImpostorWord": null,
    "allCategories": [
     "animals",
     "food",
@@ -23294,22 +25316,22 @@
   "quizDuel": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Florenz, Piazza della Signoria",
-   "lat": 43.7696,
-   "lng": 11.2558,
+   "place": "Lissabon, Baixa",
+   "lat": 38.7104,
+   "lng": -9.1376,
    "source": "MAPILLARY",
    "board": [
-    "Baum",
+    "Ampel",
+    "Fahrradständer",
     "Statue",
-    "Fensterläden",
-    "Baustelle",
-    "Café-Tische",
-    "Fahrrad",
-    "Briefkasten",
-    "Motorroller",
-    "Graffiti"
+    "Turm",
+    "Baum",
+    "Graffiti",
+    "Palme",
+    "Parkbank",
+    "Hund"
    ],
-   "remainingMs": 899935,
+   "remainingMs": 899904,
    "scores": [
     {
      "playerId": "p1",

@@ -4,6 +4,7 @@
 enum GameType {
   werwolf('WERWOLF'),
   impostor('IMPOSTOR'),
+  impostor2('IMPOSTOR2'),
   tabu('TABU'),
   nobodyIsPerfect('NOBODY_IS_PERFECT'),
   quizDuel('QUIZ_DUEL'),

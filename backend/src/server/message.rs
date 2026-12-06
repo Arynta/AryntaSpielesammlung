@@ -43,6 +43,8 @@ pub(super) enum Command {
         impostor_sees_category: Option<bool>,
         /// Leer = Wortliste.
         custom_word: Option<String>,
+        /// Nur Impostor2: das Wort der Impostor zu `custom_word`.
+        custom_impostor_word: Option<String>,
     },
     SetImpostorCategories {
         categories: Option<Vec<String>>,

@@ -22,6 +22,7 @@ wird. Der läuft komplett im Browser.
 | --- | --- | --- |
 | Werwolf | 4 | Rollen werden geheim verteilt, die Spielleitung schaltet zwischen Nacht und Tag um. Anzahl der Werwölfe und Sonderrollen sind einstellbar. |
 | Impostor | 3 | Alle kennen dasselbe Wort, nur der Impostor nicht. Danach wird abgestimmt. |
+| Impostor2 | 3 | Wie Impostor, aber der Impostor bekommt ein ähnliches Wort und weiß nicht, dass er Impostor ist. |
 | Tabu | 4 | Zwei Teams, Begriffe erklären ohne die verbotenen Wörter, mit Zeitlimit und Buzzer. |
 | Nobody is Perfect | 3 | Jeder erfindet eine Antwort auf eine kuriose Frage, dann wird die echte gesucht. |
 | Quiz-Duell | 2 (lokal 1) | Fragen mit vier Antworten aus wählbaren Kategorien, richtig getippt gibt einen Punkt. Lokal auch allein. |
@@ -35,6 +36,23 @@ Was für alle Spiele gilt:
 - Seite neu laden oder Handy sperren: man landet wieder im selben Raum.
 - Wer die Verbindung verliert, wird als "offline" angezeigt.
 - Räume ohne Aktivität werden nach 6 Stunden gelöscht.
+
+### Impostor und Impostor2
+
+Impostor2 läuft wie Impostor, auch online und lokal. Anders ist nur, was die Impostor auf ihrer Karte sehen.
+
+| | Impostor | Impostor2 |
+| --- | --- | --- |
+| Karte der Crew | das geheime Wort | das geheime Wort |
+| Karte der Impostor | „Impostor“, kein Wort | ein ähnliches Wort, z. B. „Tee“ statt „Kaffee“ |
+| Weiß der Impostor, dass er Impostor ist? | ja | nein, er hält sich für Crew und merkt es höchstens an den Hinweisen |
+| Woher die Wörter kommen | `words` der gewählten Kategorien | `pairs` der gewählten Kategorien, welches Wort die Crew bekommt, wird pro Runde gelost |
+| Häkchen „Impostor sehen sich“ und „Impostor sieht die Kategorie“ | einstellbar | ausgeblendet, die Kategorie sehen alle |
+| Eigenes Wort der Spielleitung | ein Wort | zwei Wörter: eins für alle, eins für die Impostor (z. B. „Friedrich Merz“ und „KI“) |
+| Auflösung | Impostor und das Wort | Impostor und beide Wörter |
+
+Anzahl der Impostor, Startspieler und Kategorien teilen sich beide Spiele in der Lobby. Wer
+umschaltet, behält seine Einstellungen.
 
 ## Lokal starten
 
@@ -180,6 +198,7 @@ Warum Dinge so gebaut sind (Sprachen, Sicherheitsgrenzen, Layout) und was bewuss
 | Was | Wo |
 | --- | --- |
 | Rollen, Impostor-Wörter, Tabu-Karten, Fragen, Quiz-Fragen | JSON-Dateien in `backend/games/`. Die App liest dieselben Dateien, es gibt also nur eine Liste. |
+| Wortpaare für Impostor2 | `pairs` je Kategorie in `backend/games/impostor-words.json` und `impostor-words-en.json`, z. B. `["Kaffee", "Tee"]`. Ein neues Paar in **beiden** Dateien in derselben Kategorie anlegen, die beiden Wörter müssen verschieden sein. Die Tests in `backend/tests/impostor2.rs` prüfen das. Danach `dart run tool/sync_assets.dart`. |
 | Englische Fassung | Spieldaten: dieselben Dateien mit `-en` (`tabu-cards-en.json` usw.). Texte der App: `app/lib/l10n/app_de.arb` und `app_en.arb`. Meldungen des Servers: `backend/i18n/messages*.properties`. Impressum und Datenschutz: `app/lib/ui/legal/content/`, maßgeblich ist die deutsche Fassung. Die Flagge oben rechts schaltet um. |
 | Regeln der Werwolf-Verteilung | `backend/src/game/werwolf.rs` |
 | Ablauf eines Spiels | die Datei des Spiels in `backend/src/game/`, z. B. `tabu.rs`, und die passenden Methoden in `room/play.rs` |

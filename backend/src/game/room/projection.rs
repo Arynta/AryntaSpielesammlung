@@ -109,6 +109,7 @@ impl Room {
             impostor_sees_category: self.impostor_options.impostor_sees_category(),
             custom_word_set: self.custom_word.is_some(),
             custom_word: self.custom_word.clone().filter(|_| is_host),
+            custom_impostor_word: self.custom_impostor_word.clone().filter(|_| is_host),
             all_categories: impostor_words::category_ids(),
             category_names: impostor_words::category_names(language),
             selected_categories: self.impostor_categories.clone(),

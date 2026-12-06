@@ -31,12 +31,16 @@ class WordCategory {
   WordCategory.fromJson(Json j)
     : id = j['id'] as String,
       name = j['name'] as String,
-      words = List<String>.from(j['words'] as List);
+      words = List<String>.from(j['words'] as List),
+      pairs = [for (final p in j['pairs'] as List) (p[0] as String, p[1] as String)];
 
   /// Gleich in allen Sprachen.
   final String id;
   final String name;
   final List<String> words;
+
+  /// Ähnliche Wörter für Impostor2.
+  final List<(String, String)> pairs;
 }
 
 class NobodyIsPerfectQuestion {
@@ -154,6 +158,7 @@ const maxPlayers = 20;
 const minPlayers = {
   GameType.werwolf: 4,
   GameType.impostor: 3,
+  GameType.impostor2: 3,
   GameType.tabu: 4,
   GameType.nobodyIsPerfect: 3,
   GameType.quizDuel: 2,
@@ -217,6 +222,7 @@ Map<GameType, String> get gamePosters => {
 const gameHeroes = {
   GameType.werwolf: 'assets/game/Werwolf_horizontal_neutral.jpg',
   GameType.impostor: 'assets/game/Imposter_horizontal_neutral.jpg',
+  GameType.impostor2: 'assets/game/Imposter_horizontal_neutral.jpg',
   GameType.tabu: 'assets/game/Tabu_horizontal_neutral.jpg',
   GameType.nobodyIsPerfect: 'assets/game/NIP_horizontal_neutral.jpg',
 };

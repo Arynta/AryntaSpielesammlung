@@ -109,7 +109,7 @@ Future<void> main(List<String> args) async {
     ClientMessage.setImpostorOptions(impostorCount: 1, randomStartPlayer: true, impostorsSeeEachOther: true),
   );
   await act(host, ClientMessage.setImpostorCategories(['animals', 'places']));
-  await act(host, ClientMessage.configureImpostor(impostorSeesCategory: true, customWord: ''));
+  await act(host, ClientMessage.configureImpostor(impostorSeesCategory: true, customWord: '', customImpostorWord: ''));
   keep('lobby_impostor_host', host);
   keep('lobby_impostor_guest', ben);
   await readyAll();
@@ -132,13 +132,39 @@ Future<void> main(List<String> args) async {
   await act(host, ClientMessage.nextRound());
   await act(host, ClientMessage.backToLobby());
 
-  await act(host, ClientMessage.configureImpostor(impostorSeesCategory: false, customWord: 'Leuchtturm'));
+  await act(host, ClientMessage.configureImpostor(impostorSeesCategory: false, customWord: 'Leuchtturm', customImpostorWord: ''));
   keep('lobby_impostor_custom_word', host);
   await readyAll();
   await act(host, ClientMessage.start());
   keep('impostor_game_master', host);
   await act(host, ClientMessage.startVoting());
   keep('impostor_voting_game_master', host);
+  await act(host, ClientMessage.backToLobby());
+
+  // ---- Impostor2 ----
+  await act(host, ClientMessage.selectGame(GameType.impostor2));
+  keep('lobby_impostor2_host', host);
+  await readyAll();
+  await act(host, ClientMessage.start());
+  check(all.every((c) => c.room.impostor!.part == ImpostorPart.crew), 'Impostor2: alle halten sich für Crew');
+  keep('impostor2_word', ben);
+  await act(host, ClientMessage.startVoting());
+  // Niemand weiß, wer Impostor ist, also stimmt jeder für den Nächsten in der Runde
+  for (var i = 0; i < all.length; i++) {
+    await act(all[i], ClientMessage.vote(all[(i + 1) % all.length].room.you.id));
+  }
+  check(host.room.phase == Phase.result, 'Impostor2-Ergebnis');
+  check(host.room.impostor!.result!.impostorWord != null, 'Impostor2: Ergebnis mit beiden Wörtern');
+  keep('impostor2_result_host', host);
+  await act(host, ClientMessage.backToLobby());
+  await act(
+    host,
+    ClientMessage.configureImpostor(impostorSeesCategory: true, customWord: 'Friedrich Merz', customImpostorWord: 'KI'),
+  );
+  keep('lobby_impostor2_custom_words', host);
+  await readyAll();
+  await act(host, ClientMessage.start());
+  check(host.room.impostor!.part == ImpostorPart.gameMaster, 'Impostor2: Host leitet mit eigenem Wortpaar');
   await act(host, ClientMessage.backToLobby());
 
   // ---- Werwolf ----

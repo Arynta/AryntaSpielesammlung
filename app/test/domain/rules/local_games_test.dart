@@ -170,6 +170,37 @@ void main() {
       expect(dealImpostor(3, options, [], seeded(1)).startPlayer, isNull);
     });
 
+    test('Impostor2: Impostor bekommen das andere Wort des Paares und wissen nichts davon', () {
+      final options = ImpostorOptions(
+        impostorCount: 1,
+        randomStartPlayer: true,
+        categories: gameData.categoryIds,
+        wordPairs: true,
+      );
+      final deal = dealImpostor(4, options, [], seeded(3));
+      final impostorWord = deal.impostorWord!;
+      expect(impostorWord, isNot(deal.word));
+      for (var seat = 0; seat < 4; seat++) {
+        expect(deal.knowsIsImpostor(seat), isFalse);
+        expect(deal.wordFor(seat), deal.impostors.contains(seat) ? impostorWord : deal.word);
+      }
+    });
+
+    test('Impostor2: jedes Wort eines Paares kann das der Crew sein', () {
+      final animals = gameData.categories.firstWhere((c) => c.id == 'animals');
+      final random = seeded(11);
+      final crewWords = {for (var i = 0; i < 40; i++) pickPair(['animals'], [], random).word};
+      expect(crewWords.intersection({for (final (_, second) in animals.pairs) second}), isNotEmpty);
+      expect(crewWords.intersection({for (final (first, _) in animals.pairs) first}), isNotEmpty);
+    });
+
+    test('Impostor ohne Paar: Impostor kennen ihre Rolle', () {
+      final options = ImpostorOptions(impostorCount: 1, randomStartPlayer: false, categories: gameData.categoryIds);
+      final deal = dealImpostor(3, options, [], seeded(2));
+      expect(deal.impostorWord, isNull);
+      expect(deal.knowsIsImpostor(deal.impostors.single), isTrue);
+    });
+
     test('nimmt nur Wörter aus den gewählten Kategorien und wiederholt keine', () {
       final animals = gameData.categories.firstWhere((c) => c.id == 'animals');
       final used = <String>[];

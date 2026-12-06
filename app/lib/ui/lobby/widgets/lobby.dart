@@ -171,6 +171,7 @@ class _Settings extends StatelessWidget {
     final host = room.you.host;
     switch (room.game) {
       case GameType.impostor:
+      case GameType.impostor2:
         return host ? _impostorSettings() : _impostorSummary();
       case GameType.tabu:
         final s = room.tabuSettings;
@@ -253,11 +254,14 @@ class _Settings extends StatelessWidget {
       categoryHint: s.customWordSet
           ? texts.categoriesCustomWordHint
           : texts.categoriesHint,
+      wordPairs: room.game == GameType.impostor2,
     );
   }
 
   Widget _impostorSettings() {
     final customWord = room.impostorSettings.customWord;
+    final customImpostorWord = room.impostorSettings.customImpostorWord;
+    final wordPairs = room.game == GameType.impostor2;
     return Gap(
       children: [
         ImpostorOptionsView(
@@ -278,12 +282,22 @@ class _Settings extends StatelessWidget {
               maxLength: maxCustomWordLength,
               onSubmitted: controller.saveWord,
             ),
+            if (wordPairs)
+              AppField(
+                label: texts.customImpostorWord,
+                controller: controller.customImpostorWordInput,
+                hint: texts.customImpostorWordHint,
+                maxLength: maxCustomWordLength,
+                onSubmitted: controller.saveWord,
+              ),
             Align(
               alignment: Alignment.centerLeft,
               child: AppButton(texts.customWordSave, small: true, onPressed: controller.saveWord),
             ),
             if (customWord != null && customWord.isNotEmpty) ...[
               Hint.rich(['${texts.customWordLabel}: ', Strong(customWord), '. ${texts.customWordSitsOut}']),
+              if (wordPairs && customImpostorWord != null)
+                Hint.rich(['${texts.customImpostorWordLabel}: ', Strong(customImpostorWord)]),
               AppButton.quiet(texts.customWordClear, onPressed: controller.clearWord),
             ],
           ],

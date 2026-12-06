@@ -16,6 +16,7 @@ class ImpostorSettings {
     : impostorSeesCategory = j['impostorSeesCategory'] as bool,
       customWordSet = j['customWordSet'] as bool,
       customWord = j['customWord'] as String?,
+      customImpostorWord = j['customImpostorWord'] as String?,
       allCategories = parseStrings(j['allCategories']),
       categoryNames = parseStrings(j['categoryNames']),
       selectedCategories = parseStrings(j['selectedCategories']),
@@ -29,6 +30,9 @@ class ImpostorSettings {
 
   /// Nur beim Host gefüllt.
   final String? customWord;
+
+  /// Impostor2: das Wort der Impostor zu [customWord]. Nur beim Host gefüllt.
+  final String? customImpostorWord;
   /// IDs der Kategorien. [categoryNames] sind die Namen dazu in derselben Reihenfolge und in der eigenen Sprache.
   final List<String> allCategories;
   final List<String> categoryNames;
@@ -54,12 +58,16 @@ class ImpostorResult {
     : impostorIds = parseStrings(j['impostorIds']),
       impostorNames = parseStrings(j['impostorNames']),
       word = j['word'] as String,
+      impostorWord = j['impostorWord'] as String?,
       category = j['category'] as String?,
       impostorCaught = j['impostorCaught'] as bool,
       votes = parseList(j['votes'], VoteCount.fromJson);
   final List<String> impostorIds;
   final List<String> impostorNames;
   final String word;
+
+  /// Nur bei Impostor2.
+  final String? impostorWord;
   final String? category;
   final bool impostorCaught;
   final List<VoteCount> votes;

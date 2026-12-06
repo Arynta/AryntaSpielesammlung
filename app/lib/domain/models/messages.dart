@@ -67,8 +67,15 @@ class ClientMessage {
   ClientMessage.leave() : this._('leave');
   ClientMessage.selectGame(GameType game) : this._('selectGame', {'game': game.wire});
   ClientMessage.setReady(bool ready) : this._('setReady', {'ready': ready});
-  ClientMessage.configureImpostor({required bool impostorSeesCategory, required String customWord})
-    : this._('configureImpostor', {'impostorSeesCategory': impostorSeesCategory, 'customWord': customWord});
+  ClientMessage.configureImpostor({
+    required bool impostorSeesCategory,
+    required String customWord,
+    required String customImpostorWord,
+  }) : this._('configureImpostor', {
+         'impostorSeesCategory': impostorSeesCategory,
+         'customWord': customWord,
+         'customImpostorWord': customImpostorWord,
+       });
   ClientMessage.start() : this._('start');
   ClientMessage.nextPhase() : this._('nextPhase');
   ClientMessage.startVoting() : this._('startVoting');

@@ -30,7 +30,7 @@ List<Widget> localCardView(LocalController local) {
   final name = local.players[local.index];
   final impostor = local.impostor;
   if (impostor != null) {
-    final isImpostor = impostor.impostors.contains(local.index);
+    final isImpostor = impostor.knowsIsImpostor(local.index);
     return [
       // Der Name steht schon auf der Karte
       GameLabel(texts.cardOf(local.index + 1, local.players.length)),
@@ -41,7 +41,7 @@ List<Widget> localCardView(LocalController local) {
         onSeen: local.markCardSeen,
         content: ImpostorCardContent(
           isImpostor: isImpostor,
-          word: impostor.word,
+          word: impostor.wordFor(local.index),
           category: !isImpostor || local.setup.seesCategory ? impostor.category : null,
           fellowImpostors: [
             if (isImpostor && local.setup.impostorsSeeEachOther)
@@ -102,6 +102,7 @@ List<Widget> localImpostorReveal(LocalController local) {
       ],
     ),
     ResultWord(intro: texts.theWordWas, word: deal.word, category: deal.category),
+    if (deal.impostorWord case final impostorWord?) ResultWord(intro: texts.impostorWordWas, word: impostorWord),
     ActionColumn(
       children: [
         AppButton.primary(texts.nextRound, onPressed: local.startRound),

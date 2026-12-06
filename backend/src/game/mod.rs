@@ -43,6 +43,7 @@ pub use werwolf::{Role, WerwolfGame, role_distribution, roles};
 pub enum GameType {
     Werwolf,
     Impostor,
+    Impostor2,
     Tabu,
     NobodyIsPerfect,
     QuizDuel,
@@ -52,9 +53,10 @@ pub enum GameType {
 
 impl GameType {
     /// In der Reihenfolge, in der die Lobby sie zeigt.
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::Werwolf,
         Self::Impostor,
+        Self::Impostor2,
         Self::Tabu,
         Self::NobodyIsPerfect,
         Self::QuizDuel,
@@ -67,6 +69,7 @@ impl GameType {
         match self {
             Self::Werwolf => "WERWOLF",
             Self::Impostor => "IMPOSTOR",
+            Self::Impostor2 => "IMPOSTOR2",
             Self::Tabu => "TABU",
             Self::NobodyIsPerfect => "NOBODY_IS_PERFECT",
             Self::QuizDuel => "QUIZ_DUEL",
@@ -78,7 +81,7 @@ impl GameType {
     pub const fn min_players(self) -> usize {
         match self {
             Self::Werwolf | Self::Tabu => 4,
-            Self::Impostor | Self::NobodyIsPerfect => 3,
+            Self::Impostor | Self::Impostor2 | Self::NobodyIsPerfect => 3,
             Self::QuizDuel | Self::Buzzer | Self::GeoBingo => 2,
         }
     }

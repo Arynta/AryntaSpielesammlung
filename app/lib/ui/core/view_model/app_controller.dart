@@ -84,6 +84,7 @@ class AppController extends ChangeNotifier {
 
   /// Eigenes Impostor-Wort, das der Host gerade tippt, aber noch nicht übernommen hat.
   final customWordInput = TextEditingController();
+  final customImpostorWordInput = TextEditingController();
 
   /// Geo-Bingo: eigener Begriff, den der Host gerade tippt, bevor er ihn hinzufügt.
   final geoBingoMotifInput = TextEditingController();
@@ -110,6 +111,7 @@ class AppController extends ChangeNotifier {
     nameInput.dispose();
     codeInput.dispose();
     customWordInput.dispose();
+    customImpostorWordInput.dispose();
     geoBingoMotifInput.dispose();
     answerInput.dispose();
     nameFocus.dispose();
@@ -156,7 +158,7 @@ class AppController extends ChangeNotifier {
         device.showRoomInAddress(code);
       case StateMessage(:final state):
         // Ein eigenes Wort gilt nur für eine Runde, also beim Spielstart auch das Eingabefeld leeren
-        if (room?.phase == Phase.lobby && state.phase != Phase.lobby) customWordInput.clear();
+        if (room?.phase == Phase.lobby && state.phase != Phase.lobby) _clearWordInputs();
         // Neue Nobody-is-Perfect-Frage, neues leeres Antwortfeld
         if (state.phase != Phase.writing || state.round != room?.round) answerInput.clear();
         room = state;
@@ -193,9 +195,14 @@ class AppController extends ChangeNotifier {
     session = null;
     room = null;
     _waitingForRejoin = false;
-    customWordInput.clear();
+    _clearWordInputs();
     storage.write(_sessionKey, null);
     device.showRoomInAddress(null);
+  }
+
+  void _clearWordInputs() {
+    customWordInput.clear();
+    customImpostorWordInput.clear();
   }
 
   void showToast(String text) {
@@ -289,22 +296,27 @@ class AppController extends ChangeNotifier {
   void toggleReady() => _send(ClientMessage.setReady(!(room?.you.ready ?? false)));
 
   /// Schickt die Impostor-Einstellungen. Was nicht angegeben ist, bleibt wie es auf dem Server steht.
-  void configureImpostor({bool? seesCategory, String? customWord}) {
+  void configureImpostor({bool? seesCategory, String? customWord, String? customImpostorWord}) {
     final current = room?.impostorSettings;
     if (current == null) return;
     _send(
       ClientMessage.configureImpostor(
         impostorSeesCategory: seesCategory ?? current.impostorSeesCategory,
         customWord: customWord ?? current.customWord ?? '',
+        customImpostorWord: customImpostorWord ?? current.customImpostorWord ?? '',
       ),
     );
   }
 
-  void saveWord() => configureImpostor(customWord: customWordInput.text);
+  /// Das Wort der Impostor zählt nur bei Impostor2.
+  void saveWord() => configureImpostor(
+    customWord: customWordInput.text,
+    customImpostorWord: room?.game == GameType.impostor2 ? customImpostorWordInput.text : '',
+  );
 
   void clearWord() {
-    customWordInput.clear();
-    configureImpostor(customWord: '');
+    _clearWordInputs();
+    configureImpostor(customWord: '', customImpostorWord: '');
   }
 
   void setImpostorOptions({int? impostorCount, bool? randomStartPlayer, bool? impostorsSeeEachOther}) {

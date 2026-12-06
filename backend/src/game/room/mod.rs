@@ -81,6 +81,8 @@ pub struct Room {
     impostor_categories: Vec<String>,
     /// Vom Host vorgegebenes Wort für die nächste Impostor-Runde.
     custom_word: Option<String>,
+    /// Das Wort der Impostor zu `custom_word`, nur für Impostor2.
+    custom_impostor_word: Option<String>,
     used_words: Vec<String>,
     /// Fehlt bei automatischer Anzahl passend zur Spielerzahl.
     werewolf_count: Option<usize>,
@@ -125,6 +127,7 @@ impl Room {
             impostor_options: ImpostorOptions::default(),
             impostor_categories: impostor_words::category_ids(),
             custom_word: None,
+            custom_impostor_word: None,
             used_words: Vec::new(),
             werewolf_count: None,
             werwolf_roles: vec![roles::SEER.to_owned()],
