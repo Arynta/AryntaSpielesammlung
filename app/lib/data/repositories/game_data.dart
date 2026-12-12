@@ -32,7 +32,9 @@ class WordCategory {
     : id = j['id'] as String,
       name = j['name'] as String,
       words = List<String>.from(j['words'] as List),
-      pairs = [for (final p in j['pairs'] as List) (p[0] as String, p[1] as String)];
+      pairs = [for (final p in j['pairs'] as List) (p[0] as String, p[1] as String)],
+      preselected = j['preselected'] as bool? ?? true,
+      icons = Map<String, String>.from(j['icons'] as Map? ?? const {});
 
   /// Gleich in allen Sprachen.
   final String id;
@@ -41,6 +43,12 @@ class WordCategory {
 
   /// Ähnliche Wörter für Impostor2.
   final List<(String, String)> pairs;
+
+  /// Speziellere Kategorien wie Minecraft hakt man erst bewusst an.
+  final bool preselected;
+
+  /// Wort → Bildname in assets/game/minecraft/, nur bei Minecraft.
+  final Map<String, String> icons;
 }
 
 class NobodyIsPerfectQuestion {
@@ -100,6 +108,20 @@ class GameData {
   List<String> get quizCategoryIds => [for (final c in quizCategories) c.id];
 
   List<String> get categoryIds => [for (final c in categories) c.id];
+
+  List<String> get preselectedCategoryIds => [
+    for (final c in categories)
+      if (c.preselected) c.id,
+  ];
+
+  /// Bild zum Wort, falls es eins gibt. Eigene Wörter haben keins.
+  String? wordIcon(String word) {
+    for (final c in categories) {
+      final icon = c.icons[word];
+      if (icon != null) return 'assets/game/minecraft/$icon.png';
+    }
+    return null;
+  }
 
   String categoryName(String id) => categories.firstWhere((c) => c.id == id).name;
 

@@ -1,4 +1,5 @@
 // Startseite, Wiedereinstieg, gespeicherte Daten, Rechtliches und der lokale Modus.
+import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/ui/local/view_model/local_controller.dart';
 import 'package:arynta/data/services/storage/storage_base.dart';
 import 'package:arynta/domain/models/models.dart';
@@ -143,6 +144,28 @@ void main() {
       expect(find.text('17 Spieler haben noch kein Team.'), findsNothing);
       expect(find.text('19 Spieler haben noch kein Team.'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Minecraft ist wählbar, aber anfangs nicht angehakt', (tester) async {
+      final local = await open(tester);
+      expect(gameData.categoryIds, contains('minecraft'));
+      expect(local.setup.categories, isNot(contains('minecraft')));
+      expect(local.setup.categories, hasLength(gameData.categoryIds.length - 1));
+    });
+
+    testWidgets('Minecraft-Wörter zeigen ein Bild auf der Karte, andere nicht', (tester) async {
+      Future<Finder> card(String word) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: ImpostorCardContent(isImpostor: false, word: word, category: null, fellowImpostors: const []),
+          ),
+        );
+        return find.byWidgetPredicate((w) => w is Image && w.image is AssetImage);
+      }
+
+      expect(gameData.wordIcon('Diamantschwert'), 'assets/game/minecraft/diamond_sword.png');
+      expect(await card('Diamantschwert'), findsOneWidget);
+      expect(await card('Hund'), findsNothing);
     });
 
     testWidgets('doppelte Namen sperren den Start', (tester) async {

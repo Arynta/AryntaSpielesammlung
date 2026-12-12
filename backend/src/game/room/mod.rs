@@ -125,7 +125,7 @@ impl Room {
             selected_game: GameType::Impostor,
             player_limit: DEFAULT_PLAYER_LIMIT,
             impostor_options: ImpostorOptions::default(),
-            impostor_categories: impostor_words::category_ids(),
+            impostor_categories: impostor_words::preselected_category_ids(),
             custom_word: None,
             custom_impostor_word: None,
             used_words: Vec::new(),

@@ -91,6 +91,17 @@ fn startspieler_kann_auch_ein_impostor_sein() {
 }
 
 #[test]
+fn minecraft_hat_wortpaare() {
+    let mut room = lobby(&["A", "B", "C"]);
+    room.set_impostor_categories(&id("p1"), &["minecraft".to_owned()])
+        .expect("Host");
+    start(&mut room, 6);
+    let secret = game(&room).secret();
+    assert_eq!(secret.category.as_deref(), Some("Minecraft"));
+    assert!(secret.impostor_word.is_some());
+}
+
+#[test]
 fn naechste_runde_bleibt_impostor2() {
     let mut room = started(&["A", "B", "C"], 5);
     finish_voting(&mut room);

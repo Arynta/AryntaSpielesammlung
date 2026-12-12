@@ -33,6 +33,13 @@ pub mod impostor_words {
         name: String,
         words: Vec<String>,
         pairs: Vec<(String, String)>,
+        /// Speziellere Kategorien wie Minecraft hakt der Host erst bewusst an.
+        #[serde(default = "selected_unless_marked")]
+        preselected: bool,
+    }
+
+    fn selected_unless_marked() -> bool {
+        true
     }
 
     #[derive(Debug, Deserialize)]
@@ -48,6 +55,17 @@ pub mod impostor_words {
             .get(Language::De)
             .categories
             .iter()
+            .map(|c| c.id.clone())
+            .collect()
+    }
+
+    /// Die Kategorien, die in einem neuen Raum angehakt sind.
+    pub fn preselected_category_ids() -> Vec<String> {
+        FILES
+            .get(Language::De)
+            .categories
+            .iter()
+            .filter(|c| c.preselected)
             .map(|c| c.id.clone())
             .collect()
     }

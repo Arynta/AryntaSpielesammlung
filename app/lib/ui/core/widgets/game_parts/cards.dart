@@ -130,22 +130,28 @@ class ImpostorCardContent extends StatelessWidget {
   final List<String> fellowImpostors;
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    spacing: 8,
-    children: [
-      // Ein langes Wort wird kleiner, statt mitten im Wort umzubrechen
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(isImpostor ? 'Impostor' : word ?? '', style: display(48)),
-      ),
-      if (category != null)
-        isImpostor ? RichLine(['${texts.category}: ', Strong(category!)]) : _cardText('${texts.category}: $category')
-      else if (isImpostor)
-        _cardText(texts.impostorBluff),
-      if (isImpostor && fellowImpostors.isNotEmpty) _cardText(texts.withYou(fellowImpostors.join(', ')), bold: true),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final icon = isImpostor || word == null ? null : gameData.wordIcon(word!);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 8,
+      children: [
+        // Ein langes Wort wird kleiner, statt mitten im Wort umzubrechen
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(isImpostor ? 'Impostor' : word ?? '', style: display(48)),
+        ),
+        // Pixelbild bleibt beim Vergrößern scharf
+        if (icon != null)
+          Image.asset(icon, width: 64, height: 64, filterQuality: FilterQuality.none, excludeFromSemantics: true),
+        if (category != null)
+          isImpostor ? RichLine(['${texts.category}: ', Strong(category!)]) : _cardText('${texts.category}: $category')
+        else if (isImpostor)
+          _cardText(texts.impostorBluff),
+        if (isImpostor && fellowImpostors.isNotEmpty) _cardText(texts.withYou(fellowImpostors.join(', ')), bold: true),
+      ],
+    );
+  }
 }
 
 /// Karte, die ihren Inhalt nur zeigt, solange man sie gedrückt hält.

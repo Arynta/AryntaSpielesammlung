@@ -7,7 +7,7 @@ import '../../../domain/models/models.dart';
 import 'local_controller.dart';
 
 class LocalSetup {
-  LocalSetup() : categories = gameData.categoryIds, quizCategories = gameData.quizCategoryIds, roles = [seer];
+  LocalSetup() : categories = gameData.preselectedCategoryIds, quizCategories = gameData.quizCategoryIds, roles = [seer];
 
   /// Gespeicherte Werte können von einer älteren Version stammen, deshalb absichern.
   factory LocalSetup.load(Storage storage) {

@@ -437,3 +437,30 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   `startspieler_kann_auch_ein_impostor_sein` in `backend/tests/impostor.rs` und `impostor2.rs`.
 - **Achtung:** Beim normalen Impostor kann jetzt ein Impostor anfangen, der kein Wort kennt. Er muss
   dann mit einem allgemeinen Hinweis bluffen.
+
+### 9.6 Kategorien, die man bewusst anhaken muss (Minecraft)
+
+- **Entscheidung:** Eine Kategorie mit `"preselected": false` in `impostor-words.json` ist wählbar, in
+  einem neuen Raum und einer neuen lokalen Einrichtung aber nicht angehakt. Fehlt das Feld, ist sie
+  angehakt. Bisher gilt das nur für `minecraft`.
+- **Grund:** Wer Minecraft nicht kennt, soll nicht plötzlich „Redstone-Verstärker“ erklären müssen.
+- **Wo im Code:** `impostor_words::preselected_category_ids` (Raum), `GameData.preselectedCategoryIds`
+  (lokal). Test: `anfangs_sind_alle_kategorien_ausser_minecraft_gewaehlt`.
+- **Achtung:**
+  - Die Kategorie hat 259 Wörter (Items und Blöcke der Java-Edition, ohne Mobs, ohne Farb- und
+    Holzvarianten, Werkzeuge und Rüstung nur mit einem Material) und 32 Paare für Impostor2. Die Paare
+    sind bewusst nur verwandt, z. B. „Erde / Eichenholzbretter“.
+  - Die offiziellen Namen hat eine KI aus dem Gedächtnis geschrieben. Gerade die deutschen sollte
+    jemand gegenlesen, der Minecraft auf Deutsch spielt.
+  - Wörter, die es schon in anderen Kategorien gibt (z. B. „Kerze“, „Kaktus“), fehlen bei Minecraft,
+    weil der Test `wortliste_hat_keine_doppelten` jedes Wort nur einmal erlaubt.
+  - Wer lokal schon Kategorien gespeichert hat, bekommt Minecraft nicht dazu, die Liste bleibt, wie sie war.
+- **Bilder:** Jedes Minecraft-Wort zeigt auf der Karte unter dem Wort ein Bild (64 × 64, scharf
+  vergrößert). Die Zuordnung steht als `"icons"` (Wort → Bildname) an der Kategorie in beiden
+  `impostor-words*.json`, die Bilder liegen in `assets/images/Minecraft/`. `sync_assets.dart` kopiert den
+  ganzen Ordner nach `app/assets/game/minecraft/`, `GameData.wordIcon` sucht das Bild zum Wort.
+  - Die Grafiken gehören Mojang/Microsoft. Der Betreiber hat entschieden, sie zu zeigen; das Impressum
+    nennt Mojang und dass Arynta kein offizielles Minecraft-Produkt ist.
+  - Der Impostor bei Impostor ohne Wort sieht kein Bild. Eigene Wörter haben keins, auch wenn sie
+    wie ein Minecraft-Item heißen, sobald das Wort nicht genau in der Liste steht.
+  - Ein neues Minecraft-Wort braucht einen Eintrag in `"icons"` beider Sprachen und das Bild im Ordner.

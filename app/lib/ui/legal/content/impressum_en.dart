@@ -32,6 +32,8 @@ List<Widget> impressumEn(BuildContext context, void Function(String name, String
         LegalLink('SIL Open Font License 1.1', () => license('Grenze', 'grenze')),
       ],
       ['Illustration (moon over a village): our own design'],
+      ['Images in the Impostor category Minecraft: Minecraft graphics © Mojang AB / Microsoft. '
+          'Arynta is not an official Minecraft product and is not approved by Mojang or Microsoft.'],
     ]),
   ]),
   LegalText([LegalLink('To the privacy policy', () => Navigator.of(context).pushNamed(datenschutzRoute))]),

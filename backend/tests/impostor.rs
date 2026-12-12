@@ -379,10 +379,14 @@ fn zurueck_in_die_lobby_nach_der_aufloesung() {
 
 // ---- Kategorien --------------------------------------------------------
 
+/// Minecraft muss man bewusst anhaken, sonst bekommen Leute ohne Spielerfahrung „Redstone-Verstärker“.
 #[test]
-fn anfangs_sind_alle_kategorien_gewaehlt() {
+fn anfangs_sind_alle_kategorien_ausser_minecraft_gewaehlt() {
     let settings = lobby(&["A"]).view_for(&id("p1")).expect("Ansicht").impostor_settings;
-    assert_eq!(settings.selected_categories, impostor_words::category_ids());
+    let mut expected = impostor_words::category_ids();
+    expected.retain(|id| id != "minecraft");
+    assert_eq!(settings.selected_categories, expected);
+    assert!(settings.all_categories.contains(&"minecraft".to_owned()));
     assert_eq!(settings.all_categories, impostor_words::category_ids());
     assert_eq!(settings.category_names, impostor_words::category_names(Language::De));
 }
@@ -402,6 +406,15 @@ fn wort_kommt_nur_aus_gewaehlten_kategorien() {
         assert_eq!(game(&room).secret().category.as_deref(), Some("Tiere"));
         finish_voting(&mut room);
     }
+}
+
+#[test]
+fn minecraft_ist_waehlbar() {
+    let mut room = lobby(&["A", "B", "C"]);
+    room.set_impostor_categories(&id("p1"), &words(&["minecraft"]))
+        .expect("Host");
+    start(&mut room, 4);
+    assert_eq!(game(&room).secret().category.as_deref(), Some("Minecraft"));
 }
 
 #[test]

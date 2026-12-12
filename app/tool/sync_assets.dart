@@ -35,6 +35,12 @@ final sources = [
 void main() {
   final app = File.fromUri(Platform.script).parent.parent.uri;
   final target = Directory.fromUri(app.resolve('assets/game/'))..createSync(recursive: true);
+  // Bilder zu den Minecraft-Wörtern, ganzer Ordner
+  final minecraft = Directory.fromUri(target.uri.resolve('minecraft/'))..createSync();
+  for (final file in Directory.fromUri(app.resolve('../assets/images/Minecraft/')).listSync().whereType<File>()) {
+    file.copySync(minecraft.uri.resolve(file.uri.pathSegments.last).toFilePath());
+  }
+  stdout.writeln('assets/game/minecraft/');
   for (final source in sources) {
     final file = File.fromUri(app.resolve(source));
     final name = file.uri.pathSegments.last;
