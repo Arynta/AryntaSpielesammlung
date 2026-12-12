@@ -7,12 +7,12 @@
     },
     {
       "id": "food", "name": "Essen und Trinken",
-      "words": ["Pizza", "Spaghetti", "Döner", "Pfannkuchen", "Sushi", "Brezel", "Popcorn", "Erdbeere", "Schokolade", "Kaffee", "Bratwurst", "Käse", "Banane", "Eis", "Suppe"],
+      "words": ["Pizza", "Spaghetti", "Döner", "Pfannkuchen", "Sushi", "Brezel", "Popcorn", "Erdbeere", "Schokolade", "Kaffee", "Bratwurst", "Käse", "Banane", "Eis", "Suppe", "Ayran"],
       "pairs": [["Kaffee", "Tee"], ["Pizza", "Flammkuchen"], ["Butter", "Margarine"], ["Döner", "Burger"], ["Spaghetti", "Lasagne"], ["Apfel", "Birne"], ["Eis", "Joghurt"], ["Brezel", "Brötchen"], ["Bier", "Wein"], ["Ketchup", "Senf"]]
     },
     {
       "id": "places", "name": "Orte",
-      "words": ["Strand", "Krankenhaus", "Flughafen", "Schule", "Kino", "Bahnhof", "Zoo", "Bibliothek", "Supermarkt", "Tankstelle", "Schwimmbad", "Kirche", "Bäckerei", "Freizeitpark", "Campingplatz"],
+      "words": ["Strand", "Krankenhaus", "Flughafen", "Schule", "Kino", "Bahnhof", "Zoo", "Bibliothek", "Supermarkt", "Tankstelle", "Schwimmbad", "Kirche", "Bäckerei", "Freizeitpark", "Campingplatz", "Moschee", "Tempel", "Stripclub", "Shishabar"],
       "pairs": [["Kino", "Theater"], ["Strand", "Schwimmbad"], ["Flughafen", "Bahnhof"], ["Krankenhaus", "Arztpraxis"], ["Supermarkt", "Kiosk"], ["Schule", "Universität"], ["Zoo", "Bauernhof"], ["Bibliothek", "Buchladen"], ["Kirche", "Friedhof"], ["Hotel", "Campingplatz"]]
     },
     {

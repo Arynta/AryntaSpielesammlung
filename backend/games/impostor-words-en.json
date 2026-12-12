@@ -7,12 +7,12 @@
     },
     {
       "id": "food", "name": "Food and Drink",
-      "words": ["Pizza", "Spaghetti", "Kebab", "Pancake", "Sushi", "Pretzel", "Popcorn", "Strawberry", "Chocolate", "Coffee", "Sausage", "Cheese", "Banana", "Ice cream", "Soup"],
+      "words": ["Pizza", "Spaghetti", "Kebab", "Pancake", "Sushi", "Pretzel", "Popcorn", "Strawberry", "Chocolate", "Coffee", "Sausage", "Cheese", "Banana", "Ice cream", "Soup", "Ayran"],
       "pairs": [["Coffee", "Tea"], ["Pizza", "Flatbread"], ["Butter", "Margarine"], ["Kebab", "Burger"], ["Spaghetti", "Lasagne"], ["Apple", "Pear"], ["Ice cream", "Yoghurt"], ["Pretzel", "Bread roll"], ["Beer", "Wine"], ["Ketchup", "Mustard"]]
     },
     {
       "id": "places", "name": "Places",
-      "words": ["Beach", "Hospital", "Airport", "School", "Cinema", "Train station", "Zoo", "Library", "Supermarket", "Petrol station", "Swimming pool", "Church", "Bakery", "Theme park", "Campsite"],
+      "words": ["Beach", "Hospital", "Airport", "School", "Cinema", "Train station", "Zoo", "Library", "Supermarket", "Petrol station", "Swimming pool", "Church", "Bakery", "Theme park", "Campsite", "Mosque", "Temple", "Strip club", "Shisha bar"],
       "pairs": [["Cinema", "Theatre"], ["Beach", "Swimming pool"], ["Airport", "Train station"], ["Hospital", "Doctor's office"], ["Supermarket", "Corner shop"], ["School", "University"], ["Zoo", "Farm"], ["Library", "Bookshop"], ["Church", "Cemetery"], ["Hotel", "Campsite"]]
     },
     {
