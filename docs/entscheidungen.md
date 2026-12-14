@@ -446,6 +446,12 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Grund:** Wer Minecraft nicht kennt, soll nicht plötzlich „Redstone-Verstärker“ erklären müssen.
 - **Wo im Code:** `impostor_words::preselected_category_ids` (Raum), `GameData.preselectedCategoryIds`
   (lokal). Test: `anfangs_sind_alle_kategorien_ausser_minecraft_gewaehlt`.
+- **Promis** (`celebrities`): anfangs angehakt, wie die normalen Kategorien. 86 Namen aus Politik, Sport,
+  Musik, Film und Fernsehen, Internet und Geschichte, 26 Paare für Impostor2, nie zwei aus demselben
+  Fach. Die Namen sind in beiden Sprachen fast gleich.
+  - Das Paar „Friedrich Merz / KI“ ist gewollt, obwohl KI kein Promi ist. Wer „KI“ bekommt, kann sich
+    durch die Kategorie verraten.
+  - Promis ändern sich. Die Liste sollte ab und zu jemand durchsehen.
 - **Achtung:**
   - Die Kategorie hat 259 Wörter (Items und Blöcke der Java-Edition, ohne Mobs, ohne Farb- und
     Holzvarianten, Werkzeuge und Rüstung nur mit einem Material) und 32 Paare für Impostor2. Die Paare

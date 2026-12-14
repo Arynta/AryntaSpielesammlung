@@ -146,10 +146,11 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Minecraft ist wählbar, aber anfangs nicht angehakt', (tester) async {
+    testWidgets('Minecraft ist wählbar, aber anfangs nicht angehakt, Promis schon', (tester) async {
       final local = await open(tester);
       expect(gameData.categoryIds, contains('minecraft'));
       expect(local.setup.categories, isNot(contains('minecraft')));
+      expect(local.setup.categories, contains('celebrities'));
       expect(local.setup.categories, hasLength(gameData.categoryIds.length - 1));
     });
 
