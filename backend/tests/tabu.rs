@@ -358,7 +358,7 @@ fn nochmal_startet_ein_neues_spiel() {
 fn karten_sind_vollstaendig() {
     for language in Language::ALL {
         let all = cards::all(language);
-        assert!(all.len() >= 150);
+        assert!(all.len() >= 400, "{} Karten", all.len());
         let unique: HashSet<&str> = all.iter().map(|c| c.word.as_str()).collect();
         assert_eq!(unique.len(), all.len(), "Keine doppelten Begriffe");
         for card in all {
