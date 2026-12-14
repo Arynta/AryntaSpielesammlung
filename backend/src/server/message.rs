@@ -54,6 +54,8 @@ pub(super) enum Command {
         random_start_player: Option<bool>,
         /// Fehlt bei älteren Apps, dann sehen sie sich.
         impostors_see_each_other: Option<bool>,
+        /// Fehlt bei älteren Apps, dann bekommt der Impostor das Gegenstück.
+        random_impostor_word: Option<bool>,
     },
     ConfigureWerwolf {
         /// Fehlt = automatisch.

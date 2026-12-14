@@ -106,7 +106,12 @@ Future<void> main(List<String> args) async {
   // ---- Impostor ----
   await act(
     host,
-    ClientMessage.setImpostorOptions(impostorCount: 1, randomStartPlayer: true, impostorsSeeEachOther: true),
+    ClientMessage.setImpostorOptions(
+      impostorCount: 1,
+      randomStartPlayer: true,
+      impostorsSeeEachOther: true,
+      randomImpostorWord: false,
+    ),
   );
   await act(host, ClientMessage.setImpostorCategories(['animals', 'places']));
   await act(host, ClientMessage.configureImpostor(impostorSeesCategory: true, customWord: '', customImpostorWord: ''));

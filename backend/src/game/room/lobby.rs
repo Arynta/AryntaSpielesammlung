@@ -88,6 +88,7 @@ impl Room {
         impostor_count: i32,
         random_start_player: bool,
         impostors_see_each_other: bool,
+        random_impostor_word: bool,
     ) -> GameResult {
         self.require_host(requester)?;
         self.require_lobby()?;
@@ -97,6 +98,7 @@ impl Room {
             random_start_player,
         )?;
         options.impostors_see_each_other = impostors_see_each_other;
+        options.random_impostor_word = random_impostor_word;
         let changed = options != self.impostor_options;
         self.impostor_options = options;
         self.apply(changed);

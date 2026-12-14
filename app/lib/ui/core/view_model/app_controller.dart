@@ -319,7 +319,12 @@ class AppController extends ChangeNotifier {
     configureImpostor(customWord: '', customImpostorWord: '');
   }
 
-  void setImpostorOptions({int? impostorCount, bool? randomStartPlayer, bool? impostorsSeeEachOther}) {
+  void setImpostorOptions({
+    int? impostorCount,
+    bool? randomStartPlayer,
+    bool? impostorsSeeEachOther,
+    bool? randomImpostorWord,
+  }) {
     final current = room?.impostorSettings;
     if (current == null) return;
     _send(
@@ -327,6 +332,7 @@ class AppController extends ChangeNotifier {
         impostorCount: impostorCount ?? current.impostorCount,
         randomStartPlayer: randomStartPlayer ?? current.randomStartPlayer,
         impostorsSeeEachOther: impostorsSeeEachOther ?? current.impostorsSeeEachOther,
+        randomImpostorWord: randomImpostorWord ?? current.randomImpostorWord,
       ),
     );
   }

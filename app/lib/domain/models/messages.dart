@@ -88,10 +88,12 @@ class ClientMessage {
     required int impostorCount,
     required bool randomStartPlayer,
     required bool impostorsSeeEachOther,
+    required bool randomImpostorWord,
   }) : this._('setImpostorOptions', {
          'impostorCount': impostorCount,
          'randomStartPlayer': randomStartPlayer,
          'impostorsSeeEachOther': impostorsSeeEachOther,
+         'randomImpostorWord': randomImpostorWord,
        });
   ClientMessage.configureWerwolf({
     required int? werewolfCount,

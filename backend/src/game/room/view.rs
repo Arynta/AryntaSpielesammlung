@@ -91,6 +91,7 @@ pub struct ImpostorSettings {
     pub max_impostor_count: usize,
     pub random_start_player: bool,
     pub impostors_see_each_other: bool,
+    pub random_impostor_word: bool,
 }
 
 /// `werewolf_count` fehlt bei automatischer Anzahl. `effective_werewolf_count` sagt, wie viele es mit

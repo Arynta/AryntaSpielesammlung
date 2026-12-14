@@ -204,6 +204,29 @@ void main() {
       expect(crewWords.intersection({for (final (first, _) in animals.pairs) first}), isNotEmpty);
     });
 
+    test('Impostor2 mit zufälligem Impostor-Wort: irgendein Wort derselben Kategorie, auch das Gegenstück', () {
+      final places = gameData.categories.firstWhere((c) => c.id == 'places');
+      final pool = {...places.words, for (final (a, b) in places.pairs) ...[a, b]};
+      String partnerOf(String word) =>
+          places.pairs.map((p) => p.$1 == word ? p.$2 : (p.$2 == word ? p.$1 : null)).nonNulls.first;
+      const options = ImpostorOptions(
+        impostorCount: 1,
+        randomStartPlayer: true,
+        categories: ['places'],
+        wordPairs: true,
+        randomImpostorWord: true,
+      );
+      var partner = 0, other = 0;
+      for (var seed = 0; seed < 300; seed++) {
+        final deal = dealImpostor(3, options, [], seeded(seed));
+        expect(pool, contains(deal.impostorWord));
+        expect(deal.impostorWord, isNot(deal.word));
+        deal.impostorWord == partnerOf(deal.word) ? partner++ : other++;
+      }
+      expect(other, greaterThan(0));
+      expect(partner, greaterThan(0), reason: 'das Gegenstück soll möglich sein');
+    });
+
     test('Impostor ohne Paar: Impostor kennen ihre Rolle', () {
       final options = ImpostorOptions(impostorCount: 1, randomStartPlayer: false, categories: gameData.categoryIds);
       final deal = dealImpostor(3, options, [], seeded(2));

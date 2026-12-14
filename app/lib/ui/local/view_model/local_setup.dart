@@ -32,6 +32,7 @@ class LocalSetup {
     setup.seesCategory = saved['seesCategory'] != false;
     setup.randomStartPlayer = saved['randomStartPlayer'] != false;
     setup.impostorsSeeEachOther = saved['impostorsSeeEachOther'] != false;
+    setup.randomImpostorWord = saved['randomImpostorWord'] == true;
     final categories = [
       for (final c in gameData.categoryIds)
         if (list('categories').contains(c)) c,
@@ -74,6 +75,7 @@ class LocalSetup {
   bool seesCategory = true;
   bool randomStartPlayer = true;
   bool impostorsSeeEachOther = true;
+  bool randomImpostorWord = false;
   /// IDs der Kategorien, gleich in allen Sprachen.
   List<String> categories;
 
@@ -102,6 +104,7 @@ class LocalSetup {
     'seesCategory': seesCategory,
     'randomStartPlayer': randomStartPlayer,
     'impostorsSeeEachOther': impostorsSeeEachOther,
+    'randomImpostorWord': randomImpostorWord,
     'categories': categories,
     'werewolfCount': werewolfCount,
     'roles': roles,

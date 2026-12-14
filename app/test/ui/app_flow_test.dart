@@ -3,6 +3,7 @@ import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/ui/local/view_model/local_controller.dart';
 import 'package:arynta/data/services/storage/storage_base.dart';
 import 'package:arynta/domain/models/models.dart';
+import 'package:arynta/l10n/l10n.dart';
 import 'package:arynta/ui/legal/widgets/legal.dart';
 import 'package:arynta/ui/core/widgets/shared.dart';
 import 'package:arynta/ui/core/widgets/widgets.dart';
@@ -167,6 +168,17 @@ void main() {
       expect(gameData.wordIcon('Diamantschwert'), 'assets/game/minecraft/diamond_sword.png');
       expect(await card('Diamantschwert'), findsOneWidget);
       expect(await card('Hund'), findsNothing);
+    });
+
+    testWidgets('Häkchen „Impostor-Wort zufällig“ gibt es nur bei Impostor2, anfangs aus', (tester) async {
+      final local = await open(tester);
+      final box = find.byWidgetPredicate((w) => w is AppCheck && w.label == texts.randomImpostorWord);
+      expect(box, findsNothing);
+      await tap(tester, find.byKey(const ValueKey(GameType.impostor2)));
+      expect(box, findsOneWidget);
+      expect(tester.widget<AppCheck>(box).value, isFalse);
+      await tap(tester, box);
+      expect(local.setup.randomImpostorWord, isTrue);
     });
 
     testWidgets('doppelte Namen sperren den Start', (tester) async {

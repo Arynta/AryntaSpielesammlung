@@ -48,6 +48,7 @@ Impostor2 läuft wie Impostor, auch online und lokal. Anders ist nur, was die Im
 | Weiß der Impostor, dass er Impostor ist? | ja | nein, er hält sich für Crew und merkt es höchstens an den Hinweisen |
 | Woher die Wörter kommen | `words` der gewählten Kategorien | `pairs` der gewählten Kategorien, welches Wort die Crew bekommt, wird pro Runde gelost |
 | Häkchen „Impostor sehen sich“ und „Impostor sieht die Kategorie“ | einstellbar | ausgeblendet, die Kategorie sehen alle |
+| Häkchen „Impostor-Wort zufällig aus der Kategorie“ (Standard aus) | gibt es nicht | an: Der Impostor bekommt irgendein anderes Wort derselben Kategorie statt des Gegenstücks, das Gegenstück kann auch kommen |
 | Eigenes Wort der Spielleitung | ein Wort | zwei Wörter: eins für alle, eins für die Impostor (z. B. „Friedrich Merz“ und „KI“) |
 | Auflösung | Impostor und das Wort | Impostor und beide Wörter |
 

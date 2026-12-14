@@ -292,11 +292,18 @@ impl Hub {
                 impostor_count,
                 random_start_player,
                 impostors_see_each_other,
+                random_impostor_word,
             } => {
                 let count = impostor_count.ok_or_else(|| missing("error.impostor.countMissing"))?;
                 let see_each_other = impostors_see_each_other.unwrap_or(true);
                 self.with_room(id, |room, player| {
-                    room.set_impostor_options(player, count, flag(random_start_player), see_each_other)
+                    room.set_impostor_options(
+                        player,
+                        count,
+                        flag(random_start_player),
+                        see_each_other,
+                        flag(random_impostor_word),
+                    )
                 })?;
             }
             Command::ConfigureWerwolf {

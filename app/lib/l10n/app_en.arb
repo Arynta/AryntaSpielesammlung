@@ -36,6 +36,7 @@
   "impostorSeesCategory": "Impostor sees the category",
   "randomStartPlayer": "Draw a random starting player",
   "impostorsSeeEachOther": "Impostors see each other",
+  "randomImpostorWord": "Random impostor word from the category",
   "categories": "Categories",
   "categoriesAll": "all",
   "werewolves": "Werewolves",

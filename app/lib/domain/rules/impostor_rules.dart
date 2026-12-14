@@ -26,6 +26,7 @@ class ImpostorOptions {
     required this.randomStartPlayer,
     required this.categories,
     this.wordPairs = false,
+    this.randomImpostorWord = false,
   });
   final int impostorCount;
   final bool randomStartPlayer;
@@ -33,6 +34,9 @@ class ImpostorOptions {
 
   /// Impostor2: Die Impostor bekommen ein ähnliches Wort statt keinem.
   final bool wordPairs;
+
+  /// Impostor2: irgendein Wort derselben Kategorie statt des Gegenstücks.
+  final bool randomImpostorWord;
 }
 
 class ImpostorDeal {
@@ -81,6 +85,18 @@ PickedWord pickPair(List<String> categories, List<String> usedWords, Random rand
   return (word: pair.impostorWord!, category: pair.category, impostorWord: pair.word);
 }
 
+/// Ersetzt das Impostor-Wort durch ein zufälliges anderes Wort derselben Kategorie. Das Gegenstück kann
+/// dabei wieder gezogen werden.
+PickedWord drawImpostorWord(PickedWord pair, Random random) {
+  final category = gameData.categories.firstWhere((c) => c.name == pair.category);
+  final others = {
+    ...category.words,
+    for (final (word, partner) in category.pairs) ...[word, partner],
+  }.where((word) => word != pair.word).toList();
+  if (others.isEmpty) return pair;
+  return (word: pair.word, category: pair.category, impostorWord: others[(random() * others.length).floor()]);
+}
+
 PickedWord _pickUnused(List<PickedWord> inCategories, List<String> usedWords, Random random) {
   if (inCategories.isEmpty) throw StateError(texts.chooseCategory);
   final unused = [
@@ -95,9 +111,10 @@ ImpostorDeal dealImpostor(int playerCount, ImpostorOptions options, List<String>
   final problem = impostorProblem(playerCount, options.impostorCount);
   if (problem != null) throw StateError(problem);
 
-  final picked = options.wordPairs
+  final drawn = options.wordPairs
       ? pickPair(options.categories, usedWords, random)
       : pickWord(options.categories, usedWords, random);
+  final picked = options.wordPairs && options.randomImpostorWord ? drawImpostorWord(drawn, random) : drawn;
   final seats = shuffled(List.generate(playerCount, (i) => i), random);
   final impostors = seats.sublist(0, options.impostorCount)..sort();
   // Aus allen, sonst wüsste jeder: Wer anfängt, ist kein Impostor

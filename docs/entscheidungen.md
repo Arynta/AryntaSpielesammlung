@@ -470,3 +470,17 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   - Der Impostor bei Impostor ohne Wort sieht kein Bild. Eigene Wörter haben keins, auch wenn sie
     wie ein Minecraft-Item heißen, sobald das Wort nicht genau in der Liste steht.
   - Ein neues Minecraft-Wort braucht einen Eintrag in `"icons"` beider Sprachen und das Bild im Ordner.
+
+### 9.7 Impostor-Wort zufällig aus der Kategorie
+
+- **Entscheidung:** Häkchen nur bei Impostor2, anfangs aus. Ist es an, bleibt das Wort der Crew wie
+  bisher (eine Seite eines Paares), der Impostor bekommt aber irgendein anderes Wort derselben
+  Kategorie. Der Topf sind `words` und alle Wörter aus `pairs` der Kategorie, ohne das Wort der Crew.
+  So kann auch das eigentliche Gegenstück kommen.
+- **Grund:** Mit festen Paaren kennen Stammspieler die Gegenstücke irgendwann. Zufall macht es schwerer,
+  aber das Wort bleibt im selben Themenfeld.
+- **Wo im Code:** `SecretWord::draw_impostor_word` und `impostor_words::all_words_of` (online),
+  `drawImpostorWord` in `impostor_rules.dart` (lokal). Feld `randomImpostorWord` in `setImpostorOptions`
+  und `impostorSettings`; fehlt es, gilt aus. Tests: `zufaelliges_impostor_wort_kommt_aus_derselben_kategorie`,
+  `ohne_zufall_bekommt_der_impostor_das_gegenstueck`.
+- **Achtung:** Bei einem eigenen Wortpaar der Spielleitung wirkt das Häkchen nicht, beide Wörter sind fest.

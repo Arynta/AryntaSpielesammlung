@@ -255,6 +255,7 @@ class _Settings extends StatelessWidget {
           ? texts.categoriesCustomWordHint
           : texts.categoriesHint,
       wordPairs: room.game == GameType.impostor2,
+      randomImpostorWord: s.randomImpostorWord,
     );
   }
 
@@ -270,6 +271,7 @@ class _Settings extends StatelessWidget {
           onSeesCategory: (value) => controller.configureImpostor(seesCategory: value),
           onRandomStart: (value) => controller.setImpostorOptions(randomStartPlayer: value),
           onSeeEachOther: (value) => controller.setImpostorOptions(impostorsSeeEachOther: value),
+          onRandomImpostorWord: (value) => controller.setImpostorOptions(randomImpostorWord: value),
           onCategory: controller.toggleCategory,
         ),
         SettingsGroup(

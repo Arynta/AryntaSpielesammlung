@@ -47,6 +47,7 @@ class ImpostorForm {
     required this.selectedCategories,
     required this.categoryHint,
     this.wordPairs = false,
+    this.randomImpostorWord = false,
   });
   final int impostorCount;
   final int maxImpostorCount;
@@ -64,6 +65,9 @@ class ImpostorForm {
   /// Impostor2: Die Impostor wissen nichts von sich, also gibt es nichts zu sehen.
   final bool wordPairs;
 
+  /// Impostor2: irgendein Wort derselben Kategorie statt des Gegenstücks.
+  final bool randomImpostorWord;
+
   String nameOf(String id) => categoryNames[allCategories.indexOf(id)];
 
   List<List<Object>> get summary => [
@@ -71,6 +75,7 @@ class ImpostorForm {
     if (hasSeveralImpostors && !wordPairs)
       ['${texts.impostorsSeeEachOther}: ', Strong(impostorsSeeEachOther ? texts.on : texts.off)],
     if (!wordPairs) ['${texts.impostorSeesCategory}: ', Strong(seesCategory ? texts.on : texts.off)],
+    if (wordPairs) ['${texts.randomImpostorWord}: ', Strong(randomImpostorWord ? texts.on : texts.off)],
     ['${texts.randomStartPlayer}: ', Strong(randomStartPlayer ? texts.on : texts.off)],
     [
       '${texts.categories}: ',
@@ -91,6 +96,7 @@ class ImpostorOptionsView extends StatelessWidget {
     required this.onSeesCategory,
     required this.onRandomStart,
     required this.onSeeEachOther,
+    required this.onRandomImpostorWord,
     required this.onCategory,
   });
 
@@ -99,6 +105,7 @@ class ImpostorOptionsView extends StatelessWidget {
   final ValueChanged<bool> onSeesCategory;
   final ValueChanged<bool> onRandomStart;
   final ValueChanged<bool> onSeeEachOther;
+  final ValueChanged<bool> onRandomImpostorWord;
   final void Function(String id, bool selected) onCategory;
 
   @override
@@ -122,6 +129,12 @@ class ImpostorOptionsView extends StatelessWidget {
               ),
               AppCheck(value: form.seesCategory, onChanged: onSeesCategory, label: texts.impostorSeesCategory),
             ],
+            if (form.wordPairs)
+              AppCheck(
+                value: form.randomImpostorWord,
+                onChanged: onRandomImpostorWord,
+                label: texts.randomImpostorWord,
+              ),
             AppCheck(value: form.randomStartPlayer, onChanged: onRandomStart, label: texts.randomStartPlayer),
           ],
         ),

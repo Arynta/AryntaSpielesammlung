@@ -24,7 +24,8 @@ class ImpostorSettings {
       maxImpostorCount = j['maxImpostorCount'] as int,
       randomStartPlayer = j['randomStartPlayer'] as bool,
       // Fehlt bei einem älteren Server, dort sehen sie sich immer
-      impostorsSeeEachOther = j['impostorsSeeEachOther'] as bool? ?? true;
+      impostorsSeeEachOther = j['impostorsSeeEachOther'] as bool? ?? true,
+      randomImpostorWord = j['randomImpostorWord'] as bool? ?? false;
   final bool impostorSeesCategory;
   final bool customWordSet;
 
@@ -41,6 +42,9 @@ class ImpostorSettings {
   final int maxImpostorCount;
   final bool randomStartPlayer;
   final bool impostorsSeeEachOther;
+
+  /// Impostor2: irgendein Wort derselben Kategorie statt des Gegenstücks.
+  final bool randomImpostorWord;
 }
 
 class VoteCount {

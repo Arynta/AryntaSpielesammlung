@@ -232,6 +232,7 @@ class LocalController extends ChangeNotifier {
             randomStartPlayer: setup.randomStartPlayer,
             categories: setup.categories,
             wordPairs: setup.game == GameType.impostor2,
+            randomImpostorWord: setup.randomImpostorWord,
           ),
           _usedWords,
           _random,

@@ -117,6 +117,7 @@ impl Room {
             max_impostor_count: self.playing(GameType::Impostor),
             random_start_player: self.impostor_options.random_start_player(),
             impostors_see_each_other: self.impostor_options.impostors_see_each_other(),
+            random_impostor_word: self.impostor_options.random_impostor_word(),
         }
     }
 

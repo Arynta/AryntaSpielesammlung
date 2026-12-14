@@ -162,11 +162,13 @@ Widget _gameSettings(LocalController local) {
           selectedCategories: setup.categories,
           categoryHint: texts.categoriesHint,
           wordPairs: setup.game == GameType.impostor2,
+          randomImpostorWord: setup.randomImpostorWord,
         ),
         onCount: local.changeImpostorCount,
         onSeesCategory: (value) => local.configure((s) => s.seesCategory = value),
         onRandomStart: (value) => local.configure((s) => s.randomStartPlayer = value),
         onSeeEachOther: (value) => local.configure((s) => s.impostorsSeeEachOther = value),
+        onRandomImpostorWord: (value) => local.configure((s) => s.randomImpostorWord = value),
         onCategory: local.toggleCategory,
       );
     case GameType.werwolf:
