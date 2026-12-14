@@ -110,6 +110,10 @@ pub struct WerwolfSettings {
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TabuSettings {
+    /// IDs der Kategorien. `category_names` sind die Namen dazu in derselben Reihenfolge.
+    pub all_categories: Vec<String>,
+    pub category_names: Vec<String>,
+    pub selected_categories: Vec<String>,
     pub turn_seconds: u32,
     pub auto_teams: bool,
     pub team_count: usize,

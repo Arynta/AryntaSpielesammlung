@@ -386,6 +386,7 @@
   "quizDuel": "Quiz-Duell",
   "quizScoringHint": "Richtig getippt: 1 Punkt.",
   "quizCategoriesHint": "Die Fragen kommen zufällig aus den angekreuzten Kategorien.",
+  "tabuCategoriesHint": "Die Karten kommen zufällig aus den angekreuzten Kategorien.",
   "quizLabel": "Quiz-Duell · Frage {number} von {count}",
   "@quizLabel": {"placeholders": {"number": {"type": "int"}, "count": {"type": "int"}}},
   "quizTitle": "Was stimmt?",

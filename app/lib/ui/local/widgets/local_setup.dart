@@ -140,6 +140,12 @@ Widget _gameSettings(LocalController local) {
             targetScore: setup.targetScore,
             teamCount: setup.teamCount,
             autoTeams: setup.autoTeams,
+            categories: TabuCategoryChoice(
+              all: gameData.tabuCategoryIds,
+              names: [for (final c in gameData.tabuCategories) c.name],
+              selected: setup.tabuCategories,
+            ),
+            onCategory: local.toggleTabuCategory,
             onTurnSeconds: local.changeTurnSeconds,
             onTargetScore: local.changeTargetScore,
             onTeamCount: local.changeTeamCount,

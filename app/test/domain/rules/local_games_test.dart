@@ -327,6 +327,30 @@ void main() {
       }
       expect(seen, hasLength(gameData.tabuCards.length));
     });
+
+    test('zieht nur Karten aus den gewählten Kategorien', () {
+      final random = seeded(4);
+      final match = TabuMatch(
+        [
+          [0, 1],
+          [2, 3],
+        ],
+        1000,
+        categories: ['valorant'],
+      );
+      final valorant = {for (final c in gameData.tabuCardsIn(['valorant'])) c.word};
+      drawCard(match, random);
+      for (var i = 0; i < 40; i++) {
+        expect(valorant, contains(match.card!.word));
+        scoreCard(match, CardOutcome.skipped, random);
+      }
+    });
+
+    test('Valorant ist anfangs nicht angehakt, alle anderen schon', () {
+      expect(gameData.tabuCategoryIds, contains('valorant'));
+      expect(gameData.preselectedTabuCategoryIds, isNot(contains('valorant')));
+      expect(gameData.preselectedTabuCategoryIds, hasLength(gameData.tabuCategoryIds.length - 1));
+    });
   });
 
   group('Nobody is Perfect', () {

@@ -342,7 +342,14 @@ impl Room {
             GameType::Tabu => {
                 let teams = self.tabu_teams(rng);
                 let language = self.content_language();
-                Game::Tabu(Box::new(TabuGame::new(teams, self.tabu_options, language, rng)?))
+                let categories = self.tabu_categories.clone();
+                Game::Tabu(Box::new(TabuGame::new(
+                    teams,
+                    self.tabu_options,
+                    categories,
+                    language,
+                    rng,
+                )?))
             }
             GameType::NobodyIsPerfect => {
                 let count = self.nobody_is_perfect_options.question_count();

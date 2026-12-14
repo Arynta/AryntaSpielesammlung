@@ -33,14 +33,62 @@ pub mod cards {
     use super::TabuCard;
 
     #[derive(Debug, Deserialize)]
-    struct CardFile {
+    struct Category {
+        id: String,
+        name: String,
+        /// Speziellere Kategorien wie Valorant hakt der Host erst bewusst an.
+        #[serde(default = "selected_unless_marked")]
+        preselected: bool,
         cards: Vec<TabuCard>,
+    }
+
+    fn selected_unless_marked() -> bool {
+        true
+    }
+
+    #[derive(Debug, Deserialize)]
+    struct CardFile {
+        categories: Vec<Category>,
     }
 
     static FILES: LazyLock<PerLanguage<CardFile>> = game_data!("tabu-cards");
 
-    pub fn all(language: Language) -> &'static [TabuCard] {
-        &LazyLock::force(&FILES).get(language).cards
+    fn categories(language: Language) -> &'static [Category] {
+        &LazyLock::force(&FILES).get(language).categories
+    }
+
+    /// Alle Kategorien in fester Reihenfolge, so wie sie der Host zur Auswahl sieht.
+    pub fn category_ids() -> Vec<String> {
+        categories(Language::De).iter().map(|c| c.id.clone()).collect()
+    }
+
+    /// Die Namen zu [`category_ids`] in derselben Reihenfolge.
+    pub fn category_names(language: Language) -> Vec<String> {
+        categories(language).iter().map(|c| c.name.clone()).collect()
+    }
+
+    /// Die Kategorien, die in einem neuen Raum angehakt sind.
+    pub fn preselected_category_ids() -> Vec<String> {
+        categories(Language::De)
+            .iter()
+            .filter(|c| c.preselected)
+            .map(|c| c.id.clone())
+            .collect()
+    }
+
+    pub fn cards_in(language: Language, category_ids: &[String]) -> Vec<&'static TabuCard> {
+        categories(language)
+            .iter()
+            .filter(|category| category_ids.contains(&category.id))
+            .flat_map(|category| &category.cards)
+            .collect()
+    }
+
+    pub fn all(language: Language) -> Vec<&'static TabuCard> {
+        categories(language)
+            .iter()
+            .flat_map(|category| &category.cards)
+            .collect()
     }
 }
 
@@ -180,6 +228,8 @@ struct Team {
 pub struct TabuGame {
     teams: Vec<Team>,
     options: TabuOptions,
+    /// IDs der Kategorien, aus denen die Karten kommen.
+    categories: Vec<String>,
     /// Sprache der Karten.
     language: Language,
     rng: StdRng,
@@ -198,6 +248,7 @@ impl TabuGame {
     pub(super) fn new(
         teams: Vec<Vec<PlayerId>>,
         options: TabuOptions,
+        categories: Vec<String>,
         language: Language,
         rng: &mut impl Rng,
     ) -> GameResult<Self> {
@@ -216,6 +267,7 @@ impl TabuGame {
         Ok(Self {
             teams,
             options,
+            categories,
             language,
             rng: StdRng::from_rng(rng),
             deck: Vec::new(),
@@ -391,7 +443,7 @@ impl TabuGame {
     /// Neu gemischt wird erst, wenn alle Karten einmal dran waren.
     fn draw_card(&mut self) {
         if self.deck.is_empty() {
-            self.deck = cards::all(self.language).iter().collect();
+            self.deck = cards::cards_in(self.language, &self.categories);
             self.deck.shuffle(&mut self.rng);
         }
         self.card = self.deck.pop();

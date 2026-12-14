@@ -325,6 +325,7 @@
   "quizDuel": "Quiz Duel",
   "quizScoringHint": "Right guess: 1 point.",
   "quizCategoriesHint": "The questions are picked at random from the ticked categories.",
+  "tabuCategoriesHint": "The cards are picked at random from the ticked categories.",
   "quizLabel": "Quiz Duel · Question {number} of {count}",
   "quizTitle": "Which is right?",
   "quizLead": "Tap the correct answer. You can still change your guess.",

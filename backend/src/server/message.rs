@@ -96,6 +96,9 @@ pub(super) enum Command {
     SetQuizDuelCategories {
         categories: Option<Vec<String>>,
     },
+    SetTabuCategories {
+        categories: Option<Vec<String>>,
+    },
     ConfigureBuzzer {
         lockout: Option<bool>,
     },

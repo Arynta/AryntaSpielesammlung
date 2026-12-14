@@ -175,6 +175,11 @@ class _Settings extends StatelessWidget {
         return host ? _impostorSettings() : _impostorSummary();
       case GameType.tabu:
         final s = room.tabuSettings;
+        final categories = TabuCategoryChoice(
+          all: s.allCategories,
+          names: s.categoryNames,
+          selected: s.selectedCategories,
+        );
         if (!host) {
           return SettingsSummary(
             tabuSummary(
@@ -182,6 +187,7 @@ class _Settings extends StatelessWidget {
               targetScore: s.targetScore,
               teamCount: s.teamCount,
               autoTeams: s.autoTeams,
+              categories: categories,
             ),
           );
         }
@@ -190,6 +196,8 @@ class _Settings extends StatelessWidget {
           targetScore: s.targetScore,
           teamCount: s.teamCount,
           autoTeams: s.autoTeams,
+          categories: categories,
+          onCategory: controller.toggleTabuCategory,
           onTurnSeconds: controller.changeTurnSeconds,
           onTargetScore: controller.changeTargetScore,
           onTeamCount: controller.changeTeamCount,

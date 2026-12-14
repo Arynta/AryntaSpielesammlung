@@ -6,14 +6,17 @@ import 'common.dart';
 
 /// Ein laufendes Tabu-Spiel. Spieler sind Plätze (Index in der Namensliste).
 class TabuMatch {
-  TabuMatch(this.teams, this.targetScore)
-    : scores = List.filled(teams.length, 0),
+  /// Ohne [categories] kommen die Karten aus allen Kategorien.
+  TabuMatch(this.teams, this.targetScore, {List<String>? categories})
+    : categories = categories ?? gameData.tabuCategoryIds,
+      scores = List.filled(teams.length, 0),
       explainerTurns = List.filled(teams.length, 0),
       watcherTurns = List.filled(teams.length, 0);
 
   final List<List<int>> teams;
   final List<int> scores;
   final int targetScore;
+  final List<String> categories;
   int currentTeam = 0;
 
   /// Pro Team: wie oft schon erklärt bzw. aufgepasst wurde, daraus folgt, wer dran ist.
@@ -78,7 +81,7 @@ int watcherSeat(TabuMatch match) {
 
 /// Neu gemischt wird erst, wenn alle Karten einmal dran waren.
 void drawCard(TabuMatch match, Random random) {
-  if (match.deck.isEmpty) match.deck = shuffled(gameData.tabuCards, random);
+  if (match.deck.isEmpty) match.deck = shuffled(gameData.tabuCardsIn(match.categories), random);
   match.card = match.deck.removeLast();
 }
 

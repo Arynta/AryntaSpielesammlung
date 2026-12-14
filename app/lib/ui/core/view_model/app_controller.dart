@@ -445,6 +445,17 @@ class AppController extends ChangeNotifier {
     );
   }
 
+  void toggleTabuCategory(String id, bool selected) {
+    final current = room?.tabuSettings;
+    if (current == null) return;
+    _send(
+      ClientMessage.setTabuCategories([
+        for (final c in current.allCategories)
+          if (c == id ? selected : current.selectedCategories.contains(c)) c,
+      ]),
+    );
+  }
+
   void setBuzzerLockout(bool lockout) => _send(ClientMessage.configureBuzzer(lockout));
 
   /// In Schritten von 5 Minuten.

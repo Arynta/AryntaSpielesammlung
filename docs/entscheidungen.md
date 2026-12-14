@@ -484,3 +484,24 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   und `impostorSettings`; fehlt es, gilt aus. Tests: `zufaelliges_impostor_wort_kommt_aus_derselben_kategorie`,
   `ohne_zufall_bekommt_der_impostor_das_gegenstueck`.
 - **Achtung:** Bei einem eigenen Wortpaar der Spielleitung wirkt das Häkchen nicht, beide Wörter sind fest.
+
+## 10. Tabu-Kategorien und Valorant
+
+- **Entscheidung:** Die Tabu-Karten stehen in `tabu-cards*.json` unter `categories`, mit denselben IDs
+  und Namen wie bei Impostor, wo es passt (Tiere, Essen und Trinken, Orte …), dazu Körper und
+  Gesundheit, Schule und Technik, Fantasie und Märchen, Alltag und Valorant. Der Host hakt Kategorien an
+  wie beim Quiz-Duell, es kommen nur Karten daraus. Die letzte angehakte lässt sich nicht abwählen.
+- **Valorant:** bei Impostor/Impostor2 74 Wörter (Agenten, Karten, Waffen, Spielbegriffe, Ränge) und
+  12 Paare aus verschiedenen Bereichen (z. B. „Jett / Operator“), bei Tabu 30 Karten. Überall
+  `"preselected": false`, also anfangs nicht angehakt.
+- **Wo im Code:** `cards::cards_in` und `Room::set_tabu_categories` (online, Nachricht
+  `setTabuCategories`, Felder `allCategories`, `categoryNames`, `selectedCategories` in `tabuSettings`),
+  `GameData.tabuCardsIn` und `TabuMatch.categories` (lokal). Tests: `nur_karten_aus_gewaehlten_kategorien`,
+  `anfangs_sind_alle_kategorien_ausser_valorant_gewaehlt`.
+- **Achtung:**
+  - Ein älterer Server schickt keine Kategorien. Dann blendet die App die Auswahl aus.
+  - Wer lokal schon Einstellungen gespeichert hat, bekommt die Standard-Auswahl (alles außer Valorant),
+    weil es für Tabu vorher keine Kategorien gab.
+  - Valorant bekommt neue Agenten und Karten. Die Liste ist vom Stand Mitte 2026 und sollte ab und zu
+    jemand durchsehen. „Sunset“, „Eisen“ und „Diamant“ fehlen bei Impostor, weil es sie schon in anderen
+    Kategorien gibt.

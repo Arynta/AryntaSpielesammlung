@@ -7,7 +7,11 @@ import '../../../domain/models/models.dart';
 import 'local_controller.dart';
 
 class LocalSetup {
-  LocalSetup() : categories = gameData.preselectedCategoryIds, quizCategories = gameData.quizCategoryIds, roles = [seer];
+  LocalSetup()
+    : categories = gameData.preselectedCategoryIds,
+      quizCategories = gameData.quizCategoryIds,
+      tabuCategories = gameData.preselectedTabuCategoryIds,
+      roles = [seer];
 
   /// Gespeicherte Werte können von einer älteren Version stammen, deshalb absichern.
   factory LocalSetup.load(Storage storage) {
@@ -46,6 +50,11 @@ class LocalSetup {
     setup.teamCount = number('teamCount', Tabu.minTeams, Tabu.minTeams, Tabu.maxTeams);
     setup.targetScore = number('targetScore', 30, Tabu.minTargetScore, Tabu.maxTargetScore);
     setup.teams = [for (final t in list('teams')) t is num && t >= 0 && t < setup.teamCount ? t.toInt() : null];
+    final tabuCategories = [
+      for (final c in gameData.tabuCategoryIds)
+        if (list('tabuCategories').contains(c)) c,
+    ];
+    if (tabuCategories.isNotEmpty) setup.tabuCategories = tabuCategories;
     setup.questionCount = number(
       'questionCount',
       NobodyIsPerfectRules.defaultQuestions,
@@ -89,6 +98,7 @@ class LocalSetup {
 
   /// Pro Platz das selbst gewählte Team, null = noch keins.
   List<int?> teams = [];
+  List<String> tabuCategories;
   int questionCount = NobodyIsPerfectRules.defaultQuestions;
   List<String> quizCategories;
   int quizQuestionCount = QuizDuelRules.defaultQuestions;
@@ -115,6 +125,7 @@ class LocalSetup {
     'teams': teams,
     'questionCount': questionCount,
     'quizCategories': quizCategories,
+    'tabuCategories': tabuCategories,
     'quizQuestionCount': quizQuestionCount,
   });
 

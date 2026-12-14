@@ -319,11 +319,24 @@ List<List<Object>> tabuSummary({
   required int targetScore,
   required int teamCount,
   required bool autoTeams,
+  required TabuCategoryChoice categories,
 }) => [
   ['${texts.turnSeconds}: ', Strong('$turnSeconds')],
   ['${texts.targetScore}: ', Strong('$targetScore')],
   ['${texts.teams}: ', Strong('$teamCount'), ', ${autoTeams ? texts.teamsMixed : texts.teamsChosen}'],
+  if (categories.all.isNotEmpty) ['${texts.categories}: ', Strong(categories.summary)],
 ];
+
+/// Die Kategorien für Tabu: alle, ihre Namen in derselben Reihenfolge und die angehakten.
+class TabuCategoryChoice {
+  const TabuCategoryChoice({required this.all, required this.names, required this.selected});
+  final List<String> all;
+  final List<String> names;
+  final List<String> selected;
+
+  String get summary =>
+      selected.length == all.length ? texts.categoriesAll : selected.map((id) => names[all.indexOf(id)]).join(', ');
+}
 
 class TabuOptionsView extends StatelessWidget {
   const TabuOptionsView({
@@ -332,6 +345,8 @@ class TabuOptionsView extends StatelessWidget {
     required this.targetScore,
     required this.teamCount,
     required this.autoTeams,
+    required this.categories,
+    required this.onCategory,
     required this.onTurnSeconds,
     required this.onTargetScore,
     required this.onTeamCount,
@@ -342,6 +357,8 @@ class TabuOptionsView extends StatelessWidget {
   final int targetScore;
   final int teamCount;
   final bool autoTeams;
+  final TabuCategoryChoice categories;
+  final void Function(String id, bool selected) onCategory;
   final ValueChanged<int> onTurnSeconds;
   final ValueChanged<int> onTargetScore;
   final ValueChanged<int> onTeamCount;
@@ -377,6 +394,15 @@ class TabuOptionsView extends StatelessWidget {
           ),
         ],
       ),
+      if (categories.all.isNotEmpty)
+        CategoryPicker(
+          allCategories: categories.all,
+          categoryNames: categories.names,
+          selectedCategories: categories.selected,
+          hint: texts.tabuCategoriesHint,
+          onCategory: onCategory,
+          columnWidth: 232,
+        ),
     ],
   );
 }

@@ -3,7 +3,7 @@
 
 use crate::error::{GameError, GameResult};
 use crate::game::{
-    GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, PlayerId, QuizDuelOptions, TabuOptions,
+    GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, PlayerId, QuizDuelOptions, TabuOptions, cards,
     impostor_words, quiz_questions, roles, text,
 };
 use crate::i18n::Text;
@@ -166,6 +166,23 @@ impl Room {
         let changed = options != self.tabu_options;
         self.tabu_options = options;
         self.chosen_teams.retain(|_, team| *team < options.team_count());
+        self.apply(changed);
+        Ok(())
+    }
+
+    pub fn set_tabu_categories(&mut self, requester: &PlayerId, categories: &[String]) -> GameResult {
+        self.require_host(requester)?;
+        self.require_lobby()?;
+        if categories.is_empty() {
+            return Err(GameError::new("error.tabu.noCategory"));
+        }
+        let mut selected = cards::category_ids();
+        if categories.iter().any(|category| !selected.contains(category)) {
+            return Err(GameError::new("error.tabu.unknownCategory"));
+        }
+        selected.retain(|id| categories.contains(id));
+        let changed = selected != self.tabu_categories;
+        self.tabu_categories = selected;
         self.apply(changed);
         Ok(())
     }

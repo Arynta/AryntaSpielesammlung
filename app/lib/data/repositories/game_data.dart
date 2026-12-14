@@ -81,6 +81,22 @@ class QuizCategory {
   final List<QuizQuestion> questions;
 }
 
+class TabuCategory {
+  TabuCategory.fromJson(Json j)
+    : id = j['id'] as String,
+      name = j['name'] as String,
+      preselected = j['preselected'] as bool? ?? true,
+      cards = [for (final c in j['cards'] as List) TabuCard.fromJson(c as Json)];
+
+  /// Gleich in allen Sprachen.
+  final String id;
+  final String name;
+
+  /// Speziellere Kategorien wie Valorant hakt man erst bewusst an.
+  final bool preselected;
+  final List<TabuCard> cards;
+}
+
 class GameData {
   GameData({
     required Json roleFile,
@@ -92,7 +108,7 @@ class GameData {
     : roles = [for (final r in roleFile['roles'] as List) RoleData.fromJson(r as Json)],
       teamNames = {for (final t in roleFile['teams'] as List) (t as Json)['id'] as String: t['name'] as String},
       categories = [for (final c in wordFile['categories'] as List) WordCategory.fromJson(c as Json)],
-      tabuCards = [for (final c in cardFile['cards'] as List) TabuCard.fromJson(c as Json)],
+      tabuCategories = [for (final c in cardFile['categories'] as List) TabuCategory.fromJson(c as Json)],
       questions = [for (final q in questionFile['questions'] as List) NobodyIsPerfectQuestion.fromJson(q as Json)],
       quizCategories = [for (final c in quizFile['categories'] as List) QuizCategory.fromJson(c as Json)];
 
@@ -101,7 +117,21 @@ class GameData {
   /// Team-ID → Name, in der Reihenfolge der Datei.
   final Map<String, String> teamNames;
   final List<WordCategory> categories;
-  final List<TabuCard> tabuCards;
+  final List<TabuCategory> tabuCategories;
+
+  List<TabuCard> get tabuCards => [for (final c in tabuCategories) ...c.cards];
+
+  List<String> get tabuCategoryIds => [for (final c in tabuCategories) c.id];
+
+  List<String> get preselectedTabuCategoryIds => [
+    for (final c in tabuCategories)
+      if (c.preselected) c.id,
+  ];
+
+  List<TabuCard> tabuCardsIn(List<String> ids) => [
+    for (final c in tabuCategories)
+      if (ids.contains(c.id)) ...c.cards,
+  ];
   final List<NobodyIsPerfectQuestion> questions;
   final List<QuizCategory> quizCategories;
 

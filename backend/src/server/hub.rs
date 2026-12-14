@@ -360,6 +360,9 @@ impl Hub {
             Command::SetQuizDuelCategories { categories } => self.with_room(id, |room, player| {
                 room.set_quiz_duel_categories(player, &categories.unwrap_or_default())
             })?,
+            Command::SetTabuCategories { categories } => self.with_room(id, |room, player| {
+                room.set_tabu_categories(player, &categories.unwrap_or_default())
+            })?,
             Command::ConfigureBuzzer { lockout } => {
                 self.with_room(id, |room, player| room.configure_buzzer(player, flag(lockout)))?;
             }

@@ -383,3 +383,60 @@ fn keine_karte_kommt_doppelt_bis_alle_dran_waren() {
         }
     }
 }
+
+// ---- Kategorien --------------------------------------------------------
+
+/// Valorant muss man bewusst anhaken, wie bei Impostor.
+#[test]
+fn anfangs_sind_alle_kategorien_ausser_valorant_gewaehlt() {
+    let settings = lobby(&FOUR).view_for(&id("p1")).expect("Ansicht").tabu_settings;
+    let mut expected = cards::category_ids();
+    expected.retain(|id| id != "valorant");
+    assert_eq!(settings.selected_categories, expected);
+    assert_eq!(settings.all_categories, cards::category_ids());
+    assert_eq!(settings.category_names, cards::category_names(Language::De));
+}
+
+#[test]
+fn nur_karten_aus_gewaehlten_kategorien() {
+    let mut room = lobby(&FOUR);
+    room.set_tabu_categories(&id("p1"), &["valorant".to_owned()])
+        .expect("Host");
+    room.configure_tabu(&id("p1"), 60, true, 2, 100).expect("Host");
+    start(&mut room, 5);
+    start_turn(&mut room);
+    let valorant: HashSet<&str> = cards::cards_in(Language::De, &["valorant".to_owned()])
+        .iter()
+        .map(|c| c.word.as_str())
+        .collect();
+    for _ in 0..40 {
+        assert!(valorant.contains(word(&room)), "{}", word(&room));
+        let explainer = explainer(&room);
+        room.word_skip(&explainer).expect("überspringen");
+    }
+}
+
+#[test]
+fn tabu_braucht_mindestens_eine_bekannte_kategorie() {
+    let mut room = lobby(&FOUR);
+    assert_error(room.set_tabu_categories(&id("p1"), &[]), "error.tabu.noCategory");
+    assert_error(
+        room.set_tabu_categories(&id("p1"), &["gibtsnicht".to_owned()]),
+        "error.tabu.unknownCategory",
+    );
+    assert_error(
+        room.set_tabu_categories(&id("p2"), &["animals".to_owned()]),
+        "error.room.hostOnly",
+    );
+}
+
+#[test]
+fn jede_tabu_kategorie_gibt_es_in_beiden_sprachen() {
+    for category in cards::category_ids() {
+        let ids = [category.clone()];
+        let de = cards::cards_in(Language::De, &ids);
+        assert!(!de.is_empty(), "{category} hat keine Karten");
+        assert_eq!(de.len(), cards::cards_in(Language::En, &ids).len(), "{category}");
+    }
+    assert_eq!(cards::category_names(Language::En).len(), cards::category_ids().len());
+}

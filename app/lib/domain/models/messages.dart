@@ -130,6 +130,7 @@ class ClientMessage {
     : this._('configureQuizDuel', {'questionCount': questionCount});
   ClientMessage.setQuizDuelCategories(List<String> categories)
     : this._('setQuizDuelCategories', {'categories': categories});
+  ClientMessage.setTabuCategories(List<String> categories) : this._('setTabuCategories', {'categories': categories});
   ClientMessage.configureBuzzer(bool lockout) : this._('configureBuzzer', {'lockout': lockout});
   ClientMessage.pressBuzzer() : this._('pressBuzzer');
   ClientMessage.releaseBuzzer() : this._('releaseBuzzer');

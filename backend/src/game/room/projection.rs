@@ -4,7 +4,7 @@ use crate::error::GameResult;
 use crate::game::{
     BuzzerSettings, Game, GameOption, GameType, GeoBingoOptions, GeoBingoSettings, ImpostorSettings,
     NobodyIsPerfectSettings, Phase, PlayerId, PlayerLimit, PlayerView, QuizDuelSettings, RoleCard, RoomView,
-    TabuSettings, WerwolfSettings, You, impostor_words, quiz_questions, role_distribution, roles,
+    TabuSettings, WerwolfSettings, You, cards, impostor_words, quiz_questions, role_distribution, roles,
 };
 use crate::i18n::Language;
 
@@ -34,7 +34,7 @@ impl Room {
             games: self.game_options(language),
             impostor_settings: self.impostor_settings(language, is_host),
             werwolf_settings: self.werwolf_settings(language),
-            tabu_settings: self.tabu_settings(),
+            tabu_settings: self.tabu_settings(language),
             nobody_is_perfect_settings: NobodyIsPerfectSettings {
                 question_count: self.nobody_is_perfect_options.question_count(),
             },
@@ -135,8 +135,11 @@ impl Room {
         }
     }
 
-    fn tabu_settings(&self) -> TabuSettings {
+    fn tabu_settings(&self, language: Language) -> TabuSettings {
         TabuSettings {
+            all_categories: cards::category_ids(),
+            category_names: cards::category_names(language),
+            selected_categories: self.tabu_categories.clone(),
             turn_seconds: self.tabu_options.turn_seconds(),
             auto_teams: self.tabu_options.auto_teams(),
             team_count: self.tabu_options.team_count(),

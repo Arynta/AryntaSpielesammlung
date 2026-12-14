@@ -20,7 +20,7 @@ use crate::i18n::{Language, Text};
 use super::player::{Player, PlayerId, Roster};
 use super::{
     Game, GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, QuizDuelOptions, StreetViewBudget,
-    TabuOptions, impostor_words, quiz_questions, roles, text,
+    TabuOptions, cards, impostor_words, quiz_questions, roles, text,
 };
 
 pub const MAX_PLAYERS: usize = 20;
@@ -96,6 +96,8 @@ pub struct Room {
     quiz_duel_options: QuizDuelOptions,
     /// IDs der Kategorien, aus denen die Quiz-Fragen kommen. Reihenfolge wie in der Fragendatei.
     quiz_categories: Vec<String>,
+    /// IDs der Kategorien, aus denen die Tabu-Karten kommen. Reihenfolge wie in der Kartendatei.
+    tabu_categories: Vec<String>,
     used_quiz_questions: Vec<String>,
     buzzer_lockout: bool,
     geo_bingo_options: GeoBingoOptions,
@@ -138,6 +140,7 @@ impl Room {
             used_questions: Vec::new(),
             quiz_duel_options: QuizDuelOptions::default(),
             quiz_categories: quiz_questions::category_ids(),
+            tabu_categories: cards::preselected_category_ids(),
             used_quiz_questions: Vec::new(),
             buzzer_lockout: true,
             geo_bingo_options: GeoBingoOptions::default(),

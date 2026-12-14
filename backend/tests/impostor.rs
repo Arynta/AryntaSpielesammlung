@@ -379,12 +379,12 @@ fn zurueck_in_die_lobby_nach_der_aufloesung() {
 
 // ---- Kategorien --------------------------------------------------------
 
-/// Minecraft muss man bewusst anhaken, sonst bekommen Leute ohne Spielerfahrung „Redstone-Verstärker“.
+/// Minecraft und Valorant muss man bewusst anhaken, sonst bekommen Leute ohne Spielerfahrung „Redstone-Verstärker“.
 #[test]
-fn anfangs_sind_alle_kategorien_ausser_minecraft_gewaehlt() {
+fn anfangs_sind_alle_kategorien_ausser_minecraft_und_valorant_gewaehlt() {
     let settings = lobby(&["A"]).view_for(&id("p1")).expect("Ansicht").impostor_settings;
     let mut expected = impostor_words::category_ids();
-    expected.retain(|id| id != "minecraft");
+    expected.retain(|id| id != "minecraft" && id != "valorant");
     assert_eq!(settings.selected_categories, expected);
     assert!(settings.all_categories.contains(&"minecraft".to_owned()));
     assert_eq!(settings.all_categories, impostor_words::category_ids());

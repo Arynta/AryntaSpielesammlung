@@ -152,7 +152,8 @@ void main() {
       expect(gameData.categoryIds, contains('minecraft'));
       expect(local.setup.categories, isNot(contains('minecraft')));
       expect(local.setup.categories, contains('celebrities'));
-      expect(local.setup.categories, hasLength(gameData.categoryIds.length - 1));
+      expect(local.setup.categories, isNot(contains('valorant')));
+      expect(local.setup.categories, hasLength(gameData.categoryIds.length - 2));
     });
 
     testWidgets('Minecraft-Wörter zeigen ein Bild auf der Karte, andere nicht', (tester) async {
@@ -179,6 +180,16 @@ void main() {
       expect(tester.widget<AppCheck>(box).value, isFalse);
       await tap(tester, box);
       expect(local.setup.randomImpostorWord, isTrue);
+    });
+
+    testWidgets('Tabu: Kategorien wählbar, Valorant anfangs aus', (tester) async {
+      final local = await open(tester);
+      await tap(tester, find.byKey(const ValueKey(GameType.tabu)));
+      final valorant = find.byWidgetPredicate((w) => w is AppCheck && w.label == 'Valorant');
+      expect(valorant, findsOneWidget);
+      expect(tester.widget<AppCheck>(valorant).value, isFalse);
+      await tap(tester, valorant);
+      expect(local.setup.tabuCategories, contains('valorant'));
     });
 
     testWidgets('doppelte Namen sperren den Start', (tester) async {

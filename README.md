@@ -201,7 +201,8 @@ Warum Dinge so gebaut sind (Sprachen, Sicherheitsgrenzen, Layout) und was bewuss
 | --- | --- |
 | Rollen, Impostor-Wörter, Tabu-Karten, Fragen, Quiz-Fragen | JSON-Dateien in `backend/games/`. Die App liest dieselben Dateien, es gibt also nur eine Liste. |
 | Bild unter einem Impostor-Wort | `"icons"` (Wort → Bildname) an der Kategorie in beiden `impostor-words*.json`, Bild als PNG nach `assets/images/Minecraft/`, dann `dart run tool/sync_assets.dart`. |
-| Kategorie erst bewusst anhaken | `"preselected": false` an der Kategorie in beiden `impostor-words*.json`, wie bei `minecraft`. Sie ist dann wählbar, aber anfangs nicht angehakt. |
+| Kategorie erst bewusst anhaken | `"preselected": false` an der Kategorie in beiden `impostor-words*.json` bzw. `tabu-cards*.json`, wie bei `minecraft` und `valorant`. Sie ist dann wählbar, aber anfangs nicht angehakt. |
+| Tabu-Karte oder Tabu-Kategorie | In beiden `tabu-cards*.json` unter `categories`, jede Kategorie mit `id`, `name` und `cards`. Gleiche `id` und gleich viele Karten in beiden Sprachen. |
 | Wortpaare für Impostor2 | `pairs` je Kategorie in `backend/games/impostor-words.json` und `impostor-words-en.json`, z. B. `["Kaffee", "Tee"]`. Ein neues Paar in **beiden** Dateien in derselben Kategorie anlegen, die beiden Wörter müssen verschieden sein. Die Tests in `backend/tests/impostor2.rs` prüfen das. Danach `dart run tool/sync_assets.dart`. |
 | Englische Fassung | Spieldaten: dieselben Dateien mit `-en` (`tabu-cards-en.json` usw.). Texte der App: `app/lib/l10n/app_de.arb` und `app_en.arb`. Meldungen des Servers: `backend/i18n/messages*.properties`. Impressum und Datenschutz: `app/lib/ui/legal/content/`, maßgeblich ist die deutsche Fassung. Die Flagge oben rechts schaltet um. |
 | Regeln der Werwolf-Verteilung | `backend/src/game/werwolf.rs` |

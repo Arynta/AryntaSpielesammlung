@@ -13,11 +13,19 @@ enum CardOutcome {
 
 class TabuSettings {
   TabuSettings.fromJson(Json j)
-    : turnSeconds = j['turnSeconds'] as int,
+    : allCategories = parseStrings(j['allCategories'] ?? const []),
+      categoryNames = parseStrings(j['categoryNames'] ?? const []),
+      selectedCategories = parseStrings(j['selectedCategories'] ?? const []),
+      turnSeconds = j['turnSeconds'] as int,
       autoTeams = j['autoTeams'] as bool,
       teamCount = j['teamCount'] as int,
       targetScore = j['targetScore'] as int,
       teams = [for (final team in j['teams'] as List) parseStrings(team)];
+
+  /// IDs der Kategorien. [categoryNames] sind die Namen dazu in derselben Reihenfolge. Leer bei einem älteren Server.
+  final List<String> allCategories;
+  final List<String> categoryNames;
+  final List<String> selectedCategories;
   final int turnSeconds;
   final bool autoTeams;
   final int teamCount;

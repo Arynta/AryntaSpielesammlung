@@ -168,6 +168,13 @@ class LocalController extends ChangeNotifier {
     ],
   );
 
+  void toggleTabuCategory(String id, bool selected) => configure(
+    (s) => s.tabuCategories = [
+      for (final c in gameData.tabuCategoryIds)
+        if (c == id ? selected : s.tabuCategories.contains(c)) c,
+    ],
+  );
+
   void chooseTeam(int seat, int team) => configure((s) {
     while (s.teams.length <= seat) {
       s.teams = [...s.teams, null];
@@ -220,7 +227,7 @@ class LocalController extends ChangeNotifier {
         _startQuizQuestion();
       case GameType.tabu:
         final teams = rules.makeTeams(setup.playerCount, setup.teamCount, setup.autoTeams, setup.teams, _random);
-        match = rules.TabuMatch(teams, setup.targetScore);
+        match = rules.TabuMatch(teams, setup.targetScore, categories: setup.tabuCategories);
         deadline = null;
         stage = Stage.tabuReady;
       case GameType.impostor:

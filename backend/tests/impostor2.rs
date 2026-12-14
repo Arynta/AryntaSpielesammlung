@@ -102,6 +102,17 @@ fn minecraft_hat_wortpaare() {
 }
 
 #[test]
+fn valorant_hat_wortpaare() {
+    let mut room = lobby(&["A", "B", "C"]);
+    room.set_impostor_categories(&id("p1"), &["valorant".to_owned()])
+        .expect("Host");
+    start(&mut room, 6);
+    let secret = game(&room).secret();
+    assert_eq!(secret.category.as_deref(), Some("Valorant"));
+    assert!(secret.impostor_word.is_some());
+}
+
+#[test]
 fn promis_haben_wortpaare() {
     let mut room = lobby(&["A", "B", "C"]);
     room.set_impostor_categories(&id("p1"), &["celebrities".to_owned()])
