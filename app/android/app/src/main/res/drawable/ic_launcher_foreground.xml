@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mond und Berge aus web/icon.svg. Der Hintergrund kommt aus values/colors.xml. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="22" android:translateY="22">
+        <path android:fillColor="#F1DC93" android:pathData="M15,30 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0 Z"/>
+        <path android:fillColor="#1D1F3D" android:pathData="M25,25 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 Z"/>
+        <path android:fillColor="#11132B" android:pathData="M8,56 L18,44 L24,50 L32,38 L40,50 L46,44 L56,56 Z"/>
+    </group>
+</vector>

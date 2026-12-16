@@ -9,6 +9,9 @@ import 'mapillary_viewer.dart';
 import 'street_view_controller.dart';
 import 'viewer.dart';
 
+/// Ob dieses Gerät Straßenbilder zeigen kann. Im Browser ja.
+const streetViewSupported = true;
+
 /// Straßenbild zum Herumlaufen ab [start]. Ist [focus] gesetzt, zeigt es genau diese gemeldete Ansicht.
 /// Wird [focus] wieder null, geht es dorthin zurück, wo man vorher war.
 class StreetView extends StatefulWidget {

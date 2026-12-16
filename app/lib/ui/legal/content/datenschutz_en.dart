@@ -43,7 +43,7 @@ List<Widget> datenschutzEn() => [
   ]),
   const LegalSection('What is stored on your device?', [
     LegalText([
-      'Your browser’s storage (localStorage) holds your player name, an access key for the current room '
+      'Your browser’s storage (localStorage), or the app’s storage if you use the app, holds your player name, an access key for the current room '
           'and the language you chose. This lets you get back into the same room after reloading or locking '
           'your phone, and keeps the site in your language. This is necessary for the site to work and '
           'therefore needs no consent (Section 25(2) No. 2 TDDDG).',
@@ -51,7 +51,8 @@ List<Widget> datenschutzEn() => [
     LegalText([
       'You can delete it at any time via ',
       Strong('“Delete my data”'),
-      ' at the bottom of the start page or in your browser settings.',
+      ' at the bottom of the start page, in your browser settings or, in the app, by clearing the app data '
+          'in the Android settings or uninstalling the app.',
     ]),
     LegalText([
       'If you play ',

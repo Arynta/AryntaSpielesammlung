@@ -5,6 +5,9 @@ import '../../../domain/models/models.dart';
 import '../../../l10n/l10n.dart';
 import 'street_view_controller.dart';
 
+/// Ob dieses Gerät Straßenbilder zeigen kann. In der App nicht, deshalb ist Geo-Bingo dort gesperrt.
+const streetViewSupported = false;
+
 class StreetView extends StatelessWidget {
   const StreetView({super.key, required this.source, required this.start, this.focus, this.controller});
 

@@ -359,7 +359,7 @@
   "teamMinSize": "Every team needs at least {count} players.",
   "werwolfMinPlayers": "At least {count} players are needed.",
   "tooManyRoles": "Too many roles: {cards} roles for {players} players. Remove roles or choose fewer werewolves.",
-  "streetViewBrowserOnly": "Street images are only available in the browser.",
+  "streetViewBrowserOnly": "Geo-Bingo is only available on the website because the street images only run in a browser.",
   "streetViewNoToken": "The Mapillary key for street images is missing (MAPILLARY_TOKEN).",
   "streetViewNoGoogleKey": "The Google key for street images is missing (GOOGLE_MAPS_KEY).",
   "streetViewNoImages": "Sorry, there are no street images here.",

@@ -43,7 +43,7 @@ List<Widget> datenschutzDe() => [
   ]),
   const LegalSection('Was wird auf deinem Gerät gespeichert?', [
     LegalText([
-      'Im Speicher deines Browsers (localStorage) liegen dein Spielname, ein Zugangsschlüssel für den '
+      'Im Speicher deines Browsers (localStorage) oder, wenn du die App nutzt, im Speicher der App liegen dein Spielname, ein Zugangsschlüssel für den '
           'aktuellen Raum und die gewählte Sprache. Damit kommst du nach dem Neuladen oder Sperren des Handys '
           'wieder in denselben Raum, und die Seite bleibt in deiner Sprache. Das ist für die Funktion nötig '
           'und braucht deshalb keine Einwilligung (§ 25 Abs. 2 Nr. 2 TDDDG).',
@@ -51,7 +51,8 @@ List<Widget> datenschutzDe() => [
     LegalText([
       'Löschen kannst du das jederzeit über ',
       Strong('„Meine Daten löschen“'),
-      ' unten auf der Startseite oder über die Einstellungen deines Browsers.',
+      ' unten auf der Startseite, über die Einstellungen deines Browsers oder, in der App, indem du die '
+          'App-Daten in den Android-Einstellungen löschst oder die App deinstallierst.',
     ]),
     LegalText([
       'Spielst du ',

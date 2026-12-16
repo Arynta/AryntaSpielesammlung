@@ -7,6 +7,7 @@ import '../../../domain/models/models.dart';
 import '../../games/widgets/buzzer.dart';
 import '../../games/widgets/geo_bingo.dart';
 import '../../games/widgets/tabu.dart';
+import '../../../data/services/street_view/street_view.dart' show streetViewSupported;
 import '../../core/widgets/players.dart';
 import '../../core/widgets/shared.dart';
 import '../../core/widgets/showcase.dart';
@@ -40,6 +41,7 @@ List<Widget> lobbyView(BuildContext context, AppController controller, RoomView 
       locked: {
         for (final g in room.games)
           if (g.locked) g.type,
+        if (!streetViewSupported) GameType.geoBingo,
       },
       onSelect: room.you.host ? controller.selectGame : null,
     ),

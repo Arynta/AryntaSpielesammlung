@@ -127,6 +127,37 @@ flutter build web --release --no-web-resources-cdn --dart-define=BACKEND_URL=wss
 nichts von Google nachlädt. Liegt sie in einem Unterordner (GitHub Pages), kommt noch
 `--base-href /Ordnername/` dazu.
 
+### Android-App
+
+Die App ist dieselbe Flutter-Oberfläche und spricht mit demselben Server wie die Webseite.
+Wer die App hat, kann also mit Leuten im Browser in einem Raum spielen. Der Server lässt
+Verbindungen ohne `Origin`-Kopfzeile zu (`backend/src/server/socket.rs`), deshalb muss für
+die App nichts in `ALLOWED_ORIGINS` stehen.
+
+Gebraucht werden Android Studio (bringt SDK und Java mit) und einmal
+`flutter doctor --android-licenses`. Dann in `app/`:
+
+```bash
+dart run tool/sync_assets.dart
+flutter build apk --release --dart-define=BACKEND_URL=wss://arynta-spielesammlung.onrender.com/ws
+```
+
+Die APK liegt danach unter `app/build/app/outputs/flutter-apk/app-release.apk` und lässt
+sich direkt aufs Handy kopieren und installieren. Mit `--split-per-abi` entstehen kleinere
+APKs, eine pro Prozessortyp (für heutige Handys `arm64-v8a`). Zum Ausprobieren am Rechner
+geht auch `flutter run -d <Emulator>` mit derselben `BACKEND_URL`.
+
+Was in der App anders ist:
+
+- Geo-Bingo ist gesperrt, weil die Straßenbilder nur im Browser laufen
+  (`streetViewSupported` in `app/lib/data/services/street_view/`). Wählt die Spielleitung
+  im Browser Geo-Bingo, sehen App-Spieler einen Hinweis.
+- Einladungslinks (`?raum=…`) öffnen die Webseite, nicht die App. In der App tippt man den
+  Code ein.
+- Die Release-APK ist noch mit dem Debug-Schlüssel signiert
+  (`app/android/app/build.gradle.kts`). Für den Play Store braucht es einen eigenen
+  Upload-Schlüssel und ein App-Bundle (`flutter build appbundle`).
+
 `app/test/ui/views_test.dart` arbeitet mit Server-Antworten aus
 `app/test/fixtures/states.json`. Ändert sich das Protokoll, erzeugst du sie bei laufendem
 Backend neu. Das Skript spielt dabei alle Spiele einmal durch. Es schickt viel schneller als

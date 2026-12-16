@@ -1,7 +1,7 @@
 # Arynta als Flutter-App
 
 Hier liegt die Oberfläche der Spielesammlung, in Flutter geschrieben. Sie läuft im
-Browser und soll später auch als App für Android und iOS gebaut werden. Starten, testen
+Browser und als Android-App (`android/`), eine iOS-App kann später dazukommen. Starten, testen
 und bauen steht im [README im Projektordner](../README.md#lokal-starten).
 
 ## Ordner

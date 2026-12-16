@@ -434,7 +434,7 @@
   "@werwolfMinPlayers": {"placeholders": {"count": {"type": "int"}}},
   "tooManyRoles": "Zu viele Rollen: {cards} Rollen für {players} Spieler. Nimm Rollen raus oder weniger Werwölfe.",
   "@tooManyRoles": {"placeholders": {"cards": {"type": "int"}, "players": {"type": "int"}}},
-  "streetViewBrowserOnly": "Straßenbilder gibt es nur im Browser.",
+  "streetViewBrowserOnly": "Geo-Bingo gibt es nur auf der Webseite, weil die Straßenbilder nur im Browser laufen.",
   "streetViewNoToken": "Für Straßenbilder fehlt der Mapillary-Schlüssel (MAPILLARY_TOKEN).",
   "streetViewNoGoogleKey": "Für Straßenbilder fehlt der Google-Schlüssel (GOOGLE_MAPS_KEY).",
   "streetViewNoImages": "Hier gibt es leider keine Straßenbilder.",
