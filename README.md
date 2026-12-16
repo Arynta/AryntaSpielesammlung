@@ -139,7 +139,8 @@ Gebraucht werden Android Studio (bringt SDK und Java mit) und einmal
 
 ```bash
 dart run tool/sync_assets.dart
-flutter build apk --release --dart-define=BACKEND_URL=wss://arynta-spielesammlung.onrender.com/ws
+flutter build apk --release --dart-define=BACKEND_URL=wss://arynta-spielesammlung.onrender.com/ws \
+  --dart-define=WEB_URL=https://arynta.github.io/AryntaSpielesammlung/
 ```
 
 Die APK liegt danach unter `app/build/app/outputs/flutter-apk/app-release.apk` und lässt
@@ -152,11 +153,22 @@ Was in der App anders ist:
 - Geo-Bingo ist gesperrt, weil die Straßenbilder nur im Browser laufen
   (`streetViewSupported` in `app/lib/data/services/street_view/`). Wählt die Spielleitung
   im Browser Geo-Bingo, sehen App-Spieler einen Hinweis.
-- Einladungslinks (`?raum=…`) öffnen die Webseite, nicht die App. In der App tippt man den
-  Code ein.
+- Einladungslinks (`https://arynta.github.io/AryntaSpielesammlung/?raum=…`) öffnen die App,
+  wenn sie installiert ist, und tragen den Code ein. Sonst öffnet sich die Webseite.
+  „Link teilen“ in der App kopiert denselben Link, dafür beim Bauen
+  `--dart-define=WEB_URL=https://arynta.github.io/AryntaSpielesammlung/` mitgeben.
 - Die Release-APK ist noch mit dem Debug-Schlüssel signiert
   (`app/android/app/build.gradle.kts`). Für den Play Store braucht es einen eigenen
   Upload-Schlüssel und ein App-Bundle (`flutter build appbundle`).
+
+Damit Android Einladungslinks ohne Rückfrage an die App gibt, muss die Domain die App
+bestätigen. Dafür liegt unter `https://arynta.github.io/.well-known/assetlinks.json` eine
+Datei mit dem Paketnamen `io.github.arynta.arynta` und dem SHA-256-Fingerabdruck des
+Schlüssels, mit dem die APK signiert ist. Die Datei gehört ins Repo `arynta.github.io`,
+nicht in dieses, weil sie im Hauptordner der Domain stehen muss. Den Fingerabdruck zeigt
+`keytool -list -v -keystore <Datei>`. Fehlt die Datei oder passt der Schlüssel nicht,
+öffnen Links weiter die Webseite. Die App lässt sich trotzdem dafür freischalten: in den
+Android-Einstellungen der App unter „Standardmäßig öffnen“ die Links erlauben.
 
 `app/test/ui/views_test.dart` arbeitet mit Server-Antworten aus
 `app/test/fixtures/states.json`. Ändert sich das Protokoll, erzeugst du sie bei laufendem

@@ -1,6 +1,7 @@
 // Für Android und iOS (später). Ohne Zusatzpakete: Teilen und E-Mail kopieren in die Zwischenablage.
 import 'package:flutter/services.dart';
 
+import 'invite_link.dart';
 import 'share_result.dart';
 
 /// Adresse der Webseite für Einladungslinks: --dart-define=WEB_URL=https://…
@@ -20,4 +21,24 @@ Future<ShareResult> shareRoom(String code, String text) async {
 Future<bool> writeMail(String address) async {
   await Clipboard.setData(ClipboardData(text: address));
   return false;
+}
+
+const _links = MethodChannel('arynta/links');
+
+/// Raumcode aus dem Einladungslink, mit dem die App geöffnet wurde (android/…/MainActivity.kt).
+Future<String?> initialInviteCode() async {
+  try {
+    return inviteCodeOf(await _links.invokeMethod<String>('initialLink'));
+  } on MissingPluginException {
+    // Desktop und Tests haben den Kanal nicht.
+    return null;
+  }
+}
+
+/// Meldet Einladungslinks, die ankommen, während die App schon läuft.
+void listenForInvites(void Function(String code) onCode) {
+  _links.setMethodCallHandler((call) async {
+    if (call.method != 'link') return;
+    if (inviteCodeOf(call.arguments as String?) case final code?) onCode(code);
+  });
 }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ui/core/view_model/app_controller.dart';
 import 'data/services/connection.dart';
+import 'data/services/device/device.dart' as device;
 import 'data/repositories/game_data.dart';
 import 'data/services/storage/storage.dart';
 import 'ui/core/app.dart';
@@ -16,10 +17,11 @@ Future<void> main() async {
   final url = Uri.parse(_configuredUrl.isEmpty ? _localUrl : _configuredUrl);
   final controller = AppController(
     storage: await openStorage(),
-    initialCode: Uri.base.queryParameters['raum'] ?? '',
+    initialCode: await device.initialInviteCode() ?? '',
     createLink: (onMessage, onStatus, onOpen) =>
         GameConnection(url, onMessage: onMessage, onStatus: onStatus, onOpen: onOpen),
   );
+  device.listenForInvites(controller.openInvite);
   runApp(AryntaApp(controller));
   await controller.start();
 }

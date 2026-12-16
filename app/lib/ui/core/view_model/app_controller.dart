@@ -258,6 +258,15 @@ class AppController extends ChangeNotifier {
     codeInput.text.isEmpty ? create() : join();
   }
 
+  /// Ein Einladungslink kam an, während die App lief: Der Code steht dann im Feld zum Beitreten.
+  /// Ein laufendes lokales Spiel oder ein anderer Raum bleibt dabei bestehen.
+  void openInvite(String code) {
+    if (room?.code == code) return;
+    codeInput.text = code;
+    codeInvalid = false;
+    _changed();
+  }
+
   void openLocal() {
     local = LocalController(
       storage: storage,

@@ -4,6 +4,7 @@ import 'dart:js_interop_unsafe';
 import 'package:flutter/services.dart';
 import 'package:web/web.dart' as web;
 
+import 'invite_link.dart';
 import 'share_result.dart';
 
 /// Schreibt den Raumcode in die Adresszeile, damit Neuladen wieder dorthin führt.
@@ -40,3 +41,9 @@ Future<bool> writeMail(String address) async {
   web.window.location.href = 'mailto:$address';
   return true;
 }
+
+/// Raumcode aus `?raum=` in der Adresszeile.
+Future<String?> initialInviteCode() async => inviteCodeOf(Uri.base.toString());
+
+/// Im Browser öffnet ein neuer Link eine neue Seite, hier kommt nichts an.
+void listenForInvites(void Function(String code) onCode) {}
