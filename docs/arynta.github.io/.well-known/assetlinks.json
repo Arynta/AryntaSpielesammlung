@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.arynta.arynta",
+      "sha256_cert_fingerprints": [
+        "F5:65:BA:2C:96:D8:1C:56:48:17:22:22:7E:5C:E1:1D:BE:9C:BE:DC:C1:A2:14:B9:5A:88:13:3A:88:C3:00:DB"
+      ]
+    }
+  }
+]

@@ -157,18 +157,25 @@ Was in der App anders ist:
   wenn sie installiert ist, und tragen den Code ein. Sonst öffnet sich die Webseite.
   „Link teilen“ in der App kopiert denselben Link, dafür beim Bauen
   `--dart-define=WEB_URL=https://arynta.github.io/AryntaSpielesammlung/` mitgeben.
-- Die Release-APK ist noch mit dem Debug-Schlüssel signiert
-  (`app/android/app/build.gradle.kts`). Für den Play Store braucht es einen eigenen
-  Upload-Schlüssel und ein App-Bundle (`flutter build appbundle`).
+- Die APK ist mit dem Debug-Schlüssel dieses Rechners signiert
+  (`%USERPROFILE%\.android\debug.keystore`). Diese Datei sichern: Mit einem anderen
+  Schlüssel lassen sich neue Versionen nicht über die installierte App legen, und die
+  Einladungslinks öffnen dann wieder die Webseite.
 
 Damit Android Einladungslinks ohne Rückfrage an die App gibt, muss die Domain die App
-bestätigen. Dafür liegt unter `https://arynta.github.io/.well-known/assetlinks.json` eine
-Datei mit dem Paketnamen `io.github.arynta.arynta` und dem SHA-256-Fingerabdruck des
-Schlüssels, mit dem die APK signiert ist. Die Datei gehört ins Repo `arynta.github.io`,
-nicht in dieses, weil sie im Hauptordner der Domain stehen muss. Den Fingerabdruck zeigt
-`keytool -list -v -keystore <Datei>`. Fehlt die Datei oder passt der Schlüssel nicht,
-öffnen Links weiter die Webseite. Die App lässt sich trotzdem dafür freischalten: in den
-Android-Einstellungen der App unter „Standardmäßig öffnen“ die Links erlauben.
+bestätigen, mit `https://arynta.github.io/.well-known/assetlinks.json`. Die Datei liegt
+fertig in [docs/arynta.github.io/](docs/arynta.github.io/README.md) und gehört in ein
+eigenes Repo `arynta.github.io`, weil sie im Hauptordner der Domain stehen muss. Fehlt sie
+oder passt der Schlüssel nicht, öffnen Links weiter die Webseite. Die App lässt sich
+trotzdem dafür freischalten: in den Android-Einstellungen der App unter „Standardmäßig
+öffnen“ die Links erlauben.
+
+Eigener Schlüssel statt Debug-Schlüssel (für den Play Store nötig): mit `keytool
+-genkeypair` anlegen und `app/android/key.properties` mit `storeFile`, `storePassword`,
+`keyAlias` und `keyPassword` füllen. `build.gradle.kts` nimmt ihn dann automatisch. Die
+Datei steht in der `.gitignore`. Den neuen Fingerabdruck (`keytool -list -v -keystore
+<Datei>`) in `assetlinks.json` ergänzen. Wer die App schon hat, muss sie einmal neu
+installieren.
 
 `app/test/ui/views_test.dart` arbeitet mit Server-Antworten aus
 `app/test/fixtures/states.json`. Ändert sich das Protokoll, erzeugst du sie bei laufendem
