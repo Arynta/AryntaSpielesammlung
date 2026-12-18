@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use indexmap::IndexMap;
 use rand::seq::{IndexedRandom, SliceRandom};
 use rand::{Rng, RngExt};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::error::{GameError, GameResult};
 use crate::i18n::{Language, Text};
@@ -103,6 +103,23 @@ pub mod impostor_words {
         words
     }
 
+    /// Alle Wörter dieser Kategorien, auch die aus ihren Paaren, jedes nur einmal.
+    pub fn all_words_in(language: Language, category_ids: &[String]) -> Vec<String> {
+        let mut words: Vec<String> = FILES
+            .get(language)
+            .categories
+            .iter()
+            .filter(|category| category_ids.contains(&category.id))
+            .flat_map(|category| {
+                let pair_words = category.pairs.iter().flat_map(|(word, partner)| [word, partner]);
+                category.words.iter().chain(pair_words).cloned()
+            })
+            .collect();
+        words.sort();
+        words.dedup();
+        words
+    }
+
     /// Die Wortpaare für Impostor2, das erste Wort jeweils für die Crew.
     pub fn pairs_in(language: Language, category_ids: &[String]) -> Vec<SecretWord> {
         FILES
@@ -169,15 +186,29 @@ impl SecretWord {
             .ok_or_else(|| GameError::new("error.impostor.noCategory"))
     }
 
-    /// Ersetzt das Impostor-Wort durch ein zufälliges anderes Wort derselben Kategorie. Das bisherige
+    /// Ersetzt das Gegenstück je nach Stufe durch ein zufälliges anderes Wort. Das bisherige
     /// Gegenstück kann dabei wieder gezogen werden.
-    pub(super) fn draw_impostor_word(&mut self, language: Language, rng: &mut impl Rng) {
-        let Some(category) = &self.category else { return };
-        let others: Vec<String> = impostor_words::all_words_of(language, category)
-            .into_iter()
-            .filter(|word| *word != self.word)
-            .collect();
-        if let Some(word) = others.choose(rng) {
+    pub(super) fn draw_impostor_word(
+        &mut self,
+        distance: ImpostorWordDistance,
+        language: Language,
+        category_ids: &[String],
+        rng: &mut impl Rng,
+    ) {
+        let pool = match distance {
+            ImpostorWordDistance::Pair => return,
+            ImpostorWordDistance::Category => {
+                let Some(category) = &self.category else { return };
+                impostor_words::all_words_of(language, category)
+            }
+            ImpostorWordDistance::Any => impostor_words::all_words_in(language, category_ids),
+            ImpostorWordDistance::Mixed => {
+                let picked = ImpostorWordDistance::FIXED[rng.random_range(0..ImpostorWordDistance::FIXED.len())];
+                return self.draw_impostor_word(picked, language, category_ids, rng);
+            }
+        };
+        let others: Vec<&String> = pool.iter().filter(|word| **word != self.word).collect();
+        if let Some(&word) = others.choose(rng) {
             self.impostor_word = Some(word.clone());
         }
     }
@@ -189,16 +220,33 @@ impl SecretWord {
     }
 }
 
+/// Nur Impostor2: wie nah das Wort des Impostors am Wort der anderen liegt.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ImpostorWordDistance {
+    /// Das Gegenstück aus dem Wortpaar.
+    #[default]
+    Pair,
+    /// Irgendein Wort derselben Kategorie.
+    Category,
+    /// Irgendein Wort aus den angehakten Kategorien.
+    Any,
+    /// Jede Runde eine der drei anderen Stufen, verraten wird sie nicht.
+    Mixed,
+}
+
+impl ImpostorWordDistance {
+    const FIXED: [Self; 3] = [Self::Pair, Self::Category, Self::Any];
+}
+
 /// Einstellungen einer Runde, die der Host in der Lobby wählt.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[expect(clippy::struct_excessive_bools, reason = "jedes Häkchen der Lobby ist eine Option")]
 pub struct ImpostorOptions {
     impostor_count: usize,
     pub(super) impostor_sees_category: bool,
     random_start_player: bool,
     pub(super) impostors_see_each_other: bool,
-    /// Nur Impostor2: Der Impostor bekommt irgendein Wort der Kategorie statt des Gegenstücks.
-    pub(super) random_impostor_word: bool,
+    pub(super) impostor_word_distance: ImpostorWordDistance,
 }
 
 impl Default for ImpostorOptions {
@@ -208,7 +256,7 @@ impl Default for ImpostorOptions {
             impostor_sees_category: true,
             random_start_player: true,
             impostors_see_each_other: true,
-            random_impostor_word: false,
+            impostor_word_distance: ImpostorWordDistance::Pair,
         }
     }
 }
@@ -227,7 +275,7 @@ impl ImpostorOptions {
             impostor_sees_category,
             random_start_player,
             impostors_see_each_other: true,
-            random_impostor_word: false,
+            impostor_word_distance: ImpostorWordDistance::Pair,
         })
     }
 
@@ -247,8 +295,8 @@ impl ImpostorOptions {
         self.impostors_see_each_other
     }
 
-    pub fn random_impostor_word(self) -> bool {
-        self.random_impostor_word
+    pub fn impostor_word_distance(self) -> ImpostorWordDistance {
+        self.impostor_word_distance
     }
 
     /// Jeder Impostor braucht einen Platz, auch alle dürfen es sein.

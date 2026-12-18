@@ -4,8 +4,8 @@ use std::collections::HashSet;
 
 use common::*;
 use werwolf::game::{
-    Game, GameType, ImpostorGame, ImpostorOptions, MAX_PLAYERS, MAX_WORD_LENGTH, Part, Phase, PlayerId, Room,
-    impostor_words,
+    Game, GameType, ImpostorGame, ImpostorOptions, ImpostorWordDistance, MAX_PLAYERS, MAX_WORD_LENGTH, Part, Phase,
+    PlayerId, Room, impostor_words,
 };
 use werwolf::i18n::Language;
 
@@ -462,7 +462,7 @@ fn started_with_options(impostors: i32, random_start: bool, seed: u64, names: &[
     let mut room = lobby(names);
     room.set_player_limit(&id("p1"), i32::try_from(MAX_PLAYERS).expect("passt"))
         .expect("Host");
-    room.set_impostor_options(&id("p1"), impostors, random_start, true, false)
+    room.set_impostor_options(&id("p1"), impostors, random_start, true, ImpostorWordDistance::Pair)
         .expect("Host");
     start(&mut room, seed);
     room
@@ -489,7 +489,7 @@ fn mehrere_impostor_kennen_sich_gegenseitig() {
 #[test]
 fn nicht_mehr_impostor_als_mitspieler() {
     let mut room = lobby(&["A", "B", "C", "D", "E"]);
-    room.set_impostor_options(&id("p1"), 6, true, true, false)
+    room.set_impostor_options(&id("p1"), 6, true, true, ImpostorWordDistance::Pair)
         .expect("Host");
     all_ready(&mut room);
     assert_eq!(
@@ -514,7 +514,7 @@ fn alle_koennen_impostor_sein() {
 #[test]
 fn ausgeschaltet_sehen_sich_impostor_nicht() {
     let mut room = lobby(&SIX);
-    room.set_impostor_options(&id("p1"), 2, true, false, false)
+    room.set_impostor_options(&id("p1"), 2, true, false, ImpostorWordDistance::Pair)
         .expect("Host");
     assert!(
         !room
@@ -550,12 +550,12 @@ fn impostor_anzahl_hat_grenzen() {
     let too_many = i32::try_from(ImpostorOptions::MAX_IMPOSTORS).expect("passt") + 1;
     for count in [-1, 0, too_many] {
         assert_error(
-            room.set_impostor_options(&id("p1"), count, true, true, false),
+            room.set_impostor_options(&id("p1"), count, true, true, ImpostorWordDistance::Pair),
             "error.impostor.count",
         );
     }
     assert_error(
-        room.set_impostor_options(&id("p2"), 1, true, true, false),
+        room.set_impostor_options(&id("p2"), 1, true, true, ImpostorWordDistance::Pair),
         "error.room.hostOnly",
     );
 }
@@ -564,7 +564,7 @@ fn impostor_anzahl_hat_grenzen() {
 fn impostor_optionen_setzen_bereit_zurueck() {
     let mut room = lobby(&["A", "B", "C"]);
     all_ready(&mut room);
-    room.set_impostor_options(&id("p1"), 1, false, true, false)
+    room.set_impostor_options(&id("p1"), 1, false, true, ImpostorWordDistance::Pair)
         .expect("Host");
     assert_all_ready(&room, false);
     assert!(

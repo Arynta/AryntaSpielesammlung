@@ -471,19 +471,29 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
     wie ein Minecraft-Item heißen, sobald das Wort nicht genau in der Liste steht.
   - Ein neues Minecraft-Wort braucht einen Eintrag in `"icons"` beider Sprachen und das Bild im Ordner.
 
-### 9.7 Impostor-Wort zufällig aus der Kategorie
+### 9.7 Wie nah das Impostor-Wort liegt (4 Stufen)
 
-- **Entscheidung:** Häkchen nur bei Impostor2, anfangs aus. Ist es an, bleibt das Wort der Crew wie
-  bisher (eine Seite eines Paares), der Impostor bekommt aber irgendein anderes Wort derselben
-  Kategorie. Der Topf sind `words` und alle Wörter aus `pairs` der Kategorie, ohne das Wort der Crew.
-  So kann auch das eigentliche Gegenstück kommen.
-- **Grund:** Mit festen Paaren kennen Stammspieler die Gegenstücke irgendwann. Zufall macht es schwerer,
-  aber das Wort bleibt im selben Themenfeld.
-- **Wo im Code:** `SecretWord::draw_impostor_word` und `impostor_words::all_words_of` (online),
-  `drawImpostorWord` in `impostor_rules.dart` (lokal). Feld `randomImpostorWord` in `setImpostorOptions`
-  und `impostorSettings`; fehlt es, gilt aus. Tests: `zufaelliges_impostor_wort_kommt_aus_derselben_kategorie`,
-  `ohne_zufall_bekommt_der_impostor_das_gegenstueck`.
-- **Achtung:** Bei einem eigenen Wortpaar der Spielleitung wirkt das Häkchen nicht, beide Wörter sind fest.
+- **Entscheidung:** Nur bei Impostor2 wählt der Host eine Stufe, anfangs „Sehr nah“. Das Wort der Crew
+  ist immer eine Seite eines Paares, nur das Wort des Impostors ändert sich:
+
+  | Stufe | Wert | Topf für das Impostor-Wort |
+  |---|---|---|
+  | Sehr nah | `pair` | das Gegenstück aus dem Paar |
+  | Mittel | `category` | `words` und alle Wörter aus `pairs` derselben Kategorie |
+  | Weit weg | `any` | dasselbe für alle **angehakten** Kategorien, nicht angehakte nie |
+  | Zufällig | `mixed` | jede Runde eine der drei Stufen, gleich wahrscheinlich, niemand erfährt welche |
+
+  Das Wort der Crew ist nie im Topf. Das Gegenstück kann bei Mittel und Weit weg trotzdem kommen.
+- **Grund:** Mit festen Paaren kennen Stammspieler die Gegenstücke irgendwann. Die Stufen machen es
+  verschieden schwer.
+- **Wo im Code:** `ImpostorWordDistance`, `SecretWord::draw_impostor_word` und
+  `impostor_words::all_words_in` (online), `drawImpostorWord` in `impostor_rules.dart` (lokal). Feld
+  `impostorWordDistance` in `setImpostorOptions` und `impostorSettings`. Tests in `tests/impostor2.rs`
+  (`sehr_nah_…`, `mittel_…`, `weit_weg_…`, `zufaellig_…`) und `local_games_test.dart`.
+- **Ältere Apps:** Sie kennen nur das frühere Häkchen `randomImpostorWord`. Der Server liest es weiter
+  (an = Mittel, aus = Sehr nah) und schickt es weiter mit (an nur bei Mittel). Lokal gespeicherte
+  Einstellungen werden genauso übernommen.
+- **Achtung:** Bei einem eigenen Wortpaar der Spielleitung wirkt die Stufe nicht, beide Wörter sind fest.
 
 ## 10. Tabu-Kategorien und Valorant
 

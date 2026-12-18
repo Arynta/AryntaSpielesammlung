@@ -171,15 +171,16 @@ void main() {
       expect(await card('Hund'), findsNothing);
     });
 
-    testWidgets('Häkchen „Impostor-Wort zufällig“ gibt es nur bei Impostor2, anfangs aus', (tester) async {
+    testWidgets('Stufen für das Impostor-Wort gibt es nur bei Impostor2, anfangs sehr nah', (tester) async {
       final local = await open(tester);
-      final box = find.byWidgetPredicate((w) => w is AppCheck && w.label == texts.randomImpostorWord);
-      expect(box, findsNothing);
+      Finder box(String label) => find.byWidgetPredicate((w) => w is AppCheck && w.label == label);
+      expect(box(texts.distancePair), findsNothing);
       await tap(tester, find.byKey(const ValueKey(GameType.impostor2)));
-      expect(box, findsOneWidget);
-      expect(tester.widget<AppCheck>(box).value, isFalse);
-      await tap(tester, box);
-      expect(local.setup.randomImpostorWord, isTrue);
+      expect(tester.widget<AppCheck>(box(texts.distancePair)).value, isTrue);
+      expect(tester.widget<AppCheck>(box(texts.distanceAny)).value, isFalse);
+      await tap(tester, box(texts.distanceAny));
+      expect(local.setup.impostorWordDistance, ImpostorWordDistance.any);
+      expect(tester.widget<AppCheck>(box(texts.distancePair)).value, isFalse);
     });
 
     testWidgets('Tabu: Kategorien wählbar, Valorant anfangs aus', (tester) async {

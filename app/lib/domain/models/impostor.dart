@@ -11,6 +11,25 @@ enum ImpostorPart {
   static ImpostorPart parse(Object? raw) => values.firstWhere((v) => v.wire == raw);
 }
 
+/// Impostor2: wie nah das Wort der Impostor am Wort der anderen liegt. Die Namen gehen so zum Server.
+enum ImpostorWordDistance {
+  /// Das Gegenstück aus dem Wortpaar.
+  pair,
+
+  /// Irgendein Wort derselben Kategorie.
+  category,
+
+  /// Irgendein Wort aus den angehakten Kategorien.
+  any,
+
+  /// Jede Runde eine der drei anderen Stufen.
+  mixed;
+
+  /// Ältere Server und gespeicherte Einstellungen kennen nur das Häkchen „zufällig aus der Kategorie“.
+  static ImpostorWordDistance parse(Object? raw, {required bool randomImpostorWord}) =>
+      values.asNameMap()[raw] ?? (randomImpostorWord ? category : pair);
+}
+
 class ImpostorSettings {
   ImpostorSettings.fromJson(Json j)
     : impostorSeesCategory = j['impostorSeesCategory'] as bool,
@@ -25,7 +44,10 @@ class ImpostorSettings {
       randomStartPlayer = j['randomStartPlayer'] as bool,
       // Fehlt bei einem älteren Server, dort sehen sie sich immer
       impostorsSeeEachOther = j['impostorsSeeEachOther'] as bool? ?? true,
-      randomImpostorWord = j['randomImpostorWord'] as bool? ?? false;
+      impostorWordDistance = ImpostorWordDistance.parse(
+        j['impostorWordDistance'],
+        randomImpostorWord: j['randomImpostorWord'] == true,
+      );
   final bool impostorSeesCategory;
   final bool customWordSet;
 
@@ -43,8 +65,7 @@ class ImpostorSettings {
   final bool randomStartPlayer;
   final bool impostorsSeeEachOther;
 
-  /// Impostor2: irgendein Wort derselben Kategorie statt des Gegenstücks.
-  final bool randomImpostorWord;
+  final ImpostorWordDistance impostorWordDistance;
 }
 
 class VoteCount {

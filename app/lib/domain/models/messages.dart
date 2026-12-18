@@ -3,6 +3,7 @@ import 'json.dart';
 import 'game.dart';
 import 'language.dart';
 import 'geo_bingo.dart';
+import 'impostor.dart';
 import 'room.dart';
 
 /// Was der Server schickt.
@@ -88,12 +89,14 @@ class ClientMessage {
     required int impostorCount,
     required bool randomStartPlayer,
     required bool impostorsSeeEachOther,
-    required bool randomImpostorWord,
+    required ImpostorWordDistance impostorWordDistance,
   }) : this._('setImpostorOptions', {
          'impostorCount': impostorCount,
          'randomStartPlayer': randomStartPlayer,
          'impostorsSeeEachOther': impostorsSeeEachOther,
-         'randomImpostorWord': randomImpostorWord,
+         'impostorWordDistance': impostorWordDistance.name,
+         // Für einen älteren Server, der nur das Häkchen kennt
+         'randomImpostorWord': impostorWordDistance == ImpostorWordDistance.category,
        });
   ClientMessage.configureWerwolf({
     required int? werewolfCount,

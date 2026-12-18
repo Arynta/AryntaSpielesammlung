@@ -3,7 +3,7 @@ mod common;
 use std::collections::HashSet;
 
 use common::*;
-use werwolf::game::{Game, GameType, ImpostorGame, Part, Phase, PlayerId, Room, impostor_words};
+use werwolf::game::{Game, GameType, ImpostorGame, ImpostorWordDistance, Part, Phase, PlayerId, Room, impostor_words};
 use werwolf::i18n::Language;
 
 fn lobby(names: &[&str]) -> Room {
@@ -225,15 +225,33 @@ fn paare_bestehen_aus_zwei_verschiedenen_woertern() {
     }
 }
 
-/// Startet eine Runde in „Orte“, wahlweise mit zufälligem Impostor-Wort.
-fn places_round(random_impostor_word: bool, seed: u64) -> werwolf::game::SecretWord {
+/// Startet eine Runde in den angehakten Kategorien mit dieser Stufe für das Impostor-Wort.
+fn round_in(categories: &[&str], distance: ImpostorWordDistance, seed: u64) -> werwolf::game::SecretWord {
     let mut room = lobby(&["A", "B", "C"]);
-    room.set_impostor_categories(&id("p1"), &["places".to_owned()])
-        .expect("Host");
-    room.set_impostor_options(&id("p1"), 1, true, true, random_impostor_word)
+    let categories: Vec<String> = categories.iter().map(|&c| c.to_owned()).collect();
+    room.set_impostor_categories(&id("p1"), &categories).expect("Host");
+    room.set_impostor_options(&id("p1"), 1, true, true, distance)
         .expect("Host");
     start(&mut room, seed);
     game(&room).secret().clone()
+}
+
+fn places_round(distance: ImpostorWordDistance, seed: u64) -> werwolf::game::SecretWord {
+    round_in(&["places"], distance, seed)
+}
+
+/// Alle Wörter der Kategorien, auch die aus ihren Paaren.
+fn pool(categories: &[&str]) -> HashSet<String> {
+    let ids: Vec<String> = categories.iter().map(|&c| c.to_owned()).collect();
+    impostor_words::words_in(Language::De, &ids)
+        .into_iter()
+        .map(|w| w.word)
+        .chain(
+            impostor_words::pairs_in(Language::De, &ids)
+                .into_iter()
+                .flat_map(|p| [p.word, p.impostor_word.expect("Paar")]),
+        )
+        .collect()
 }
 
 fn partner_of(word: &str) -> String {
@@ -253,30 +271,24 @@ fn partner_of(word: &str) -> String {
 }
 
 #[test]
-fn ohne_zufall_bekommt_der_impostor_das_gegenstueck() {
+fn sehr_nah_gibt_dem_impostor_das_gegenstueck() {
     for seed in 0..20 {
-        let secret = places_round(false, seed);
+        let secret = places_round(ImpostorWordDistance::Pair, seed);
         assert_eq!(secret.impostor_word, Some(partner_of(&secret.word)));
     }
 }
 
 #[test]
-fn zufaelliges_impostor_wort_kommt_aus_derselben_kategorie() {
-    let ids = ["places".to_owned()];
-    let pool: HashSet<String> = impostor_words::words_in(Language::De, &ids)
-        .into_iter()
-        .map(|w| w.word)
-        .chain(
-            impostor_words::pairs_in(Language::De, &ids)
-                .into_iter()
-                .flat_map(|p| [p.word, p.impostor_word.expect("Paar")]),
-        )
-        .collect();
+fn mittel_nimmt_ein_wort_aus_derselben_kategorie() {
+    let places = pool(&["places"]);
     let (mut partner, mut other) = (0, 0);
     for seed in 0..300 {
-        let secret = places_round(true, seed);
+        let secret = round_in(&["places", "food"], ImpostorWordDistance::Category, seed);
+        if !places.contains(&secret.word) {
+            continue;
+        }
         let impostor_word = secret.impostor_word.clone().expect("Impostor2");
-        assert!(pool.contains(&impostor_word), "{impostor_word} ist kein Ort");
+        assert!(places.contains(&impostor_word), "{impostor_word} ist kein Ort");
         assert_ne!(impostor_word, secret.word);
         if impostor_word == partner_of(&secret.word) {
             partner += 1;
@@ -289,10 +301,48 @@ fn zufaelliges_impostor_wort_kommt_aus_derselben_kategorie() {
 }
 
 #[test]
-fn zufaelliges_impostor_wort_ist_anfangs_aus_und_fuer_alle_sichtbar() {
+fn weit_weg_nimmt_ein_wort_aus_allen_angehakten_kategorien() {
+    let (places, ticked) = (pool(&["places"]), pool(&["places", "food"]));
+    let mut from_other_category = 0;
+    for seed in 0..300 {
+        let secret = round_in(&["places", "food"], ImpostorWordDistance::Any, seed);
+        let impostor_word = secret.impostor_word.clone().expect("Impostor2");
+        assert!(ticked.contains(&impostor_word), "{impostor_word} ist nicht angehakt");
+        assert_ne!(impostor_word, secret.word);
+        if places.contains(&secret.word) != places.contains(&impostor_word) {
+            from_other_category += 1;
+        }
+    }
+    assert!(from_other_category > 0, "nie ein Wort aus der anderen Kategorie");
+}
+
+#[test]
+fn zufaellig_lost_jede_runde_eine_stufe_aus() {
+    let places = pool(&["places"]);
+    let (mut partner, mut same_category, mut other_category) = (0, 0, 0);
+    for seed in 0..300 {
+        let secret = round_in(&["places", "food"], ImpostorWordDistance::Mixed, seed);
+        if !places.contains(&secret.word) {
+            continue;
+        }
+        let impostor_word = secret.impostor_word.clone().expect("Impostor2");
+        if impostor_word == partner_of(&secret.word) {
+            partner += 1;
+        } else if places.contains(&impostor_word) {
+            same_category += 1;
+        } else {
+            other_category += 1;
+        }
+    }
+    assert!(partner > 0 && same_category > 0 && other_category > 0);
+}
+
+#[test]
+fn impostor_wort_ist_anfangs_sehr_nah_und_fuer_alle_sichtbar() {
     let mut room = lobby(&["A", "B", "C"]);
     let settings = |room: &Room| room.view_for(&id("p2")).expect("Ansicht").impostor_settings;
-    assert!(!settings(&room).random_impostor_word);
-    room.set_impostor_options(&id("p1"), 1, true, true, true).expect("Host");
-    assert!(settings(&room).random_impostor_word);
+    assert_eq!(settings(&room).impostor_word_distance, ImpostorWordDistance::Pair);
+    room.set_impostor_options(&id("p1"), 1, true, true, ImpostorWordDistance::Any)
+        .expect("Host");
+    assert_eq!(settings(&room).impostor_word_distance, ImpostorWordDistance::Any);
 }

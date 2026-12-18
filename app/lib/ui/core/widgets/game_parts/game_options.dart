@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../data/repositories/game_data.dart';
+import '../../../../domain/models/models.dart';
 import '../../../../l10n/l10n.dart';
 import '../../themes/theme.dart';
 import '../widgets.dart';
@@ -47,7 +48,7 @@ class ImpostorForm {
     required this.selectedCategories,
     required this.categoryHint,
     this.wordPairs = false,
-    this.randomImpostorWord = false,
+    this.impostorWordDistance = ImpostorWordDistance.pair,
   });
   final int impostorCount;
   final int maxImpostorCount;
@@ -65,8 +66,7 @@ class ImpostorForm {
   /// Impostor2: Die Impostor wissen nichts von sich, also gibt es nichts zu sehen.
   final bool wordPairs;
 
-  /// Impostor2: irgendein Wort derselben Kategorie statt des Gegenstücks.
-  final bool randomImpostorWord;
+  final ImpostorWordDistance impostorWordDistance;
 
   String nameOf(String id) => categoryNames[allCategories.indexOf(id)];
 
@@ -75,7 +75,7 @@ class ImpostorForm {
     if (hasSeveralImpostors && !wordPairs)
       ['${texts.impostorsSeeEachOther}: ', Strong(impostorsSeeEachOther ? texts.on : texts.off)],
     if (!wordPairs) ['${texts.impostorSeesCategory}: ', Strong(seesCategory ? texts.on : texts.off)],
-    if (wordPairs) ['${texts.randomImpostorWord}: ', Strong(randomImpostorWord ? texts.on : texts.off)],
+    if (wordPairs) ['${texts.impostorWordDistance}: ', Strong(distanceLabel(impostorWordDistance))],
     ['${texts.randomStartPlayer}: ', Strong(randomStartPlayer ? texts.on : texts.off)],
     [
       '${texts.categories}: ',
@@ -88,6 +88,13 @@ class ImpostorForm {
   ];
 }
 
+String distanceLabel(ImpostorWordDistance distance) => switch (distance) {
+  ImpostorWordDistance.pair => texts.distancePair,
+  ImpostorWordDistance.category => texts.distanceCategory,
+  ImpostorWordDistance.any => texts.distanceAny,
+  ImpostorWordDistance.mixed => texts.distanceMixed,
+};
+
 class ImpostorOptionsView extends StatelessWidget {
   const ImpostorOptionsView({
     super.key,
@@ -96,7 +103,7 @@ class ImpostorOptionsView extends StatelessWidget {
     required this.onSeesCategory,
     required this.onRandomStart,
     required this.onSeeEachOther,
-    required this.onRandomImpostorWord,
+    required this.onDistance,
     required this.onCategory,
   });
 
@@ -105,7 +112,7 @@ class ImpostorOptionsView extends StatelessWidget {
   final ValueChanged<bool> onSeesCategory;
   final ValueChanged<bool> onRandomStart;
   final ValueChanged<bool> onSeeEachOther;
-  final ValueChanged<bool> onRandomImpostorWord;
+  final ValueChanged<ImpostorWordDistance> onDistance;
   final void Function(String id, bool selected) onCategory;
 
   @override
@@ -129,15 +136,24 @@ class ImpostorOptionsView extends StatelessWidget {
               ),
               AppCheck(value: form.seesCategory, onChanged: onSeesCategory, label: texts.impostorSeesCategory),
             ],
-            if (form.wordPairs)
-              AppCheck(
-                value: form.randomImpostorWord,
-                onChanged: onRandomImpostorWord,
-                label: texts.randomImpostorWord,
-              ),
             AppCheck(value: form.randomStartPlayer, onChanged: onRandomStart, label: texts.randomStartPlayer),
           ],
         ),
+        if (form.wordPairs)
+          SettingsGroup(
+            children: [
+              Text(texts.impostorWordDistance, style: const TextStyle(fontWeight: FontWeight.w700)),
+              // Wie Auswahlknöpfe: genau eine Stufe ist angehakt
+              for (final distance in ImpostorWordDistance.values)
+                AppCheck(
+                  value: form.impostorWordDistance == distance,
+                  onChanged: (_) => onDistance(distance),
+                  bold: false,
+                  label: distanceLabel(distance),
+                ),
+              Hint(texts.impostorWordDistanceHint),
+            ],
+          ),
         CategoryPicker(
           allCategories: form.allCategories,
           categoryNames: form.categoryNames,

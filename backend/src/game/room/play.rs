@@ -403,9 +403,8 @@ impl Room {
         let language = self.content_language();
         if with_pair {
             let mut pair = SecretWord::pick_pair(language, &self.impostor_categories, &self.used_words, rng)?;
-            if self.impostor_options.random_impostor_word() {
-                pair.draw_impostor_word(language, rng);
-            }
+            let distance = self.impostor_options.impostor_word_distance();
+            pair.draw_impostor_word(distance, language, &self.impostor_categories, rng);
             Ok(pair)
         } else {
             SecretWord::pick(language, &self.impostor_categories, &self.used_words, rng)

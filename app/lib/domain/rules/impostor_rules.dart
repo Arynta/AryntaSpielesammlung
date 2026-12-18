@@ -26,7 +26,7 @@ class ImpostorOptions {
     required this.randomStartPlayer,
     required this.categories,
     this.wordPairs = false,
-    this.randomImpostorWord = false,
+    this.impostorWordDistance = ImpostorWordDistance.pair,
   });
   final int impostorCount;
   final bool randomStartPlayer;
@@ -35,8 +35,7 @@ class ImpostorOptions {
   /// Impostor2: Die Impostor bekommen ein ähnliches Wort statt keinem.
   final bool wordPairs;
 
-  /// Impostor2: irgendein Wort derselben Kategorie statt des Gegenstücks.
-  final bool randomImpostorWord;
+  final ImpostorWordDistance impostorWordDistance;
 }
 
 class ImpostorDeal {
@@ -85,13 +84,31 @@ PickedWord pickPair(List<String> categories, List<String> usedWords, Random rand
   return (word: pair.impostorWord!, category: pair.category, impostorWord: pair.word);
 }
 
-/// Ersetzt das Impostor-Wort durch ein zufälliges anderes Wort derselben Kategorie. Das Gegenstück kann
-/// dabei wieder gezogen werden.
-PickedWord drawImpostorWord(PickedWord pair, Random random) {
-  final category = gameData.categories.firstWhere((c) => c.name == pair.category);
+/// Ersetzt das Gegenstück je nach Stufe durch ein zufälliges anderes Wort. Das Gegenstück kann dabei
+/// wieder gezogen werden.
+PickedWord drawImpostorWord(
+  PickedWord pair,
+  ImpostorWordDistance distance,
+  List<String> categories,
+  Random random,
+) {
+  final Iterable<WordCategory> from;
+  switch (distance) {
+    case ImpostorWordDistance.pair:
+      return pair;
+    case ImpostorWordDistance.category:
+      from = gameData.categories.where((c) => c.name == pair.category);
+    case ImpostorWordDistance.any:
+      from = gameData.categories.where((c) => categories.contains(c.id));
+    case ImpostorWordDistance.mixed:
+      const fixed = [ImpostorWordDistance.pair, ImpostorWordDistance.category, ImpostorWordDistance.any];
+      return drawImpostorWord(pair, fixed[(random() * fixed.length).floor()], categories, random);
+  }
   final others = {
-    ...category.words,
-    for (final (word, partner) in category.pairs) ...[word, partner],
+    for (final category in from) ...[
+      ...category.words,
+      for (final (word, partner) in category.pairs) ...[word, partner],
+    ],
   }.where((word) => word != pair.word).toList();
   if (others.isEmpty) return pair;
   return (word: pair.word, category: pair.category, impostorWord: others[(random() * others.length).floor()]);
@@ -114,7 +131,9 @@ ImpostorDeal dealImpostor(int playerCount, ImpostorOptions options, List<String>
   final drawn = options.wordPairs
       ? pickPair(options.categories, usedWords, random)
       : pickWord(options.categories, usedWords, random);
-  final picked = options.wordPairs && options.randomImpostorWord ? drawImpostorWord(drawn, random) : drawn;
+  final picked = options.wordPairs
+      ? drawImpostorWord(drawn, options.impostorWordDistance, options.categories, random)
+      : drawn;
   final seats = shuffled(List.generate(playerCount, (i) => i), random);
   final impostors = seats.sublist(0, options.impostorCount)..sort();
   // Aus allen, sonst wüsste jeder: Wer anfängt, ist kein Impostor

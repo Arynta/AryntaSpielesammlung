@@ -3,7 +3,10 @@
 
 use serde::Serialize;
 
-use crate::game::{CardResult, Decision, GameType, Part, Phase, PlayerId, Role, StreetViewSource, TabuCard, roles};
+use crate::game::{
+    CardResult, Decision, GameType, ImpostorWordDistance, Part, Phase, PlayerId, Role, StreetViewSource, TabuCard,
+    roles,
+};
 use crate::i18n::Language;
 
 /// `werwolf`, `impostor`, `tabu`, `nobody_is_perfect`, `quiz_duel`, `buzzer` bzw. `geo_bingo` ist nur
@@ -91,6 +94,8 @@ pub struct ImpostorSettings {
     pub max_impostor_count: usize,
     pub random_start_player: bool,
     pub impostors_see_each_other: bool,
+    pub impostor_word_distance: ImpostorWordDistance,
+    /// Für ältere Apps, die nur das Häkchen „zufällig aus der Kategorie“ kennen.
     pub random_impostor_word: bool,
 }
 

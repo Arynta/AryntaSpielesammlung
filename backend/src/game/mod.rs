@@ -24,7 +24,7 @@ use crate::i18n::Text;
 
 pub use buzzer::BuzzerGame;
 pub use geo_bingo::{Decision, GeoBingoGame, GeoBingoOptions, Spot, VOTE_TIME};
-pub use impostor::{ImpostorGame, ImpostorOptions, Part, SecretWord, impostor_words};
+pub use impostor::{ImpostorGame, ImpostorOptions, ImpostorWordDistance, Part, SecretWord, impostor_words};
 pub use nobody_is_perfect::{Choice, NobodyIsPerfectGame, NobodyIsPerfectOptions, Question, questions};
 pub use player::{Player, PlayerId, Roster};
 pub use quiz_duel::{QuizDuelGame, QuizDuelOptions, QuizQuestion, quiz_questions};

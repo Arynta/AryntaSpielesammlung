@@ -269,6 +269,29 @@ async fn die_sprache_gilt_ab_dem_erstellen_beitreten_und_wiedereinsteigen() {
 }
 
 #[tokio::test]
+async fn impostor_wort_stufe_kommt_an_und_aeltere_apps_bekommen_mittel() {
+    let server = start_server().await;
+    let mut anna = server.connect().await;
+    anna.create("Anna").await;
+    let options = |extra: Value| {
+        let mut message = json!({"type": "setImpostorOptions", "impostorCount": 1, "randomStartPlayer": true});
+        message
+            .as_object_mut()
+            .expect("Objekt")
+            .extend(extra.as_object().expect("Objekt").clone());
+        message
+    };
+    anna.send(options(json!({"impostorWordDistance": "any"}))).await;
+    let state = anna.expect("state").await["state"].clone();
+    assert_eq!(state["impostorSettings"]["impostorWordDistance"], "any");
+    // Ältere Apps kennen nur das Häkchen „zufällig aus der Kategorie“
+    anna.send(options(json!({"randomImpostorWord": true}))).await;
+    let state = anna.expect("state").await["state"].clone();
+    assert_eq!(state["impostorSettings"]["impostorWordDistance"], "category");
+    assert_eq!(state["impostorSettings"]["randomImpostorWord"], true);
+}
+
+#[tokio::test]
 async fn nachricht_ohne_art_ist_eine_unbekannte_aktion() {
     let server = start_server().await;
     let mut phone = server.connect().await;

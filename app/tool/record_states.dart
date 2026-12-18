@@ -110,7 +110,7 @@ Future<void> main(List<String> args) async {
       impostorCount: 1,
       randomStartPlayer: true,
       impostorsSeeEachOther: true,
-      randomImpostorWord: false,
+      impostorWordDistance: ImpostorWordDistance.pair,
     ),
   );
   await act(host, ClientMessage.setImpostorCategories(['animals', 'places']));

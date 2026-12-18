@@ -204,27 +204,75 @@ void main() {
       expect(crewWords.intersection({for (final (first, _) in animals.pairs) first}), isNotEmpty);
     });
 
-    test('Impostor2 mit zufälligem Impostor-Wort: irgendein Wort derselben Kategorie, auch das Gegenstück', () {
-      final places = gameData.categories.firstWhere((c) => c.id == 'places');
-      final pool = {...places.words, for (final (a, b) in places.pairs) ...[a, b]};
-      String partnerOf(String word) =>
-          places.pairs.map((p) => p.$1 == word ? p.$2 : (p.$2 == word ? p.$1 : null)).nonNulls.first;
-      const options = ImpostorOptions(
-        impostorCount: 1,
-        randomStartPlayer: true,
-        categories: ['places'],
-        wordPairs: true,
-        randomImpostorWord: true,
-      );
-      var partner = 0, other = 0;
-      for (var seed = 0; seed < 300; seed++) {
-        final deal = dealImpostor(3, options, [], seeded(seed));
-        expect(pool, contains(deal.impostorWord));
-        expect(deal.impostorWord, isNot(deal.word));
-        deal.impostorWord == partnerOf(deal.word) ? partner++ : other++;
+    group('Impostor2: wie nah das Impostor-Wort liegt', () {
+      Set<String> pool(String id) {
+        final c = gameData.categories.firstWhere((c) => c.id == id);
+        return {...c.words, for (final (a, b) in c.pairs) ...[a, b]};
       }
-      expect(other, greaterThan(0));
-      expect(partner, greaterThan(0), reason: 'das Gegenstück soll möglich sein');
+
+      late final places = pool('places');
+      late final ticked = {...places, ...pool('food')};
+      String? partnerOf(String word) => gameData.categories
+          .expand((c) => c.pairs)
+          .map((p) => p.$1 == word ? p.$2 : (p.$2 == word ? p.$1 : null))
+          .nonNulls
+          .firstOrNull;
+      List<ImpostorDeal> deals(ImpostorWordDistance distance) => [
+        for (var seed = 0; seed < 300; seed++)
+          dealImpostor(
+            3,
+            ImpostorOptions(
+              impostorCount: 1,
+              randomStartPlayer: true,
+              categories: const ['places', 'food'],
+              wordPairs: true,
+              impostorWordDistance: distance,
+            ),
+            [],
+            seeded(seed),
+          ),
+      ];
+
+      test('sehr nah: immer das Gegenstück', () {
+        for (final deal in deals(ImpostorWordDistance.pair)) {
+          expect(deal.impostorWord, partnerOf(deal.word));
+        }
+      });
+
+      test('mittel: irgendein Wort derselben Kategorie, auch das Gegenstück', () {
+        var partner = 0, other = 0;
+        for (final deal in deals(ImpostorWordDistance.category).where((d) => places.contains(d.word))) {
+          expect(places, contains(deal.impostorWord));
+          expect(deal.impostorWord, isNot(deal.word));
+          deal.impostorWord == partnerOf(deal.word) ? partner++ : other++;
+        }
+        expect(other, greaterThan(0));
+        expect(partner, greaterThan(0), reason: 'das Gegenstück soll möglich sein');
+      });
+
+      test('weit weg: irgendein Wort der angehakten Kategorien', () {
+        var otherCategory = 0;
+        for (final deal in deals(ImpostorWordDistance.any)) {
+          expect(ticked, contains(deal.impostorWord));
+          expect(deal.impostorWord, isNot(deal.word));
+          if (places.contains(deal.word) != places.contains(deal.impostorWord)) otherCategory++;
+        }
+        expect(otherCategory, greaterThan(0));
+      });
+
+      test('zufällig: jede Runde eine der drei Stufen', () {
+        var partner = 0, sameCategory = 0, otherCategory = 0;
+        for (final deal in deals(ImpostorWordDistance.mixed).where((d) => places.contains(d.word))) {
+          if (deal.impostorWord == partnerOf(deal.word)) {
+            partner++;
+          } else if (places.contains(deal.impostorWord)) {
+            sameCategory++;
+          } else {
+            otherCategory++;
+          }
+        }
+        expect([partner, sameCategory, otherCategory], everyElement(greaterThan(0)));
+      });
     });
 
     test('Impostor ohne Paar: Impostor kennen ihre Rolle', () {

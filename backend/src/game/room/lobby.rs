@@ -3,8 +3,8 @@
 
 use crate::error::{GameError, GameResult};
 use crate::game::{
-    GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, PlayerId, QuizDuelOptions, TabuOptions, cards,
-    impostor_words, quiz_questions, roles, text,
+    GameType, GeoBingoOptions, ImpostorOptions, ImpostorWordDistance, NobodyIsPerfectOptions, PlayerId,
+    QuizDuelOptions, TabuOptions, cards, impostor_words, quiz_questions, roles, text,
 };
 use crate::i18n::Text;
 
@@ -88,7 +88,7 @@ impl Room {
         impostor_count: i32,
         random_start_player: bool,
         impostors_see_each_other: bool,
-        random_impostor_word: bool,
+        impostor_word_distance: ImpostorWordDistance,
     ) -> GameResult {
         self.require_host(requester)?;
         self.require_lobby()?;
@@ -98,7 +98,7 @@ impl Room {
             random_start_player,
         )?;
         options.impostors_see_each_other = impostors_see_each_other;
-        options.random_impostor_word = random_impostor_word;
+        options.impostor_word_distance = impostor_word_distance;
         let changed = options != self.impostor_options;
         self.impostor_options = options;
         self.apply(changed);

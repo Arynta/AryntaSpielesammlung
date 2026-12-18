@@ -332,7 +332,7 @@ class AppController extends ChangeNotifier {
     int? impostorCount,
     bool? randomStartPlayer,
     bool? impostorsSeeEachOther,
-    bool? randomImpostorWord,
+    ImpostorWordDistance? impostorWordDistance,
   }) {
     final current = room?.impostorSettings;
     if (current == null) return;
@@ -341,7 +341,7 @@ class AppController extends ChangeNotifier {
         impostorCount: impostorCount ?? current.impostorCount,
         randomStartPlayer: randomStartPlayer ?? current.randomStartPlayer,
         impostorsSeeEachOther: impostorsSeeEachOther ?? current.impostorsSeeEachOther,
-        randomImpostorWord: randomImpostorWord ?? current.randomImpostorWord,
+        impostorWordDistance: impostorWordDistance ?? current.impostorWordDistance,
       ),
     );
   }
