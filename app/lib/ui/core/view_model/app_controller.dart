@@ -12,6 +12,7 @@ import '../../../data/services/street_view/street_view_controller.dart';
 import '../../../data/repositories/game_data.dart';
 import '../../local/view_model/local_controller.dart';
 import '../../../domain/models/models.dart';
+import '../../../domain/rules/signals.dart';
 
 const _sessionKey = 'werwolf.session';
 const _nameKey = 'werwolf.name';
@@ -40,6 +41,8 @@ class AppController extends ChangeNotifier {
     required LinkFactory createLink,
     this.inviteUrl = device.inviteUrl,
     this.keepScreenOn = device.keepScreenOn,
+    this.beep = device.beep,
+    this.vibrate = device.vibrate,
     String initialCode = '',
   }) {
     _link = createLink(handleMessage, _setStatus, _rejoin);
@@ -57,6 +60,8 @@ class AppController extends ChangeNotifier {
   /// Einladungslink zu einem Raumcode. Null, wenn die Adresse der Webseite nicht bekannt ist.
   final String? Function(String code) inviteUrl;
   final void Function(bool on) keepScreenOn;
+  final void Function() beep;
+  final void Function() vibrate;
   late final GameLink _link;
 
   /// Bis die Oberfläche ihren Dialog einsetzt, wird nichts bestätigt.
@@ -188,6 +193,7 @@ class AppController extends ChangeNotifier {
         if (room?.phase == Phase.lobby && state.phase != Phase.lobby) _clearWordInputs();
         // Neue Nobody-is-Perfect-Frage, neues leeres Antwortfeld
         if (state.phase != Phase.writing || state.round != room?.round) answerInput.clear();
+        _give(signalFor(room, state));
         room = state;
         // Restzeit statt Endzeitpunkt vom Server, damit falsch gestellte Handy-Uhren nicht stören
         final tabu = state.tabu;
@@ -218,6 +224,17 @@ class AppController extends ChangeNotifier {
     _changed();
   }
 
+  void _give(Signal signal) {
+    switch (signal) {
+      case Signal.beep:
+        beep();
+      case Signal.vibrate:
+        vibrate();
+      case Signal.none:
+        break;
+    }
+  }
+
   void _forgetRoom() {
     session = null;
     room = null;
@@ -242,8 +259,11 @@ class AppController extends ChangeNotifier {
     _changed();
   }
 
-  void _send(ClientMessage msg) {
-    if (!_link.send(msg)) showToast(texts.toastOffline);
+  /// false, wenn gerade keine Verbindung steht.
+  bool _send(ClientMessage msg) {
+    final sent = _link.send(msg);
+    if (!sent) showToast(texts.toastOffline);
+    return sent;
   }
 
   // ---- Startseite ------------------------------------------------------
@@ -300,6 +320,7 @@ class AppController extends ChangeNotifier {
       toast: showToast,
       confirm: (question, yes) => confirm(question, yes),
       exit: closeLocal,
+      beep: beep,
     )..addListener(_changed);
     _changed();
   }
@@ -564,7 +585,10 @@ class AppController extends ChangeNotifier {
   void guessAnswer(String choice) => _send(ClientMessage.guessAnswer(choice));
   void skipWaiting() => _send(ClientMessage.skipWaiting());
   void nextQuestion() => _send(ClientMessage.nextQuestion());
-  void pressBuzzer() => _send(ClientMessage.pressBuzzer());
+  void pressBuzzer() {
+    if (_send(ClientMessage.pressBuzzer())) vibrate();
+  }
+
   void releaseBuzzer() => _send(ClientMessage.releaseBuzzer());
 
   /// Meldet das Feld mit genau der Ansicht, die man gerade im eigenen Straßenbild sieht.

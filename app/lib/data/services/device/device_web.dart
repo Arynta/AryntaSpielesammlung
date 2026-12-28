@@ -81,6 +81,60 @@ Future<void> _syncScreenLock() async {
   }
 }
 
+web.AudioContext? _audio;
+
+/// Browser geben Ton erst frei, wenn jemand die Seite berührt. Nach einem Anruf oder gesperrtem Display ist die
+/// Freigabe manchmal wieder weg, deshalb wird bei jeder Berührung nachgesehen.
+void enableSound() {
+  for (final gesture in const ['touchend', 'click', 'keydown']) {
+    // In der Capture-Phase, weil Flutter die Ereignisse danach selbst verarbeitet
+    web.EventStreamProvider<web.Event>(gesture).forTarget(web.window, useCapture: true).listen((_) => _unlockAudio());
+  }
+}
+
+Future<void> _unlockAudio() async {
+  try {
+    final audio = _audio ??= web.AudioContext();
+    if (audio.state != 'running') await audio.resume().toDart;
+  } catch (error) {
+    debugPrint('Ton nicht verfügbar: $error');
+  }
+}
+
+/// Zwei kurze Pieptöne. Ohne Freigabe bleibt es still, ein verspäteter Ton würde nur verwirren.
+void beep() {
+  final audio = _audio;
+  if (audio == null || audio.state != 'running') return;
+  _playTone(audio, audio.currentTime);
+  _playTone(audio, audio.currentTime + 0.25);
+}
+
+void _playTone(web.AudioContext audio, double start) {
+  const frequency = 880;
+  const volume = 0.4;
+  const seconds = 0.18;
+  final gain = audio.createGain()..connect(audio.destination);
+  // Kurz ein- und ausblenden, sonst knackt es
+  gain.gain
+    ..setValueAtTime(0, start)
+    ..linearRampToValueAtTime(volume, start + 0.01)
+    ..setValueAtTime(volume, start + seconds - 0.04)
+    ..linearRampToValueAtTime(0, start + seconds);
+  final tone = audio.createOscillator()..connect(gain);
+  tone.frequency.value = frequency;
+  tone
+    ..start(start)
+    ..stop(start + seconds);
+}
+
+const _vibrationMs = 200;
+
+/// iPhones können das im Browser nicht, dann passiert nichts.
+void vibrate() {
+  final navigator = web.window.navigator;
+  if (navigator.has('vibrate')) navigator.vibrate(_vibrationMs.toJS);
+}
+
 /// true, wenn das E-Mail-Programm angestoßen wurde.
 Future<bool> writeMail(String address) async {
   web.window.location.href = 'mailto:$address';

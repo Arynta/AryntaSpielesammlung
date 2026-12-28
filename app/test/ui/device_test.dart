@@ -1,4 +1,6 @@
-// Was das Handy während eines Spiels tut: Display anlassen.
+// Was das Handy während eines Spiels tut: Display anlassen, tönen und vibrieren.
+import 'package:arynta/domain/models/models.dart';
+import 'package:arynta/ui/games/widgets/buzzer.dart';
 import 'package:arynta/ui/local/view_model/local_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -40,6 +42,74 @@ void main() {
       expect(app.device.screen, [true]);
       app.controller.closeLocal();
       expect(app.device.screen, [true, false]);
+      await tester.pump();
+    });
+  });
+
+  group('Ton und Vibration', () {
+    Future<TestApp> after(WidgetTester tester, List<String> states) async {
+      final app = await pumpApp(tester);
+      for (final name in states) {
+        app.show(fixtures[name]!);
+      }
+      return app;
+    }
+
+    void expectSignals(TestApp app, {int beeps = 0, int vibrations = 0}) {
+      expect(app.device.beeps, beeps);
+      expect(app.device.vibrations, vibrations);
+    }
+
+    testWidgets('Tabu, Zeit um: das Handy des Erklärers tönt einmal', (tester) async {
+      final app = await after(tester, ['tabu_ready_explainer', 'tabu_turn_explainer', 'tabu_turn_explainer']);
+      expectSignals(app);
+      app.show(fixtures['tabu_ready_explainer']!);
+      app.show(fixtures['tabu_ready_explainer']!);
+      expectSignals(app, beeps: 1);
+    });
+
+    testWidgets('Tabu, Zeit um: die anderen Handys vibrieren', (tester) async {
+      expectSignals(await after(tester, ['tabu_turn_guesser', 'tabu_ready_other']), vibrations: 1);
+    });
+
+    testWidgets('Tabu: ein Sieg ist still', (tester) async {
+      expectSignals(await after(tester, ['tabu_turn_explainer', 'tabu_over_host']));
+    });
+
+    testWidgets('Buzzer: Spielleitung hört den Ersten, danach nichts mehr', (tester) async {
+      final app = await after(tester, ['buzzer_host_empty', 'buzzer_host_pressed', 'buzzer_host_pressed']);
+      expectSignals(app, beeps: 1);
+      app.show(fixtures['buzzer_host_empty']!);
+      app.show(fixtures['buzzer_host_pressed']!);
+      expectSignals(app, beeps: 2);
+    });
+
+    testWidgets('Seite neu geladen, während schon gebuzzert ist: still', (tester) async {
+      expectSignals(await after(tester, ['buzzer_host_pressed']));
+    });
+
+    testWidgets('Buzzer: eigenes Handy vibriert beim Drücken', (tester) async {
+      final app = await after(tester, ['buzzer_player_open']);
+      await tester.pump();
+      await tester.tap(find.byType(BuzzerButton));
+      expectSignals(app, vibrations: 1);
+      expect(app.link.types.last, 'pressBuzzer');
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('Lokales Tabu: tönt, wenn die Zeit um ist', (tester) async {
+      final app = await pumpApp(tester);
+      app.controller.openLocal();
+      final local = app.controller.local!
+        ..selectGame(GameType.tabu)
+        ..startRound()
+        ..startTurn();
+      expect(local.stage, Stage.tabuTurn);
+      final later = DateTime.now().add(const Duration(hours: 1));
+      local
+        ..tick(later)
+        ..tick(later);
+      expectSignals(app, beeps: 1);
       await tester.pump();
     });
   });

@@ -47,6 +47,8 @@ class FakeLink implements GameLink {
 class FakeDevice {
   /// Jedes Umschalten: true heißt „bleibt an“.
   final screen = <bool>[];
+  int beeps = 0;
+  int vibrations = 0;
 }
 
 /// Ansichten, die tool/record_states.dart vom echten Server mitgeschrieben hat.
@@ -107,6 +109,8 @@ Future<TestApp> pumpApp(
     storage: store,
     inviteUrl: inviteUrl,
     keepScreenOn: device.screen.add,
+    beep: () => device.beeps++,
+    vibrate: () => device.vibrations++,
     createLink: (onMessage, onStatus, onOpen) => link = FakeLink(onStatus, onOpen),
   );
   final app = AryntaApp(controller);

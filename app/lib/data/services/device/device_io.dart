@@ -32,6 +32,13 @@ const _device = MethodChannel('arynta/device');
 /// Solange an, geht das Display nicht von selbst aus (android/…/MainActivity.kt).
 void keepScreenOn(bool on) => unawaited(_callDevice('keepScreenOn', on));
 
+/// Android spielt Töne ohne vorherige Freigabe.
+void enableSound() {}
+
+void beep() => unawaited(_callDevice('beep'));
+
+void vibrate() => unawaited(_callDevice('vibrate'));
+
 Future<void> _callDevice(String method, [Object? argument]) async {
   try {
     await _device.invokeMethod<void>(method, argument);

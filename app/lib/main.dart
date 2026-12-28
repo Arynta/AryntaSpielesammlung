@@ -21,6 +21,7 @@ Future<void> main() async {
     createLink: (onMessage, onStatus, onOpen) =>
         GameConnection(url, onMessage: onMessage, onStatus: onStatus, onOpen: onOpen),
   );
+  device.enableSound();
   device.listenForInvites(controller.openInvite);
   runApp(AryntaApp(controller));
   await controller.start();

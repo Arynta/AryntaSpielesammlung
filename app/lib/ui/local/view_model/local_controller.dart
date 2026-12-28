@@ -55,6 +55,7 @@ class LocalController extends ChangeNotifier {
     required this.toast,
     required this.confirm,
     required this.exit,
+    required this.beep,
     rules.Random? random,
   }) : setup = LocalSetup.load(storage),
        _random = random ?? rules.systemRandom;
@@ -63,6 +64,7 @@ class LocalController extends ChangeNotifier {
   final void Function(String text) toast;
   final Future<bool> Function(String question, String yesLabel) confirm;
   final void Function() exit;
+  final void Function() beep;
   final rules.Random _random;
 
   final LocalSetup setup;
@@ -355,6 +357,7 @@ class LocalController extends ChangeNotifier {
     rules.endTurn(match!);
     deadline = null;
     stage = Stage.tabuReady;
+    beep();
     _changed();
   }
 
