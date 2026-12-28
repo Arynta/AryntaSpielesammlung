@@ -116,3 +116,69 @@ fn braucht_zwei_spieler_ohne_host() {
         "hint.missingPlayersWithoutGameMaster",
     );
 }
+
+fn judge(room: &mut Room, player: &str, correct: bool) {
+    room.judge_buzzer(&id("p1"), &id(player), correct).expect("Host");
+}
+
+fn score(room: &Room, player: &str) -> u32 {
+    let scores = view(room, "p1").scores;
+    scores
+        .iter()
+        .find(|s| s.player_id == id(player))
+        .expect("spielt mit")
+        .score
+}
+
+#[test]
+fn richtig_gibt_einen_punkt_und_die_naechste_frage() {
+    let mut room = started(true);
+    press(&mut room, "p2");
+    judge(&mut room, "p2", true);
+    assert_eq!(score(&room, "p2"), 1);
+    assert_eq!(room.round(), 2);
+    assert!(view(&room, "p2").can_press);
+    assert!(
+        view(&room, "p3").scores.iter().any(|s| s.score == 1),
+        "alle sehen den Stand"
+    );
+}
+
+#[test]
+fn falsch_laesst_mit_lockout_die_anderen_wieder_druecken() {
+    let mut room = started(true);
+    press(&mut room, "p2");
+    judge(&mut room, "p2", false);
+    assert_eq!(room.round(), 1);
+    assert_eq!(score(&room, "p2"), 0);
+    assert_eq!(view(&room, "p2").wrong_ids, [id("p2")]);
+    assert!(!view(&room, "p2").can_press);
+    press(&mut room, "p2");
+    assert!(view(&room, "p1").presses.is_empty(), "wer falsch lag, ist raus");
+    press(&mut room, "p3");
+    assert_eq!(view(&room, "p3").your_rank, Some(1));
+
+    room.release_buzzer(&id("p1")).expect("Host");
+    assert!(view(&room, "p2").can_press);
+    assert!(view(&room, "p2").wrong_ids.is_empty());
+}
+
+#[test]
+fn falsch_laesst_ohne_lockout_den_naechsten_nachruecken() {
+    let mut room = started(false);
+    press(&mut room, "p2");
+    press(&mut room, "p3");
+    judge(&mut room, "p2", false);
+    // Doppeltipp: p3 darf davon nichts abbekommen
+    judge(&mut room, "p2", false);
+    judge(&mut room, "p2", true);
+    assert_eq!(view(&room, "p1").presses, [pressed("p3", 1, 0)]);
+    assert_eq!(room.round(), 1);
+}
+
+#[test]
+fn nur_der_host_vergibt_punkte() {
+    let mut room = started(true);
+    press(&mut room, "p2");
+    assert_error(room.judge_buzzer(&id("p2"), &id("p2"), true), "error.room.hostOnly");
+}

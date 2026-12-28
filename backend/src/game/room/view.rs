@@ -272,7 +272,8 @@ pub struct BuzzerPress {
     pub offset_ms: i64,
 }
 
-/// Die ganze Reihenfolge (`presses`) sieht nur die Spielleitung, Spieler nur ihren Platz.
+/// Die ganze Reihenfolge (`presses`) sieht nur die Spielleitung, Spieler nur ihren Platz. `wrong_ids`: wer bei
+/// dieser Frage schon falsch lag.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BuzzerView {
@@ -280,6 +281,15 @@ pub struct BuzzerView {
     pub presses: Vec<BuzzerPress>,
     pub your_rank: Option<usize>,
     pub can_press: bool,
+    pub wrong_ids: Vec<PlayerId>,
+    pub scores: Vec<BuzzerScore>,
+}
+
+#[derive(Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BuzzerScore {
+    pub player_id: PlayerId,
+    pub score: u32,
 }
 
 /// `size`: Felder pro Reihe. `motifs`: eigene Begriffe des Hosts.

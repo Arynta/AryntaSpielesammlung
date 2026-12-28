@@ -370,6 +370,10 @@ impl Hub {
             }
             Command::PressBuzzer => self.with_room(id, Room::press_buzzer)?,
             Command::ReleaseBuzzer => self.with_room(id, Room::release_buzzer)?,
+            Command::JudgeBuzzer { target_id, correct } => {
+                let target = PlayerId::from(target_id.unwrap_or_default());
+                self.with_room(id, |room, player| room.judge_buzzer(player, &target, flag(correct)))?;
+            }
             Command::ConfigureGeoBingo { minutes, size } => {
                 let (Some(minutes), Some(size)) = (minutes, size) else {
                     return Err(missing("error.geoBingo.optionsMissing"));

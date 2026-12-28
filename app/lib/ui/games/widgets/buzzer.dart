@@ -34,13 +34,17 @@ class BuzzerSettingsView extends StatelessWidget {
 
 List<Widget> buzzerView(AppController controller, RoomView room, BuzzerView game) => [
   GameLabel(texts.buzzerQuestion(room.round)),
-  if (room.you.host) ..._order(controller, room, game) else ..._button(controller, game),
+  if (room.you.host) ..._order(controller, room, game) else ..._button(controller, room, game),
+  if (game.scores.isNotEmpty)
+    PointTable([for (final s in game.scores) (name: room.nameOf(s.playerId), score: s.score, gained: 0)]),
   ActionColumn(children: [endOrLeave(controller, room)]),
 ];
 
-List<Widget> _button(AppController controller, BuzzerView game) {
+List<Widget> _button(AppController controller, RoomView room, BuzzerView game) {
   final rank = game.yourRank;
-  final status = rank != null
+  final status = game.wrongIds.contains(room.you.id)
+      ? texts.buzzerYouWereWrong
+      : rank != null
       ? (rank == 1 ? texts.buzzerFirst : texts.buzzerRank(rank))
       : !game.canPress
       ? texts.buzzerLocked
@@ -173,9 +177,25 @@ List<Widget> _order(AppController controller, RoomView room, BuzzerView game) =>
           _PressRow(key: ValueKey(press.playerId), press: press, name: room.nameOf(press.playerId)),
       ],
     ),
+  if (game.wrongIds.isNotEmpty) Hint(texts.buzzerWrongPlayers(game.wrongIds.map(room.nameOf).join(', '))),
   ActionColumn(
     children: [
-      AppButton.primary(texts.buzzerRelease, onPressed: game.presses.isEmpty ? null : controller.releaseBuzzer),
+      if (game.presses.firstOrNull case final first?) ...[
+        AppButton.primary(
+          texts.buzzerCorrect,
+          icon: Icons.check,
+          onPressed: () => controller.judgeBuzzer(first.playerId, correct: true),
+        ),
+        AppButton(
+          texts.buzzerWrong,
+          icon: Icons.close,
+          onPressed: () => controller.judgeBuzzer(first.playerId, correct: false),
+        ),
+      ],
+      AppButton(
+        texts.buzzerRelease,
+        onPressed: game.presses.isEmpty && game.wrongIds.isEmpty ? null : controller.releaseBuzzer,
+      ),
     ],
   ),
 ];

@@ -24,9 +24,22 @@ class BuzzerView {
     : lockout = j['lockout'] as bool,
       presses = parseList(j['presses'], BuzzerPress.fromJson),
       yourRank = j['yourRank'] as int?,
-      canPress = j['canPress'] as bool;
+      canPress = j['canPress'] as bool,
+      // Fehlen bei einem älteren Server
+      wrongIds = parseStrings(j['wrongIds'] ?? const []),
+      scores = parseList(j['scores'] ?? const [], BuzzerScore.fromJson);
   final bool lockout;
   final List<BuzzerPress> presses;
   final int? yourRank;
   final bool canPress;
+
+  /// Wer bei dieser Frage schon falsch lag.
+  final List<String> wrongIds;
+  final List<BuzzerScore> scores;
+}
+
+class BuzzerScore {
+  BuzzerScore.fromJson(Json j) : playerId = j['playerId'] as String, score = j['score'] as int;
+  final String playerId;
+  final int score;
 }

@@ -590,6 +590,8 @@ class AppController extends ChangeNotifier {
   }
 
   void releaseBuzzer() => _send(ClientMessage.releaseBuzzer());
+  void judgeBuzzer(String playerId, {required bool correct}) =>
+      _send(ClientMessage.judgeBuzzer(playerId, correct: correct));
 
   /// Meldet das Feld mit genau der Ansicht, die man gerade im eigenen Straßenbild sieht.
   Future<void> claimGeoBingoField(int field) async {

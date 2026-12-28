@@ -137,6 +137,8 @@ class ClientMessage {
   ClientMessage.configureBuzzer(bool lockout) : this._('configureBuzzer', {'lockout': lockout});
   ClientMessage.pressBuzzer() : this._('pressBuzzer');
   ClientMessage.releaseBuzzer() : this._('releaseBuzzer');
+  ClientMessage.judgeBuzzer(String targetId, {required bool correct})
+    : this._('judgeBuzzer', {'targetId': targetId, 'correct': correct});
   ClientMessage.configureGeoBingo(int minutes, int size)
     : this._('configureGeoBingo', {'minutes': minutes, 'size': size});
   ClientMessage.setGeoBingoMotifs(List<String> motifs) : this._('setGeoBingoMotifs', {'motifs': motifs});

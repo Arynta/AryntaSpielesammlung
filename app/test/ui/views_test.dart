@@ -334,6 +334,21 @@ void main() {
     expect(app.link.types.where((t) => t == 'pressBuzzer'), hasLength(1));
   });
 
+  testWidgets('Buzzer: Richtig und Falsch meinen immer den Ersten', (tester) async {
+    final app = await pumpApp(tester);
+    final state = fixtures['buzzer_host_pressed']!;
+    app.show(state);
+    await tester.pumpAndSettle();
+    final first = (((state['buzzer'] as Json)['presses'] as List).first as Json)['playerId'];
+    await tap(tester, button('Falsch'));
+    expect(app.link.sent.last, {'type': 'judgeBuzzer', 'targetId': first, 'correct': false});
+    await tap(tester, button('Richtig'));
+    expect(app.link.sent.last, {'type': 'judgeBuzzer', 'targetId': first, 'correct': true});
+    app.show(fixtures['buzzer_host_empty']!);
+    await tester.pumpAndSettle();
+    expect(button('Richtig'), findsNothing);
+  });
+
   // Die Spieluhr tickt ständig, deshalb pump statt pumpAndSettle
   testWidgets('Geo-Bingo: abstimmen schickt die Stimme, eigene Meldung sperrt die Karte', (tester) async {
     final app = await pumpApp(tester);

@@ -178,6 +178,14 @@ impl Room {
         Ok(())
     }
 
+    /// Spielleitung: War die Antwort des Ersten richtig?
+    pub fn judge_buzzer(&mut self, requester: &PlayerId, target: &PlayerId, correct: bool) -> GameResult {
+        self.require_host(requester)?;
+        running!(self, Buzzer)?.judge(target, correct);
+        self.touch();
+        Ok(())
+    }
+
     // ---- Geo-Bingo -----------------------------------------------------
 
     pub fn claim_geo_bingo_field(&mut self, requester: &PlayerId, field: i32, spot: Spot) -> GameResult {

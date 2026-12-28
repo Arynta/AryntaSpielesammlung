@@ -106,6 +106,11 @@ pub(super) enum Command {
     },
     PressBuzzer,
     ReleaseBuzzer,
+    /// Gilt nur, solange `target_id` der Erste in der Reihenfolge ist.
+    JudgeBuzzer {
+        target_id: Option<String>,
+        correct: Option<bool>,
+    },
     ConfigureGeoBingo {
         minutes: Option<i32>,
         /// Felder pro Reihe.
