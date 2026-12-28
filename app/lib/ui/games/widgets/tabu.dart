@@ -201,6 +201,11 @@ List<Widget> tabuView(AppController controller, RoomView room, TabuView game) {
       TurnText([texts.teamIsGuessing(teamNames[game.currentTeam]), Strong(watcher), texts.watchesSuffix]),
     if (game.turnResults.isNotEmpty) TurnResults(title: texts.thisTurn, results: game.turnResults, teamNames: teamNames),
     scoreboard,
-    ActionColumn(children: [leave]),
+    ActionColumn(
+      children: [
+        if (youExplain || room.you.host) AppButton.quiet(texts.cancelTurn, onPressed: controller.cancelTurn),
+        leave,
+      ],
+    ),
   ];
 }

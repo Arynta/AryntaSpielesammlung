@@ -41,6 +41,8 @@ Was für alle Spiele gilt:
 - Solange ein Spiel läuft, bleibt das Display an. In der Lobby darf es ausgehen.
 - Ist bei Tabu die Zeit um, tönt das Handy des Erklärers und die anderen vibrieren. Beim Buzzer tönt das
   Handy der Spielleitung, sobald der Erste drückt. iPhones vibrieren im Browser nicht.
+- Bei Tabu lässt sich ein versehentlich gestarteter Zug abbrechen, online vom Erklärer oder der
+  Spielleitung. Dasselbe Team bleibt dran, die Punkte aus diesem Zug zählen nicht.
 - Räume ohne Aktivität werden nach 6 Stunden gelöscht.
 
 ### Impostor und Doppelgänger

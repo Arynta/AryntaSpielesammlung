@@ -261,6 +261,12 @@ impl Room {
             .map_or(Ok(()), |game| game.buzz(requester))
     }
 
+    pub fn cancel_turn(&mut self, requester: &PlayerId) -> GameResult {
+        let is_host = self.host_id.as_ref() == Some(requester);
+        self.running_tabu(requester)?
+            .map_or(Ok(()), |game| game.cancel_turn(requester, is_host))
+    }
+
     /// Für die Uhr im Server: beendet den Zug, wenn die Zeit um ist. `true`, wenn sich etwas geändert hat.
     pub fn expire_tabu_turn(&mut self) -> bool {
         let now = self.clock.now();

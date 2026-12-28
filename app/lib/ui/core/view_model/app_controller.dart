@@ -575,6 +575,14 @@ class AppController extends ChangeNotifier {
   void wordSkip() => _send(ClientMessage.wordSkip());
   void buzz() => _send(ClientMessage.buzz());
 
+  Future<void> cancelTurn() async {
+    final asked = room;
+    if (!await confirm(texts.confirmCancelTurn, texts.confirmCancelRoundYes)) return;
+    // Während der Rückfrage läuft die Uhr weiter, inzwischen kann schon der nächste Zug laufen.
+    final sameTurn = room?.phase == Phase.turn && room?.round == asked?.round;
+    if (sameTurn) _send(ClientMessage.cancelTurn());
+  }
+
   void submitAnswer() {
     if (answerInput.text.trim().isEmpty) {
       showToast(texts.toastAnswerMissing);

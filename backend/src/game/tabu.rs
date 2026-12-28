@@ -364,6 +364,24 @@ impl TabuGame {
         Ok(())
     }
 
+    /// Dasselbe Team bleibt dran, die Punkte aus diesem Zug zählen nicht. Die Zugnummer bleibt gleich,
+    /// daran erkennt die App, dass die Zeit nicht um war.
+    pub(super) fn cancel_turn(&mut self, requester: &PlayerId, is_host: bool) -> GameResult {
+        self.require_running(
+            is_host || requester == self.explainer(),
+            "error.tabu.onlyExplainerCancels",
+        )?;
+        for result in std::mem::take(&mut self.turn_results) {
+            if let Some(team) = result.scoring_team {
+                self.teams[team].score -= 1;
+            }
+        }
+        self.phase = Phase::TurnReady;
+        self.turn_ends_at = None;
+        self.card = None;
+        Ok(())
+    }
+
     /// Beendet den Zug, wenn die Zeit um ist. `true`, wenn sich dadurch etwas geändert hat.
     pub(super) fn expire_turn(&mut self, now: DateTime<Utc>) -> bool {
         if self.phase != Phase::Turn || self.turn_ends_at.is_none_or(|ends_at| now < ends_at) {

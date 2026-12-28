@@ -357,6 +357,22 @@ void main() {
       expect(find.text('Letzter Zug'), findsOneWidget);
     });
 
+    testWidgets('Tabu: laufender Zug lässt sich nach Rückfrage abbrechen', (tester) async {
+      final local = await open(tester);
+      await tap(tester, find.byKey(const ValueKey(GameType.tabu)));
+      await tap(tester, button('Karten verteilen'));
+      await tap(tester, button('Uhr starten (60 s)'));
+      await tap(tester, button('Richtig'));
+
+      await tap(tester, button('Zug abbrechen'));
+      expect(local.stage, Stage.tabuTurn);
+      await tap(tester, button('Ja, abbrechen'));
+      expect(local.match!.scores, [0, 0]);
+      expect(local.deadline, isNull);
+      expect(find.text('Team Rot ist dran'), findsOneWidget);
+      expect(button('Uhr starten (60 s)'), findsOneWidget);
+    });
+
     testWidgets('Quiz-Duell allein: ein Tipp löst sofort auf', (tester) async {
       final local = await open(tester);
       await tap(tester, find.byKey(const ValueKey(GameType.quizDuel)));

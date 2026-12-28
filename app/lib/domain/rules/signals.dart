@@ -13,7 +13,9 @@ Signal signalFor(RoomView? before, RoomView now) {
 }
 
 /// Ein gewonnenes Spiel endet mit [Phase.result], nur eine abgelaufene Zeit führt zum nächsten Zug.
-bool _tabuTimeIsUp(RoomView before, RoomView now) => before.phase == Phase.turn && now.phase == Phase.turnReady;
+/// Nach einem abgebrochenen Zug bleibt die Zugnummer gleich.
+bool _tabuTimeIsUp(RoomView before, RoomView now) =>
+    before.phase == Phase.turn && now.phase == Phase.turnReady && now.round != before.round;
 
 /// Die Reihenfolge schickt der Server nur der Spielleitung, also tönt auch nur ihr Handy.
 bool _firstBuzz(RoomView before, RoomView now) =>

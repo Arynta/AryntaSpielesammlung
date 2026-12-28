@@ -317,6 +317,58 @@ fn host_kann_den_zug_starten_wenn_der_erklaerer_offline_ist() {
     assert_eq!(room.phase(), Phase::Turn);
 }
 
+#[test]
+fn abgebrochener_zug_nimmt_nur_seine_eigenen_punkte_zurueck() {
+    let clock = clock();
+    let mut room = started_at(&clock, 30, &FOUR);
+    for _ in 0..2 {
+        start_turn(&mut room);
+        correct(&mut room);
+        clock.advance(seconds(60));
+        assert!(room.expire_tabu_turn());
+    }
+    let explainer = explainer(&room);
+    let round = game(&room).round();
+    start_turn(&mut room);
+    correct(&mut room);
+    room.cancel_turn(&explainer).expect("abbrechen");
+
+    assert_eq!(room.phase(), Phase::TurnReady);
+    assert_eq!([game(&room).score(0), game(&room).score(1)], [1, 1]);
+    assert_eq!(game(&room).explainer(), &explainer);
+    assert_eq!(game(&room).round(), round);
+    assert!(game(&room).card().is_none());
+    assert!(room.tabu_turn_ends_at().is_none());
+    let view = view(&room, "p1");
+    assert!(view.turn_results.is_empty());
+    assert_eq!(view.last_turn.len(), 1);
+}
+
+#[test]
+fn nur_erklaerer_und_host_brechen_den_zug_ab() {
+    let mut room = running_turn(&FOUR);
+    let host = id("p1");
+    let someone_else = ids(&room)
+        .into_iter()
+        .find(|p| *p != explainer(&room) && *p != host)
+        .expect("jemand anderes");
+    assert_error(room.cancel_turn(&someone_else), "error.tabu.onlyExplainerCancels");
+    room.cancel_turn(&host).expect("Host darf");
+    assert_error(room.cancel_turn(&host), "error.tabu.noTurn");
+}
+
+#[test]
+fn zu_spaet_abgebrochen_behaelt_die_punkte() {
+    let clock = clock();
+    let mut room = started_at(&clock, 30, &FOUR);
+    start_turn(&mut room);
+    correct(&mut room);
+    clock.advance(seconds(61));
+    room.cancel_turn(&id("p1")).expect("wird still ignoriert");
+    assert_eq!(game(&room).score(0), 1);
+    assert_eq!(game(&room).current_team(), 1);
+}
+
 // ---- Spielende ---------------------------------------------------------
 
 fn won_game() -> Room {

@@ -80,6 +80,7 @@ pub(super) enum Command {
     WordCorrect,
     WordSkip,
     Buzz,
+    CancelTurn,
     ConfigureNobodyIsPerfect {
         question_count: Option<i32>,
     },

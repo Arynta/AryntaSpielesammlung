@@ -123,6 +123,7 @@ class ClientMessage {
   ClientMessage.startTurn() : this._('startTurn');
   ClientMessage.wordCorrect() : this._('wordCorrect');
   ClientMessage.wordSkip() : this._('wordSkip');
+  ClientMessage.cancelTurn() : this._('cancelTurn');
   ClientMessage.buzz() : this._('buzz');
   ClientMessage.configureNobodyIsPerfect(int questionCount)
     : this._('configureNobodyIsPerfect', {'questionCount': questionCount});

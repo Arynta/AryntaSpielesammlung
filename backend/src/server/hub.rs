@@ -343,6 +343,7 @@ impl Hub {
             Command::WordCorrect => self.with_room(id, Room::word_correct)?,
             Command::WordSkip => self.with_room(id, Room::word_skip)?,
             Command::Buzz => self.with_room(id, Room::buzz)?,
+            Command::CancelTurn => self.with_room(id, Room::cancel_turn)?,
             Command::ConfigureNobodyIsPerfect { question_count } => {
                 let count = question_count.ok_or_else(|| missing("error.nip.countMissing"))?;
                 self.with_room(id, |room, player| room.configure_nobody_is_perfect(player, count))?;
@@ -706,6 +707,23 @@ mod tests {
         clock.advance(Duration::from_mins(1));
         assert!(hub.expire(&timer).is_none());
         assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "TURN_READY");
+    }
+
+    #[test]
+    fn der_weckruf_eines_abgebrochenen_zugs_beendet_nicht_den_naechsten() {
+        let clock = clock();
+        let (mut hub, mut phones) = ready_room(&clock, "TABU", 4);
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        let cancelled = phones[0]
+            .send(&mut hub, &json!({"type": "startTurn"}))
+            .expect("Weckruf für das Zugende");
+        clock.advance(Duration::from_secs(10));
+        phones[0].send(&mut hub, &json!({"type": "cancelTurn"}));
+        assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "TURN_READY");
+        phones[0].send(&mut hub, &json!({"type": "startTurn"}));
+        clock.advance(Duration::from_secs(50));
+        assert!(hub.expire(&cancelled).is_none());
+        assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "TURN");
     }
 
     fn claim() -> Value {

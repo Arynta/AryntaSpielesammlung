@@ -63,13 +63,21 @@ void main() {
     testWidgets('Tabu, Zeit um: das Handy des Erklärers tönt einmal', (tester) async {
       final app = await after(tester, ['tabu_ready_explainer', 'tabu_turn_explainer', 'tabu_turn_explainer']);
       expectSignals(app);
-      app.show(fixtures['tabu_ready_explainer']!);
-      app.show(fixtures['tabu_ready_explainer']!);
+      final nextTurn = {...fixtures['tabu_ready_explainer']!, 'round': 2};
+      app.show(nextTurn);
+      app.show(nextTurn);
       expectSignals(app, beeps: 1);
     });
 
     testWidgets('Tabu, Zeit um: die anderen Handys vibrieren', (tester) async {
-      expectSignals(await after(tester, ['tabu_turn_guesser', 'tabu_ready_other']), vibrations: 1);
+      final app = await after(tester, ['tabu_turn_guesser']);
+      app.show({...fixtures['tabu_ready_other']!, 'round': 2});
+      expectSignals(app, vibrations: 1);
+    });
+
+    testWidgets('Tabu: ein abgebrochener Zug ist still', (tester) async {
+      expectSignals(await after(tester, ['tabu_turn_explainer', 'tabu_ready_explainer']));
+      expectSignals(await after(tester, ['tabu_turn_guesser', 'tabu_ready_other']));
     });
 
     testWidgets('Tabu: ein Sieg ist still', (tester) async {

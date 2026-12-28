@@ -313,6 +313,41 @@ void main() {
     }
   });
 
+  testWidgets('Tabu: Erklärer und Host brechen den Zug nach Rückfrage ab, andere nicht', (tester) async {
+    final app = await pumpApp(tester);
+    final explainer = fixtures['tabu_turn_explainer']!;
+    final guesser = fixtures['tabu_turn_guesser']!;
+    Json as(Json state, {required bool host}) => {
+      ...state,
+      'you': {...state['you'] as Json, 'host': host},
+    };
+
+    for (final state in [as(explainer, host: false), as(guesser, host: true)]) {
+      app.show(state);
+      await tester.pumpAndSettle();
+      await tap(tester, button('Zug abbrechen'));
+      expect(app.link.types.where((t) => t == 'cancelTurn'), isEmpty);
+      await tap(tester, button('Ja, abbrechen'));
+      expect(app.link.types.last, 'cancelTurn');
+      app.link.sent.clear();
+    }
+
+    app.show(as(guesser, host: false));
+    await tester.pumpAndSettle();
+    expect(button('Zug abbrechen'), findsNothing);
+  });
+
+  testWidgets('Tabu: späte Bestätigung trifft nicht den nächsten Zug', (tester) async {
+    final app = await pumpApp(tester);
+    final turn = fixtures['tabu_turn_explainer']!;
+    app.show(turn);
+    await tester.pumpAndSettle();
+    await tap(tester, button('Zug abbrechen'));
+    app.show({...turn, 'round': 2});
+    await tap(tester, button('Ja, abbrechen'));
+    expect(app.link.types, isNot(contains('cancelTurn')));
+  });
+
   testWidgets('Nobody is Perfect: Antwort bleibt beim Tippen stehen und wird abgeschickt', (tester) async {
     final app = await pumpApp(tester);
     final writing = fixtures['nobody_writing_host']!;

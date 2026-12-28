@@ -362,6 +362,34 @@ void main() {
       expect(match.scores, [3, 0]);
     });
 
+    test('abgebrochener Zug nimmt nur seine eigenen Punkte zurück', () {
+      final random = seeded(4);
+      final match = TabuMatch([
+        [0, 1],
+        [2, 3],
+      ], 30);
+      void playTurn() {
+        drawCard(match, random);
+        scoreCard(match, CardOutcome.correct, random);
+        scoreCard(match, CardOutcome.skipped, random);
+      }
+
+      for (var turn = 0; turn < 2; turn++) {
+        playTurn();
+        endTurn(match);
+      }
+      final explainer = explainerSeat(match);
+      playTurn();
+      cancelTurn(match);
+
+      expect(match.scores, [1, 1]);
+      expect(match.currentTeam, 0);
+      expect(explainerSeat(match), explainer);
+      expect(match.turnResults, isEmpty);
+      expect(match.lastTurn, hasLength(2));
+      expect(match.card, isNull);
+    });
+
     test('wiederholt keine Karte, bis alle dran waren', () {
       final random = seeded(9);
       final match = TabuMatch([

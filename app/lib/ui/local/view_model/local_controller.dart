@@ -366,6 +366,15 @@ class LocalController extends ChangeNotifier {
     _changed();
   }
 
+  Future<void> cancelTurn() => _confirmThen(texts.confirmCancelTurn, texts.confirmCancelRoundYes, () {
+    // Während der Rückfrage läuft die Uhr weiter, der Zug kann also schon vorbei sein.
+    if (stage != Stage.tabuTurn) return;
+    _turnTimer?.cancel();
+    rules.cancelTurn(match!);
+    deadline = null;
+    stage = Stage.tabuReady;
+  });
+
   void score(CardOutcome outcome) {
     rules.scoreCard(match!, outcome, _random);
     if (match!.winner != null) {

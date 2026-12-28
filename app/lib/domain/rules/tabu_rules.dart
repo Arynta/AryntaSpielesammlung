@@ -107,6 +107,14 @@ void scoreCard(TabuMatch match, CardOutcome outcome, Random random) {
   drawCard(match, random);
 }
 
+/// Zug abgebrochen: dasselbe Team bleibt dran, die Punkte aus diesem Zug zählen nicht.
+void cancelTurn(TabuMatch match) {
+  final points = match.turnResults.where((r) => r.scoringTeam != null).length;
+  match.scores[match.currentTeam] -= points;
+  match.turnResults = [];
+  match.card = null;
+}
+
 /// Zeit um: das nächste Team ist dran, Erklärer und Aufpasser wechseln.
 void endTurn(TabuMatch match) {
   match.lastTurn = match.turnResults;

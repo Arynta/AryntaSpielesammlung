@@ -54,6 +54,7 @@ List<Widget> localTabuTurn(LocalController local, TabuMatch match) => [
   if (match.turnResults.isNotEmpty)
     TurnResults(title: texts.thisTurn, results: match.turnResults, teamNames: tabuTeamNames),
   _scores(match, match.currentTeam),
+  ActionColumn(children: [AppButton.quiet(texts.cancelTurn, onPressed: local.cancelTurn)]),
 ];
 
 List<Widget> localTabuOver(LocalController local, TabuMatch match) {
