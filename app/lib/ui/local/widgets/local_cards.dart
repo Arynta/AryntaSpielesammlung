@@ -37,6 +37,7 @@ List<Widget> localCardView(LocalController local) {
       ImpostorCard(
         // Jeder Platz bekommt eine frische, zugedeckte Karte
         key: ValueKey(local.index),
+        game: local.setup.game,
         name: name,
         onSeen: local.markCardSeen,
         content: ImpostorCardContent(

@@ -265,7 +265,8 @@ Map<GameType, String> get gamePosters => {
   GameType.impostor: appLanguage == Language.de
       ? 'assets/game/Imposter_vertical_german.jpg'
       : 'assets/game/Imposter_vertical_english.jpg',
-  // Die Spielnamen sind Eigennamen, die englischen Bilder passen in beiden Sprachen
+  // Die Spielnamen sind Eigennamen, diese Bilder passen in beiden Sprachen
+  GameType.doppelgaenger: 'assets/game/Doppelgeanger_vertical_german.jpg',
   GameType.tabu: 'assets/game/Tabu_vertical_english.jpg',
   GameType.nobodyIsPerfect: 'assets/game/NIP_vertical_english.jpg',
 };
@@ -274,16 +275,22 @@ Map<GameType, String> get gamePosters => {
 const gameHeroes = {
   GameType.werwolf: 'assets/game/Werwolf_horizontal_neutral.jpg',
   GameType.impostor: 'assets/game/Imposter_horizontal_neutral.jpg',
-  GameType.doppelgaenger: 'assets/game/Imposter_horizontal_neutral.jpg',
+  GameType.doppelgaenger: 'assets/game/Doppelgeanger_horizontal_neutral.jpg',
   GameType.tabu: 'assets/game/Tabu_horizontal_neutral.jpg',
   GameType.nobodyIsPerfect: 'assets/game/NIP_horizontal_neutral.jpg',
 };
 
-/// Figuren für das Cover der Impostor-Karte.
-final impostorPlayerCards = [
-  for (var i = 1; i <= 6; i++)
-    for (final figure in ['man', 'woman']) 'assets/game/Imposter_playerCard_$figure$i.jpg',
-];
+/// Figuren für das Cover der Impostor-Karte, je Spiel.
+final playerCards = {
+  GameType.impostor: [
+    for (var i = 1; i <= 6; i++)
+      for (final figure in ['man', 'woman']) 'assets/game/Imposter_playerCard_$figure$i.jpg',
+  ],
+  GameType.doppelgaenger: [
+    for (var i = 1; i <= 7; i++) 'assets/game/Doppelgeanger_playerCard_man$i.jpg',
+    for (var i = 1; i <= 6; i++) 'assets/game/Doppelgeanger_playerCard_woman$i.jpg',
+  ],
+};
 
 /// Spieleabend am Tisch, hinter dem Kopf der Startseite.
 const homeImage = 'assets/game/spieleabend.jpg';

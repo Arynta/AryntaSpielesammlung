@@ -4,22 +4,27 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../data/repositories/game_data.dart';
+import '../../../../domain/models/models.dart';
 import '../../../../l10n/l10n.dart';
 import '../../themes/theme.dart';
 import '../widgets.dart';
 import 'cards.dart';
 
-final _figureDeck = <String>[];
+final _figureDecks = <GameType, List<String>>{};
 
 /// Zufällige Figur. Neu gemischt wird erst, wenn alle dran waren, damit sich selten eine doppelt.
-String _drawFigure() {
-  if (_figureDeck.isEmpty) _figureDeck.addAll([...impostorPlayerCards]..shuffle());
-  return _figureDeck.removeLast();
+String _drawFigure(GameType game) {
+  final deck = _figureDecks.putIfAbsent(game, () => []);
+  if (deck.isEmpty) deck.addAll([...playerCards[game]!]..shuffle());
+  return deck.removeLast();
 }
 
 /// Die Karte bleibt nur offen, solange man sie oben hält. Beim Loslassen fällt das Cover zurück.
 class ImpostorCard extends StatefulWidget {
-  const ImpostorCard({super.key, required this.name, required this.content, this.onSeen});
+  const ImpostorCard({super.key, required this.game, required this.name, required this.content, this.onSeen});
+
+  /// Impostor oder Doppelgänger, bestimmt die Figuren.
+  final GameType game;
 
   /// Steht oben auf dem Cover.
   final String name;
@@ -52,7 +57,7 @@ class _ImpostorCardState extends State<ImpostorCard> with SingleTickerProviderSt
 
   bool _focused = false;
 
-  late final String _image = _drawFigure();
+  late final String _image = _drawFigure(widget.game);
 
   @override
   void initState() {

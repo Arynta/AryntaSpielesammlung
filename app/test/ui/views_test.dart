@@ -1,6 +1,7 @@
 // Jede Ansicht, die der Server liefern kann, auf kleinen und großen Bildschirmen.
 import 'dart:convert';
 
+import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/ui/games/widgets/buzzer.dart';
 import 'package:arynta/ui/core/widgets/shared.dart';
@@ -176,6 +177,11 @@ void main() {
     final lift = await tester.startGesture(tester.getCenter(find.byType(ImpostorCard)));
     await lift.moveBy(const Offset(0, -200));
     await tester.pump();
+    final figures = tester
+        .widgetList<Image>(find.descendant(of: find.byType(ImpostorCard), matching: find.byType(Image)))
+        .map((image) => (image.image as AssetImage).assetName);
+    expect(playerCards[GameType.doppelgaenger], containsAll(figures));
+    expect(figures, hasLength(1));
     expect(find.text(word), findsOneWidget);
     expect(tester.widget<ImpostorCardContent>(find.byType(ImpostorCardContent)).isImpostor, isFalse);
     await lift.up();

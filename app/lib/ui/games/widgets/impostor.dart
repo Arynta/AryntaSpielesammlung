@@ -61,6 +61,7 @@ Widget _wordCard(RoomView room, ImpostorView impostor) {
   }
   return ImpostorCard(
     key: const ValueKey('secret'),
+    game: room.game,
     name: room.you.name,
     content: ImpostorCardContent(
       isImpostor: impostor.part == ImpostorPart.impostor,
