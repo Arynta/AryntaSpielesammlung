@@ -11,9 +11,11 @@ void showRoomInAddress(String? code) {}
 
 void setPageLanguage(String code) {}
 
+/// null, wenn die App ohne WEB_URL gebaut ist und die Adresse der Webseite nicht kennt.
+String? inviteUrl(String code) => _webUrl.isEmpty ? null : '$_webUrl?raum=$code';
+
 Future<ShareResult> shareRoom(String code, String text) async {
-  final text = _webUrl.isEmpty ? code : '$_webUrl?raum=$code';
-  await Clipboard.setData(ClipboardData(text: text));
+  await Clipboard.setData(ClipboardData(text: inviteUrl(code) ?? code));
   return ShareResult.copied;
 }
 

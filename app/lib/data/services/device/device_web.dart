@@ -18,10 +18,14 @@ void showRoomInAddress(String? code) {
 /// Damit Vorlesefunktionen die Seite in der richtigen Sprache sprechen.
 void setPageLanguage(String code) => web.document.documentElement?.setAttribute('lang', code);
 
+String inviteUrl(String code) {
+  final location = web.window.location;
+  return '${location.origin}${location.pathname}?raum=$code';
+}
+
 /// [text] ist die Einladung in der Sprache der Oberfläche.
 Future<ShareResult> shareRoom(String code, String text) async {
-  final location = web.window.location;
-  final url = '${location.origin}${location.pathname}?raum=$code';
+  final url = inviteUrl(code);
   try {
     if (web.window.navigator.has('share')) {
       await web.window.navigator

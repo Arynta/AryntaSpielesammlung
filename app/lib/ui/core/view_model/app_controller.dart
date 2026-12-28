@@ -35,7 +35,12 @@ class Session {
 }
 
 class AppController extends ChangeNotifier {
-  AppController({required this.storage, required LinkFactory createLink, String initialCode = ''}) {
+  AppController({
+    required this.storage,
+    required LinkFactory createLink,
+    this.inviteUrl = device.inviteUrl,
+    String initialCode = '',
+  }) {
     _link = createLink(handleMessage, _setStatus, _rejoin);
     if (storage.readJson(_sessionKey) case {'code': final String code, 'secret': final String secret}) {
       session = Session(code, secret);
@@ -47,6 +52,9 @@ class AppController extends ChangeNotifier {
   }
 
   final Storage storage;
+
+  /// Einladungslink zu einem Raumcode. Null, wenn die Adresse der Webseite nicht bekannt ist.
+  final String? Function(String code) inviteUrl;
   late final GameLink _link;
 
   /// Bis die Oberfläche ihren Dialog einsetzt, wird nichts bestätigt.

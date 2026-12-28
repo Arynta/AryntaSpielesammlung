@@ -81,11 +81,14 @@ class TestApp {
   void show(Json state) => receive({'type': 'state', 'state': state});
 }
 
+String testInviteUrl(String code) => 'https://example.test/?raum=$code';
+
 Future<TestApp> pumpApp(
   WidgetTester tester, {
   Size size = const Size(360, 740),
   MemoryStorage? storage,
   Widget Function(Widget app)? wrap,
+  String? Function(String code) inviteUrl = testInviteUrl,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -94,6 +97,7 @@ Future<TestApp> pumpApp(
   late FakeLink link;
   final controller = AppController(
     storage: store,
+    inviteUrl: inviteUrl,
     createLink: (onMessage, onStatus, onOpen) => link = FakeLink(onStatus, onOpen),
   );
   final app = AryntaApp(controller);

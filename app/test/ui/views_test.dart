@@ -5,6 +5,7 @@ import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/ui/games/widgets/buzzer.dart';
 import 'package:arynta/ui/core/widgets/shared.dart';
 import 'package:arynta/ui/core/widgets/widgets.dart';
+import 'package:arynta/ui/lobby/widgets/invite_qr_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,6 +44,30 @@ void main() {
       }
     });
   }
+
+  testWidgets('Lobby: QR-Code enthält den Einladungslink und lässt sich schließen', (tester) async {
+    final app = await pumpApp(tester, size: const Size(320, 640));
+    final state = fixtures['lobby_impostor_host']!;
+    final code = state['code'] as String;
+    app.show(state);
+    await tester.pumpAndSettle();
+
+    await tap(tester, button('QR-Code'));
+    expect(tester.widget<InviteQrDialog>(find.byType(InviteQrDialog)).url, testInviteUrl(code));
+    expect(find.bySemanticsLabel('QR-Code für Raum $code'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tap(tester, button('Schließen'));
+    expect(find.byType(InviteQrDialog), findsNothing);
+  });
+
+  testWidgets('Lobby: ohne bekannte Webadresse kein QR-Code', (tester) async {
+    final app = await pumpApp(tester, inviteUrl: (_) => null);
+    app.show(fixtures['lobby_impostor_host']!);
+    await tester.pumpAndSettle();
+    expect(button('QR-Code'), findsNothing);
+    expect(button('Link teilen'), findsOneWidget);
+  });
 
   testWidgets('Lobby: Host startet, wählt ein Spiel und ändert Einstellungen', (tester) async {
     final app = await pumpApp(tester);

@@ -14,6 +14,7 @@ import '../../core/widgets/showcase.dart';
 import '../../core/themes/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../../l10n/l10n.dart';
+import 'invite_qr_dialog.dart';
 
 List<Widget> lobbyView(BuildContext context, AppController controller, RoomView room) {
   final waitHint = room.canStart && !room.you.host
@@ -73,6 +74,7 @@ class _RoomCode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final inviteUrl = controller.inviteUrl(room.code);
     return Container(
       padding: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
@@ -97,7 +99,19 @@ class _RoomCode extends StatelessWidget {
                   ),
                 ),
               ),
-              AppButton(texts.shareLink, small: true, onPressed: controller.shareRoom),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                spacing: 8,
+                children: [
+                  if (inviteUrl != null)
+                    AppButton(
+                      texts.showQrCode,
+                      small: true,
+                      onPressed: () => showInviteQr(context, code: room.code, url: inviteUrl),
+                    ),
+                  AppButton(texts.shareLink, small: true, onPressed: controller.shareRoom),
+                ],
+              ),
             ],
           ),
         ],
