@@ -234,6 +234,39 @@ void main() {
     expect(app.link.types.last, 'nextPhase');
   });
 
+  testWidgets('Werwolf: Spielleitung hakt ab, wer aufwacht und wer tot ist', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['werwolf_night_game_master']!);
+    await tester.pumpAndSettle();
+    final check = find.byWidgetPredicate((w) => w is AppCheck && w.label.startsWith('Seherin · '));
+    await tap(tester, check);
+    expect(tester.widget<AppCheck>(check).value, isTrue);
+    // Die Spielleitung selbst hat keine Rolle, also auch keinen Knopf
+    expect(find.bySemanticsLabel('Anna ist tot'), findsNothing);
+    await tap(tester, find.bySemanticsLabel('Ben ist tot'));
+    expect(app.link.types.last, 'setAlive');
+    expect(app.link.sent.last['alive'], false);
+
+    app.show(fixtures['werwolf_night_player']!);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppCheck), findsNothing);
+    expect(find.bySemanticsLabel('Ben ist tot'), findsNothing);
+  });
+
+  testWidgets('Später dazugekommen: Warteseite statt Spiel, zwischen den Runden mit Bereit-Knopf', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['waiting_werwolf']!);
+    await tester.pumpAndSettle();
+    expect(find.text('Du bist gleich dabei'), findsOneWidget);
+    expect(button('Ich bin bereit'), findsNothing);
+    expect(button('Raum verlassen'), findsOneWidget);
+
+    app.show(fixtures['waiting_between_rounds']!);
+    await tester.pumpAndSettle();
+    await tap(tester, button('Ich bin bereit'));
+    expect(app.link.types.last, 'setReady');
+  });
+
   testWidgets('Impostor: Abstimmen schickt die Stimme', (tester) async {
     final app = await pumpApp(tester);
     app.show(fixtures['impostor_voting']!);

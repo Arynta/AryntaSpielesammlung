@@ -73,6 +73,18 @@ Future<void> act(Client who, ClientMessage msg) async {
   }
 }
 
+/// Kommt mitten im Spiel dazu, hält die Warteseite fest und geht wieder.
+Future<void> keepWaiting(String name, String url, Client host) async {
+  final late = await Client.connect(url, 'Faye');
+  await act(late, ClientMessage.join(host.code, late.name, Language.de));
+  check(late.room.players.last.waiting, 'Später Beitritt wartet');
+  check(late.room.werwolf == null && late.room.impostor == null, 'Wartende sehen nichts vom Spiel');
+  keep(name, late);
+  late.send(ClientMessage.leave());
+  await late.settle();
+  await late.close();
+}
+
 void keep(String name, Client c) => fixtures[name] = c.raw!;
 
 void check(bool ok, String what) {
@@ -133,6 +145,8 @@ Future<void> main(List<String> args) async {
   check(host.room.phase == Phase.result, 'Impostor-Ergebnis');
   keep('impostor_result_host', host);
   keep('impostor_result_guest', ben);
+  check(host.room.impostor!.result!.scores.length == all.length, 'Impostor-Punkte');
+  await keepWaiting('waiting_between_rounds', url, host);
   await readyAll();
   await act(host, ClientMessage.nextRound());
   await act(host, ClientMessage.backToLobby());
@@ -184,6 +198,10 @@ Future<void> main(List<String> args) async {
   await act(host, ClientMessage.nextPhase());
   keep('werwolf_day_game_master', host);
   keep('werwolf_day_player', ben);
+  await act(host, ClientMessage.setAlive(ben.room.you.id, false));
+  check(rest[0].room.players[1].alive == false, 'Alle sehen, wer tot ist');
+  keep('werwolf_day_dead', rest[0]);
+  await keepWaiting('waiting_werwolf', url, host);
   await act(host, ClientMessage.backToLobby());
   await act(host, ClientMessage.configureWerwolf(werewolfCount: null, roles: ['GUENSTLING'], hostIsGameMaster: false));
   await readyAll();
@@ -303,7 +321,11 @@ Future<void> main(List<String> args) async {
   keep('buzzer_host_pressed', host);
   keep('buzzer_player_first', ben);
   keep('buzzer_player_second', rest[0]);
-  await act(host, ClientMessage.releaseBuzzer());
+  await act(host, ClientMessage.judgeBuzzer(ben.room.you.id, correct: false));
+  keep('buzzer_player_wrong', ben);
+  await act(host, ClientMessage.judgeBuzzer(rest[0].room.you.id, correct: true));
+  check(ben.room.buzzer!.scores.any((s) => s.score == 1), 'Buzzer-Punkt');
+  keep('buzzer_player_scores', ben);
   await act(host, ClientMessage.backToLobby());
 
   // ---- Geo-Bingo ----

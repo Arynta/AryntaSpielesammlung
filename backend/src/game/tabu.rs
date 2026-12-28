@@ -378,6 +378,10 @@ impl TabuGame {
         true
     }
 
+    pub(super) fn takes_part(&self, player: &PlayerId) -> bool {
+        self.teams.iter().any(|team| team.members.contains(player))
+    }
+
     pub(super) fn view_for(&self, player: &PlayerId, now: DateTime<Utc>, viewer_language: Language) -> TabuView {
         let teams = self
             .teams

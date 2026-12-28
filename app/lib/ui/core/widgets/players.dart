@@ -79,6 +79,7 @@ class PlayerList extends StatelessWidget {
       if (ready) texts.noteReady,
       if (votedIds?.contains(p.id) ?? false) texts.noteVoted,
       if (!p.alive) texts.noteDead,
+      if (p.waiting) texts.noteWaiting,
       if (!p.connected) texts.noteOffline,
     ];
     final impostor = impostorIds?.contains(p.id) ?? false;
@@ -103,7 +104,7 @@ class PlayerList extends StatelessWidget {
       return IconSquare(icon: Icons.close, semanticLabel: texts.kickPlayer(p.name), onPressed: () => onKick!(p.id));
     }
     final hasRole = p.id != room.hostId || !room.werwolfSettings.hostIsGameMaster;
-    if (onSetAlive != null && hasRole) {
+    if (onSetAlive != null && hasRole && !p.waiting) {
       return IconSquare(
         icon: p.alive ? Icons.close : Icons.undo,
         semanticLabel: p.alive ? texts.markDead(p.name) : texts.markAlive(p.name),

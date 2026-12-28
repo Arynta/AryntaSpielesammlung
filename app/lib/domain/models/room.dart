@@ -15,12 +15,17 @@ class PlayerView {
       name = j['name'] as String,
       alive = j['alive'] as bool,
       connected = j['connected'] as bool,
-      ready = j['ready'] as bool;
+      ready = j['ready'] as bool,
+      // Fehlt bei einem älteren Server
+      waiting = j['waiting'] as bool? ?? false;
   final String id;
   final String name;
   final bool alive;
   final bool connected;
   final bool ready;
+
+  /// Kam mitten im Spiel dazu und spielt erst ab der nächsten Runde mit.
+  final bool waiting;
 }
 
 class You {

@@ -14,6 +14,7 @@ import '../games/widgets/impostor.dart';
 import '../games/widgets/nobody_is_perfect.dart';
 import '../games/widgets/quiz_duel.dart';
 import '../games/widgets/tabu.dart';
+import '../games/widgets/waiting.dart';
 import '../games/widgets/werwolf.dart';
 import '../home/widgets/home.dart';
 import '../legal/widgets/legal.dart';
@@ -279,6 +280,6 @@ class GameScreen extends StatelessWidget {
     if (room.buzzer case final buzzer?) return buzzerView(controller, room, buzzer);
     if (room.geoBingo case final geoBingo?) return geoBingoView(controller, room, geoBingo);
     if (room.impostor case final impostor?) return impostorView(controller, room, impostor);
-    return lobbyView(context, controller, room);
+    return waitingView(controller, room);
   }
 }

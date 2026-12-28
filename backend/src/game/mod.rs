@@ -184,6 +184,20 @@ impl Game {
         }
     }
 
+    /// Ob dieser Spieler im laufenden Spiel dabei ist, auch als Spielleitung mit eigener Aufgabe. Wer später
+    /// dazugekommen ist, wartet und darf nichts vom Spiel sehen.
+    pub fn takes_part(&self, player: &PlayerId) -> bool {
+        match self {
+            Self::Werwolf(game) => game.takes_part(player),
+            Self::Impostor(game) => game.takes_part(player),
+            Self::Tabu(game) => game.takes_part(player),
+            Self::NobodyIsPerfect(game) => game.takes_part(player),
+            Self::QuizDuel(game) => game.takes_part(player),
+            Self::Buzzer(game) => game.takes_part(player),
+            Self::GeoBingo(game) => game.takes_part(player),
+        }
+    }
+
     /// Ob die Spieler sich gerade für die nächste Runde bereit machen können.
     pub fn between_rounds(&self) -> bool {
         match self {

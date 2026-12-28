@@ -193,10 +193,8 @@ impl Room {
         self.players.values()
     }
 
+    /// Läuft schon ein Spiel, wartet der Neue bis zur nächsten Runde. Nur beim Buzzer ist er gleich dabei.
     pub fn add_player(&mut self, raw_name: &str) -> GameResult<&Player> {
-        if self.game.is_some() {
-            return Err(GameError::new("error.room.running"));
-        }
         if self.players.len() >= self.player_limit {
             return Err(GameError::new("error.room.full"));
         }
@@ -212,6 +210,11 @@ impl Room {
         if self.host_id.is_none() {
             self.host_id = Some(id.clone());
         }
+        match &mut self.game {
+            Some(Game::Buzzer(game)) => game.join(id.clone()),
+            Some(Game::Tabu(_)) if !self.tabu_options.auto_teams() => self.join_smallest_team(&id),
+            _ => {}
+        }
         self.touch();
         Ok(self.players.entry(id).or_insert(player))
     }
@@ -220,10 +223,24 @@ impl Room {
         self.players.values().find(|p| p.secret() == secret)
     }
 
-    /// Spieler verlässt den Raum. Im laufenden Spiel bleibt er drin und gilt nur als offline.
+    /// Teams wählt man nur in der Lobby. Ohne Team würde der Neue die nächste Runde blockieren.
+    fn join_smallest_team(&mut self, player: &PlayerId) {
+        let teams = self.chosen_team_ids();
+        if let Some((team, _)) = teams.iter().enumerate().min_by_key(|(_, members)| members.len()) {
+            self.chosen_teams.insert(player.clone(), team);
+        }
+    }
+
+    /// Später dazugekommen und im laufenden Spiel noch nicht dabei. Die Spielleitung wartet nie.
+    pub fn is_waiting(&self, player: &PlayerId) -> bool {
+        let is_host = self.host_id.as_ref() == Some(player);
+        !is_host && self.game.as_ref().is_some_and(|game| !game.takes_part(player))
+    }
+
+    /// Spieler verlässt den Raum. Im laufenden Spiel bleibt er drin und gilt nur als offline, außer er wartet noch.
     pub fn leave(&mut self, player: &PlayerId) -> GameResult {
         self.require(player)?;
-        if self.game.is_some() {
+        if self.game.is_some() && !self.is_waiting(player) {
             self.set_connected(player, false);
             return Ok(());
         }

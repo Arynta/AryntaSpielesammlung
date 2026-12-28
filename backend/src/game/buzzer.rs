@@ -80,6 +80,15 @@ impl BuzzerGame {
         }
     }
 
+    pub(super) fn takes_part(&self, player: &PlayerId) -> bool {
+        self.participants.contains(player)
+    }
+
+    /// Beim Buzzer gibt es nichts Geheimes, deshalb spielt man sofort mit.
+    pub(super) fn join(&mut self, player: PlayerId) {
+        self.participants.push(player);
+    }
+
     pub(super) fn view_for(&self, player: &PlayerId, is_host: bool) -> BuzzerView {
         let first = self.presses.first().map(|p| p.at);
         let order: Vec<BuzzerPress> = self

@@ -61,6 +61,7 @@ impl Room {
                     alive: p.alive(),
                     connected: p.connected(),
                     ready: p.ready(),
+                    waiting: self.is_waiting(p.id()),
                 })
                 .collect(),
             can_start: can_choose_next && start_hint.is_none(),
@@ -79,11 +80,12 @@ impl Room {
             buzzer: None,
             geo_bingo: None,
         };
-        match &self.game {
+        // Die Spiele halten jeden Unbekannten für einen normalen Mitspieler und würden ihm z. B. das Wort zeigen
+        match self.game.as_ref().filter(|_| !self.is_waiting(player)) {
             None => {}
             Some(Game::Werwolf(game)) => view.werwolf = game.view_for(player, &self.players, language),
             Some(Game::Impostor(game)) => {
-                view.impostor = Some(game.view_for(player, &self.players, &self.impostor_scores))
+                view.impostor = Some(game.view_for(player, &self.players, &self.impostor_scores));
             }
             Some(Game::Tabu(game)) => view.tabu = Some(game.view_for(player, now, language)),
             Some(Game::NobodyIsPerfect(game)) => view.nobody_is_perfect = Some(game.view_for(player)),

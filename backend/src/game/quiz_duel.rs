@@ -274,6 +274,10 @@ impl QuizDuelGame {
         };
     }
 
+    pub(super) fn takes_part(&self, player: &PlayerId) -> bool {
+        self.participants.contains(player)
+    }
+
     pub(super) fn view_for(&self, player: &PlayerId) -> QuizDuelView {
         let revealed = matches!(self.phase, Phase::Reveal | Phase::Result);
         let guesses = if revealed {

@@ -293,12 +293,6 @@ fn start_setzt_bereit_zurueck() {
 }
 
 #[test]
-fn im_laufenden_spiel_kann_niemand_mehr_beitreten() {
-    let mut room = started_werwolf(&["A", "B", "C", "D"]);
-    assert_error(room.add_player("E"), "error.room.running");
-}
-
-#[test]
 fn im_laufenden_spiel_gibt_es_kein_bereit() {
     let mut room = started_werwolf(&["A", "B", "C", "D"]);
     assert_error(room.set_ready(&id("p2"), true), "error.room.roundRunning");

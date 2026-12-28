@@ -44,12 +44,18 @@ pub struct RoomView {
 /// Öffentliche Infos über einen Mitspieler (ohne Rolle!).
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "jeder Hinweis neben dem Namen ist ein Feld des Protokolls"
+)]
 pub struct PlayerView {
     pub id: PlayerId,
     pub name: String,
     pub alive: bool,
     pub connected: bool,
     pub ready: bool,
+    /// Kam mitten im Spiel dazu und spielt erst ab der nächsten Runde mit.
+    pub waiting: bool,
 }
 
 /// Infos nur für den Spieler selbst.
