@@ -43,6 +43,12 @@ class FakeLink implements GameLink {
   void dispose() {}
 }
 
+/// Merkt sich, was das Handy getan hätte.
+class FakeDevice {
+  /// Jedes Umschalten: true heißt „bleibt an“.
+  final screen = <bool>[];
+}
+
 /// Ansichten, die tool/record_states.dart vom echten Server mitgeschrieben hat.
 Map<String, Json> loadFixtures() =>
     (jsonDecode(File('test/fixtures/states.json').readAsStringSync()) as Map).cast<String, Json>();
@@ -70,11 +76,12 @@ Future<void> prepare() async {
 }
 
 class TestApp {
-  TestApp(this.controller, this.link, this.storage);
+  TestApp(this.controller, this.link, this.storage, this.device);
 
   final AppController controller;
   final FakeLink link;
   final MemoryStorage storage;
+  final FakeDevice device;
 
   void receive(Json message) => controller.handleMessage(ServerMessage.fromJson(message));
 
@@ -94,10 +101,12 @@ Future<TestApp> pumpApp(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final store = storage ?? MemoryStorage();
+  final device = FakeDevice();
   late FakeLink link;
   final controller = AppController(
     storage: store,
     inviteUrl: inviteUrl,
+    keepScreenOn: device.screen.add,
     createLink: (onMessage, onStatus, onOpen) => link = FakeLink(onStatus, onOpen),
   );
   final app = AryntaApp(controller);
@@ -109,5 +118,5 @@ Future<TestApp> pumpApp(
     await tester.pumpWidget(const SizedBox());
     controller.dispose();
   });
-  return TestApp(controller, link, store);
+  return TestApp(controller, link, store, device);
 }

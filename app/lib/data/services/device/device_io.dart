@@ -1,4 +1,6 @@
 // Für Android und iOS (später). Ohne Zusatzpakete: Teilen und E-Mail kopieren in die Zwischenablage.
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 
 import 'invite_link.dart';
@@ -23,6 +25,19 @@ Future<ShareResult> shareRoom(String code, String text) async {
 Future<bool> writeMail(String address) async {
   await Clipboard.setData(ClipboardData(text: address));
   return false;
+}
+
+const _device = MethodChannel('arynta/device');
+
+/// Solange an, geht das Display nicht von selbst aus (android/…/MainActivity.kt).
+void keepScreenOn(bool on) => unawaited(_callDevice('keepScreenOn', on));
+
+Future<void> _callDevice(String method, [Object? argument]) async {
+  try {
+    await _device.invokeMethod<void>(method, argument);
+  } on MissingPluginException {
+    // Desktop und Tests haben den Kanal nicht.
+  }
 }
 
 const _links = MethodChannel('arynta/links');

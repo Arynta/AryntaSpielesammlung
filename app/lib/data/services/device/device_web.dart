@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:web/web.dart' as web;
 
@@ -37,6 +39,45 @@ Future<ShareResult> shareRoom(String code, String text) async {
     return ShareResult.copied;
   } catch (_) {
     return ShareResult.cancelled; // Teilen abgebrochen, nichts zu tun
+  }
+}
+
+bool _screenShouldStayOn = false;
+web.WakeLockSentinel? _screenLock;
+StreamSubscription<web.Event>? _pageVisibility;
+
+/// Solange an, geht das Display nicht von selbst aus. Ältere Browser können das nicht, dann passiert nichts.
+void keepScreenOn(bool on) {
+  if (!web.window.navigator.has('wakeLock')) return;
+  _screenShouldStayOn = on;
+  // Der Browser hebt die Sperre auf, sobald die Seite verdeckt ist. Danach muss man sie neu anfordern.
+  _pageVisibility ??= const web.EventStreamProvider<web.Event>(
+    'visibilitychange',
+  ).forTarget(web.document).listen((_) => _syncScreenLock());
+  unawaited(_syncScreenLock());
+}
+
+bool get _screenLocked => _screenLock?.released == false;
+
+Future<void> _syncScreenLock() async {
+  try {
+    if (!_screenShouldStayOn) {
+      final lock = _screenLock;
+      _screenLock = null;
+      await lock?.release().toDart;
+      return;
+    }
+    if (_screenLocked || web.document.visibilityState != 'visible') return;
+    final lock = await web.window.navigator.wakeLock.request('screen').toDart;
+    // Während des Wartens kann das Spiel zu Ende oder schon eine andere Sperre da sein
+    if (!_screenShouldStayOn || _screenLocked) {
+      await lock.release().toDart;
+    } else {
+      _screenLock = lock;
+    }
+  } catch (error) {
+    // Zum Beispiel im Energiesparmodus. Das Spiel läuft trotzdem weiter.
+    debugPrint('Display bleibt nicht an: $error');
   }
 }
 

@@ -39,6 +39,7 @@ class AppController extends ChangeNotifier {
     required this.storage,
     required LinkFactory createLink,
     this.inviteUrl = device.inviteUrl,
+    this.keepScreenOn = device.keepScreenOn,
     String initialCode = '',
   }) {
     _link = createLink(handleMessage, _setStatus, _rejoin);
@@ -55,6 +56,7 @@ class AppController extends ChangeNotifier {
 
   /// Einladungslink zu einem Raumcode. Null, wenn die Adresse der Webseite nicht bekannt ist.
   final String? Function(String code) inviteUrl;
+  final void Function(bool on) keepScreenOn;
   late final GameLink _link;
 
   /// Bis die Oberfläche ihren Dialog einsetzt, wird nichts bestätigt.
@@ -104,6 +106,7 @@ class AppController extends ChangeNotifier {
   final nameFocus = FocusNode();
 
   Timer? _toastTimer;
+  bool _screenOn = false;
   bool _disposed = false;
 
   Future<void> start() => _link.start();
@@ -113,6 +116,7 @@ class AppController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    if (_screenOn) keepScreenOn(false);
     _toastTimer?.cancel();
     _link.dispose();
     local?.dispose();
@@ -128,7 +132,22 @@ class AppController extends ChangeNotifier {
   }
 
   void _changed() {
-    if (!_disposed) notifyListeners();
+    if (_disposed) return;
+    _updateScreen();
+    notifyListeners();
+  }
+
+  /// Das Display bleibt nur während eines Spiels an, in der Lobby darf es ausgehen und Akku sparen.
+  void _updateScreen() {
+    if (_playing == _screenOn) return;
+    _screenOn = _playing;
+    keepScreenOn(_screenOn);
+  }
+
+  bool get _playing {
+    if (local case final local?) return local.stage != Stage.setup;
+    final phase = room?.phase;
+    return phase != null && phase != Phase.lobby;
   }
 
   /// Deutsch ↔ Englisch. Der Server bekommt es mit, damit Hinweise und Fehler passen.
