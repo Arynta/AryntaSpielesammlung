@@ -515,3 +515,39 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   - Valorant bekommt neue Agenten und Karten. Die Liste ist vom Stand Mitte 2026 und sollte ab und zu
     jemand durchsehen. „Sunset“, „Eisen“ und „Diamant“ fehlen bei Impostor, weil es sie schon in anderen
     Kategorien gibt.
+
+## 11. QR-Code, Display, Ton und Link-Vorschau
+
+### 11.1 QR-Code mit dem Paket `qr`
+
+- **Entscheidung:** `qr` berechnet die Kästchen, `QrPainter` zeichnet sie, immer schwarz auf weiß.
+- **Grund:** Die QR-Norm baut man nicht selbst nach. Zum Zeichnen reicht ein `CustomPainter`. Umgekehrte
+  Farben erkennen manche Kameras nicht.
+- **Wo im Code:** `app/lib/ui/lobby/widgets/invite_qr_dialog.dart`, `inviteUrl` in
+  `app/lib/data/services/device/`.
+
+### 11.2 Display bleibt nur im Spiel an
+
+- **Entscheidung:** `AppController` schaltet um, sobald ein Spiel beginnt oder endet, online und lokal.
+- **Grund:** In einer vergessenen Lobby soll das Handy nicht die ganze Nacht leuchten.
+- **Achtung:** Der Browser hebt die Sperre auf, sobald die Seite verdeckt ist. `device_web.dart` fordert sie
+  neu an, wenn die Seite wieder sichtbar wird. Lehnt der Browser ab, z. B. beim Energiesparen, geht das
+  Display wie gewohnt aus.
+
+### 11.3 Ton und Vibration
+
+- **Entscheidung:** `signalFor` vergleicht den alten mit dem neuen Raumzustand. Der Server schickt nichts
+  Zusätzliches. Bei Tabu tönt nur das Handy des Erklärers, die anderen vibrieren.
+- **Grund:** So bleiben alte Apps und Server verträglich. Tönten alle Handys, piepte der ganze Tisch
+  durcheinander.
+- **Achtung:**
+  - Browser erlauben Ton erst nach einer Berührung (`enableSound`). Wer die Seite neu lädt und nichts
+    antippt, hört nichts.
+  - Der Ton entsteht im Handy, es gibt keine Tondateien. Einen eigenen Schalter gibt es nicht.
+
+### 11.4 Link-Vorschau
+
+- **Entscheidung:** Titel, Text und Bild stehen fest und auf Deutsch in `app/web/index.html`.
+- **Grund:** WhatsApp führt kein JavaScript aus und kennt die Sprache des Empfängers nicht.
+- **Achtung:** Das Bild braucht eine volle Adresse. `pages.yml` setzt sie nach dem Bauen ein und bricht ab,
+  wenn die Zeile fehlt. WhatsApp merkt sich Vorschauen, Änderungen erscheinen deshalb verspätet.

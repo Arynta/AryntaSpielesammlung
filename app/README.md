@@ -18,7 +18,7 @@ lib/
 │   └── services/             connection.dart (WebSocket), device/ und storage/
 ├── domain/                   Datenmodelle und Spielregeln, ohne Oberfläche
 │   ├── models/               eine Datei pro Spiel, dazu room, messages, game, json
-│   └── rules/                Regeln des lokalen Modus, eine Datei pro Spiel
+│   └── rules/                Regeln des lokalen Modus, eine Datei pro Spiel, dazu signals (Ton, Vibration)
 └── ui/
     ├── core/                 Was mehrere Bereiche brauchen
     │   ├── app.dart          Rahmen der App und Wahl der Ansicht

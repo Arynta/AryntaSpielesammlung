@@ -35,6 +35,10 @@ Was für alle Spiele gilt:
 - Jeder sieht nur seine eigenen geheimen Infos.
 - Seite neu laden oder Handy sperren: man landet wieder im selben Raum.
 - Wer die Verbindung verliert, wird als "offline" angezeigt.
+- Einladen geht in der Lobby per Link oder QR-Code.
+- Solange ein Spiel läuft, bleibt das Display an. In der Lobby darf es ausgehen.
+- Ist bei Tabu die Zeit um, tönt das Handy des Erklärers und die anderen vibrieren. Beim Buzzer tönt das
+  Handy der Spielleitung, sobald der Erste drückt. iPhones vibrieren im Browser nicht.
 - Räume ohne Aktivität werden nach 6 Stunden gelöscht.
 
 ### Impostor und Impostor2
@@ -155,8 +159,9 @@ Was in der App anders ist:
   im Browser Geo-Bingo, sehen App-Spieler einen Hinweis.
 - Einladungslinks (`https://arynta.github.io/AryntaSpielesammlung/?raum=…`) öffnen die App,
   wenn sie installiert ist, und tragen den Code ein. Sonst öffnet sich die Webseite.
-  „Link teilen“ in der App kopiert denselben Link, dafür beim Bauen
-  `--dart-define=WEB_URL=https://arynta.github.io/AryntaSpielesammlung/` mitgeben.
+  „Link teilen“ in der App kopiert denselben Link, der QR-Code enthält ihn auch. Dafür beim Bauen
+  `--dart-define=WEB_URL=https://arynta.github.io/AryntaSpielesammlung/` mitgeben. Ohne die Angabe fehlt
+  der QR-Code.
 - Die APK ist mit dem Debug-Schlüssel dieses Rechners signiert
   (`%USERPROFILE%\.android\debug.keystore`). Diese Datei sichern: Mit einem anderen
   Schlüssel lassen sich neue Versionen nicht über die installierte App legen, und die
@@ -260,6 +265,8 @@ Warum Dinge so gebaut sind (Sprachen, Sicherheitsgrenzen, Layout) und was bewuss
 | Nachrichten zwischen Handy und Server | `backend/src/server/message.rs`, `hub.rs` und `app/lib/domain/models/messages.dart` (beide Seiten gleich halten) |
 | Lokaler Modus | `app/lib/domain/rules/` (Regeln) und `app/lib/ui/local/` (Ansicht) |
 | Aussehen | `app/lib/ui/core/themes/theme.dart` |
+| Ton, Vibration, Display anlassen | Wann: `app/lib/domain/rules/signals.dart` (online) und `LocalController.tick` (lokal). Wie: `app/lib/data/services/device/`, für Android dazu `MainActivity.kt`. |
+| Link-Vorschau (WhatsApp) und Symbole | `app/web/index.html`, `vorschau.jpg` (1200 × 630), `icon-180.png` (iPhone), `icon-512.png` und `icon.svg`. Die volle Adresse des Bildes setzt `.github/workflows/pages.yml` ein. |
 
 Ein neues Spiel einbauen:
 
