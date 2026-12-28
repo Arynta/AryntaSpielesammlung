@@ -30,6 +30,9 @@ final sources = [
   '../assets/images/Tabu/Tabu_horizontal_neutral.jpg',
   '../assets/images/Nobody is perfect/NIP_vertical_english.jpg',
   '../assets/images/Nobody is perfect/NIP_horizontal_neutral.jpg',
+  '../assets/images/Quizz-Duell/QD_vertical_german.jpg',
+  '../assets/images/Quizz-Duell/QD_vertical_english.jpg',
+  '../assets/images/Quizz-Duell/QD_horizontal_neutral.jpg',
   for (var i = 1; i <= 6; i++) ...[
     '../assets/images/Impostor/Imposter_playerCard_man$i.jpg',
     '../assets/images/Impostor/Imposter_playerCard_woman$i.jpg',

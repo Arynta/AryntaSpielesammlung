@@ -265,6 +265,9 @@ Map<GameType, String> get gamePosters => {
   GameType.impostor: appLanguage == Language.de
       ? 'assets/game/Imposter_vertical_german.jpg'
       : 'assets/game/Imposter_vertical_english.jpg',
+  GameType.quizDuel: appLanguage == Language.de
+      ? 'assets/game/QD_vertical_german.jpg'
+      : 'assets/game/QD_vertical_english.jpg',
   // Die Spielnamen sind Eigennamen, diese Bilder passen in beiden Sprachen
   GameType.doppelgaenger: 'assets/game/Doppelgeanger_vertical_german.jpg',
   GameType.tabu: 'assets/game/Tabu_vertical_english.jpg',
@@ -278,6 +281,7 @@ const gameHeroes = {
   GameType.doppelgaenger: 'assets/game/Doppelgeanger_horizontal_neutral.jpg',
   GameType.tabu: 'assets/game/Tabu_horizontal_neutral.jpg',
   GameType.nobodyIsPerfect: 'assets/game/NIP_horizontal_neutral.jpg',
+  GameType.quizDuel: 'assets/game/QD_horizontal_neutral.jpg',
 };
 
 /// Figuren für das Cover der Impostor-Karte, je Spiel.
