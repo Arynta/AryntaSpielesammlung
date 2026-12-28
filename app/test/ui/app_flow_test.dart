@@ -1,4 +1,6 @@
 // Startseite, Wiedereinstieg, gespeicherte Daten, Rechtliches und der lokale Modus.
+import 'dart:convert';
+
 import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/ui/local/view_model/local_controller.dart';
 import 'package:arynta/data/services/storage/storage_base.dart';
@@ -100,7 +102,8 @@ void main() {
     final storage = MemoryStorage()
       ..values['werwolf.name'] = '"Anna"'
       ..values['werwolf.session'] = '{"code":"ABCD","secret":"geheim"}'
-      ..values['arynta.local'] = '{"playerCount":4}';
+      ..values['arynta.local'] = '{"playerCount":4}'
+      ..values['arynta.localPlayed'] = '{"words":["Hund"]}';
     final app = await pumpApp(tester, storage: storage);
     await tap(tester, find.text('Meine Daten löschen'));
     await tap(tester, button('Ja, löschen'));
@@ -145,6 +148,19 @@ void main() {
       expect(find.text('17 Spieler haben noch kein Team.'), findsNothing);
       expect(find.text('19 Spieler haben noch kein Team.'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Gespielte Wörter bleiben nach dem Neuladen gemerkt', (tester) async {
+      final animals = gameData.categories.firstWhere((c) => c.id == 'animals').words;
+      final storage = MemoryStorage()
+        ..values['arynta.local'] = '{"game":"IMPOSTOR","playerCount":3,"categories":["animals"]}'
+        ..values['arynta.localPlayed'] = jsonEncode({'words': animals.skip(2).toList(), 'questions': 'kaputt'});
+
+      final first = (await open(tester, storage: storage))..startRound();
+      final firstWord = first.impostor!.word;
+      await tester.pumpWidget(const SizedBox());
+      final second = (await open(tester, storage: storage))..startRound();
+      expect({firstWord, second.impostor!.word}, animals.take(2).toSet());
     });
 
     testWidgets('Minecraft ist wählbar, aber anfangs nicht angehakt, Promis schon', (tester) async {

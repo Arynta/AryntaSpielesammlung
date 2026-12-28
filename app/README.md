@@ -73,7 +73,7 @@ Der lokale Modus läuft ohne Server. Ihn steuert ein eigener `LocalController`, 
 | `data/services/connection.dart` | Hält die WebSocket-Verbindung offen, schickt alle 25 Sekunden ein Ping und baut abgebrochene Verbindungen nach 1 bis 10 Sekunden neu auf. Weckt den schlafenden Render-Server über `/health`. |
 | `domain/models/` | Datenmodelle für die Nachrichten von und an den Server. Spiegelt `RoomView`, `GameType` und `Phase` aus dem Backend. |
 | `data/repositories/game_data.dart` | Lädt Rollen und Wörter aus `assets/game/`. Hier stehen auch die Bildpfade (siehe unten). |
-| `ui/local/view_model/` | Lokaler Modus: `local_controller.dart` steuert den Ablauf, `local_setup.dart` hält die gespeicherte Einrichtung. |
+| `ui/local/view_model/` | Lokaler Modus: `local_controller.dart` steuert den Ablauf, `local_setup.dart` hält die gespeicherte Einrichtung, `local_played.dart` die schon gespielten Wörter und Fragen. |
 | `domain/rules/` | Regeln des lokalen Modus, eine Datei pro Spiel und `common.dart` für Zufall und Namen, mit eigenen Tests. Entsprechen den Regeln im Backend. |
 
 ## data/services/device und storage

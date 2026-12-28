@@ -36,10 +36,11 @@ class NobodyIsPerfectMatch {
   final List<String?> guesses;
 }
 
-/// Zieht Fragen, die noch nicht dran waren. Reichen die nicht, kommen auch alte wieder.
+/// Zieht Fragen, die noch nicht dran waren. Reichen die nicht, wird [used] geleert und es kommen auch alte wieder.
 List<NobodyIsPerfectQuestion> pickQuestions(int count, List<String> used, Random random) {
   final fresh = shuffled(gameData.questions.where((q) => !used.contains(q.question)), random);
   final old = shuffled(gameData.questions.where((q) => used.contains(q.question)), random);
+  if (fresh.length < count) used.clear();
   return [...fresh, ...old].take(count).toList();
 }
 

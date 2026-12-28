@@ -57,7 +57,8 @@ List<Widget> datenschutzDe() => [
     LegalText([
       'Spielst du ',
       Strong('lokal'),
-      ' mit einem Handy, bleiben die eingegebenen Namen und Einstellungen nur auf diesem Gerät. '
+      ' mit einem Handy, bleiben die eingegebenen Namen, die Einstellungen und die schon gespielten Wörter '
+          'und Fragen nur auf diesem Gerät. '
           'Sie werden nie an den Server geschickt.',
     ]),
     LegalText(['Es gibt ', Strong('keine Cookies'), ', keine Werbung, keine Analyse und kein Tracking.']),

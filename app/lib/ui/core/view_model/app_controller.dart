@@ -617,7 +617,7 @@ class AppController extends ChangeNotifier {
 
     if (inRoom) _link.send(ClientMessage.leave());
     _forgetRoom();
-    forgetLocalSetup(storage);
+    forgetLocalData(storage);
     nameInput.clear();
     storage.write(_nameKey, null);
     storage.write(_languageKey, null);

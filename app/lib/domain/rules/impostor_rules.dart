@@ -66,7 +66,8 @@ class ImpostorDeal {
 
 typedef PickedWord = ({String word, String category, String? impostorWord});
 
-/// Ein Wort aus den Kategorien, das noch nicht dran war. Sind alle verbraucht, geht es von vorne los.
+/// Ein Wort aus den Kategorien, das noch nicht dran war. Sind alle verbraucht, geht es von vorne los: Dann
+/// werden sie aus [usedWords] gestrichen.
 PickedWord pickWord(List<String> categories, List<String> usedWords, Random random) => _pickUnused([
   for (final c in gameData.categories)
     if (categories.contains(c.id))
@@ -120,6 +121,10 @@ PickedWord _pickUnused(List<PickedWord> inCategories, List<String> usedWords, Ra
     for (final w in inCategories)
       if (!usedWords.contains(w.word)) w,
   ];
+  if (unused.isEmpty) {
+    final words = {for (final w in inCategories) w.word};
+    usedWords.removeWhere(words.contains);
+  }
   final candidates = unused.isNotEmpty ? unused : inCategories;
   return candidates[(random() * candidates.length).floor()];
 }

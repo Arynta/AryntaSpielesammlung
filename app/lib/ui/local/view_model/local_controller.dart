@@ -1,5 +1,6 @@
 // Lokaler Modus: Ein Handy wird reihum weitergegeben, jeder sieht kurz seine Karte.
-// Läuft komplett auf dem Gerät, ohne Server. Nur die Einrichtung (Namen, Einstellungen) wird gespeichert.
+// Läuft komplett auf dem Gerät, ohne Server. Gespeichert werden die Einrichtung (Namen, Einstellungen) und was
+// schon dran war.
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
@@ -9,6 +10,7 @@ import '../../../data/repositories/game_data.dart';
 import '../../../l10n/l10n.dart';
 import '../../../domain/rules/local_games.dart' as rules;
 import '../../../domain/models/models.dart';
+import 'local_played.dart';
 import 'local_setup.dart';
 
 export 'local_setup.dart';
@@ -26,8 +28,11 @@ const localGameTypes = [
   GameType.quizDuel,
 ];
 
-/// Löscht die gespeicherte Einrichtung (für „Meine Daten löschen“).
-void forgetLocalSetup(Storage storage) => storage.write(localSetupKey, null);
+/// Löscht alles, was der lokale Modus gespeichert hat (für „Meine Daten löschen“).
+void forgetLocalData(Storage storage) {
+  storage.write(localSetupKey, null);
+  storage.write(localPlayedKey, null);
+}
 
 enum Stage {
   setup,
@@ -58,6 +63,7 @@ class LocalController extends ChangeNotifier {
     required this.beep,
     rules.Random? random,
   }) : setup = LocalSetup.load(storage),
+       _played = LocalPlayed.load(storage),
        _random = random ?? rules.systemRandom;
 
   final Storage storage;
@@ -68,6 +74,7 @@ class LocalController extends ChangeNotifier {
   final rules.Random _random;
 
   final LocalSetup setup;
+  final LocalPlayed _played;
   Stage stage = Stage.setup;
 
   /// Namen der laufenden Runde, in Weitergabe-Reihenfolge.
@@ -80,16 +87,13 @@ class LocalController extends ChangeNotifier {
   bool cardSeen = false;
   rules.ImpostorDeal? impostor;
   rules.WerwolfDeal? werwolf;
-  final List<String> _usedWords = [];
   bool overviewOpen = false;
   rules.TabuMatch? match;
 
   /// Wann der laufende Tabu-Zug endet.
   DateTime? deadline;
   rules.NobodyIsPerfectMatch? fib;
-  final List<String> _usedQuestions = [];
   rules.QuizDuelMatch? quiz;
-  final List<String> _usedQuizQuestions = [];
 
   /// Was gerade im Antwortfeld steht.
   final answerInput = TextEditingController();
@@ -212,8 +216,8 @@ class LocalController extends ChangeNotifier {
     players = rules.playerNames(setup.playerCount, setup.names);
     switch (setup.game) {
       case GameType.nobodyIsPerfect:
-        final questions = rules.pickQuestions(setup.questionCount, _usedQuestions, _random);
-        _usedQuestions.addAll(questions.map((q) => q.question));
+        final questions = rules.pickQuestions(setup.questionCount, _played.questions, _random);
+        _played.questions.addAll(questions.map((q) => q.question));
         fib = rules.NobodyIsPerfectMatch(setup.playerCount, questions);
         answerInput.clear();
         index = 0;
@@ -222,7 +226,7 @@ class LocalController extends ChangeNotifier {
         final questions = rules.pickQuizQuestions(
           setup.quizCategories,
           setup.quizQuestionCount,
-          _usedQuizQuestions,
+          _played.quizQuestions,
           _random,
         );
         quiz = rules.QuizDuelMatch(setup.playerCount, questions, _random);
@@ -243,10 +247,10 @@ class LocalController extends ChangeNotifier {
             wordPairs: setup.game == GameType.impostor2,
             impostorWordDistance: setup.impostorWordDistance,
           ),
-          _usedWords,
+          _played.words,
           _random,
         );
-        _usedWords.addAll([deal.word, ?deal.impostorWord]);
+        _played.words.addAll([deal.word, ?deal.impostorWord]);
         impostor = deal;
         werwolf = null;
         _startPassing();
@@ -257,6 +261,7 @@ class LocalController extends ChangeNotifier {
         impostor = null;
         _startPassing();
     }
+    _played.save();
     _changed();
   }
 

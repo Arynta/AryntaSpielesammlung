@@ -57,7 +57,8 @@ List<Widget> datenschutzEn() => [
     LegalText([
       'If you play ',
       Strong('locally'),
-      ' on one phone, the names and settings you enter stay on that device only. '
+      ' on one phone, the names and settings you enter and the words and questions already played stay on '
+          'that device only. '
           'They are never sent to the server.',
     ]),
     LegalText(['There are ', Strong('no cookies'), ', no ads, no analytics and no tracking.']),

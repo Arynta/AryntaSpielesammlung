@@ -293,7 +293,9 @@ void main() {
         used.add(picked.word);
       }
       // Alle verbraucht: dann geht es von vorne los
+      used.add('Pizza');
       expect(animals.words, contains(pickWord(['animals'], used, random).word));
+      expect(used, ['Pizza']);
     });
   });
 
@@ -417,10 +419,12 @@ void main() {
     test('zieht erst Fragen, die noch nicht dran waren', () {
       final random = seeded(2);
       final used = [for (final q in gameData.questions.skip(3)) q.question];
+      final fresh = {for (final q in gameData.questions.take(3)) q.question};
       final picked = [for (final q in pickQuestions(5, used, random)) q.question];
       expect(picked, hasLength(5));
       expect(picked.toSet(), hasLength(5));
-      expect(picked.take(3).every((q) => !used.contains(q)), isTrue);
+      expect(picked.take(3).toSet(), fresh);
+      expect(used, isEmpty, reason: 'danach beginnt eine neue Runde');
     });
 
     test('prüft und bereinigt die Antwort', () {
