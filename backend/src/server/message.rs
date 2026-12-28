@@ -140,6 +140,11 @@ pub(super) enum Command {
     },
     Start,
     NextPhase,
+    /// Werwolf: jemanden als tot abhaken oder zurückholen.
+    SetAlive {
+        target_id: Option<String>,
+        alive: Option<bool>,
+    },
     StartVoting,
     Vote {
         target_id: Option<String>,

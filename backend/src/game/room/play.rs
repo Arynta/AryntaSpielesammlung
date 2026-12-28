@@ -90,6 +90,17 @@ impl Room {
         Ok(())
     }
 
+    /// Spielleitung: jemanden als tot abhaken oder zurückholen.
+    pub fn set_alive(&mut self, requester: &PlayerId, target: &PlayerId, alive: bool) -> GameResult {
+        self.require_host(requester)?;
+        if running!(self, Werwolf)?.role_of(target).is_none() {
+            return Err(GameError::new("error.werwolf.noRole"));
+        }
+        self.require_mut(target)?.alive = alive;
+        self.touch();
+        Ok(())
+    }
+
     // ---- Impostor ------------------------------------------------------
 
     /// Hinweise sind gegeben, jetzt wird abgestimmt.

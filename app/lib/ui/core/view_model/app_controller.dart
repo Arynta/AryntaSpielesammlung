@@ -567,6 +567,7 @@ class AppController extends ChangeNotifier {
 
   void startGame() => _send(ClientMessage.start());
   void nextPhase() => _send(ClientMessage.nextPhase());
+  void setAlive(String playerId, bool alive) => _send(ClientMessage.setAlive(playerId, alive));
   void startVoting() => _send(ClientMessage.startVoting());
   void vote(String targetId) => _send(ClientMessage.vote(targetId));
   void startTurn() => _send(ClientMessage.startTurn());

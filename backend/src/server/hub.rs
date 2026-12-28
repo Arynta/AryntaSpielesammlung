@@ -414,6 +414,10 @@ impl Hub {
             Command::Kick { target_id } => self.kick(id, &PlayerId::from(target_id.unwrap_or_default()))?,
             Command::Start => return self.start_round(id, false),
             Command::NextPhase => self.with_room(id, Room::next_phase)?,
+            Command::SetAlive { target_id, alive } => {
+                let target = PlayerId::from(target_id.unwrap_or_default());
+                self.with_room(id, |room, player| room.set_alive(player, &target, flag(alive)))?;
+            }
             Command::StartVoting => self.with_room(id, Room::start_voting)?,
             Command::Vote { target_id } => {
                 let target = PlayerId::from(target_id.unwrap_or_default());

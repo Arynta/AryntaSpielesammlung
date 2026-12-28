@@ -401,6 +401,19 @@ pub struct WerwolfView {
     pub known_wolves: Vec<String>,
     pub leftover_roles: Vec<String>,
     pub overview: Option<Vec<RoleAssignment>>,
+    /// Nur nachts und nur für die Spielleitung, in der Reihenfolge des Aufrufs.
+    pub night_calls: Vec<NightCall>,
+}
+
+/// `player_names`: wer davon noch lebt. Leer und nicht `dead` heißt, die Karte liegt beim Dieb in der Mitte.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NightCall {
+    pub role_id: String,
+    pub name: String,
+    pub task: String,
+    pub player_names: Vec<String>,
+    pub dead: bool,
 }
 
 /// `word` fehlt bei Impostorn, bei Impostor2 ist es ihr eigenes Wort und `part` sagt bis zur Auflösung `CREW`. `category` bekommen sie nur, wenn der Host das eingestellt hat. `result`

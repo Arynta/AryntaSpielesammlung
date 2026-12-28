@@ -17,6 +17,7 @@ List<Widget> werwolfView(AppController controller, RoomView room, WerwolfView we
       title: night ? texts.werwolfNight(room.round) : texts.werwolfDay(room.round),
       lead: night ? texts.werwolfNightLead : texts.werwolfDayLead,
     ),
+    if (werwolf.nightCalls.isNotEmpty) NightCallList(key: ValueKey(room.round), calls: werwolf.nightCalls),
     if (werwolf.gameMaster)
       RoleOverview(
         rows: [for (final a in werwolf.overview ?? <RoleAssignment>[]) (name: a.playerName, role: a.role)],
@@ -29,7 +30,8 @@ List<Widget> werwolfView(AppController controller, RoomView room, WerwolfView we
         what: texts.toSeeYourRole,
         content: RoleCardContent(role: role, knownWolves: werwolf.knownWolves, leftoverRoles: werwolf.leftoverRoles),
       ),
-    PlayerList(room: room),
+    PlayerList(room: room, onSetAlive: room.you.host ? controller.setAlive : null),
+    if (room.you.host) Hint(texts.markDeadHint),
     ActionColumn(
       children: [
         if (room.you.host) ...[
@@ -40,4 +42,40 @@ List<Widget> werwolfView(AppController controller, RoomView room, WerwolfView we
       ],
     ),
   ];
+}
+
+/// Spickzettel der Spielleitung: wen sie nachts der Reihe nach aufruft. Die Häkchen gelten nur für diese Nacht
+/// und nur auf diesem Handy.
+class NightCallList extends StatefulWidget {
+  const NightCallList({super.key, required this.calls});
+
+  final List<NightCall> calls;
+
+  @override
+  State<NightCallList> createState() => _NightCallListState();
+}
+
+class _NightCallListState extends State<NightCallList> {
+  final _done = <String>{};
+
+  String _who(NightCall call) {
+    if (call.dead) return texts.nightCallDead;
+    return call.playerNames.isEmpty ? texts.nightCallInMiddle : call.playerNames.join(', ');
+  }
+
+  @override
+  Widget build(BuildContext context) => Gap(
+    spacing: 8,
+    children: [
+      SectionTitle(texts.nightCalls),
+      for (final call in widget.calls)
+        AppCheck(
+          key: ValueKey(call.roleId),
+          value: _done.contains(call.roleId),
+          onChanged: (done) => setState(() => done ? _done.add(call.roleId) : _done.remove(call.roleId)),
+          label: '${call.name} · ${_who(call)}',
+          description: call.task,
+        ),
+    ],
+  );
 }

@@ -55,10 +55,31 @@ class WerwolfView {
       role = parseOptional(j['role'], RoleCard.fromJson),
       knownWolves = parseStrings(j['knownWolves']),
       leftoverRoles = parseStrings(j['leftoverRoles']),
-      overview = j['overview'] == null ? null : parseList(j['overview'], RoleAssignment.fromJson);
+      overview = j['overview'] == null ? null : parseList(j['overview'], RoleAssignment.fromJson),
+      // Fehlt bei einem älteren Server
+      nightCalls = parseList(j['nightCalls'] ?? const [], NightCall.fromJson);
   final bool gameMaster;
   final RoleCard? role;
   final List<String> knownWolves;
   final List<String> leftoverRoles;
   final List<RoleAssignment>? overview;
+
+  /// Wen die Spielleitung heute Nacht der Reihe nach aufruft.
+  final List<NightCall> nightCalls;
+}
+
+class NightCall {
+  NightCall.fromJson(Json j)
+    : roleId = j['roleId'] as String,
+      name = j['name'] as String,
+      task = j['task'] as String,
+      playerNames = parseStrings(j['playerNames']),
+      dead = j['dead'] as bool;
+  final String roleId;
+  final String name;
+  final String task;
+
+  /// Wer davon noch lebt. Leer und nicht [dead]: Die Karte liegt beim Dieb in der Mitte.
+  final List<String> playerNames;
+  final bool dead;
 }

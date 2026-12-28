@@ -79,6 +79,7 @@ class ClientMessage {
        });
   ClientMessage.start() : this._('start');
   ClientMessage.nextPhase() : this._('nextPhase');
+  ClientMessage.setAlive(String targetId, bool alive) : this._('setAlive', {'targetId': targetId, 'alive': alive});
   ClientMessage.startVoting() : this._('startVoting');
   ClientMessage.vote(String targetId) : this._('vote', {'targetId': targetId});
   ClientMessage.kick(String targetId) : this._('kick', {'targetId': targetId});

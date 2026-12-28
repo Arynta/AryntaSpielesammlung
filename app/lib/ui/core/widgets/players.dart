@@ -14,6 +14,7 @@ class PlayerList extends StatelessWidget {
     this.showReady = false,
     this.showLimit = false,
     this.onKick,
+    this.onSetAlive,
     this.only,
     this.votedIds,
     this.votes,
@@ -28,6 +29,9 @@ class PlayerList extends StatelessWidget {
 
   /// Gesetzt beim Host: neben jedem anderen Spieler ein Knopf zum Entfernen.
   final ValueChanged<String>? onKick;
+
+  /// Gesetzt bei der Spielleitung von Werwolf: neben jedem Spieler ein Knopf für tot oder lebendig.
+  final void Function(String id, bool alive)? onSetAlive;
   final List<String>? only;
   final Set<String>? votedIds;
 
@@ -74,6 +78,7 @@ class PlayerList extends StatelessWidget {
       if (p.id == room.hostId) texts.gameMaster,
       if (ready) texts.noteReady,
       if (votedIds?.contains(p.id) ?? false) texts.noteVoted,
+      if (!p.alive) texts.noteDead,
       if (!p.connected) texts.noteOffline,
     ];
     final impostor = impostorIds?.contains(p.id) ?? false;
@@ -89,10 +94,23 @@ class PlayerList extends StatelessWidget {
       ),
       note: notes.isEmpty ? null : Text(notes.join(' · ')),
       noteColor: ready ? palette.accent : null,
-      trailing: onKick != null && p.id != room.you.id
-          ? IconSquare(icon: Icons.close, semanticLabel: texts.kickPlayer(p.name), onPressed: () => onKick!(p.id))
-          : null,
+      trailing: _action(p),
     );
+  }
+
+  Widget? _action(PlayerView p) {
+    if (onKick != null && p.id != room.you.id) {
+      return IconSquare(icon: Icons.close, semanticLabel: texts.kickPlayer(p.name), onPressed: () => onKick!(p.id));
+    }
+    final hasRole = p.id != room.hostId || !room.werwolfSettings.hostIsGameMaster;
+    if (onSetAlive != null && hasRole) {
+      return IconSquare(
+        icon: p.alive ? Icons.close : Icons.undo,
+        semanticLabel: p.alive ? texts.markDead(p.name) : texts.markAlive(p.name),
+        onPressed: () => onSetAlive!(p.id, !p.alive),
+      );
+    }
+    return null;
   }
 }
 

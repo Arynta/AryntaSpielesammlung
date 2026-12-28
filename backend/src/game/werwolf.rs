@@ -10,7 +10,7 @@ use crate::error::GameResult;
 use crate::i18n::Language;
 
 use super::player::{PlayerId, Roster, name_of};
-use super::{Phase, RoleAssignment, RoleCard, WerwolfView};
+use super::{NightCall, Phase, RoleAssignment, RoleCard, WerwolfView};
 
 /// Eine Rolle aus `games/werwolf-roles.json`.
 #[derive(Debug, Deserialize)]
@@ -26,6 +26,38 @@ pub struct Role {
     /// Kennt das Rudel, wird von ihm aber nicht erkannt (Günstling).
     #[serde(default)]
     pub sees_wolf_pack: bool,
+    /// Fehlt bei Rollen, die nachts nicht aufwachen.
+    #[serde(default)]
+    pub night: Option<NightDuty>,
+}
+
+/// Wann die Spielleitung eine Rolle nachts aufruft und was sie dann tut. Bei `WERWOLF` gilt es für das ganze
+/// Rudel.
+#[derive(Debug, Deserialize)]
+pub struct NightDuty {
+    /// Kleinere zuerst.
+    pub order: u32,
+    pub when: Nights,
+    pub task: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Nights {
+    First,
+    Every,
+    /// Jede zweite Nacht, ab der zweiten.
+    Even,
+}
+
+impl Nights {
+    fn include(self, night: u32) -> bool {
+        match self {
+            Self::First => night == 1,
+            Self::Every => true,
+            Self::Even => night.is_multiple_of(2),
+        }
+    }
 }
 
 /// Alle Rollen. Die Spiellogik arbeitet mit den IDs, Namen und Beschreibungen kommen erst in der
@@ -39,10 +71,11 @@ pub mod roles {
     use crate::game::data::{PerLanguage, game_data};
     use crate::i18n::{Language, Text};
 
-    use super::Role;
+    use super::{NightDuty, Role};
 
     pub const VILLAGER: &str = "DORFBEWOHNER";
     pub const WEREWOLF: &str = "WERWOLF";
+    pub const WEREWOLF_TEAM: &str = "WOELFE";
     pub const SEER: &str = "SEHERIN";
     /// Mit Dieb kommen zwei Karten mehr ins Spiel, aus denen er tauschen darf.
     pub const THIEF: &str = "DIEB";
@@ -88,6 +121,18 @@ pub mod roles {
             .roles
             .iter()
             .filter(|role| role.id != VILLAGER && role.id != WEREWOLF)
+    }
+
+    /// Rollen, die in dieser Nacht aufwachen, in der Reihenfolge des Aufrufs.
+    pub fn waking_up(night: u32, language: Language) -> Vec<(&'static Role, &'static NightDuty)> {
+        let mut waking: Vec<_> = file(language)
+            .roles
+            .iter()
+            .filter_map(|role| Some((role, role.night.as_ref()?)))
+            .filter(|(_, duty)| duty.when.include(night))
+            .collect();
+        waking.sort_by_key(|(_, duty)| duty.order);
+        waking
     }
 
     /// Prüft die Auswahl und bringt sie in die feste Reihenfolge der Rollenliste.
@@ -240,6 +285,7 @@ impl WerwolfGame {
                 known_wolves: Vec::new(),
                 leftover_roles: role_names(&self.leftover, language),
                 overview: Some(overview),
+                night_calls: self.night_calls(roster, language),
             });
         }
         let role = self.role_of(player)?;
@@ -254,7 +300,49 @@ impl WerwolfGame {
             known_wolves: self.known_wolves(player, role, roster),
             leftover_roles,
             overview: None,
+            night_calls: Vec::new(),
         })
+    }
+
+    pub(super) fn takes_part(&self, player: &PlayerId) -> bool {
+        self.roles.contains_key(player) || self.game_master.as_ref() == Some(player)
+    }
+
+    /// Wen die Spielleitung heute Nacht aufruft: nur Rollen, die im Spiel sind. Karten, die beim Dieb in der
+    /// Mitte liegen, gehören dazu, denn er kann sie sich genommen haben.
+    fn night_calls(&self, roster: &Roster, language: Language) -> Vec<NightCall> {
+        if self.phase != Phase::Night {
+            return Vec::new();
+        }
+        roles::waking_up(self.round, language)
+            .into_iter()
+            .filter_map(|(role, duty)| {
+                let whole_pack = role.id == roles::WEREWOLF;
+                let is_called = |card: &Role| card.id == role.id || (whole_pack && card.wolf_pack);
+                let holders: Vec<&PlayerId> = self
+                    .players
+                    .iter()
+                    .filter(|id| self.role_of(id).is_some_and(is_called))
+                    .collect();
+                let in_middle = self.leftover.iter().any(|card| is_called(card));
+                if holders.is_empty() && !in_middle {
+                    return None;
+                }
+                let alive = holders.iter().filter(|id| roster.get(**id).is_some_and(|p| p.alive));
+                let player_names: Vec<String> = alive.map(|id| name_of(roster, id)).collect();
+                Some(NightCall {
+                    role_id: role.id.clone(),
+                    name: if whole_pack {
+                        roles::team_name(roles::WEREWOLF_TEAM, language)
+                    } else {
+                        role.name.clone()
+                    },
+                    task: duty.task.clone(),
+                    dead: !holders.is_empty() && player_names.is_empty(),
+                    player_names,
+                })
+            })
+            .collect()
     }
 
     /// Das Rudel kennt sich gegenseitig, der Günstling kennt das Rudel.
