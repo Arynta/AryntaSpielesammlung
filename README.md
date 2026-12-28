@@ -22,7 +22,7 @@ wird. Der läuft komplett im Browser.
 | --- | --- | --- |
 | Werwolf | 4 | Rollen werden geheim verteilt, die Spielleitung schaltet zwischen Nacht und Tag um. Spielt sie nicht selbst mit, sieht sie nachts eine Liste zum Abhaken, wer aufwacht. Tote hakt sie ab. Anzahl der Werwölfe und Sonderrollen sind einstellbar. |
 | Impostor | 3 | Alle kennen dasselbe Wort, nur der Impostor nicht. Danach wird abgestimmt. Online mit Punktestand. |
-| Impostor2 | 3 | Wie Impostor, aber der Impostor bekommt ein ähnliches Wort und weiß nicht, dass er Impostor ist. |
+| Doppelgänger | 3 | Wie Impostor, aber der Impostor bekommt ein ähnliches Wort und weiß nicht, dass er Impostor ist. |
 | Tabu | 4 | Zwei Teams, Begriffe erklären ohne die verbotenen Wörter, mit Zeitlimit und Buzzer. |
 | Nobody is Perfect | 3 | Jeder erfindet eine Antwort auf eine kuriose Frage, dann wird die echte gesucht. |
 | Quiz-Duell | 2 (lokal 1) | Fragen mit vier Antworten aus wählbaren Kategorien, richtig getippt gibt einen Punkt. Lokal auch allein. |
@@ -43,11 +43,11 @@ Was für alle Spiele gilt:
   Handy der Spielleitung, sobald der Erste drückt. iPhones vibrieren im Browser nicht.
 - Räume ohne Aktivität werden nach 6 Stunden gelöscht.
 
-### Impostor und Impostor2
+### Impostor und Doppelgänger
 
-Impostor2 läuft wie Impostor, auch online und lokal. Anders ist nur, was die Impostor auf ihrer Karte sehen.
+Doppelgänger läuft wie Impostor, auch online und lokal. Anders ist nur, was die Impostor auf ihrer Karte sehen.
 
-| | Impostor | Impostor2 |
+| | Impostor | Doppelgänger |
 | --- | --- | --- |
 | Karte der Crew | das geheime Wort | das geheime Wort |
 | Karte der Impostor | „Impostor“, kein Wort | ein ähnliches Wort, z. B. „Tee“ statt „Kaffee“ |
@@ -264,7 +264,7 @@ Warum Dinge so gebaut sind (Sprachen, Sicherheitsgrenzen, Layout) und was bewuss
 | Bild unter einem Impostor-Wort | `"icons"` (Wort → Bildname) an der Kategorie in beiden `impostor-words*.json`, Bild als PNG nach `assets/images/Minecraft/`, dann `dart run tool/sync_assets.dart`. |
 | Kategorie erst bewusst anhaken | `"preselected": false` an der Kategorie in beiden `impostor-words*.json` bzw. `tabu-cards*.json`, wie bei `minecraft` und `valorant`. Sie ist dann wählbar, aber anfangs nicht angehakt. |
 | Tabu-Karte oder Tabu-Kategorie | In beiden `tabu-cards*.json` unter `categories`, jede Kategorie mit `id`, `name` und `cards`. Gleiche `id` und gleich viele Karten in beiden Sprachen. |
-| Wortpaare für Impostor2 | `pairs` je Kategorie in `backend/games/impostor-words.json` und `impostor-words-en.json`, z. B. `["Kaffee", "Tee"]`. Ein neues Paar in **beiden** Dateien in derselben Kategorie anlegen, die beiden Wörter müssen verschieden sein. Die Tests in `backend/tests/impostor2.rs` prüfen das. Danach `dart run tool/sync_assets.dart`. |
+| Wortpaare für Doppelgänger | `pairs` je Kategorie in `backend/games/impostor-words.json` und `impostor-words-en.json`, z. B. `["Kaffee", "Tee"]`. Ein neues Paar in **beiden** Dateien in derselben Kategorie anlegen, die beiden Wörter müssen verschieden sein. Die Tests in `backend/tests/doppelgaenger.rs` prüfen das. Danach `dart run tool/sync_assets.dart`. |
 | Englische Fassung | Spieldaten: dieselben Dateien mit `-en` (`tabu-cards-en.json` usw.). Texte der App: `app/lib/l10n/app_de.arb` und `app_en.arb`. Meldungen des Servers: `backend/i18n/messages*.properties`. Impressum und Datenschutz: `app/lib/ui/legal/content/`, maßgeblich ist die deutsche Fassung. Die Flagge oben rechts schaltet um. |
 | Wann eine Werwolf-Rolle nachts aufwacht | `night` an der Rolle in beiden `werwolf-roles*.json`: `order` (Reihenfolge), `when` (`first`, `every`, `even`) und `task` (Hinweis für die Spielleitung). Ohne `night` steht sie nicht in der Liste. |
 | Regeln der Werwolf-Verteilung | `backend/src/game/werwolf.rs` |

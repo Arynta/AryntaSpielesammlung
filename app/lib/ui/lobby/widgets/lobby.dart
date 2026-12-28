@@ -187,7 +187,7 @@ class _Settings extends StatelessWidget {
     final host = room.you.host;
     switch (room.game) {
       case GameType.impostor:
-      case GameType.impostor2:
+      case GameType.doppelgaenger:
         return host ? _impostorSettings() : _impostorSummary();
       case GameType.tabu:
         final s = room.tabuSettings;
@@ -278,7 +278,7 @@ class _Settings extends StatelessWidget {
       categoryHint: s.customWordSet
           ? texts.categoriesCustomWordHint
           : texts.categoriesHint,
-      wordPairs: room.game == GameType.impostor2,
+      wordPairs: room.game == GameType.doppelgaenger,
       impostorWordDistance: s.impostorWordDistance,
     );
   }
@@ -286,7 +286,7 @@ class _Settings extends StatelessWidget {
   Widget _impostorSettings() {
     final customWord = room.impostorSettings.customWord;
     final customImpostorWord = room.impostorSettings.customImpostorWord;
-    final wordPairs = room.game == GameType.impostor2;
+    final wordPairs = room.game == GameType.doppelgaenger;
     return Gap(
       children: [
         ImpostorOptionsView(

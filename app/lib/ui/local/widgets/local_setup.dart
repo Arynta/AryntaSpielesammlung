@@ -19,10 +19,10 @@ List<ShowcaseGame> get _games => [
     minPlayers: minPlayers[GameType.impostor]!,
   ),
   (
-    type: GameType.impostor2,
-    name: 'Impostor2',
-    description: texts.localImpostor2Description,
-    minPlayers: minPlayers[GameType.impostor2]!,
+    type: GameType.doppelgaenger,
+    name: 'Doppelgänger',
+    description: texts.localDoppelgaengerDescription,
+    minPlayers: minPlayers[GameType.doppelgaenger]!,
   ),
   (
     type: GameType.werwolf,
@@ -155,7 +155,7 @@ Widget _gameSettings(LocalController local) {
         ],
       );
     case GameType.impostor:
-    case GameType.impostor2:
+    case GameType.doppelgaenger:
       return ImpostorOptionsView(
         form: ImpostorForm(
           impostorCount: setup.impostorCount,
@@ -167,7 +167,7 @@ Widget _gameSettings(LocalController local) {
           categoryNames: [for (final c in gameData.categories) c.name],
           selectedCategories: setup.categories,
           categoryHint: texts.categoriesHint,
-          wordPairs: setup.game == GameType.impostor2,
+          wordPairs: setup.game == GameType.doppelgaenger,
           impostorWordDistance: setup.impostorWordDistance,
         ),
         onCount: local.changeImpostorCount,

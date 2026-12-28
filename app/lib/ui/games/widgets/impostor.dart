@@ -1,4 +1,4 @@
-// Online-Ansichten für Impostor und Impostor2: Hinweise, Abstimmung und Ergebnis.
+// Online-Ansichten für Impostor und Doppelgänger: Hinweise, Abstimmung und Ergebnis.
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/view_model/app_controller.dart';
@@ -10,7 +10,9 @@ import '../../core/themes/theme.dart';
 import '../../core/widgets/widgets.dart';
 
 List<Widget> impostorView(AppController controller, RoomView room, ImpostorView impostor) {
-  final label = texts.impostorRound(room.round);
+  final label = room.game == GameType.doppelgaenger
+      ? texts.doppelgaengerRound(room.round)
+      : texts.impostorRound(room.round);
   final result = impostor.result;
   if (room.phase == Phase.result && result != null) {
     return [GameLabel(label), ..._result(controller, room, result)];

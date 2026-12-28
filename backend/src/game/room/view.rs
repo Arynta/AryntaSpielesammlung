@@ -422,7 +422,7 @@ pub struct NightCall {
     pub dead: bool,
 }
 
-/// `word` fehlt bei Impostorn, bei Impostor2 ist es ihr eigenes Wort und `part` sagt bis zur Auflösung `CREW`. `category` bekommen sie nur, wenn der Host das eingestellt hat. `result`
+/// `word` fehlt bei Impostorn, bei Doppelgänger ist es ihr eigenes Wort und `part` sagt bis zur Auflösung `CREW`. `category` bekommen sie nur, wenn der Host das eingestellt hat. `result`
 /// gibt es erst nach der Abstimmung, vorher erfährt niemand, wer Impostor ist.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -445,7 +445,7 @@ pub struct ImpostorResult {
     pub impostor_ids: Vec<PlayerId>,
     pub impostor_names: Vec<String>,
     pub word: String,
-    /// Nur bei Impostor2.
+    /// Nur bei Doppelgänger.
     pub impostor_word: Option<String>,
     pub category: Option<String>,
     pub impostor_caught: bool,
@@ -453,7 +453,7 @@ pub struct ImpostorResult {
     pub scores: Vec<ImpostorScore>,
 }
 
-/// `score`: alle Runden in diesem Raum, Impostor und Impostor2 zusammen. `gained`: nur diese Runde.
+/// `score`: alle Runden in diesem Raum, Impostor und Doppelgänger zusammen. `gained`: nur diese Runde.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ImpostorScore {

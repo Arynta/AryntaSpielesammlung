@@ -310,7 +310,7 @@ impl Room {
                 crate::game::role_distribution::problem(playing, self.werewolf_count, &self.werwolf_roles)
             }
             GameType::Impostor => self.impostor_options.problem(playing),
-            GameType::Impostor2 => self
+            GameType::Doppelgaenger => self
                 .impostor_options
                 .problem(playing)
                 .or_else(|| self.custom_impostor_word_missing().then(impostor_word_missing)),
@@ -338,7 +338,7 @@ impl Room {
     /// bedient?
     fn host_sits_out(&self, game: GameType) -> bool {
         match game {
-            GameType::Impostor | GameType::Impostor2 => self.custom_word.is_some(),
+            GameType::Impostor | GameType::Doppelgaenger => self.custom_word.is_some(),
             GameType::Werwolf => self.werwolf_host_is_game_master,
             GameType::Buzzer => true,
             GameType::Tabu | GameType::NobodyIsPerfect | GameType::QuizDuel | GameType::GeoBingo => false,
@@ -367,7 +367,7 @@ impl Room {
                 &self.werwolf_roles,
                 rng,
             )?),
-            GameType::Impostor | GameType::Impostor2 => {
+            GameType::Impostor | GameType::Doppelgaenger => {
                 let secret = self.next_secret(kind, rng)?;
                 Game::Impostor(self.new_impostor_round(participants, game_master, secret, round, rng)?)
             }
@@ -417,9 +417,9 @@ impl Room {
         self.custom_word.is_some() && self.custom_impostor_word.is_none()
     }
 
-    /// Das eigene Wort des Hosts, sonst eins aus der Liste. Bei Impostor2 ein Wortpaar.
+    /// Das eigene Wort des Hosts, sonst eins aus der Liste. Bei Doppelgänger ein Wortpaar.
     fn next_secret(&self, kind: GameType, rng: &mut impl Rng) -> GameResult<SecretWord> {
-        let with_pair = kind == GameType::Impostor2;
+        let with_pair = kind == GameType::Doppelgaenger;
         if let Some(word) = &self.custom_word {
             let impostor_word = if with_pair {
                 Some(self.custom_impostor_word.clone().ok_or_else(impostor_word_missing)?)
@@ -536,5 +536,5 @@ impl Room {
 }
 
 fn impostor_word_missing() -> Text {
-    Text::new("hint.impostor2.impostorWordMissing")
+    Text::new("hint.doppelgaenger.impostorWordMissing")
 }

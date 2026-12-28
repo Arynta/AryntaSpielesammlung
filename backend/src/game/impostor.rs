@@ -1,5 +1,5 @@
 //! Impostor: Alle kennen dasselbe Wort, nur die Impostor nicht. Hinweise und Diskussion laufen am Tisch,
-//! abgestimmt wird im Handy. Impostor2 läuft genauso, nur bekommen die Impostor ein ähnliches Wort und
+//! abgestimmt wird im Handy. Doppelgänger läuft genauso, nur bekommen die Impostor ein ähnliches Wort und
 //! wissen nicht, dass sie Impostor sind.
 
 use std::collections::HashMap;
@@ -120,7 +120,7 @@ pub mod impostor_words {
         words
     }
 
-    /// Die Wortpaare für Impostor2, das erste Wort jeweils für die Crew.
+    /// Die Wortpaare für Doppelgänger, das erste Wort jeweils für die Crew.
     pub fn pairs_in(language: Language, category_ids: &[String]) -> Vec<SecretWord> {
         FILES
             .get(language)
@@ -139,7 +139,7 @@ pub mod impostor_words {
 }
 
 /// Ein geheimes Wort. `category` fehlt, wenn der Host es selbst eingegeben hat. `impostor_word` gibt es
-/// nur bei Impostor2.
+/// nur bei Doppelgänger.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SecretWord {
     pub word: String,
@@ -159,7 +159,7 @@ impl SecretWord {
         Self::pick_unused(&impostor_words::words_in(language, category_ids), already_used, rng)
     }
 
-    /// Wie [`Self::pick`], aber ein Wortpaar für Impostor2. Welches Wort die Crew bekommt, ist Zufall.
+    /// Wie [`Self::pick`], aber ein Wortpaar für Doppelgänger. Welches Wort die Crew bekommt, ist Zufall.
     pub(super) fn pick_pair(
         language: Language,
         category_ids: &[String],
@@ -220,7 +220,7 @@ impl SecretWord {
     }
 }
 
-/// Nur Impostor2: wie nah das Wort des Impostors am Wort der anderen liegt.
+/// Nur Doppelgänger: wie nah das Wort des Impostors am Wort der anderen liegt.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum ImpostorWordDistance {
@@ -405,7 +405,7 @@ impl ImpostorGame {
 
     pub fn game_type(&self) -> GameType {
         if self.secret.impostor_word.is_some() {
-            GameType::Impostor2
+            GameType::Doppelgaenger
         } else {
             GameType::Impostor
         }
@@ -574,7 +574,7 @@ impl ImpostorGame {
         votes
     }
 
-    /// Bei Impostor2 halten sich die Impostor für Crew, bis abgestimmt ist.
+    /// Bei Doppelgänger halten sich die Impostor für Crew, bis abgestimmt ist.
     fn visible_part(&self, player: &PlayerId) -> Part {
         match self.part_of(player) {
             Part::Impostor if self.secret.impostor_word.is_some() => Part::Crew,

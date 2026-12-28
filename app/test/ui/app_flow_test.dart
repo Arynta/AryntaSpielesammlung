@@ -187,11 +187,11 @@ void main() {
       expect(await card('Hund'), findsNothing);
     });
 
-    testWidgets('Stufen für das Impostor-Wort gibt es nur bei Impostor2, anfangs sehr nah', (tester) async {
+    testWidgets('Stufen für das Impostor-Wort gibt es nur bei Doppelgänger, anfangs sehr nah', (tester) async {
       final local = await open(tester);
       Finder box(String label) => find.byWidgetPredicate((w) => w is AppCheck && w.label == label);
       expect(box(texts.distancePair), findsNothing);
-      await tap(tester, find.byKey(const ValueKey(GameType.impostor2)));
+      await tap(tester, find.byKey(const ValueKey(GameType.doppelgaenger)));
       expect(tester.widget<AppCheck>(box(texts.distancePair)).value, isTrue);
       expect(tester.widget<AppCheck>(box(texts.distanceAny)).value, isFalse);
       await tap(tester, box(texts.distanceAny));
@@ -282,9 +282,9 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('Impostor2: niemand sieht „Impostor“ auf seiner Karte', (tester) async {
+    testWidgets('Doppelgänger: niemand sieht „Impostor“ auf seiner Karte', (tester) async {
       final local = await open(tester);
-      await tap(tester, find.byKey(const ValueKey(GameType.impostor2)));
+      await tap(tester, find.byKey(const ValueKey(GameType.doppelgaenger)));
       expect(find.text('Impostor sieht die Kategorie'), findsNothing);
       await tap(tester, button('Karten verteilen'));
       final deal = local.impostor!;
@@ -300,8 +300,10 @@ void main() {
         await tester.pumpAndSettle();
         await tap(tester, button('Weitergeben'));
       }
+      expect(find.text('DOPPELGÄNGER'), findsOneWidget);
       await tap(tester, button('Auflösen'));
       await tap(tester, button('Ja, auflösen'));
+      expect(find.text('DOPPELGÄNGER'), findsOneWidget);
       expect(find.text('Das Wort der Impostor war'), findsOneWidget);
     });
 

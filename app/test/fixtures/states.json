@@ -19,7 +19,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -451,7 +451,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -883,7 +883,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -1332,7 +1332,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -1781,7 +1781,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -2232,7 +2232,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -2752,7 +2752,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -3272,7 +3272,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -3712,7 +3712,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -4144,7 +4144,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -4592,7 +4592,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -5020,7 +5020,7 @@
   "buzzer": null,
   "geoBingo": null
  },
- "lobby_impostor2_host": {
+ "lobby_doppelgaenger_host": {
   "code": "ZFGR",
   "game": "IMPOSTOR2",
   "games": [
@@ -5040,7 +5040,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -5452,7 +5452,7 @@
   "buzzer": null,
   "geoBingo": null
  },
- "impostor2_word": {
+ "doppelgaenger_word": {
   "code": "ZFGR",
   "game": "IMPOSTOR2",
   "games": [
@@ -5472,7 +5472,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -5901,7 +5901,7 @@
   "buzzer": null,
   "geoBingo": null
  },
- "impostor2_result_host": {
+ "doppelgaenger_result_host": {
   "code": "ZFGR",
   "game": "IMPOSTOR2",
   "games": [
@@ -5921,7 +5921,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -6421,7 +6421,7 @@
   "buzzer": null,
   "geoBingo": null
  },
- "lobby_impostor2_custom_words": {
+ "lobby_doppelgaenger_custom_words": {
   "code": "ZFGR",
   "game": "IMPOSTOR2",
   "games": [
@@ -6441,7 +6441,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -6873,7 +6873,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -7306,7 +7306,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -7739,7 +7739,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -8253,7 +8253,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -8699,7 +8699,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -9187,7 +9187,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -9633,7 +9633,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -10079,7 +10079,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -10520,7 +10520,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -10965,7 +10965,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -11401,7 +11401,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -11837,7 +11837,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -12308,7 +12308,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -12779,7 +12779,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -13250,7 +13250,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -13746,7 +13746,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -14242,7 +14242,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -14729,7 +14729,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -15216,7 +15216,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -15748,7 +15748,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -16280,7 +16280,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -16719,7 +16719,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -17158,7 +17158,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -17645,7 +17645,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -18132,7 +18132,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -18650,7 +18650,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -19222,7 +19222,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -19794,7 +19794,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -20367,7 +20367,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -20940,7 +20940,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -21371,7 +21371,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -21802,7 +21802,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -22296,7 +22296,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -22815,7 +22815,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -23334,7 +23334,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -23853,7 +23853,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -24372,7 +24372,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -24803,7 +24803,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -25234,7 +25234,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -25689,7 +25689,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -26144,7 +26144,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -26610,7 +26610,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -27065,7 +27065,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -27520,7 +27520,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -27977,7 +27977,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -28432,7 +28432,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -28863,7 +28863,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -29294,7 +29294,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -29768,7 +29768,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -30263,7 +30263,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -30758,7 +30758,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false
@@ -31258,7 +31258,7 @@
    },
    {
     "type": "IMPOSTOR2",
-    "name": "Impostor2",
+    "name": "Doppelgänger",
     "description": "Alle haben dasselbe Wort, nur einer ein ähnliches – und weiß nicht, dass er der Impostor ist.",
     "minPlayers": 3,
     "locked": false

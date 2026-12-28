@@ -43,7 +43,9 @@ pub use werwolf::{Role, WerwolfGame, role_distribution, roles};
 pub enum GameType {
     Werwolf,
     Impostor,
-    Impostor2,
+    /// Auf der Leitung weiter `IMPOSTOR2`: Schon installierte Apps kennen das Spiel nur unter diesem Namen.
+    #[serde(rename = "IMPOSTOR2")]
+    Doppelgaenger,
     Tabu,
     NobodyIsPerfect,
     QuizDuel,
@@ -56,7 +58,7 @@ impl GameType {
     pub const ALL: [Self; 8] = [
         Self::Werwolf,
         Self::Impostor,
-        Self::Impostor2,
+        Self::Doppelgaenger,
         Self::Tabu,
         Self::NobodyIsPerfect,
         Self::QuizDuel,
@@ -69,7 +71,7 @@ impl GameType {
         match self {
             Self::Werwolf => "WERWOLF",
             Self::Impostor => "IMPOSTOR",
-            Self::Impostor2 => "IMPOSTOR2",
+            Self::Doppelgaenger => "IMPOSTOR2",
             Self::Tabu => "TABU",
             Self::NobodyIsPerfect => "NOBODY_IS_PERFECT",
             Self::QuizDuel => "QUIZ_DUEL",
@@ -81,7 +83,7 @@ impl GameType {
     pub const fn min_players(self) -> usize {
         match self {
             Self::Werwolf | Self::Tabu => 4,
-            Self::Impostor | Self::Impostor2 | Self::NobodyIsPerfect => 3,
+            Self::Impostor | Self::Doppelgaenger | Self::NobodyIsPerfect => 3,
             Self::QuizDuel | Self::Buzzer | Self::GeoBingo => 2,
         }
     }

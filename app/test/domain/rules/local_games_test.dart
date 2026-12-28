@@ -180,7 +180,7 @@ void main() {
       expect(dealImpostor(3, options, [], seeded(1)).startPlayer, isNull);
     });
 
-    test('Impostor2: Impostor bekommen das andere Wort des Paares und wissen nichts davon', () {
+    test('Doppelgänger: Impostor bekommen das andere Wort des Paares und wissen nichts davon', () {
       final options = ImpostorOptions(
         impostorCount: 1,
         randomStartPlayer: true,
@@ -196,7 +196,7 @@ void main() {
       }
     });
 
-    test('Impostor2: jedes Wort eines Paares kann das der Crew sein', () {
+    test('Doppelgänger: jedes Wort eines Paares kann das der Crew sein', () {
       final animals = gameData.categories.firstWhere((c) => c.id == 'animals');
       final random = seeded(11);
       final crewWords = {for (var i = 0; i < 40; i++) pickPair(['animals'], [], random).word};
@@ -204,7 +204,7 @@ void main() {
       expect(crewWords.intersection({for (final (first, _) in animals.pairs) first}), isNotEmpty);
     });
 
-    group('Impostor2: wie nah das Impostor-Wort liegt', () {
+    group('Doppelgänger: wie nah das Impostor-Wort liegt', () {
       Set<String> pool(String id) {
         final c = gameData.categories.firstWhere((c) => c.id == id);
         return {...c.words, for (final (a, b) in c.pairs) ...[a, b]};

@@ -1,4 +1,4 @@
-// Impostor und Impostor2 lokal, wie ImpostorOptions und ImpostorWords im Backend.
+// Impostor und Doppelgänger lokal, wie ImpostorOptions und ImpostorWords im Backend.
 import 'dart:math' as math;
 
 import '../../data/repositories/game_data.dart';
@@ -32,7 +32,7 @@ class ImpostorOptions {
   final bool randomStartPlayer;
   final List<String> categories;
 
-  /// Impostor2: Die Impostor bekommen ein ähnliches Wort statt keinem.
+  /// Doppelgänger: Die Impostor bekommen ein ähnliches Wort statt keinem.
   final bool wordPairs;
 
   final ImpostorWordDistance impostorWordDistance;
@@ -49,7 +49,7 @@ class ImpostorDeal {
   final String word;
   final String category;
 
-  /// Nur bei Impostor2.
+  /// Nur bei Doppelgänger.
   final String? impostorWord;
 
   /// Plätze (Index in der Namensliste) der Impostor.
@@ -58,7 +58,7 @@ class ImpostorDeal {
   /// Wer anfängt, oder null. Kann auch ein Impostor sein.
   final int? startPlayer;
 
-  /// Bei Impostor2 halten sich die Impostor für Crew.
+  /// Bei Doppelgänger halten sich die Impostor für Crew.
   bool knowsIsImpostor(int seat) => impostorWord == null && impostors.contains(seat);
 
   String wordFor(int seat) => impostors.contains(seat) ? impostorWord ?? word : word;
@@ -74,7 +74,7 @@ PickedWord pickWord(List<String> categories, List<String> usedWords, Random rand
       for (final word in c.words) (word: word, category: c.name, impostorWord: null),
 ], usedWords, random);
 
-/// Wie [pickWord], aber ein Wortpaar für Impostor2. Welches Wort die Crew bekommt, ist Zufall.
+/// Wie [pickWord], aber ein Wortpaar für Doppelgänger. Welches Wort die Crew bekommt, ist Zufall.
 PickedWord pickPair(List<String> categories, List<String> usedWords, Random random) {
   final pair = _pickUnused([
     for (final c in gameData.categories)

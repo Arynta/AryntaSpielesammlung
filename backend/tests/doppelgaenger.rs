@@ -8,7 +8,7 @@ use werwolf::i18n::Language;
 
 fn lobby(names: &[&str]) -> Room {
     let mut room = common::room_with(&clock(), names);
-    room.select_game(&id("p1"), GameType::Impostor2).expect("wählbar");
+    room.select_game(&id("p1"), GameType::Doppelgaenger).expect("wählbar");
     room
 }
 
@@ -21,7 +21,7 @@ fn started(names: &[&str], seed: u64) -> Room {
 fn game(room: &Room) -> &ImpostorGame {
     match room.game() {
         Some(Game::Impostor(game)) => game,
-        other => panic!("kein Impostor2: {other:?}"),
+        other => panic!("kein Doppelgänger: {other:?}"),
     }
 }
 
@@ -35,7 +35,7 @@ fn view(room: &Room, player: &PlayerId) -> werwolf::game::ImpostorView {
     room.view_for(player)
         .expect("Ansicht")
         .impostor
-        .expect("Impostor2 läuft")
+        .expect("Doppelgänger läuft")
 }
 
 fn finish_voting(room: &mut Room) {
@@ -124,13 +124,13 @@ fn promis_haben_wortpaare() {
 }
 
 #[test]
-fn naechste_runde_bleibt_impostor2() {
+fn naechste_runde_bleibt_doppelgaenger() {
     let mut room = started(&["A", "B", "C"], 5);
     finish_voting(&mut room);
     all_ready(&mut room);
     room.next_round(&id("p1"), &mut rng(5)).expect("alle bereit");
     assert_eq!(room.round(), 2);
-    assert_eq!(game(&room).game_type(), GameType::Impostor2);
+    assert_eq!(game(&room).game_type(), GameType::Doppelgaenger);
 }
 
 #[test]
@@ -174,7 +174,10 @@ fn eigenes_wort_ohne_impostor_wort_blockiert_den_start() {
     room.configure_impostor(&id("p1"), true, "Friedrich Merz", "")
         .expect("Host");
     all_ready(&mut room);
-    assert_error(room.start(&id("p1"), &mut rng(1)), "hint.impostor2.impostorWordMissing");
+    assert_error(
+        room.start(&id("p1"), &mut rng(1)),
+        "hint.doppelgaenger.impostorWordMissing",
+    );
 }
 
 #[test]
@@ -182,7 +185,7 @@ fn impostor_wort_ohne_crew_wort_wird_abgelehnt() {
     let mut room = lobby(&["A", "B", "C"]);
     assert_error(
         room.configure_impostor(&id("p1"), true, "", "KI"),
-        "error.impostor2.crewWordMissing",
+        "error.doppelgaenger.crewWordMissing",
     );
 }
 
@@ -191,7 +194,7 @@ fn gleiche_woerter_werden_abgelehnt() {
     let mut room = lobby(&["A", "B", "C"]);
     assert_error(
         room.configure_impostor(&id("p1"), true, "Kaffee", " kaffee "),
-        "error.impostor2.sameWords",
+        "error.doppelgaenger.sameWords",
     );
 }
 
@@ -287,7 +290,7 @@ fn mittel_nimmt_ein_wort_aus_derselben_kategorie() {
         if !places.contains(&secret.word) {
             continue;
         }
-        let impostor_word = secret.impostor_word.clone().expect("Impostor2");
+        let impostor_word = secret.impostor_word.clone().expect("Doppelgänger");
         assert!(places.contains(&impostor_word), "{impostor_word} ist kein Ort");
         assert_ne!(impostor_word, secret.word);
         if impostor_word == partner_of(&secret.word) {
@@ -306,7 +309,7 @@ fn weit_weg_nimmt_ein_wort_aus_allen_angehakten_kategorien() {
     let mut from_other_category = 0;
     for seed in 0..300 {
         let secret = round_in(&["places", "food"], ImpostorWordDistance::Any, seed);
-        let impostor_word = secret.impostor_word.clone().expect("Impostor2");
+        let impostor_word = secret.impostor_word.clone().expect("Doppelgänger");
         assert!(ticked.contains(&impostor_word), "{impostor_word} ist nicht angehakt");
         assert_ne!(impostor_word, secret.word);
         if places.contains(&secret.word) != places.contains(&impostor_word) {
@@ -325,7 +328,7 @@ fn zufaellig_lost_jede_runde_eine_stufe_aus() {
         if !places.contains(&secret.word) {
             continue;
         }
-        let impostor_word = secret.impostor_word.clone().expect("Impostor2");
+        let impostor_word = secret.impostor_word.clone().expect("Doppelgänger");
         if impostor_word == partner_of(&secret.word) {
             partner += 1;
         } else if places.contains(&impostor_word) {
@@ -345,4 +348,14 @@ fn impostor_wort_ist_anfangs_sehr_nah_und_fuer_alle_sichtbar() {
     room.set_impostor_options(&id("p1"), 1, true, true, ImpostorWordDistance::Any)
         .expect("Host");
     assert_eq!(settings(&room).impostor_word_distance, ImpostorWordDistance::Any);
+}
+
+/// Installierte Apps kennen nur den früheren Namen und verwerfen sonst jede Ansicht.
+#[test]
+fn heisst_auf_der_leitung_weiter_impostor2() {
+    assert_eq!(GameType::Doppelgaenger.id(), "IMPOSTOR2");
+    assert_eq!(
+        serde_json::to_value(GameType::Doppelgaenger).expect("serialisierbar"),
+        "IMPOSTOR2"
+    );
 }

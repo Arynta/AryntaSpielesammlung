@@ -41,7 +41,7 @@ fn wer_spaeter_kommt_sieht_nichts_vom_laufenden_spiel() {
     for game in [
         GameType::Werwolf,
         GameType::Impostor,
-        GameType::Impostor2,
+        GameType::Doppelgaenger,
         GameType::Tabu,
         GameType::NobodyIsPerfect,
         GameType::QuizDuel,

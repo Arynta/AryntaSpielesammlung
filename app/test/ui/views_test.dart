@@ -164,12 +164,13 @@ void main() {
     expect(find.text(word), findsNothing);
   });
 
-  testWidgets('Impostor2: Karte zeigt ein Wort, nie „Impostor“', (tester) async {
+  testWidgets('Doppelgänger: Karte zeigt ein Wort, nie „Impostor“', (tester) async {
     final app = await pumpApp(tester);
-    final state = fixtures['impostor2_word']!;
+    final state = fixtures['doppelgaenger_word']!;
     final word = (state['impostor'] as Json)['word'] as String;
     app.show(state);
     await tester.pumpAndSettle();
+    expect(find.text('DOPPELGÄNGER · RUNDE ${state['round']}'), findsOneWidget);
     await tester.ensureVisible(find.byType(ImpostorCard));
     await tester.pumpAndSettle();
     final lift = await tester.startGesture(tester.getCenter(find.byType(ImpostorCard)));
@@ -181,20 +182,21 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('Impostor2: Auflösung zeigt beide Wörter', (tester) async {
+  testWidgets('Doppelgänger: Auflösung zeigt beide Wörter', (tester) async {
     final app = await pumpApp(tester);
-    final state = fixtures['impostor2_result_host']!;
+    final state = fixtures['doppelgaenger_result_host']!;
     final result = (state['impostor'] as Json)['result'] as Json;
     app.show(state);
     await tester.pumpAndSettle();
+    expect(find.text('DOPPELGÄNGER · RUNDE ${state['round']}'), findsOneWidget);
     expect(find.text('Das Wort der Impostor war'), findsOneWidget);
     expect(find.textContaining(result['word'] as String, findRichText: true), findsWidgets);
     expect(find.textContaining(result['impostorWord'] as String, findRichText: true), findsWidgets);
   });
 
-  testWidgets('Impostor2-Lobby: Wort für die Impostor statt Häkchen, die nichts bewirken', (tester) async {
+  testWidgets('Doppelgänger-Lobby: Wort für die Impostor statt Häkchen, die nichts bewirken', (tester) async {
     final app = await pumpApp(tester);
-    app.show(fixtures['lobby_impostor2_host']!);
+    app.show(fixtures['lobby_doppelgaenger_host']!);
     app.controller.setSettingsOpen(true);
     await tester.pumpAndSettle();
     expect(find.text('Impostor sieht die Kategorie'), findsNothing);
@@ -211,7 +213,7 @@ void main() {
       'customImpostorWord': 'KI',
     });
 
-    app.show(fixtures['lobby_impostor2_custom_words']!);
+    app.show(fixtures['lobby_doppelgaenger_custom_words']!);
     await tester.pumpAndSettle();
     expect(find.textContaining('KI', findRichText: true), findsWidgets);
   });

@@ -75,10 +75,13 @@ List<Widget> localCardView(LocalController local) {
   ];
 }
 
+/// Nur bei Doppelgänger haben die Impostor ein eigenes Wort.
+String _impostorLabel(LocalController local) => local.impostor!.impostorWord == null ? 'Impostor' : 'Doppelgänger';
+
 List<Widget> localImpostorTable(LocalController local) {
   final start = local.impostor!.startPlayer;
   return [
-    PhaseHead(label: 'Impostor', title: texts.everyoneKnowsTheirWord, lead: texts.localImpostorLead),
+    PhaseHead(label: _impostorLabel(local), title: texts.everyoneKnowsTheirWord, lead: texts.localImpostorLead),
     if (start != null) StartPlayer(name: local.players[start]),
     ActionColumn(
       children: [
@@ -94,7 +97,7 @@ List<Widget> localImpostorReveal(LocalController local) {
   final names = [for (final seat in deal.impostors) local.players[seat]];
   return [
     PhaseHead(
-      label: 'Impostor',
+      label: _impostorLabel(local),
       title: texts.reveal,
       leadParts: [
         for (var i = 0; i < names.length; i++) ...[if (i > 0) texts.and, Strong(names[i])],

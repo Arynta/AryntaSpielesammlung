@@ -365,10 +365,10 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  /// Das Wort der Impostor zählt nur bei Impostor2.
+  /// Das Wort der Impostor zählt nur bei Doppelgänger.
   void saveWord() => configureImpostor(
     customWord: customWordInput.text,
-    customImpostorWord: room?.game == GameType.impostor2 ? customImpostorWordInput.text : '',
+    customImpostorWord: room?.game == GameType.doppelgaenger ? customImpostorWordInput.text : '',
   );
 
   void clearWord() {

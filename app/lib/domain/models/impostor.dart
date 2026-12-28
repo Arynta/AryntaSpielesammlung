@@ -11,7 +11,7 @@ enum ImpostorPart {
   static ImpostorPart parse(Object? raw) => values.firstWhere((v) => v.wire == raw);
 }
 
-/// Impostor2: wie nah das Wort der Impostor am Wort der anderen liegt. Die Namen gehen so zum Server.
+/// Doppelgänger: wie nah das Wort der Impostor am Wort der anderen liegt. Die Namen gehen so zum Server.
 enum ImpostorWordDistance {
   /// Das Gegenstück aus dem Wortpaar.
   pair,
@@ -54,7 +54,7 @@ class ImpostorSettings {
   /// Nur beim Host gefüllt.
   final String? customWord;
 
-  /// Impostor2: das Wort der Impostor zu [customWord]. Nur beim Host gefüllt.
+  /// Doppelgänger: das Wort der Impostor zu [customWord]. Nur beim Host gefüllt.
   final String? customImpostorWord;
   /// IDs der Kategorien. [categoryNames] sind die Namen dazu in derselben Reihenfolge und in der eigenen Sprache.
   final List<String> allCategories;
@@ -93,7 +93,7 @@ class ImpostorResult {
   final List<String> impostorNames;
   final String word;
 
-  /// Nur bei Impostor2.
+  /// Nur bei Doppelgänger.
   final String? impostorWord;
   final String? category;
   final bool impostorCaught;

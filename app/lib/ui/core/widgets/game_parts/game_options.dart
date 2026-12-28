@@ -63,7 +63,7 @@ class ImpostorForm {
   final List<String> selectedCategories;
   final String categoryHint;
 
-  /// Impostor2: Die Impostor wissen nichts von sich, also gibt es nichts zu sehen.
+  /// Doppelgänger: Die Impostor wissen nichts von sich, also gibt es nichts zu sehen.
   final bool wordPairs;
 
   final ImpostorWordDistance impostorWordDistance;

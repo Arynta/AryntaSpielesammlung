@@ -53,7 +53,7 @@ impl Room {
     }
 
     /// Ein leeres `raw_custom_word` bedeutet: Wort aus der eingebauten Liste nehmen.
-    /// `raw_impostor_word` ist das Wort der Impostor bei Impostor2.
+    /// `raw_impostor_word` ist das Wort der Impostor bei Doppelgänger.
     pub fn configure_impostor(
         &mut self,
         requester: &PlayerId,
@@ -66,11 +66,11 @@ impl Room {
         let word = text::clean_word(raw_custom_word)?;
         let impostor_word = text::clean_word(raw_impostor_word)?;
         if impostor_word.is_some() && word.is_none() {
-            return Err(GameError::new("error.impostor2.crewWordMissing"));
+            return Err(GameError::new("error.doppelgaenger.crewWordMissing"));
         }
         let same_words = matches!((&word, &impostor_word), (Some(a), Some(b)) if a.to_lowercase() == b.to_lowercase());
         if same_words {
-            return Err(GameError::new("error.impostor2.sameWords"));
+            return Err(GameError::new("error.doppelgaenger.sameWords"));
         }
         let changed = sees_category != self.impostor_options.impostor_sees_category
             || word != self.custom_word

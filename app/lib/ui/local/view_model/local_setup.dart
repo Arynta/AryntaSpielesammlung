@@ -138,7 +138,7 @@ class LocalSetup {
     return switch (game) {
       GameType.tabu => rules.tabuProblem(playerCount, teamCount, autoTeams, teams),
       GameType.nobodyIsPerfect || GameType.quizDuel => null,
-      GameType.impostor || GameType.impostor2 => rules.impostorProblem(playerCount, impostorCount),
+      GameType.impostor || GameType.doppelgaenger => rules.impostorProblem(playerCount, impostorCount),
       _ => rules.werwolfProblem(playerCount, werewolfCount, roles),
     };
   }

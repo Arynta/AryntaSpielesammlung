@@ -81,10 +81,10 @@ pub struct Room {
     impostor_categories: Vec<String>,
     /// Vom Host vorgegebenes Wort für die nächste Impostor-Runde.
     custom_word: Option<String>,
-    /// Das Wort der Impostor zu `custom_word`, nur für Impostor2.
+    /// Das Wort der Impostor zu `custom_word`, nur für Doppelgänger.
     custom_impostor_word: Option<String>,
     used_words: Vec<String>,
-    /// Punkte aus allen beendeten Runden Impostor und Impostor2.
+    /// Punkte aus allen beendeten Runden Impostor und Doppelgänger.
     impostor_scores: HashMap<PlayerId, u32>,
     /// Fehlt bei automatischer Anzahl passend zur Spielerzahl.
     werewolf_count: Option<usize>,

@@ -4,7 +4,8 @@
 enum GameType {
   werwolf('WERWOLF'),
   impostor('IMPOSTOR'),
-  impostor2('IMPOSTOR2'),
+  /// Auf der Leitung und in gespeicherten Einstellungen weiter der frühere Name, siehe Backend.
+  doppelgaenger('IMPOSTOR2'),
   tabu('TABU'),
   nobodyIsPerfect('NOBODY_IS_PERFECT'),
   quizDuel('QUIZ_DUEL'),

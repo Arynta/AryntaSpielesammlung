@@ -375,11 +375,11 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   - Jede Frage braucht eine Begründung (`explanation`, höchstens zwei Sätze) in beiden Dateien. Sie
     steht beim Auflösen unter den Antworten.
 
-## 9. Impostor2
+## 9. Doppelgänger
 
 ### 9.1 Ähnliches Wort statt keinem, Impostor wissen nichts
 
-- **Entscheidung:** Impostor2 ist ein eigenes Spiel in der Lobby und lokal, läuft aber mit derselben
+- **Entscheidung:** Doppelgänger ist ein eigenes Spiel in der Lobby und lokal, läuft aber mit derselben
   Spiellogik wie Impostor (`ImpostorGame`). Der Unterschied ist nur `SecretWord::impostor_word`: Ist es
   gesetzt, bekommen die Impostor dieses Wort, und ihre Karte sagt bis zur Auflösung `CREW`. Die
   Auflösung zeigt beide Wörter.
@@ -387,56 +387,57 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   man doppelt pflegen.
 - **Wo im Code:** `ImpostorGame::visible_part`, `ImpostorGame::word_for`, `ImpostorDeal.wordFor`,
   `ImpostorDeal.knowsIsImpostor`.
-- **Achtung:** Die Häkchen „Impostor sehen sich“ und „Impostor sieht die Kategorie“ sind bei Impostor2
+- **Achtung:** Die Häkchen „Impostor sehen sich“ und „Impostor sieht die Kategorie“ sind bei Doppelgänger
   ausgeblendet und wirken nicht. Die Kategorie sehen alle, beide Wörter gehören dazu.
 
 ### 9.2 Wortpaare in der Impostor-Wortliste
 
 - **Entscheidung:** Jede Kategorie in `backend/games/impostor-words.json` (und `-en.json`) hat neben
   `words` auch `pairs` mit ähnlichen Wörtern. Welches Wort eines Paares die Crew bekommt, wird pro
-  Runde gelost. Impostor und Impostor2 teilen sich Kategorien und Einstellungen in der Lobby.
+  Runde gelost. Impostor und Doppelgänger teilen sich Kategorien und Einstellungen in der Lobby.
 - **Grund:** Die Kategorien stehen so nur an einer Stelle.
 - **Wo im Code:** `impostor_words::pairs_in`, `SecretWord::pick_pair` (Backend), `pickPair` (lokal).
 - **Achtung:**
   - Die Wortpaare und die meisten Wörter hat eine KI geschrieben, sie sind noch nicht gegengelesen.
   - Ein Wort darf in der ganzen Datei nur einmal unter `words` stehen, auch über Kategorien hinweg
     (Test `wortliste_hat_keine_doppelten`). Das gilt auch für die Übersetzung.
-  - Benutzte Wörter merkt sich der Raum gemeinsam für Impostor und Impostor2. Ein Paar gilt als
+  - Benutzte Wörter merkt sich der Raum gemeinsam für Impostor und Doppelgänger. Ein Paar gilt als
     benutzt, wenn sein erstes Wort schon dran war.
   - Jede Kategorie braucht in beiden Sprachen gleich viele Paare (Test
     `jede_kategorie_hat_gleich_viele_paare_in_beiden_sprachen`).
 
 ### 9.3 Eigenes Wortpaar der Spielleitung
 
-- **Entscheidung:** Bei Impostor2 gibt die Spielleitung zwei Wörter ein: eins für alle und eins für
+- **Entscheidung:** Bei Doppelgänger gibt die Spielleitung zwei Wörter ein: eins für alle und eins für
   die Impostor. Über die Leitung geht das zweite Wort als `customImpostorWord` in `configureImpostor`.
   Wie beim eigenen Wort bei Impostor spielt die Spielleitung dann nicht mit, und das Paar gilt nur
   für eine Runde.
 - **Grund:** Ein zufälliges zweites Wort zu einem frei eingegebenen Wort gibt es nicht.
 - **Wo im Code:** `Room::configure_impostor`, `Room::next_secret`, `AppController.saveWord`.
 - **Achtung:**
-  - Abgelehnt wird ein Impostor-Wort ohne Wort für alle (`error.impostor2.crewWordMissing`) und zwei
-    gleiche Wörter, Groß- und Kleinschreibung egal (`error.impostor2.sameWords`).
-  - Ist nur das Wort für alle gesetzt, startet Impostor2 nicht (`hint.impostor2.impostorWordMissing`).
+  - Abgelehnt wird ein Impostor-Wort ohne Wort für alle (`error.doppelgaenger.crewWordMissing`) und zwei
+    gleiche Wörter, Groß- und Kleinschreibung egal (`error.doppelgaenger.sameWords`).
+  - Ist nur das Wort für alle gesetzt, startet Doppelgänger nicht (`hint.doppelgaenger.impostorWordMissing`).
     Impostor dagegen startet und ignoriert das zweite Wort.
   - `customImpostorWord` ist optional. Ältere Apps schicken es nicht und verhalten sich wie vorher.
 
 ### 9.4 Bewusst offen
 
-- Der Name „Impostor2“ ist ein Arbeitstitel. Er steht in `game.IMPOSTOR2.name`
+- Das Spiel hieß bis Dezember 2026 „Impostor2“. Der angezeigte Name steht in `game.IMPOSTOR2.name`
   (`backend/i18n/messages*.properties`) und in `_games` (`app/lib/ui/local/widgets/local_setup.dart`).
-  Die Kennung `IMPOSTOR2` auf der Leitung und in gespeicherten Einstellungen bleibt beim Umbenennen gleich.
+  Die Kennung `IMPOSTOR2` auf der Leitung und in gespeicherten Einstellungen ist geblieben: Installierte Apps
+  kennen keine andere und könnten sonst keinen Raum mehr anzeigen.
 - Eigene Bilder fehlen: Lobby und lokale Einrichtung zeigen das Impostor-Bild, die Spielkarte einen
-  Farbverlauf. Die Überschrift im Spiel lautet weiter „Impostor · Runde …“.
+  Farbverlauf.
 
-### 9.5 Startspieler aus allen Mitspielern (Impostor und Impostor2)
+### 9.5 Startspieler aus allen Mitspielern (Impostor und Doppelgänger)
 
 - **Entscheidung:** Ist „Startspieler auslosen“ an, kommt der Startspieler bei beiden Spielen aus allen
   Mitspielern, auch aus den Impostorn. Früher kam er immer aus der Crew.
-- **Grund:** Kam er nur aus der Crew, wussten alle: Wer anfängt, ist kein Impostor. Bei Impostor2
+- **Grund:** Kam er nur aus der Crew, wussten alle: Wer anfängt, ist kein Impostor. Bei Doppelgänger
   erfuhr der Startspieler zusätzlich, dass er selbst Crew ist.
 - **Wo im Code:** `ImpostorGame::new`, `dealImpostor`. Tests:
-  `startspieler_kann_auch_ein_impostor_sein` in `backend/tests/impostor.rs` und `impostor2.rs`.
+  `startspieler_kann_auch_ein_impostor_sein` in `backend/tests/impostor.rs` und `doppelgaenger.rs`.
 - **Achtung:** Beim normalen Impostor kann jetzt ein Impostor anfangen, der kein Wort kennt. Er muss
   dann mit einem allgemeinen Hinweis bluffen.
 
@@ -449,14 +450,14 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Wo im Code:** `impostor_words::preselected_category_ids` (Raum), `GameData.preselectedCategoryIds`
   (lokal). Test: `anfangs_sind_alle_kategorien_ausser_minecraft_gewaehlt`.
 - **Promis** (`celebrities`): anfangs angehakt, wie die normalen Kategorien. 86 Namen aus Politik, Sport,
-  Musik, Film und Fernsehen, Internet und Geschichte, 26 Paare für Impostor2, nie zwei aus demselben
+  Musik, Film und Fernsehen, Internet und Geschichte, 26 Paare für Doppelgänger, nie zwei aus demselben
   Fach. Die Namen sind in beiden Sprachen fast gleich.
   - Das Paar „Friedrich Merz / KI“ ist gewollt, obwohl KI kein Promi ist. Wer „KI“ bekommt, kann sich
     durch die Kategorie verraten.
   - Promis ändern sich. Die Liste sollte ab und zu jemand durchsehen.
 - **Achtung:**
   - Die Kategorie hat 259 Wörter (Items und Blöcke der Java-Edition, ohne Mobs, ohne Farb- und
-    Holzvarianten, Werkzeuge und Rüstung nur mit einem Material) und 32 Paare für Impostor2. Die Paare
+    Holzvarianten, Werkzeuge und Rüstung nur mit einem Material) und 32 Paare für Doppelgänger. Die Paare
     sind bewusst nur verwandt, z. B. „Erde / Eichenholzbretter“.
   - Die offiziellen Namen hat eine KI aus dem Gedächtnis geschrieben. Gerade die deutschen sollte
     jemand gegenlesen, der Minecraft auf Deutsch spielt.
@@ -475,7 +476,7 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 
 ### 9.7 Wie nah das Impostor-Wort liegt (4 Stufen)
 
-- **Entscheidung:** Nur bei Impostor2 wählt der Host eine Stufe, anfangs „Sehr nah“. Das Wort der Crew
+- **Entscheidung:** Nur bei Doppelgänger wählt der Host eine Stufe, anfangs „Sehr nah“. Das Wort der Crew
   ist immer eine Seite eines Paares, nur das Wort des Impostors ändert sich:
 
   | Stufe | Wert | Topf für das Impostor-Wort |
@@ -490,7 +491,7 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   verschieden schwer.
 - **Wo im Code:** `ImpostorWordDistance`, `SecretWord::draw_impostor_word` und
   `impostor_words::all_words_in` (online), `drawImpostorWord` in `impostor_rules.dart` (lokal). Feld
-  `impostorWordDistance` in `setImpostorOptions` und `impostorSettings`. Tests in `tests/impostor2.rs`
+  `impostorWordDistance` in `setImpostorOptions` und `impostorSettings`. Tests in `tests/doppelgaenger.rs`
   (`sehr_nah_…`, `mittel_…`, `weit_weg_…`, `zufaellig_…`) und `local_games_test.dart`.
 - **Ältere Apps:** Sie kennen nur das frühere Häkchen `randomImpostorWord`. Der Server liest es weiter
   (an = Mittel, aus = Sehr nah) und schickt es weiter mit (an nur bei Mittel). Lokal gespeicherte
@@ -503,7 +504,7 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   und Namen wie bei Impostor, wo es passt (Tiere, Essen und Trinken, Orte …), dazu Körper und
   Gesundheit, Schule und Technik, Fantasie und Märchen, Alltag und Valorant. Der Host hakt Kategorien an
   wie beim Quiz-Duell, es kommen nur Karten daraus. Die letzte angehakte lässt sich nicht abwählen.
-- **Valorant:** bei Impostor/Impostor2 74 Wörter (Agenten, Karten, Waffen, Spielbegriffe, Ränge) und
+- **Valorant:** bei Impostor/Doppelgänger 74 Wörter (Agenten, Karten, Waffen, Spielbegriffe, Ränge) und
   12 Paare aus verschiedenen Bereichen (z. B. „Jett / Operator“), bei Tabu 30 Karten. Überall
   `"preselected": false`, also anfangs nicht angehakt.
 - **Wo im Code:** `cards::cards_in` und `Room::set_tabu_categories` (online, Nachricht
