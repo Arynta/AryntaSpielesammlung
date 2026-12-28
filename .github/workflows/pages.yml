@@ -41,6 +41,12 @@ jobs:
           --dart-define=BACKEND_URL=${{ vars.VITE_BACKEND_URL }}
           "--dart-define=MAPILLARY_TOKEN=${{ vars.MAPILLARY_TOKEN }}"
           --dart-define=GOOGLE_MAPS_KEY=${{ vars.GOOGLE_MAPS_KEY }}
+      # Link-Vorschauen brauchen die volle Adresse des Bildes. Das grep bricht ab, falls die Zeile fehlt.
+      - env:
+          PAGE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          sed -i "s|content=\"vorschau.jpg\"|content=\"$PAGE_URL/vorschau.jpg\"|" build/web/index.html
+          grep -q "content=\"$PAGE_URL/vorschau.jpg\"" build/web/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: app/build/web
