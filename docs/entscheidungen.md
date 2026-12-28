@@ -578,3 +578,39 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Grund:** Mit 15 bis 19 Wörtern je Kategorie wiederholte sich nach wenigen Abenden alles.
 - **Achtung:** Die neuen Inhalte hat eine KI aus eigenem Wissen geschrieben, in beiden Sprachen. Sie sind
   nicht mit Quellen geprüft.
+
+## 13. Punkte, Hilfe für die Spielleitung und später dazukommen
+
+Alles hier gilt nur online. Der lokale Modus ist unverändert.
+
+### 13.1 Punktestand bei Impostor und Buzzer
+
+- **Entscheidung:** Impostor-Punkte gehören zum Raum und zählen, bis er zu ist. Buzzer-Punkte gehören zum
+  Spiel und sind nach der Rückkehr in die Lobby weg.
+- **Grund:** Impostor besteht aus vielen kurzen Runden, ein Buzzer-Quiz ist ein einziges Spiel.
+- **Wo im Code:** `ImpostorGame::points_of`, `Room::bank_impostor_points`, `BuzzerGame::judge`.
+- **Achtung:**
+  - Gutgeschrieben wird erst, wenn die beendete Runde verworfen wird (nächste Runde oder Lobby). Bis dahin
+    rechnet die Ansicht die Punkte der Runde dazu. So zählt keine Runde doppelt.
+  - `judgeBuzzer` nennt den gemeinten Spieler. Ein Doppeltipp auf „Falsch“ trifft deshalb nicht den Nächsten.
+
+### 13.2 Aufwach-Liste und Tote bei Werwolf
+
+- **Entscheidung:** Die Spielleitung bekommt nachts eine Liste der Rollen im Spiel, wenn sie nicht selbst
+  mitspielt. Tote hakt sie von Hand ab, auch wenn sie mitspielt. Einen Sieger rechnet die App nicht aus.
+- **Grund:** Spielt sie selbst mit, würde die Liste ihr alle Rollen verraten. Wer stirbt, entscheidet sich am
+  Tisch, das kann der Server nicht wissen.
+- **Wo im Code:** `WerwolfGame::night_calls`, `Room::set_alive`, `NightCallList`.
+- **Achtung:**
+  - Karten, die beim Dieb in der Mitte liegen, stehen mit in der Liste, denn er kann sie genommen haben.
+  - Die Häkchen gelten nur für diese Nacht und nur auf diesem Handy. Nach dem Neuladen sind sie weg.
+
+### 13.3 Später dazukommen
+
+- **Entscheidung:** Beitreten geht jederzeit, solange das Spielerlimit reicht. Wer wartet, bekommt vom
+  laufenden Spiel nichts geschickt, auch keine Auflösung.
+- **Grund:** Vorher mussten Nachzügler warten, bis alle zurück in der Lobby waren.
+- **Wo im Code:** `Room::is_waiting`, `Game::takes_part`, `waitingView`. Tests: `backend/tests/late_join.rs`.
+- **Achtung:**
+  - Ein neues Spiel muss `takes_part` richtig beantworten, sonst sieht ein Wartender geheime Dinge.
+  - Bei Tabu mit selbst gewählten Teams kommt man ins kleinste Team.

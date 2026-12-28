@@ -101,7 +101,7 @@ die Adresszeile, das Teilen des Raumlinks und E-Mail-Links.
 | `local/widgets/` | Ansichten des lokalen Modus. `local.dart` wählt die Ansicht, dazu `local_setup`, `local_cards`, `local_tabu`, `local_nobody_is_perfect` und `local_quiz_duel`. |
 | `core/widgets/players.dart` | Mitspielerliste und Bereit-Knopf. |
 | `legal/widgets/` | `impressum.dart` und `datenschutz.dart`, gemeinsamer Aufbau in `legal_layout.dart`. Der Text steht auch in `web/`, Änderungen also an beiden Stellen machen. |
-| `games/widgets/` | Je eine Datei pro Spiel mit den Online-Ansichten während des Spiels. |
+| `games/widgets/` | Je eine Datei pro Spiel mit den Online-Ansichten während des Spiels. Dazu `waiting.dart` für alle, die mitten im Spiel dazukommen. |
 
 ### Startseite im TV-Stil
 

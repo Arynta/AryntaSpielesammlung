@@ -20,13 +20,13 @@ wird. Der läuft komplett im Browser.
 
 | Spiel | ab Spielern | Worum es geht |
 | --- | --- | --- |
-| Werwolf | 4 | Rollen werden geheim verteilt, die Spielleitung schaltet zwischen Nacht und Tag um. Anzahl der Werwölfe und Sonderrollen sind einstellbar. |
-| Impostor | 3 | Alle kennen dasselbe Wort, nur der Impostor nicht. Danach wird abgestimmt. |
+| Werwolf | 4 | Rollen werden geheim verteilt, die Spielleitung schaltet zwischen Nacht und Tag um. Spielt sie nicht selbst mit, sieht sie nachts eine Liste zum Abhaken, wer aufwacht. Tote hakt sie ab. Anzahl der Werwölfe und Sonderrollen sind einstellbar. |
+| Impostor | 3 | Alle kennen dasselbe Wort, nur der Impostor nicht. Danach wird abgestimmt. Online mit Punktestand. |
 | Impostor2 | 3 | Wie Impostor, aber der Impostor bekommt ein ähnliches Wort und weiß nicht, dass er Impostor ist. |
 | Tabu | 4 | Zwei Teams, Begriffe erklären ohne die verbotenen Wörter, mit Zeitlimit und Buzzer. |
 | Nobody is Perfect | 3 | Jeder erfindet eine Antwort auf eine kuriose Frage, dann wird die echte gesucht. |
 | Quiz-Duell | 2 (lokal 1) | Fragen mit vier Antworten aus wählbaren Kategorien, richtig getippt gibt einen Punkt. Lokal auch allein. |
-| Buzzer | 2 | Werkzeug fürs Quiz: Wer zuerst drückt, ist dran. |
+| Buzzer | 2 | Werkzeug fürs Quiz: Wer zuerst drückt, ist dran. Die Spielleitung wertet „Richtig“ (1 Punkt) oder „Falsch“ (der Nächste ist dran). |
 
 Was für alle Spiele gilt:
 
@@ -34,6 +34,8 @@ Was für alle Spiele gilt:
 - Die Spielleitung kann in der Lobby Spieler entfernen und ein Spielerlimit setzen (höchstens 20).
 - Jeder sieht nur seine eigenen geheimen Infos.
 - Seite neu laden oder Handy sperren: man landet wieder im selben Raum.
+- Wer mitten im Spiel beitritt, wartet auf einer eigenen Seite und spielt ab der nächsten Runde mit. Beim
+  Buzzer ist man sofort dabei, bei Werwolf erst nach der Rückkehr in die Lobby.
 - Wer die Verbindung verliert, wird als "offline" angezeigt.
 - Einladen geht in der Lobby per Link oder QR-Code.
 - Solange ein Spiel läuft, bleibt das Display an. In der Lobby darf es ausgehen.
@@ -55,6 +57,10 @@ Impostor2 läuft wie Impostor, auch online und lokal. Anders ist nur, was die Im
 | Auswahl „Impostor-Wort“ (Standard „Sehr nah“) | gibt es nicht | Sehr nah: das Gegenstück. Mittel: irgendein Wort derselben Kategorie. Weit weg: irgendein Wort der angehakten Kategorien. Zufällig: jede Runde eine dieser drei Stufen. Bei Mittel und Weit weg kann auch das Gegenstück kommen. |
 | Eigenes Wort der Spielleitung | ein Wort | zwei Wörter: eins für alle, eins für die Impostor (z. B. „Friedrich Merz“ und „KI“) |
 | Auflösung | Impostor und das Wort | Impostor und beide Wörter |
+
+Online zählt ein Punktestand über alle Runden im Raum, für beide Spiele zusammen: 1 Punkt für jede Stimme auf
+einen Impostor, 2 Punkte für jeden Impostor, wenn keiner erwischt wird. Für die eigene Stimme bekommen
+Impostor nichts.
 
 Anzahl der Impostor, Startspieler und Kategorien teilen sich beide Spiele in der Lobby. Wer
 umschaltet, behält seine Einstellungen. Der Startspieler wird bei beiden aus allen Mitspielern
@@ -260,6 +266,7 @@ Warum Dinge so gebaut sind (Sprachen, Sicherheitsgrenzen, Layout) und was bewuss
 | Tabu-Karte oder Tabu-Kategorie | In beiden `tabu-cards*.json` unter `categories`, jede Kategorie mit `id`, `name` und `cards`. Gleiche `id` und gleich viele Karten in beiden Sprachen. |
 | Wortpaare für Impostor2 | `pairs` je Kategorie in `backend/games/impostor-words.json` und `impostor-words-en.json`, z. B. `["Kaffee", "Tee"]`. Ein neues Paar in **beiden** Dateien in derselben Kategorie anlegen, die beiden Wörter müssen verschieden sein. Die Tests in `backend/tests/impostor2.rs` prüfen das. Danach `dart run tool/sync_assets.dart`. |
 | Englische Fassung | Spieldaten: dieselben Dateien mit `-en` (`tabu-cards-en.json` usw.). Texte der App: `app/lib/l10n/app_de.arb` und `app_en.arb`. Meldungen des Servers: `backend/i18n/messages*.properties`. Impressum und Datenschutz: `app/lib/ui/legal/content/`, maßgeblich ist die deutsche Fassung. Die Flagge oben rechts schaltet um. |
+| Wann eine Werwolf-Rolle nachts aufwacht | `night` an der Rolle in beiden `werwolf-roles*.json`: `order` (Reihenfolge), `when` (`first`, `every`, `even`) und `task` (Hinweis für die Spielleitung). Ohne `night` steht sie nicht in der Liste. |
 | Regeln der Werwolf-Verteilung | `backend/src/game/werwolf.rs` |
 | Ablauf eines Spiels | die Datei des Spiels in `backend/src/game/`, z. B. `tabu.rs`, und die passenden Methoden in `room/play.rs` |
 | Nachrichten zwischen Handy und Server | `backend/src/server/message.rs`, `hub.rs` und `app/lib/domain/models/messages.dart` (beide Seiten gleich halten) |
