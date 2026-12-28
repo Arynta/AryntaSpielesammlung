@@ -423,10 +423,8 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 
 ### 9.4 Bewusst offen
 
-- Das Spiel hieß bis Dezember 2026 „Impostor2“. Der angezeigte Name steht in `game.IMPOSTOR2.name`
+- Das Spiel hieß bis Dezember 2026 „Impostor2“. Der angezeigte Name steht in `game.DOPPELGAENGER.name`
   (`backend/i18n/messages*.properties`) und in `_games` (`app/lib/ui/local/widgets/local_setup.dart`).
-  Die Kennung `IMPOSTOR2` auf der Leitung und in gespeicherten Einstellungen ist geblieben: Installierte Apps
-  kennen keine andere und könnten sonst keinen Raum mehr anzeigen.
 - Eigene Bilder fehlen: Lobby und lokale Einrichtung zeigen das Impostor-Bild, die Spielkarte einen
   Farbverlauf.
 

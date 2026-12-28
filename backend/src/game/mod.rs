@@ -43,8 +43,6 @@ pub use werwolf::{Role, WerwolfGame, role_distribution, roles};
 pub enum GameType {
     Werwolf,
     Impostor,
-    /// Auf der Leitung weiter `IMPOSTOR2`: Schon installierte Apps kennen das Spiel nur unter diesem Namen.
-    #[serde(rename = "IMPOSTOR2")]
     Doppelgaenger,
     Tabu,
     NobodyIsPerfect,
@@ -71,7 +69,7 @@ impl GameType {
         match self {
             Self::Werwolf => "WERWOLF",
             Self::Impostor => "IMPOSTOR",
-            Self::Doppelgaenger => "IMPOSTOR2",
+            Self::Doppelgaenger => "DOPPELGAENGER",
             Self::Tabu => "TABU",
             Self::NobodyIsPerfect => "NOBODY_IS_PERFECT",
             Self::QuizDuel => "QUIZ_DUEL",

@@ -349,13 +349,3 @@ fn impostor_wort_ist_anfangs_sehr_nah_und_fuer_alle_sichtbar() {
         .expect("Host");
     assert_eq!(settings(&room).impostor_word_distance, ImpostorWordDistance::Any);
 }
-
-/// Installierte Apps kennen nur den früheren Namen und verwerfen sonst jede Ansicht.
-#[test]
-fn heisst_auf_der_leitung_weiter_impostor2() {
-    assert_eq!(GameType::Doppelgaenger.id(), "IMPOSTOR2");
-    assert_eq!(
-        serde_json::to_value(GameType::Doppelgaenger).expect("serialisierbar"),
-        "IMPOSTOR2"
-    );
-}
