@@ -365,13 +365,13 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Wo im Code:** `backend/games/quiz-duell-questions.json` und `-en.json`, `quiz_questions::pick`,
   `pickQuizQuestions`.
 - **Achtung:**
-  - Gemerkt wird online pro Raum, lokal nur bis zum Neuladen der Seite oder bis man den lokalen Modus
-    verlässt.
-  - Jede Kategorie hat 20 Fragen. Mit nur einer Kategorie hat eine Runde deshalb höchstens 20 Fragen,
-    auch wenn 30 eingestellt sind.
-  - Die 200 Fragen stammen vom Besitzer, einige wurden berichtigt oder gekürzt. Die falschen Antworten,
-    die Begründungen und die englische Fassung hat eine KI geschrieben; sie sind noch nicht
-    gegengelesen oder mit Quellen geprüft.
+  - Gemerkt wird online pro Raum, lokal dauerhaft im Gerät (siehe 12.1).
+  - Jede Kategorie hat 30 Fragen, so viele wie eine Runde höchstens hat. Eine Kategorie allein reicht
+    also für die längste Runde.
+  - Von den 300 Fragen stammen die ersten 20 je Kategorie vom Besitzer, einige wurden berichtigt oder
+    gekürzt. Die übrigen 10 je Kategorie, alle falschen Antworten, die Begründungen und die englische
+    Fassung hat eine KI geschrieben. Eine KI hat die ersten 200 Fragen in beiden Sprachen auf Fehler
+    durchgelesen und keine gefunden. Mit Quellen oder von einem Menschen geprüft ist noch nichts.
   - Jede Frage braucht eine Begründung (`explanation`, höchstens zwei Sätze) in beiden Dateien. Sie
     steht beim Auflösen unter den Antworten.
 
@@ -398,7 +398,9 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Grund:** Die Kategorien stehen so nur an einer Stelle.
 - **Wo im Code:** `impostor_words::pairs_in`, `SecretWord::pick_pair` (Backend), `pickPair` (lokal).
 - **Achtung:**
-  - Die Wortpaare hat eine KI geschrieben, sie sind noch nicht gegengelesen.
+  - Die Wortpaare und die meisten Wörter hat eine KI geschrieben, sie sind noch nicht gegengelesen.
+  - Ein Wort darf in der ganzen Datei nur einmal unter `words` stehen, auch über Kategorien hinweg
+    (Test `wortliste_hat_keine_doppelten`). Das gilt auch für die Übersetzung.
   - Benutzte Wörter merkt sich der Raum gemeinsam für Impostor und Impostor2. Ein Paar gilt als
     benutzt, wenn sein erstes Wort schon dran war.
   - Jede Kategorie braucht in beiden Sprachen gleich viele Paare (Test
@@ -551,3 +553,28 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Grund:** WhatsApp führt kein JavaScript aus und kennt die Sprache des Empfängers nicht.
 - **Achtung:** Das Bild braucht eine volle Adresse. `pages.yml` setzt sie nach dem Bauen ein und bricht ab,
   wenn die Zeile fehlt. WhatsApp merkt sich Vorschauen, Änderungen erscheinen deshalb verspätet.
+
+## 12. Mehr Inhalte und Merken im lokalen Modus
+
+### 12.1 Lokal gespielte Wörter und Fragen bleiben im Gerät gemerkt
+
+- **Entscheidung:** Der lokale Modus speichert die schon gespielten Impostor-Wörter, Nobody-is-Perfect-
+  und Quiz-Fragen unter `arynta.localPlayed`. Sind alle verbraucht, werden sie gestrichen und es geht von
+  vorne los.
+- **Grund:** Vorher war nach jedem Neuladen alles vergessen, und dieselben Wörter kamen am nächsten Abend
+  wieder.
+- **Wo im Code:** `LocalPlayed`, `forgetLocalData`, `pickWord`, `pickPair`, `pickQuestions`,
+  `pickQuizQuestions`.
+- **Achtung:**
+  - „Meine Daten löschen“ leert auch diese Liste. Der Datenschutztext nennt sie.
+  - Gemerkt wird der Text, nicht eine ID. Nach einem Sprachwechsel oder einer geänderten Frage gilt der
+    Eintrag als neu.
+  - Tabu-Karten merkt sich nur die laufende Partie.
+
+### 12.2 Neue Wörter und Fragen
+
+- **Entscheidung:** Die zehn normalen Impostor-Kategorien haben 70 bis 87 Wörter und 35 oder 36 Paare,
+  Nobody is Perfect 174 Fragen und das Quiz-Duell 30 Fragen je Kategorie.
+- **Grund:** Mit 15 bis 19 Wörtern je Kategorie wiederholte sich nach wenigen Abenden alles.
+- **Achtung:** Die neuen Inhalte hat eine KI aus eigenem Wissen geschrieben, in beiden Sprachen. Sie sind
+  nicht mit Quellen geprüft.
