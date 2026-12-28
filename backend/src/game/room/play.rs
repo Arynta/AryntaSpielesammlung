@@ -53,6 +53,7 @@ impl Room {
         };
         self.require_startable()?;
         let game = self.new_game(kind, round, rng)?;
+        self.bank_impostor_points();
         self.begin(game);
         Ok(())
     }
@@ -60,7 +61,9 @@ impl Room {
     /// Zurück in die Lobby, z. B. um ein anderes Spiel zu wählen.
     pub fn back_to_lobby(&mut self, requester: &PlayerId) -> GameResult {
         self.require_host(requester)?;
+        self.bank_impostor_points();
         self.players.retain(|_, player| player.connected);
+        self.impostor_scores.retain(|id, _| self.players.contains_key(id));
         for player in self.players.values_mut() {
             player.alive = true;
         }
@@ -102,6 +105,16 @@ impl Room {
         running!(self, Impostor)?.vote(voter, target, &self.players)?;
         self.touch();
         Ok(())
+    }
+
+    /// Schreibt die Punkte der beendeten Runde gut. Nur aufrufen, wenn die Runde gleich danach verworfen wird,
+    /// sonst zählt sie doppelt.
+    fn bank_impostor_points(&mut self) {
+        if let Some(Game::Impostor(game)) = &self.game {
+            for id in self.players.keys() {
+                *self.impostor_scores.entry(id.clone()).or_insert(0) += game.points_of(id);
+            }
+        }
     }
 
     // ---- Nobody is Perfect und Quiz-Duell ------------------------------

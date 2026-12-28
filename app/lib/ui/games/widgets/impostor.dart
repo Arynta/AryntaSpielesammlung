@@ -154,6 +154,10 @@ List<Widget> _result(AppController controller, RoomView room, ImpostorResult res
       votes: {for (final v in result.votes) v.playerId: v.votes},
       impostorIds: result.impostorIds.toSet(),
     ),
+    if (result.scores.isNotEmpty)
+      PointTable([
+        for (final s in result.scores) (name: room.nameOf(s.playerId), score: s.score, gained: s.gained),
+      ], title: texts.standings),
     ActionColumn(
       children: afterRound(
         controller,

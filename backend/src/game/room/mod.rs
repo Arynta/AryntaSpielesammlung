@@ -84,6 +84,8 @@ pub struct Room {
     /// Das Wort der Impostor zu `custom_word`, nur für Impostor2.
     custom_impostor_word: Option<String>,
     used_words: Vec<String>,
+    /// Punkte aus allen beendeten Runden Impostor und Impostor2.
+    impostor_scores: HashMap<PlayerId, u32>,
     /// Fehlt bei automatischer Anzahl passend zur Spielerzahl.
     werewolf_count: Option<usize>,
     werwolf_roles: Vec<String>,
@@ -131,6 +133,7 @@ impl Room {
             custom_word: None,
             custom_impostor_word: None,
             used_words: Vec::new(),
+            impostor_scores: HashMap::new(),
             werewolf_count: None,
             werwolf_roles: vec![roles::SEER.to_owned()],
             werwolf_host_is_game_master: false,
@@ -267,6 +270,7 @@ impl Room {
     fn remove_player(&mut self, player: &PlayerId) {
         self.players.shift_remove(player);
         self.chosen_teams.remove(player);
+        self.impostor_scores.remove(player);
     }
 
     fn require(&self, player: &PlayerId) -> GameResult<&Player> {

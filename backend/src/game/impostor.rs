@@ -13,7 +13,7 @@ use crate::error::{GameError, GameResult};
 use crate::i18n::{Language, Text};
 
 use super::player::{PlayerId, Roster, is_connected, name_of};
-use super::{GameType, ImpostorResult, ImpostorView, MAX_PLAYERS, Phase, VoteCount};
+use super::{GameType, ImpostorResult, ImpostorScore, ImpostorView, MAX_PLAYERS, Phase, VoteCount};
 
 /// Die eingebaute Wortliste. Kategorien heißen in jeder Sprache anders, deshalb wählt der Host sie
 /// über ihre ID.
@@ -327,6 +327,11 @@ pub enum Part {
     GameMaster,
 }
 
+/// Für die eigene Stimme auf einen Impostor.
+const POINTS_FOR_RIGHT_VOTE: u32 = 1;
+/// Für jeden Impostor, wenn keiner erwischt wurde.
+const POINTS_FOR_ESCAPE: u32 = 2;
+
 #[derive(Debug)]
 pub struct ImpostorGame {
     participants: Vec<PlayerId>,
@@ -461,7 +466,31 @@ impl ImpostorGame {
         }
     }
 
-    pub(super) fn view_for(&self, player: &PlayerId, roster: &Roster) -> ImpostorView {
+    /// Punkte für diese Runde, vor der Auflösung überall 0.
+    pub fn points_of(&self, player: &PlayerId) -> u32 {
+        if self.phase != Phase::Result {
+            return 0;
+        }
+        if self.impostors.contains(player) {
+            return if self.impostor_caught() { 0 } else { POINTS_FOR_ESCAPE };
+        }
+        match self.votes.get(player) {
+            Some(target) if self.impostors.contains(target) => POINTS_FOR_RIGHT_VOTE,
+            _ => 0,
+        }
+    }
+
+    pub(super) fn takes_part(&self, player: &PlayerId) -> bool {
+        self.participants.contains(player) || self.game_master.as_ref() == Some(player)
+    }
+
+    /// `earlier_scores` sind die Punkte aus den Runden davor.
+    pub(super) fn view_for(
+        &self,
+        player: &PlayerId,
+        roster: &Roster,
+        earlier_scores: &HashMap<PlayerId, u32>,
+    ) -> ImpostorView {
         let part = self.visible_part(player);
         let is_impostor = part == Part::Impostor;
         let fellow_impostors = if is_impostor && self.impostors_see_each_other {
@@ -487,11 +516,11 @@ impl ImpostorGame {
             participant_ids: self.participants.clone(),
             voted_ids: self.votes.keys().cloned().collect(),
             your_vote: self.votes.get(player).cloned(),
-            result: (self.phase == Phase::Result).then(|| self.result(roster)),
+            result: (self.phase == Phase::Result).then(|| self.result(roster, earlier_scores)),
         }
     }
 
-    fn result(&self, roster: &Roster) -> ImpostorResult {
+    fn result(&self, roster: &Roster, earlier_scores: &HashMap<PlayerId, u32>) -> ImpostorResult {
         let votes = self.votes_per_target();
         let mut tally: Vec<VoteCount> = self
             .participants
@@ -517,7 +546,24 @@ impl ImpostorGame {
             category: self.secret.category.clone(),
             impostor_caught: self.impostor_caught(),
             votes: tally,
+            scores: self.scores(roster, earlier_scores),
         }
+    }
+
+    /// In Beitrittsreihenfolge. Auch die Spielleitung steht drin, sie hat vielleicht Punkte aus früheren Runden.
+    fn scores(&self, roster: &Roster, earlier_scores: &HashMap<PlayerId, u32>) -> Vec<ImpostorScore> {
+        roster
+            .keys()
+            .filter(|id| self.takes_part(id))
+            .map(|id| {
+                let gained = self.points_of(id);
+                ImpostorScore {
+                    player_id: id.clone(),
+                    score: earlier_scores.get(id).copied().unwrap_or(0) + gained,
+                    gained,
+                }
+            })
+            .collect()
     }
 
     fn votes_per_target(&self) -> HashMap<&PlayerId, usize> {

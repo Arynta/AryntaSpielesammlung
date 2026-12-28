@@ -86,7 +86,9 @@ class ImpostorResult {
       impostorWord = j['impostorWord'] as String?,
       category = j['category'] as String?,
       impostorCaught = j['impostorCaught'] as bool,
-      votes = parseList(j['votes'], VoteCount.fromJson);
+      votes = parseList(j['votes'], VoteCount.fromJson),
+      // Fehlt bei einem älteren Server
+      scores = parseList(j['scores'] ?? const [], ImpostorScore.fromJson);
   final List<String> impostorIds;
   final List<String> impostorNames;
   final String word;
@@ -96,6 +98,18 @@ class ImpostorResult {
   final String? category;
   final bool impostorCaught;
   final List<VoteCount> votes;
+  final List<ImpostorScore> scores;
+}
+
+/// [score] zählt alle Runden in diesem Raum, [gained] nur die letzte.
+class ImpostorScore {
+  ImpostorScore.fromJson(Json j)
+    : playerId = j['playerId'] as String,
+      score = j['score'] as int,
+      gained = j['gained'] as int;
+  final String playerId;
+  final int score;
+  final int gained;
 }
 
 class ImpostorView {

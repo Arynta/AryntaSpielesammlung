@@ -621,3 +621,74 @@ fn wortliste_hat_keine_doppelten() {
         assert_eq!(impostor_words::category_names(language).len(), categories.len());
     }
 }
+
+/// (Punkte gesamt, Punkte dieser Runde) nach der Auflösung.
+fn points(room: &Room, player: &PlayerId) -> (u32, u32) {
+    let scores = view(room, player).result.expect("Ergebnis").scores;
+    let own = scores.iter().find(|s| &s.player_id == player).expect("steht drin");
+    (own.score, own.gained)
+}
+
+#[test]
+fn richtige_stimme_gibt_einen_punkt_erwischter_impostor_keinen() {
+    let Four {
+        mut room,
+        impostor,
+        a,
+        b,
+        c,
+    } = voting_with_four();
+    vote(&mut room, &a, &impostor);
+    vote(&mut room, &b, &impostor);
+    vote(&mut room, &c, &a);
+    vote(&mut room, &impostor, &a);
+    // Gleichstand 2:2, der Impostor entwischt. Wer richtig lag, bekommt trotzdem seinen Punkt
+    assert_eq!(points(&room, &a), (1, 1));
+    assert_eq!(points(&room, &c), (0, 0));
+    assert_eq!(points(&room, &impostor), (2, 2));
+}
+
+#[test]
+fn erwischter_impostor_bekommt_nichts() {
+    let room = finished_round();
+    let impostor = impostor_of(&room);
+    assert!(game(&room).impostor_caught());
+    assert_eq!(points(&room, &impostor), (0, 0));
+}
+
+#[test]
+fn punkte_zaehlen_ueber_runden_und_die_lobby_hinweg() {
+    let mut room = finished_round();
+    let first: Vec<u32> = ids(&room).iter().map(|p| points(&room, p).0).collect();
+    assert!(first.iter().sum::<u32>() > 0);
+
+    all_ready(&mut room);
+    room.next_round(&id("p1"), &mut rng(5)).expect("Host");
+    finish_voting(&mut room);
+    let second: Vec<u32> = ids(&room).iter().map(|p| points(&room, p).0).collect();
+    let gained: Vec<u32> = ids(&room).iter().map(|p| points(&room, p).1).collect();
+    for i in 0..first.len() {
+        assert_eq!(second[i], first[i] + gained[i]);
+    }
+
+    room.back_to_lobby(&id("p1")).expect("Host");
+    start(&mut room, 9);
+    // Eine abgebrochene Runde bringt nichts
+    room.back_to_lobby(&id("p1")).expect("Host");
+    start(&mut room, 11);
+    finish_voting(&mut room);
+    for (i, player) in ids(&room).iter().enumerate() {
+        let (score, gained) = points(&room, player);
+        assert_eq!(score, second[i] + gained);
+    }
+}
+
+#[test]
+fn vor_der_aufloesung_verraten_keine_punkte_den_impostor() {
+    let Four {
+        mut room, impostor, a, ..
+    } = voting_with_four();
+    vote(&mut room, &a, &impostor);
+    assert!(view(&room, &a).result.is_none());
+    assert_eq!(game(&room).points_of(&a), 0);
+}

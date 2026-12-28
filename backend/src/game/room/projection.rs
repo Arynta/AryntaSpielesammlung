@@ -82,7 +82,9 @@ impl Room {
         match &self.game {
             None => {}
             Some(Game::Werwolf(game)) => view.werwolf = game.view_for(player, &self.players, language),
-            Some(Game::Impostor(game)) => view.impostor = Some(game.view_for(player, &self.players)),
+            Some(Game::Impostor(game)) => {
+                view.impostor = Some(game.view_for(player, &self.players, &self.impostor_scores))
+            }
             Some(Game::Tabu(game)) => view.tabu = Some(game.view_for(player, now, language)),
             Some(Game::NobodyIsPerfect(game)) => view.nobody_is_perfect = Some(game.view_for(player)),
             Some(Game::QuizDuel(game)) => view.quiz_duel = Some(game.view_for(player)),

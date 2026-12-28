@@ -311,6 +311,7 @@
   "pickedBy": "Getippt: {names}",
   "@pickedBy": {"placeholders": {"names": {"type": "String"}}},
   "points": "Punkte",
+  "standings": "Punktestand",
   "teamRed": "Team Rot",
   "teamBlue": "Team Blau",
   "teamGreen": "Team Grün",

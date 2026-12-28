@@ -421,6 +421,16 @@ pub struct ImpostorResult {
     pub category: Option<String>,
     pub impostor_caught: bool,
     pub votes: Vec<VoteCount>,
+    pub scores: Vec<ImpostorScore>,
+}
+
+/// `score`: alle Runden in diesem Raum, Impostor und Impostor2 zusammen. `gained`: nur diese Runde.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImpostorScore {
+    pub player_id: PlayerId,
+    pub score: u32,
+    pub gained: u32,
 }
 
 #[derive(Debug, Serialize)]
