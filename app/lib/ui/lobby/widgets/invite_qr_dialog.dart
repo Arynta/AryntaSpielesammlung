@@ -45,7 +45,11 @@ class InviteQrDialog extends StatelessWidget {
                 image: true,
                 child: AspectRatio(aspectRatio: 1, child: CustomPaint(painter: QrPainter(url))),
               ),
-              Text(texts.qrCodeHint, textAlign: TextAlign.center, style: TextStyle(color: p.muted)),
+              Text(
+                texts.qrCodeHint,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: p.muted),
+              ),
               AppButton(texts.close, autofocus: true, onPressed: () => Navigator.of(context).pop()),
             ],
           ),
