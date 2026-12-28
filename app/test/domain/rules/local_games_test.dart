@@ -218,7 +218,7 @@ void main() {
           .nonNulls
           .firstOrNull;
       List<ImpostorDeal> deals(ImpostorWordDistance distance) => [
-        for (var seed = 0; seed < 300; seed++)
+        for (var seed = 0; seed < 3000; seed++)
           dealImpostor(
             3,
             ImpostorOptions(
