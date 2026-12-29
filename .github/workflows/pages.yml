@@ -11,8 +11,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -21,12 +19,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # configure-pages liest die Adresse der Seite
+    permissions:
+      contents: read
+      pages: read
     defaults:
       run:
         working-directory: app
     steps:
       - uses: actions/checkout@v5
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           flutter-version: 3.50.0
@@ -35,12 +37,18 @@ jobs:
       - run: flutter pub get
       - run: dart run tool/sync_assets.dart
       - run: flutter test
-      - run: >
+      # Über Umgebungsvariablen, damit ein Wert nie als Befehl gelesen wird
+      - env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          BACKEND_URL: ${{ vars.VITE_BACKEND_URL }}
+          MAPILLARY_TOKEN: ${{ vars.MAPILLARY_TOKEN }}
+          GOOGLE_MAPS_KEY: ${{ vars.GOOGLE_MAPS_KEY }}
+        run: >
           flutter build web --release --no-web-resources-cdn
-          --base-href "${{ steps.pages.outputs.base_path }}/"
-          --dart-define=BACKEND_URL=${{ vars.VITE_BACKEND_URL }}
-          "--dart-define=MAPILLARY_TOKEN=${{ vars.MAPILLARY_TOKEN }}"
-          --dart-define=GOOGLE_MAPS_KEY=${{ vars.GOOGLE_MAPS_KEY }}
+          --base-href "$BASE_PATH/"
+          "--dart-define=BACKEND_URL=$BACKEND_URL"
+          "--dart-define=MAPILLARY_TOKEN=$MAPILLARY_TOKEN"
+          "--dart-define=GOOGLE_MAPS_KEY=$GOOGLE_MAPS_KEY"
       # Link-Vorschauen brauchen die volle Adresse des Bildes. Das grep bricht ab, falls die Zeile fehlt.
       - env:
           PAGE_URL: ${{ steps.pages.outputs.base_url }}
@@ -54,6 +62,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Nur dieser Schritt darf veröffentlichen, dort läuft kein fremder Code
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
