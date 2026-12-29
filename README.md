@@ -36,7 +36,8 @@ Was für alle Spiele gilt:
 - Seite neu laden oder Handy sperren: man landet wieder im selben Raum.
 - Wer mitten im Spiel beitritt, wartet auf einer eigenen Seite und spielt ab der nächsten Runde mit. Beim
   Buzzer ist man sofort dabei, bei Werwolf erst nach der Rückkehr in die Lobby.
-- Wer die Verbindung verliert, wird als "offline" angezeigt.
+- Wer die Verbindung verliert, wird als "offline" angezeigt. Geht die Spielleitung inzwischen in die Lobby
+  zurück, bleibt der Platz bis 2 Minuten nach dem Abbruch frei. Wer das Spiel selbst verlässt, verliert ihn sofort.
 - Einladen geht in der Lobby per Link oder QR-Code.
 - Solange ein Spiel läuft, bleibt das Display an. In der Lobby darf es ausgehen.
 - Ist bei Tabu die Zeit um, tönt das Handy des Erklärers und die anderen vibrieren. Beim Buzzer tönt das

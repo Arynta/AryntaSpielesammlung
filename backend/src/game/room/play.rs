@@ -12,7 +12,7 @@ use crate::game::{
 use crate::i18n::{Language, Text};
 
 use super::lobby::locked_hint;
-use super::{Room, remember};
+use super::{Room, SEAT_HOLD, remember};
 
 /// Holt das laufende Spiel einer Art heraus, sonst ist die Aktion gerade nicht möglich.
 macro_rules! running {
@@ -62,22 +62,48 @@ impl Room {
     pub fn back_to_lobby(&mut self, requester: &PlayerId) -> GameResult {
         self.require_host(requester)?;
         self.bank_impostor_points();
-        self.players.retain(|_, player| player.connected);
+        let now = self.clock.now();
+        self.players.retain(|_, player| {
+            player.seat_held_until = player.offline_since.map(|since| since + SEAT_HOLD);
+            player.connected || player.seat_held_until.is_some_and(|until| until > now)
+        });
         self.impostor_scores.retain(|id, _| self.players.contains_key(id));
         for player in self.players.values_mut() {
             player.alive = true;
         }
-        if self
-            .host_id
-            .as_ref()
-            .is_none_or(|host| !self.players.contains_key(host))
-        {
-            self.host_id = self.players.keys().next().cloned();
-        }
+        self.replace_missing_host();
         self.game = None;
         self.reset_ready();
         self.touch();
         Ok(())
+    }
+
+    /// Wann der nächste freigehaltene Platz verfällt. Im Spiel verfällt keiner, sonst fehlte mitten in der
+    /// Runde jemand.
+    pub fn next_held_seat_ends_at(&self) -> Option<DateTime<Utc>> {
+        if self.game.is_some() {
+            return None;
+        }
+        self.players.values().filter_map(|player| player.seat_held_until).min()
+    }
+
+    /// Für die Uhr im Server: gibt abgelaufene Plätze frei. `true`, wenn sich etwas geändert hat.
+    pub fn expire_held_seats(&mut self) -> bool {
+        if self.game.is_some() {
+            return false;
+        }
+        let now = self.clock.now();
+        let expired: Vec<PlayerId> = self
+            .players
+            .values()
+            .filter(|player| player.seat_held_until.is_some_and(|until| until <= now))
+            .map(|player| player.id().clone())
+            .collect();
+        for player in &expired {
+            self.remove_player(player);
+        }
+        self.replace_missing_host();
+        !expired.is_empty()
     }
 
     // ---- Werwolf -------------------------------------------------------

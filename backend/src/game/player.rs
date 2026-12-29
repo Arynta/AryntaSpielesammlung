@@ -1,5 +1,6 @@
 use std::fmt;
 
+use chrono::{DateTime, Utc};
 use indexmap::IndexMap;
 use serde::Serialize;
 
@@ -44,6 +45,10 @@ pub struct Player {
     name: String,
     pub(super) alive: bool,
     pub(super) connected: bool,
+    /// Seit wann die Verbindung fehlt. `None` auch bei Spielern, die absichtlich gegangen sind.
+    pub(super) offline_since: Option<DateTime<Utc>>,
+    /// So lange bleibt der Platz nach der Rückkehr in die Lobby frei, falls er da keine Verbindung hatte.
+    pub(super) seat_held_until: Option<DateTime<Utc>>,
     pub(super) ready: bool,
     pub(super) language: Language,
 }
@@ -56,6 +61,8 @@ impl Player {
             name,
             alive: true,
             connected: true,
+            offline_since: None,
+            seat_held_until: None,
             ready: false,
             language: Language::De,
         }

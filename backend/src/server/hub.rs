@@ -44,6 +44,7 @@ pub(super) struct ConnectionId(u64);
 pub(super) enum TimerKind {
     TabuTurn,
     GeoBingo,
+    HeldSeat,
 }
 
 /// Ein Weckruf, damit Züge und Abstimmungen pünktlich enden, auch wenn niemand etwas drückt.
@@ -267,7 +268,9 @@ impl Hub {
         let changed = match timer.kind {
             TimerKind::TabuTurn => room.expire_tabu_turn(),
             TimerKind::GeoBingo => room.expire_geo_bingo(),
+            TimerKind::HeldSeat => room.expire_held_seats(),
         };
+        self.rooms.remove_if_empty(&timer.room);
         if changed {
             self.broadcast(&timer.room);
             self.bill(None);
@@ -277,6 +280,7 @@ impl Hub {
             // Auch ohne Änderung: War diese Abstimmung schon früher entschieden, braucht die nächste Frist
             // trotzdem einen Weckruf
             TimerKind::GeoBingo => self.geo_bingo_timer(&timer.room),
+            TimerKind::HeldSeat => self.held_seat_timer(&timer.room),
         }
     }
 
@@ -505,7 +509,11 @@ impl Hub {
                 self.with_room(id, |room, player| room.vote(player, &target))?;
             }
             Command::NextRound => return self.start_round(id, true),
-            Command::BackToLobby => self.with_room(id, Room::back_to_lobby)?,
+            Command::BackToLobby => {
+                let code = self.require_seat(id)?.room;
+                self.with_room(id, Room::back_to_lobby)?;
+                return Ok(self.held_seat_timer(&code));
+            }
             Command::Unknown => return Err(Text::new("error.unknownAction").arg(kind).into()),
         }
         Ok(None)
@@ -749,6 +757,15 @@ impl Hub {
             at,
         })
     }
+
+    fn held_seat_timer(&mut self, code: &RoomCode) -> Option<Timer> {
+        let at = self.rooms.get_mut(code)?.next_held_seat_ends_at()?;
+        Some(Timer {
+            room: code.clone(),
+            kind: TimerKind::HeldSeat,
+            at,
+        })
+    }
 }
 
 #[cfg(test)]
@@ -879,6 +896,43 @@ mod tests {
         clock.advance(Duration::from_secs(50));
         assert!(hub.expire(&cancelled).is_none());
         assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "TURN");
+    }
+
+    #[test]
+    fn wer_bei_der_rueckkehr_in_die_lobby_kurz_kein_netz_hat_behaelt_seinen_platz() {
+        let clock = clock();
+        let (mut hub, mut phones) = ready_room(&clock, "IMPOSTOR", 4);
+        let mut late = Phone::new(&mut hub);
+        let code = phones[0].latest_state().expect("Stand")["code"].clone();
+        late.send(&mut hub, &json!({"type": "join", "code": code, "name": "Lea"}));
+        let joined = late.received().into_iter().find(|m| m["type"] == "joined");
+        let secret = joined.expect("im Raum")["secret"].clone();
+        late.send(&mut hub, &json!({"type": "setReady", "ready": true}));
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "WORD");
+
+        hub.disconnect(phones[1].id);
+        clock.advance(Duration::from_mins(1));
+        hub.disconnect(late.id);
+        let first = phones[0]
+            .send(&mut hub, &json!({"type": "backToLobby"}))
+            .expect("Weckruf für den ersten freien Platz");
+        assert_eq!(player_count(&mut phones[0]), 5);
+
+        clock.advance(Duration::from_mins(1));
+        let second = hub.expire(&first).expect("Weckruf für den zweiten Platz");
+        assert_eq!(player_count(&mut phones[0]), 4);
+
+        let rejoin = json!({"type": "rejoin", "code": code, "secret": secret});
+        assert_eq!(Phone::new(&mut hub).ask(&mut hub, &rejoin)["type"], "state");
+        clock.advance(Duration::from_mins(1));
+        assert!(hub.expire(&second).is_none());
+        assert_eq!(player_count(&mut phones[0]), 4);
+    }
+
+    fn player_count(phone: &mut Phone) -> usize {
+        let state = phone.latest_state().expect("Stand");
+        state["players"].as_array().expect("Liste").len()
     }
 
     #[test]

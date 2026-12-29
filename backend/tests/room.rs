@@ -558,6 +558,65 @@ fn zurueck_in_die_lobby_beendet_das_spiel() {
     assert!(room.view_for(&id("p1")).expect("Ansicht").werwolf.is_none());
 }
 
+#[test]
+fn nach_zwei_minuten_offline_ist_der_platz_bei_der_rueckkehr_in_die_lobby_weg() {
+    let clock = clock();
+    let mut room = room_with(&clock, &["A", "B", "C", "D"]);
+    start(&mut room, 1);
+    room.set_connected(&id("p4"), false);
+    clock.advance(seconds(120));
+    room.set_connected(&id("p3"), false);
+    room.back_to_lobby(&id("p1")).expect("Host");
+    assert_eq!(ids(&room), [id("p1"), id("p2"), id("p3")]);
+}
+
+#[test]
+fn wer_das_spiel_absichtlich_verlaesst_haelt_keinen_platz() {
+    let mut room = started_werwolf(&["A", "B", "C", "D"]);
+    room.leave(&id("p4")).expect("im Raum");
+    room.back_to_lobby(&id("p1")).expect("Host");
+    assert_eq!(room.players().len(), 3);
+}
+
+#[test]
+fn wer_erst_in_der_lobby_offline_geht_behaelt_seinen_platz_wie_bisher() {
+    let clock = clock();
+    let mut room = room_with(&clock, &["A", "B", "C", "D"]);
+    start(&mut room, 1);
+    room.back_to_lobby(&id("p1")).expect("Host");
+    room.set_connected(&id("p4"), false);
+    clock.advance(seconds(600));
+    assert!(!room.expire_held_seats());
+    assert_eq!(room.players().len(), 4);
+}
+
+#[test]
+fn freigehaltene_plaetze_enden_nicht_mitten_im_naechsten_spiel() {
+    let clock = clock();
+    let mut room = room_with(&clock, &["A", "B", "C", "D"]);
+    start(&mut room, 1);
+    room.set_connected(&id("p4"), false);
+    room.back_to_lobby(&id("p1")).expect("Host");
+    start(&mut room, 2);
+    clock.advance(seconds(120));
+    assert!(!room.expire_held_seats());
+    assert_eq!(room.players().len(), 4);
+}
+
+#[test]
+fn verfaellt_der_platz_der_spielleitung_uebernimmt_der_naechste() {
+    let clock = clock();
+    let mut room = room_with(&clock, &["A", "B", "C", "D"]);
+    start(&mut room, 1);
+    room.set_connected(&id("p2"), false);
+    room.back_to_lobby(&id("p1")).expect("Host");
+    room.leave(&id("p1")).expect("im Raum");
+    assert_eq!(room.host_id(), Some(&id("p2")));
+    clock.advance(seconds(120));
+    assert!(room.expire_held_seats());
+    assert_eq!(room.host_id(), Some(&id("p3")));
+}
+
 // ---- Raum --------------------------------------------------------------
 
 #[test]

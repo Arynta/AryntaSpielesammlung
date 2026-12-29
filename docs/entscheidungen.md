@@ -662,3 +662,15 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Achtung:**
   - Ein neues Spiel muss `takes_part` richtig beantworten, sonst sieht ein Wartender geheime Dinge.
   - Bei Tabu mit selbst gewählten Teams kommt man ins kleinste Team.
+
+### 13.4 Platz freihalten bei kurzem Verbindungsabbruch
+
+- **Entscheidung:** Wer im Spiel die Verbindung verliert, behält seinen Platz bis 2 Minuten nach dem Abbruch,
+  auch wenn die Spielleitung inzwischen in die Lobby zurückgeht.
+- **Grund:** Vorher flog dabei jeder raus, der gerade kein Netz hatte. Im Test mit schlechtem Netz traf es 17 von
+  236 Abbrüchen.
+- **Wo im Code:** `SEAT_HOLD`, `Room::back_to_lobby`, `Room::expire_held_seats`, Weckruf `TimerKind::HeldSeat`.
+- **Achtung:**
+  - Startet in diesen 2 Minuten das nächste Spiel, ist der Spieler offline dabei, wie jeder andere, der in der
+    Lobby offline ist. Die Spielleitung kann ihn vorher entfernen.
+  - Wer das Spiel selbst verlässt oder erst in der Lobby offline geht, ist davon nicht betroffen.

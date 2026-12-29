@@ -10,7 +10,7 @@ use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::sync::Arc;
 
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, TimeDelta, Utc};
 use uuid::Uuid;
 
 use crate::clock::Clock;
@@ -29,6 +29,8 @@ pub const DEFAULT_PLAYER_LIMIT: usize = 7;
 pub const MIN_PLAYER_LIMIT: usize = 3;
 pub const MAX_NAME_LENGTH: usize = 20;
 pub const MAX_WORD_LENGTH: usize = 30;
+/// So lange nach dem Abbruch behält man seinen Platz, wenn der Host inzwischen in die Lobby zurückgeht.
+const SEAT_HOLD: TimeDelta = TimeDelta::minutes(2);
 
 /// Der Code, den man am Tisch vorliest.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -257,21 +259,23 @@ impl Room {
         self.require(player)?;
         if self.game.is_some() && !self.is_waiting(player) {
             self.set_connected(player, false);
+            self.require_mut(player)?.offline_since = None;
             return Ok(());
         }
         self.remove_player(player);
-        if self.host_id.as_ref() == Some(player) {
-            self.host_id = self.players.keys().next().cloned();
-        }
+        self.replace_missing_host();
         self.touch();
         Ok(())
     }
 
     pub fn set_connected(&mut self, player: &PlayerId, connected: bool) {
+        let now = self.clock.now();
         let Some(entry) = self.players.get_mut(player) else {
             return;
         };
         entry.connected = connected;
+        entry.offline_since = (!connected).then_some(now);
+        entry.seat_held_until = None;
         // Wer offline geht, soll eine laufende Abstimmung nicht blockieren
         match &mut self.game {
             Some(Game::Impostor(game)) => game.close_voting_if_complete(&self.players),
@@ -303,6 +307,16 @@ impl Room {
         self.players.shift_remove(player);
         self.chosen_teams.remove(player);
         self.impostor_scores.remove(player);
+    }
+
+    fn replace_missing_host(&mut self) {
+        let host_is_here = self
+            .host_id
+            .as_ref()
+            .is_some_and(|host| self.players.contains_key(host));
+        if !host_is_here {
+            self.host_id = self.players.keys().next().cloned();
+        }
     }
 
     fn require(&self, player: &PlayerId) -> GameResult<&Player> {
