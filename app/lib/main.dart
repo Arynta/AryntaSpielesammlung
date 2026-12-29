@@ -17,6 +17,7 @@ Future<void> main() async {
   final url = Uri.parse(_configuredUrl.isEmpty ? _localUrl : _configuredUrl);
   final controller = AppController(
     storage: await openStorage(),
+    deviceLanguages: WidgetsBinding.instance.platformDispatcher.locales.map((locale) => locale.languageCode),
     initialCode: await device.initialInviteCode() ?? '',
     createLink: (onMessage, onStatus, onOpen) =>
         GameConnection(url, onMessage: onMessage, onStatus: onStatus, onOpen: onOpen),

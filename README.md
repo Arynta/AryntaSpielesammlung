@@ -37,6 +37,9 @@ Was für alle Spiele gilt:
 - Jeder sieht nur seine eigenen geheimen Infos.
 - Seite neu laden oder Handy sperren: man landet wieder im selben Raum. Öffnet man ihn dabei in einem zweiten Tab,
   zeigt der erste „Du spielst woanders weiter“.
+- Wer noch in einem Raum sitzt und den Einladungslink zu einem anderen öffnet, wird gefragt, wohin er will.
+- Reißt die Verbindung still ab (Funkloch), merkt die App es nach höchstens 35 Sekunden und verbindet neu.
+- Beim ersten Start gilt die Sprache des Handys, Deutsch oder Englisch.
 - Wer mitten im Spiel beitritt, wartet auf einer eigenen Seite und spielt ab der nächsten Runde mit. Beim
   Buzzer ist man sofort dabei, bei Werwolf erst nach der Rückkehr in die Lobby.
 - Wer die Verbindung verliert, wird als "offline" angezeigt. Geht die Spielleitung inzwischen in die Lobby

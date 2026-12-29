@@ -46,6 +46,39 @@ void main() {
     });
   });
 
+  group('Lokales Spiel geht nicht aus Versehen verloren', () {
+    testWidgets('vor dem Neuladen wird nur während einer Runde gefragt', (tester) async {
+      final app = await pumpApp(tester);
+      app.controller.openLocal();
+      expect(app.device.leaveWarnings, isEmpty);
+      app.controller.local!.startRound();
+      expect(app.device.leaveWarnings, [true]);
+      app.controller.closeLocal();
+      expect(app.device.leaveWarnings, [true, false]);
+      await tester.pump();
+    });
+
+    testWidgets('die Zurück-Taste fragt erst', (tester) async {
+      final app = await pumpApp(tester);
+      app.controller.openLocal();
+      app.controller.local!.startRound();
+      await tester.pumpAndSettle();
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Lokales Spiel beenden?'), findsOneWidget);
+      await tester.tap(find.text('Nein'));
+      await tester.pumpAndSettle();
+      expect(app.controller.local!.stage, isNot(Stage.setup));
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ja, beenden'));
+      await tester.pumpAndSettle();
+      expect(app.controller.local, isNull);
+    });
+  });
+
   group('Ton und Vibration', () {
     Future<TestApp> after(WidgetTester tester, List<String> states) async {
       final app = await pumpApp(tester);

@@ -99,6 +99,115 @@ void main() {
     expect(button('Neuen Raum erstellen'), findsOneWidget);
   });
 
+  testWidgets('Tageslimit beim Zurückmelden: Startseite, aber der Platz bleibt gespeichert', (tester) async {
+    const session = '{"code":"ABCD","secret":"geheim"}';
+    final storage = MemoryStorage()..values['werwolf.session'] = session;
+    final app = await pumpApp(tester, storage: storage);
+    app.receive({'type': 'error', 'message': 'Kontingent aufgebraucht.', 'key': 'error.dailyLimit'});
+    await tester.pumpAndSettle();
+    expect(find.text('Kontingent aufgebraucht.'), findsOneWidget);
+    expect(button('Neuen Raum erstellen'), findsOneWidget);
+    expect(storage.values['werwolf.session'], session);
+  });
+
+  group('Einladung in einen anderen Raum', () {
+    final lobby = loadFixtures()['lobby_impostor_host']!;
+    final oldCode = lobby['code'] as String;
+
+    MemoryStorage seated() => MemoryStorage()
+      ..values['werwolf.name'] = '"Anna"'
+      ..values['werwolf.session'] = jsonEncode({'code': oldCode, 'secret': 'geheim'});
+
+    Future<TestApp> openLink(WidgetTester tester, String code) async {
+      final app = await pumpApp(tester, storage: seated(), initialCode: code);
+      app
+        ..receive({'type': 'joined', 'code': oldCode, 'secret': 'geheim'})
+        ..show(lobby);
+      await tester.pumpAndSettle();
+      return app;
+    }
+
+    testWidgets('wechseln', (tester) async {
+      final app = await openLink(tester, 'WXYZ');
+      expect(find.text('Du bist noch in Raum $oldCode'), findsOneWidget);
+      await tap(tester, button('Zu Raum WXYZ wechseln'));
+      expect(app.link.sent.last, {'type': 'join', 'code': 'WXYZ', 'name': 'Anna', 'language': 'de'});
+
+      app
+        ..receive({'type': 'joined', 'code': 'WXYZ', 'secret': 'neu'})
+        ..show({...lobby, 'code': 'WXYZ'});
+      await tester.pumpAndSettle();
+      expect(button('Zu Raum WXYZ wechseln'), findsNothing);
+      expect(app.storage.values['werwolf.session'], contains('WXYZ'));
+    });
+
+    testWidgets('bleiben', (tester) async {
+      final app = await openLink(tester, 'WXYZ');
+      await tap(tester, button('In Raum $oldCode bleiben'));
+      expect(find.text('Du bist noch in Raum $oldCode'), findsNothing);
+      expect(app.link.types, ['rejoin']);
+      expect(app.controller.codeInput.text, isEmpty);
+    });
+
+    testWidgets('gibt es den neuen Raum nicht, bleibt man im alten', (tester) async {
+      final app = await openLink(tester, 'WXYZ');
+      await tap(tester, button('Zu Raum WXYZ wechseln'));
+      app.receive({'type': 'error', 'message': 'Diesen Raum gibt es nicht (mehr).', 'key': 'error.rooms.unknown'});
+      await tester.pumpAndSettle();
+      expect(find.text('Diesen Raum gibt es nicht (mehr).'), findsOneWidget);
+      expect(app.controller.session!.code, oldCode);
+      expect(button('In Raum $oldCode bleiben'), findsOneWidget);
+    });
+
+    testWidgets('gibt es den alten Raum nicht mehr, steht nur der neue Code da', (tester) async {
+      final app = await pumpApp(tester, storage: seated(), initialCode: 'WXYZ');
+      app.receive({'type': 'error', 'message': 'Diesen Raum gibt es nicht (mehr).', 'key': 'error.rooms.unknown'});
+      await tester.pumpAndSettle();
+      expect(find.text('Diesen Raum gibt es nicht (mehr).'), findsNothing);
+      expect(app.controller.codeInput.text, 'WXYZ');
+      await tap(tester, button('Beitreten'));
+      expect(app.link.types.last, 'join');
+    });
+
+    testWidgets('derselbe Raum fragt nicht', (tester) async {
+      await openLink(tester, oldCode);
+      expect(find.text('Du bist noch in Raum $oldCode'), findsNothing);
+    });
+
+    testWidgets('nach „Zur Startseite“ fragt der nächste Raum nicht mehr', (tester) async {
+      final app = await openLink(tester, 'WXYZ');
+      app.receive({'type': 'replaced'});
+      await tester.pumpAndSettle();
+      await tap(tester, button('Zur Startseite'));
+      app
+        ..receive({'type': 'joined', 'code': 'QQQQ', 'secret': 'neu'})
+        ..show({...lobby, 'code': 'QQQQ'});
+      await tester.pumpAndSettle();
+      expect(find.text('Du bist noch in Raum QQQQ'), findsNothing);
+    });
+
+    testWidgets('Link kommt an, während die App läuft', (tester) async {
+      final app = await openLink(tester, oldCode);
+      app.controller.openInvite('WXYZ');
+      await tester.pumpAndSettle();
+      expect(button('Zu Raum WXYZ wechseln'), findsOneWidget);
+    });
+  });
+
+  testWidgets('Erster Start: Sprache des Handys, sonst Englisch', (tester) async {
+    for (final (languages, label) in [
+      (['en', 'de'], 'Create a new room'),
+      (['fr', 'de'], 'Neuen Raum erstellen'),
+      (['ar'], 'Create a new room'),
+    ]) {
+      await pumpApp(tester, deviceLanguages: languages);
+      expect(button(label), findsOneWidget, reason: '$languages');
+    }
+    // Eine eigene Wahl geht vor
+    await pumpApp(tester, storage: MemoryStorage()..values['arynta.language'] = 'de', deviceLanguages: ['en']);
+    expect(button('Neuen Raum erstellen'), findsOneWidget);
+  });
+
   testWidgets('Zweimal tippen erstellt nur einen Raum, nach einer Antwort geht es wieder', (tester) async {
     final app = await pumpApp(tester);
     await tester.enterText(find.byType(TextField).first, 'Anna');

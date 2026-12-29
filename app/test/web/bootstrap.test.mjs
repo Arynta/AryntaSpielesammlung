@@ -9,14 +9,16 @@ const source = readFileSync(new URL("../../web/flutter_bootstrap.js", import.met
   .replace(/\{\{\w+\}\}/g, "");
 
 function openPage({ framed }) {
-  const page = { started: false, body: [] };
+  const page = { started: false, body: [], loading: true, listeners: {} };
   const element = () => ({ style: {} });
-  const self = {};
+  const self = { addEventListener: (name, run) => (page.listeners[name] = run) };
+  Object.assign(self, { self, top: framed ? {} : self });
   vm.runInNewContext(source, {
-    window: { self, top: framed ? {} : self },
+    window: self,
     location: { href: "https://arynta.example/?raum=K7QX" },
     document: {
       createElement: element,
+      getElementById: (id) => (id === "start" ? { remove: () => (page.loading = false) } : null),
       head: { append() {} },
       body: { append: (child) => page.body.push(child) },
     },
@@ -34,10 +36,20 @@ test("Die App startet auf der eigenen Seite", () => {
   assert.equal(page.body.length, 0);
 });
 
+test("Die Ladeanzeige steht da, bis die App das erste Bild zeigt", () => {
+  const html = readFileSync(new URL("../../web/index.html", import.meta.url), "utf8");
+  assert.match(html, /id="start"[\s\S]*Lädt/);
+  const page = openPage({ framed: false });
+  assert.equal(page.loading, true);
+  page.listeners["flutter-first-frame"]();
+  assert.equal(page.loading, false);
+});
+
 test("In eine fremde Seite eingebettet startet die App nicht und zeigt nur einen Link", () => {
   const page = openPage({ framed: true });
   assert.equal(page.started, false);
   assert.equal(page.body.length, 1);
   assert.equal(page.body[0].href, "https://arynta.example/?raum=K7QX");
   assert.equal(page.body[0].target, "_blank");
+  assert.equal(page.loading, false);
 });

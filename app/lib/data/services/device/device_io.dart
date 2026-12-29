@@ -32,6 +32,9 @@ const _device = MethodChannel('arynta/device');
 /// Solange an, geht das Display nicht von selbst aus (android/…/MainActivity.kt).
 void keepScreenOn(bool on) => unawaited(_callDevice('keepScreenOn', on));
 
+/// In der App gibt es kein Neuladen. Die Zurück-Taste fängt GameScreen ab.
+void warnBeforeLeaving(bool on) {}
+
 /// Android spielt Töne ohne vorherige Freigabe.
 void enableSound() {}
 

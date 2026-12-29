@@ -49,6 +49,9 @@ class FakeDevice {
   final screen = <bool>[];
   int beeps = 0;
   int vibrations = 0;
+
+  /// Jedes Umschalten: true heißt „vor dem Neuladen fragen“.
+  final leaveWarnings = <bool>[];
 }
 
 /// Ansichten, die tool/record_states.dart vom echten Server mitgeschrieben hat.
@@ -98,6 +101,8 @@ Future<TestApp> pumpApp(
   MemoryStorage? storage,
   Widget Function(Widget app)? wrap,
   String? Function(String code) inviteUrl = testInviteUrl,
+  String initialCode = '',
+  List<String> deviceLanguages = const ['de'],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -111,6 +116,9 @@ Future<TestApp> pumpApp(
     keepScreenOn: device.screen.add,
     beep: () => device.beeps++,
     vibrate: () => device.vibrations++,
+    warnBeforeLeaving: device.leaveWarnings.add,
+    deviceLanguages: deviceLanguages,
+    initialCode: initialCode,
     createLink: (onMessage, onStatus, onOpen) => link = FakeLink(onStatus, onOpen),
   );
   final app = AryntaApp(controller);

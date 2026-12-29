@@ -28,9 +28,13 @@ if (!debugBuild) {
   document.head.append(policy);
 }
 
+const hideLoading = () => document.getElementById("start")?.remove();
+window.addEventListener("flutter-first-frame", hideLoading);
+
 // Schutz vor Clickjacking: Eine fremde Seite könnte die App unsichtbar einbetten und Klicks umlenken.
 // "frame-ancestors" wirkt nicht im Meta-Tag, und GitHub Pages erlaubt keine eigenen Kopfzeilen.
 if (window.top !== window.self) {
+  hideLoading();
   const link = document.createElement("a");
   link.href = location.href;
   link.target = "_blank";

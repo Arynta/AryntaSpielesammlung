@@ -90,6 +90,17 @@ List<Widget> elsewhereView(AppController controller) => [
   ),
 ];
 
+List<Widget> invitationView(AppController controller, String current, String invited) => [
+  ScreenTitle(texts.invitationTitle(current)),
+  Lead(texts.invitationLead(invited)),
+  ActionColumn(
+    children: [
+      AppButton.primary(texts.invitationAccept(invited), onPressed: controller.acceptInvitation),
+      AppButton.quiet(texts.invitationDecline(current), onPressed: controller.declineInvitation),
+    ],
+  ),
+];
+
 List<Widget> reconnectingView(AppController controller) => [
   const ScreenTitle('Arynta'),
   Lead.rich([texts.rejoiningBefore, Strong(controller.session!.code), texts.rejoiningAfter]),

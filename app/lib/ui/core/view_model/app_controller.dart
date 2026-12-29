@@ -43,6 +43,8 @@ class AppController extends ChangeNotifier {
     this.keepScreenOn = device.keepScreenOn,
     this.beep = device.beep,
     this.vibrate = device.vibrate,
+    this.warnBeforeLeaving = device.warnBeforeLeaving,
+    required Iterable<String> deviceLanguages,
     String initialCode = '',
   }) {
     _link = createLink(handleMessage, _setStatus, _rejoin);
@@ -51,8 +53,9 @@ class AppController extends ChangeNotifier {
     }
     if (storage.readJson(_nameKey) case final String name) nameInput.text = name;
     settingsOpen = storage.readJson(_settingsOpenKey) == true;
-    _useLanguage(Language.parse(storage.read(_languageKey)));
-    codeInput.text = initialCode.toUpperCase();
+    final savedLanguage = storage.read(_languageKey);
+    _useLanguage(savedLanguage == null ? Language.forDevice(deviceLanguages) : Language.parse(savedLanguage));
+    if (initialCode.isNotEmpty) openInvite(initialCode.toUpperCase());
   }
 
   final Storage storage;
@@ -62,6 +65,9 @@ class AppController extends ChangeNotifier {
   final void Function(bool on) keepScreenOn;
   final void Function() beep;
   final void Function() vibrate;
+
+  /// Solange an, fragt der Browser vor dem Neuladen oder Schließen der Seite nach.
+  final void Function(bool on) warnBeforeLeaving;
   late final GameLink _link;
 
   /// Bis die Oberfläche ihren Dialog einsetzt, wird nichts bestätigt.
@@ -82,6 +88,12 @@ class AppController extends ChangeNotifier {
 
   /// Ein anderes Gerät oder ein anderer Tab hat den Platz übernommen.
   bool playingElsewhere = false;
+
+  /// Raumcode aus einem Einladungslink, solange man noch in einem anderen Raum sitzt.
+  String? _invitedTo;
+
+  /// Wie [_invitedTo], aber erst, wenn feststeht, dass es den bisherigen Raum noch gibt.
+  String? get openInvitation => room == null ? null : _invitedTo;
 
   /// Tabu: wann der laufende Zug endet (Uhr dieses Handys).
   DateTime? turnDeadline;
@@ -118,6 +130,7 @@ class AppController extends ChangeNotifier {
 
   Timer? _toastTimer;
   bool _screenOn = false;
+  bool _warnsBeforeLeaving = false;
   bool _disposed = false;
 
   Future<void> start() => _link.start();
@@ -128,6 +141,7 @@ class AppController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     if (_screenOn) keepScreenOn(false);
+    if (_warnsBeforeLeaving) warnBeforeLeaving(false);
     _toastTimer?.cancel();
     _link.dispose();
     local?.dispose();
@@ -145,6 +159,7 @@ class AppController extends ChangeNotifier {
   void _changed() {
     if (_disposed) return;
     _updateScreen();
+    _updateLeaveWarning();
     notifyListeners();
   }
 
@@ -155,8 +170,17 @@ class AppController extends ChangeNotifier {
     keepScreenOn(_screenOn);
   }
 
+  /// Ein lokales Spiel steht nur im Arbeitsspeicher. Online kommt man nach dem Neuladen zurück in den Raum.
+  void _updateLeaveWarning() {
+    if (playingLocally == _warnsBeforeLeaving) return;
+    _warnsBeforeLeaving = playingLocally;
+    warnBeforeLeaving(_warnsBeforeLeaving);
+  }
+
+  bool get playingLocally => local != null && local!.stage != Stage.setup;
+
   bool get _playing {
-    if (local case final local?) return local.stage != Stage.setup;
+    if (local != null) return playingLocally;
     final phase = room?.phase;
     return phase != null && phase != Phase.lobby;
   }
@@ -196,6 +220,7 @@ class AppController extends ChangeNotifier {
 
   /// Die gespeicherte Anmeldung bleibt: Im selben Browser gehört sie auch dem Tab, der jetzt spielt.
   void quitHere() {
+    _invitedTo = null;
     playingElsewhere = false;
     session = null;
     device.showRoomInAddress(null);
@@ -208,6 +233,7 @@ class AppController extends ChangeNotifier {
         session = Session(code, secret);
         _waitingForRejoin = false;
         _waitingForRoom = false;
+        if (code == _invitedTo) _invitedTo = null;
         storage.writeJson(_sessionKey, {'code': code, 'secret': secret});
         device.showRoomInAddress(code);
       case StateMessage(:final state):
@@ -237,12 +263,23 @@ class AppController extends ChangeNotifier {
         return;
       case ErrorMessage(:final message, :final key):
         _waitingForRoom = false;
-        if (key == 'error.rooms.unknown' && !_waitingForRejoin) {
+        if (key == 'error.rooms.unknown' && session == null) {
           codeInvalid = true;
           codeRejections++;
         }
-        // Raum gibt es nach einem Server-Neustart nicht mehr
-        if (_waitingForRejoin) _forgetRoom();
+        if (_waitingForRejoin) {
+          _waitingForRejoin = false;
+          // Den Raum gibt es noch, nur heute nicht mehr. Der gespeicherte Platz gilt beim nächsten Öffnen wieder.
+          if (key == 'error.dailyLimit') {
+            quitHere();
+          } else {
+            // Raum gibt es nach einem Server-Neustart nicht mehr
+            final invited = _invitedTo != null;
+            _forgetRoom();
+            // Sonst sähe es so aus, als gäbe es den Raum aus der Einladung nicht
+            if (invited) break;
+          }
+        }
         showToast(message);
       case Pong():
         return;
@@ -264,6 +301,7 @@ class AppController extends ChangeNotifier {
   void _forgetRoom() {
     session = null;
     room = null;
+    _invitedTo = null;
     playingElsewhere = false;
     _waitingForRejoin = false;
     _clearWordInputs();
@@ -337,12 +375,25 @@ class AppController extends ChangeNotifier {
     codeInput.text.isEmpty ? create() : join();
   }
 
-  /// Ein Einladungslink kam an, während die App lief: Der Code steht dann im Feld zum Beitreten.
-  /// Ein laufendes lokales Spiel oder ein anderer Raum bleibt dabei bestehen.
+  /// Der Code aus einem Einladungslink steht im Feld zum Beitreten. Sitzt man noch in einem anderen Raum, fragt die
+  /// App nach. Ein laufendes lokales Spiel bleibt dabei bestehen.
   void openInvite(String code) {
-    if (room?.code == code) return;
-    codeInput.text = code;
+    _invitedTo = session == null || session!.code == code ? null : code;
+    if (room?.code != code) codeInput.text = code;
     codeInvalid = false;
+    _changed();
+  }
+
+  /// Der Server räumt den alten Platz erst, wenn der neue sicher ist.
+  void acceptInvitation() {
+    final code = openInvitation;
+    if (code == null || _waitingForRoom || !_requireName()) return;
+    _waitingForRoom = _send(ClientMessage.join(code, nameInput.text, language.value));
+  }
+
+  void declineInvitation() {
+    _invitedTo = null;
+    codeInput.clear();
     _changed();
   }
 

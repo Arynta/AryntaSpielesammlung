@@ -730,3 +730,39 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   - Das alte Gerät darf sich nicht von selbst zurückmelden, sonst nehmen sich beide endlos den Platz weg.
   - „Zur Startseite“ lässt die gespeicherte Anmeldung stehen, denn im selben Browser gehört sie auch dem neuen Tab.
   - Ältere Apps kennen `replaced` nicht und ignorieren die Nachricht.
+
+### 14.4 Still tote Verbindung
+
+- **Entscheidung:** Kommt 10 Sekunden nach einem Ping nichts zurück, gilt die Verbindung als tot und die App verbindet
+  neu. Geprüft wird alle 25 Sekunden und sofort, wenn die App wieder sichtbar wird. Ein neuer Versuch darf 20 Sekunden
+  dauern.
+- **Grund:** Im Funkloch blieb die App minutenlang scheinbar online, und Tipps verschwanden ohne Meldung.
+- **Wo im Code:** `_checkAlive` und `_giveUpAfter` in `connection.dart`, `app/lib/data/services/socket/`.
+- **Achtung:**
+  - Im Browser muss der Socket selbst geschlossen werden. `channel.sink.close()` wartet, bis die Verbindung steht, und
+    ein hängender Versuch blockiert alle weiteren zum selben Server. Das zeigt nur der Browser, kein Dart-Test.
+  - Was über eine aufgegebene Leitung noch ankommt, wird ignoriert. Sonst käme „Du spielst woanders weiter“.
+
+### 14.5 Einladung, während man noch in einem Raum sitzt
+
+- **Entscheidung:** Die App meldet sich erst im alten Raum zurück und fragt dann: wechseln oder bleiben? Gibt es den
+  alten Raum nicht mehr, steht nur der neue Code im Feld.
+- **Grund:** Vorher landete man ohne Hinweis im alten Raum.
+- **Wo im Code:** `openInvite`, `acceptInvitation` in `app_controller.dart`, `invitationView` in `home.dart`.
+- **Achtung:** Gewechselt wird mit einem normalen `join`. Der Server räumt den alten Platz erst, wenn der neue sicher ist.
+
+### 14.6 Lokales Spiel nicht aus Versehen verlieren
+
+- **Entscheidung:** Während einer lokalen Runde fragen die Zurück-Taste und das Neuladen erst nach.
+- **Grund:** Der Spielstand steht nur im Arbeitsspeicher. Ihn zu speichern, hieße auch Rollen und Wörter offen im
+  Gerät abzulegen.
+- **Wo im Code:** `_guardBack` in `app.dart`, `warnBeforeLeaving` in `app/lib/data/services/device/`.
+- **Achtung:** iPhones zeigen die Frage beim Neuladen nicht. Dort ist die Runde danach weg.
+
+### 14.7 Kleinigkeiten beim Start
+
+- **Ladeanzeige:** Bis Flutter das erste Bild zeigt, steht „Lädt …“ da (`index.html`, `start.css`), sonst bliebe die
+  Seite bei langsamem Netz lange dunkel.
+- **Sprache:** Ohne eigene Wahl gilt die erste Sprache des Geräts, die es gibt, sonst Englisch (`Language.forDevice`).
+- **Tageslimit beim Zurückmelden:** Die App geht auf die Startseite, behält aber den gespeicherten Platz. Bei allen
+  anderen Fehlern vergisst sie ihn.

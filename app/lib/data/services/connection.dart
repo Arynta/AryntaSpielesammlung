@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../../domain/models/models.dart';
+import 'socket/socket.dart';
 
 enum ConnectionStatus { waking, connecting, online, offline }
 
@@ -22,9 +23,9 @@ abstract class GameLink {
   void dispose();
 }
 
-typedef ChannelFactory = WebSocketChannel Function(Uri url);
-
 const _pingEvery = Duration(seconds: 25);
+const _answerWithin = Duration(seconds: 10);
+const _connectWithin = Duration(seconds: 20);
 const _firstRetryDelay = Duration(seconds: 1);
 const _maxRetryDelay = Duration(seconds: 10);
 
@@ -36,10 +37,11 @@ class GameConnection implements GameLink {
     required this.onMessage,
     required this.onStatus,
     required this.onOpen,
-    ChannelFactory? channelFactory,
     Future<void> Function(Uri healthUrl)? wake,
-  }) : _channelFactory = channelFactory ?? WebSocketChannel.connect,
-       _wake = wake ?? _wakeServer;
+    this.pingEvery = _pingEvery,
+    this.answerWithin = _answerWithin,
+    this.connectWithin = _connectWithin,
+  }) : _wake = wake ?? _wakeServer;
 
   final Uri url;
   final void Function(ServerMessage msg) onMessage;
@@ -48,7 +50,14 @@ class GameConnection implements GameLink {
   /// Wird nach jedem (Wieder-)Verbinden aufgerufen, z. B. um sich im Raum zurückzumelden.
   final void Function() onOpen;
 
-  final ChannelFactory _channelFactory;
+  final Duration pingEvery;
+
+  /// Bleibt der Server nach einem Ping so lange still, gilt die Verbindung als tot.
+  final Duration answerWithin;
+
+  /// Danach gilt ein Verbindungsversuch als gescheitert und der nächste beginnt.
+  final Duration connectWithin;
+
   final Future<void> Function(Uri) _wake;
 
   /// Gesetzt, solange eine Verbindung aufgebaut wird oder offen ist.
@@ -56,6 +65,9 @@ class GameConnection implements GameLink {
   bool _open = false;
   Duration _retryDelay = _firstRetryDelay;
   Timer? _pingTimer;
+
+  /// Läuft, solange auf den Server gewartet wird.
+  Timer? _answerTimer;
   Timer? _retryTimer;
   bool _everConnected = false;
   bool _started = false;
@@ -83,7 +95,8 @@ class GameConnection implements GameLink {
 
   @override
   void resume() {
-    if (!_started || _open) return;
+    if (!_started) return;
+    if (_open) return _checkAlive();
     _retryDelay = _firstRetryDelay;
     _connect();
   }
@@ -92,6 +105,7 @@ class GameConnection implements GameLink {
   void dispose() {
     _disposed = true;
     _pingTimer?.cancel();
+    _answerTimer?.cancel();
     _retryTimer?.cancel();
     _channel?.sink.close();
     _channel = null;
@@ -104,29 +118,53 @@ class GameConnection implements GameLink {
     onStatus(_everConnected ? ConnectionStatus.connecting : ConnectionStatus.waking);
     final WebSocketChannel channel;
     try {
-      channel = _channelFactory(url);
+      channel = connectSocket(url);
     } catch (e) {
       debugPrint('Verbindung nicht möglich: $e');
       _scheduleRetry();
       return;
     }
     _channel = channel;
+    _giveUpAfter(connectWithin, channel);
 
-    channel.stream.listen(_receive, onError: (Object _) => _closed(channel), onDone: () => _closed(channel));
+    channel.stream.listen(
+      (data) => _receive(channel, data),
+      onError: (Object _) => _closed(channel),
+      onDone: () => _closed(channel),
+    );
     channel.ready.then((_) => _opened(channel), onError: (Object _) => _closed(channel));
   }
 
   void _opened(WebSocketChannel channel) {
     if (!identical(_channel, channel)) return;
+    _answerTimer?.cancel();
     _open = true;
     _everConnected = true;
     _retryDelay = _firstRetryDelay;
     onStatus(ConnectionStatus.online);
-    _pingTimer = Timer.periodic(_pingEvery, (_) => send(ClientMessage.ping()));
+    _pingTimer = Timer.periodic(pingEvery, (_) => _checkAlive());
     onOpen();
   }
 
-  void _receive(Object? data) {
+  /// Im Funkloch meldet der Browser den Abbruch oft minutenlang nicht. Deshalb muss auf ein Ping etwas zurückkommen.
+  void _checkAlive() {
+    final channel = _channel;
+    if (channel == null || !send(ClientMessage.ping())) return;
+    _giveUpAfter(answerWithin, channel);
+  }
+
+  void _giveUpAfter(Duration patience, WebSocketChannel channel) {
+    _answerTimer?.cancel();
+    _answerTimer = Timer(patience, () {
+      _closed(channel);
+      abandonSocket(channel);
+    });
+  }
+
+  void _receive(WebSocketChannel channel, Object? data) {
+    // Eine aufgegebene Leitung kann noch Altes nachliefern, z. B. dass der Platz jetzt woanders ist
+    if (!identical(_channel, channel)) return;
+    _answerTimer?.cancel();
     final ServerMessage msg;
     try {
       msg = ServerMessage.fromJson(jsonDecode(data as String) as Json);
@@ -140,6 +178,7 @@ class GameConnection implements GameLink {
   void _closed(WebSocketChannel channel) {
     if (_disposed || !identical(_channel, channel)) return;
     _pingTimer?.cancel();
+    _answerTimer?.cancel();
     _channel = null;
     _open = false;
     onStatus(ConnectionStatus.offline);

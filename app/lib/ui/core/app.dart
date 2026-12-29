@@ -109,7 +109,20 @@ class GameScreen extends StatelessWidget {
   final AppController controller;
 
   @override
-  Widget build(BuildContext context) => PageTitle('Arynta', child: _screen());
+  Widget build(BuildContext context) => PageTitle('Arynta', child: _guardBack(_screen()));
+
+  /// Zurück beendet ein lokales Spiel erst nach Rückfrage, sonst wäre der Spielstand weg.
+  Widget _guardBack(Widget screen) => ListenableBuilder(
+    listenable: controller,
+    builder: (_, child) => PopScope(
+      canPop: !controller.playingLocally,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) controller.local?.quit();
+      },
+      child: child!,
+    ),
+    child: screen,
+  );
 
   Widget _screen() => ListenableBuilder(
     listenable: controller,
@@ -184,7 +197,8 @@ class GameScreen extends StatelessWidget {
   Widget? _fullscreen() {
     final room = controller.room;
     final geoBingo = room?.geoBingo;
-    if (controller.local != null || room == null || geoBingo == null || room.phase != Phase.geoBingo) return null;
+    if (controller.local != null || controller.openInvitation != null) return null;
+    if (room == null || geoBingo == null || room.phase != Phase.geoBingo) return null;
     return GeoBingoPlay(controller: controller, room: room, game: geoBingo);
   }
 
@@ -192,6 +206,7 @@ class GameScreen extends StatelessWidget {
   bool get _isShowcase {
     final local = controller.local;
     if (local != null) return local.stage == Stage.setup;
+    if (controller.openInvitation != null) return false;
     final room = controller.room;
     return room == null ? controller.session == null : room.phase == Phase.lobby;
   }
@@ -273,6 +288,7 @@ class GameScreen extends StatelessWidget {
       if (controller.playingElsewhere) return elsewhereView(controller);
       return controller.session != null ? reconnectingView(controller) : homeView(context, controller);
     }
+    if (controller.openInvitation case final invited?) return invitationView(controller, room.code, invited);
     if (room.phase == Phase.lobby) return lobbyView(context, controller, room);
     if (room.werwolf case final werwolf?) return werwolfView(controller, room, werwolf);
     if (room.tabu case final tabu?) return tabuView(controller, room, tabu);

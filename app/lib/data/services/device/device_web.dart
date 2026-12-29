@@ -81,6 +81,18 @@ Future<void> _syncScreenLock() async {
   }
 }
 
+StreamSubscription<web.BeforeUnloadEvent>? _leaveWarning;
+
+/// Der Browser zeigt seine eigene Frage. iPhones können das nicht, dann passiert nichts.
+void warnBeforeLeaving(bool on) {
+  unawaited(_leaveWarning?.cancel());
+  _leaveWarning = on
+      ? const web.EventStreamProvider<web.BeforeUnloadEvent>(
+          'beforeunload',
+        ).forTarget(web.window).listen((event) => event.preventDefault())
+      : null;
+}
+
 web.AudioContext? _audio;
 
 /// Browser geben Ton erst frei, wenn jemand die Seite berührt. Nach einem Anruf oder gesperrtem Display ist die

@@ -74,6 +74,93 @@ void main() {
     );
   });
 
+  test('merkt eine still tote Verbindung und baut neu auf', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final sockets = <WebSocket>[];
+    server.listen((request) async {
+      final socket = await WebSocketTransformer.upgrade(request);
+      sockets.add(socket);
+      // Die erste Verbindung antwortet auf nichts, wie im Funkloch
+      final silent = sockets.length == 1;
+      socket.listen((_) => silent ? null : socket.add('{"type":"pong"}'));
+    });
+    final statuses = <ConnectionStatus>[];
+    final messages = <ServerMessage>[];
+    final connection = GameConnection(
+      Uri.parse('ws://127.0.0.1:${server.port}/ws'),
+      onMessage: messages.add,
+      onStatus: statuses.add,
+      onOpen: () {},
+      wake: (_) async {},
+      pingEvery: const Duration(milliseconds: 200),
+      answerWithin: const Duration(milliseconds: 100),
+    );
+    addTearDown(() async {
+      connection.dispose();
+      await server.close(force: true);
+    });
+    await connection.start();
+    await until(() => sockets.length == 2 && statuses.last == ConnectionStatus.online);
+    expect(statuses, contains(ConnectionStatus.offline));
+
+    // Was über die alte Leitung noch ankommt, zählt nicht mehr
+    sockets.first.add('{"type":"replaced"}');
+    await until(() => messages.whereType<Pong>().length >= 3);
+    expect(messages.whereType<Replaced>(), isEmpty);
+    // Wer antwortet, bleibt verbunden
+    expect(sockets, hasLength(2));
+  });
+
+  test('gibt einen hängenden Verbindungsversuch auf', () async {
+    final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+    var attempts = 0;
+    // Nimmt an, antwortet aber nie
+    server.listen((socket) {
+      attempts++;
+      socket.listen((_) {}, onError: (_) {});
+    });
+    final connection = GameConnection(
+      Uri.parse('ws://127.0.0.1:${server.port}/ws'),
+      onMessage: (_) {},
+      onStatus: (_) {},
+      onOpen: () => fail('darf nicht öffnen'),
+      wake: (_) async {},
+      connectWithin: const Duration(milliseconds: 100),
+    );
+    addTearDown(() async {
+      connection.dispose();
+      await server.close();
+    });
+    await connection.start();
+    await until(() => attempts >= 2);
+  });
+
+  test('prüft die Verbindung sofort, wenn die App wieder sichtbar ist', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    var connections = 0;
+    server.listen((request) async {
+      connections++;
+      (await WebSocketTransformer.upgrade(request)).listen((_) {});
+    });
+    final statuses = <ConnectionStatus>[];
+    final connection = GameConnection(
+      Uri.parse('ws://127.0.0.1:${server.port}/ws'),
+      onMessage: (_) {},
+      onStatus: statuses.add,
+      onOpen: () {},
+      wake: (_) async {},
+      answerWithin: const Duration(milliseconds: 100),
+    );
+    addTearDown(() async {
+      connection.dispose();
+      await server.close(force: true);
+    });
+    await connection.start();
+    await until(() => statuses.last == ConnectionStatus.online);
+    connection.resume();
+    await until(() => connections == 2);
+  });
+
   test('versucht es weiter, wenn niemand antwortet', () async {
     // Ein Port, auf dem gerade nichts lauscht
     final probe = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);

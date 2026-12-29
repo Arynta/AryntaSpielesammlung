@@ -4,3 +4,45 @@ body {
   margin: 0;
   background: #140a0b;
 }
+
+/* Ladeanzeige aus index.html, vor allem für langsames Netz. Eigene Schriften sind hier noch nicht geladen. */
+#start {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #c4aba8;
+  font: 1rem system-ui, sans-serif;
+}
+
+#start strong {
+  color: #e2c48e;
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+}
+
+#start i {
+  width: 120px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4e2226 35%, #e2c48e 50%, #4e2226 65%) 0 0 / 300% 100%;
+  animation: loading 1.6s linear infinite;
+}
+
+@keyframes loading {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #start i {
+    animation: none;
+  }
+}
