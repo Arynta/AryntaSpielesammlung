@@ -200,7 +200,15 @@ trotzdem jeder zurück in seinen Raum, der sein Geheimnis kennt. Längere Codes 
 - **Tabu** zeigt höchstens 200 Karten pro Zug, und ein Raum merkt sich höchstens 5000 benutzte Wörter oder
   Fragen je Liste. Vorher konnte ein Skript damit Nachrichten und Speicher beliebig aufblähen.
 
-### 4.5 Bewusst offen gelassen
+### 4.5 Clickjacking
+
+- **Was:** In einer fremden Seite eingebettet (iframe) startet die App nicht, dort steht nur ein Link zu ihr.
+  Sonst könnte die fremde Seite sie unsichtbar über eigene Knöpfe legen und Klicks umlenken.
+- **Warum im Skript:** Üblich wäre die Kopfzeile `frame-ancestors`. GitHub Pages erlaubt keine eigenen
+  Kopfzeilen, und im Meta-Tag wirkt sie nicht.
+- **Wo im Code:** `app/web/flutter_bootstrap.js`, Test in `app/test/web/bootstrap.test.mjs`.
+
+### 4.6 Bewusst offen gelassen
 
 | Punkt | Warum offen |
 |---|---|

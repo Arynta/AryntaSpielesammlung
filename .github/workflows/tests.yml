@@ -68,3 +68,4 @@ jobs:
       - run: dart run tool/sync_assets.dart
       - run: flutter analyze
       - run: flutter test
+      - run: node --test test/web/bootstrap.test.mjs

@@ -307,6 +307,7 @@ cd app
 dart run tool/sync_assets.dart
 flutter analyze
 flutter test
+node --test test/web/bootstrap.test.mjs   # Startcode der Webseite, braucht Node.js
 ```
 
 Alles läuft auch auf GitHub bei jedem Push (`.github/workflows/tests.yml`), dazu der Bau des

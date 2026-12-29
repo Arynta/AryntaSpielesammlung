@@ -28,10 +28,22 @@ if (!debugBuild) {
   document.head.append(policy);
 }
 
-// Alles kommt vom eigenen Server: keine Zeichen-Engine und keine Ersatzschriften von Google.
-_flutter.loader.load({
-  config: {
-    canvasKitBaseUrl: "canvaskit/",
-    fontFallbackBaseUrl: "ersatzschriften/",
-  },
-});
+// Schutz vor Clickjacking: Eine fremde Seite könnte die App unsichtbar einbetten und Klicks umlenken.
+// "frame-ancestors" wirkt nicht im Meta-Tag, und GitHub Pages erlaubt keine eigenen Kopfzeilen.
+if (window.top !== window.self) {
+  const link = document.createElement("a");
+  link.href = location.href;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Arynta öffnen / Open Arynta";
+  link.style.color = "#e2c48f";
+  document.body.append(link);
+} else {
+  // Alles kommt vom eigenen Server: keine Zeichen-Engine und keine Ersatzschriften von Google.
+  _flutter.loader.load({
+    config: {
+      canvasKitBaseUrl: "canvaskit/",
+      fontFallbackBaseUrl: "ersatzschriften/",
+    },
+  });
+}
