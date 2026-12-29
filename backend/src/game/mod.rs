@@ -198,6 +198,17 @@ impl Game {
         }
     }
 
+    /// Ob die Spielleitung nur leitet. Dann kann kein Mitspieler für sie einspringen: Er sähe alle Rollen oder
+    /// das Wort oder würde sich beim Buzzer selbst werten.
+    pub(super) fn has_game_master(&self) -> bool {
+        match self {
+            Self::Werwolf(game) => game.has_game_master(),
+            Self::Impostor(game) => game.has_game_master(),
+            Self::Buzzer(_) => true,
+            Self::Tabu(_) | Self::NobodyIsPerfect(_) | Self::QuizDuel(_) | Self::GeoBingo(_) => false,
+        }
+    }
+
     /// Ob die Spieler sich gerade für die nächste Runde bereit machen können.
     pub fn between_rounds(&self) -> bool {
         match self {

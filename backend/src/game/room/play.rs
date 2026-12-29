@@ -12,7 +12,7 @@ use crate::game::{
 use crate::i18n::{Language, Text};
 
 use super::lobby::locked_hint;
-use super::{Room, SEAT_HOLD, remember};
+use super::{MAX_ABSENCE, Room, remember};
 
 /// Holt das laufende Spiel einer Art heraus, sonst ist die Aktion gerade nicht möglich.
 macro_rules! running {
@@ -61,34 +61,52 @@ impl Room {
     /// Zurück in die Lobby, z. B. um ein anderes Spiel zu wählen.
     pub fn back_to_lobby(&mut self, requester: &PlayerId) -> GameResult {
         self.require_host(requester)?;
+        self.return_to_lobby();
+        Ok(())
+    }
+
+    pub(super) fn return_to_lobby(&mut self) {
         self.bank_impostor_points();
         let now = self.clock.now();
         self.players.retain(|_, player| {
-            player.seat_held_until = player.offline_since.map(|since| since + SEAT_HOLD);
+            player.seat_held_until = player.offline_since.map(|since| since + MAX_ABSENCE);
             player.connected || player.seat_held_until.is_some_and(|until| until > now)
         });
         self.impostor_scores.retain(|id, _| self.players.contains_key(id));
         for player in self.players.values_mut() {
             player.alive = true;
         }
-        self.replace_missing_host();
         self.game = None;
         self.reset_ready();
         self.touch();
-        Ok(())
     }
 
-    /// Wann der nächste freigehaltene Platz verfällt. Im Spiel verfällt keiner, sonst fehlte mitten in der
-    /// Runde jemand.
-    pub fn next_held_seat_ends_at(&self) -> Option<DateTime<Utc>> {
-        if self.game.is_some() {
-            return None;
-        }
-        self.players.values().filter_map(|player| player.seat_held_until).min()
+    /// Wann der Host wechselt oder der nächste freigehaltene Platz verfällt, je nachdem, was früher kommt.
+    pub fn absence_ends_at(&self) -> Option<DateTime<Utc>> {
+        let now = self.clock.now();
+        let host_since = self
+            .host_id
+            .as_ref()
+            .and_then(|host| self.players.get(host))
+            .and_then(|host| host.offline_since);
+        self.players
+            .values()
+            .filter(|_| self.game.is_none())
+            .filter_map(|player| player.seat_held_until)
+            .chain(host_since.map(|since| since + MAX_ABSENCE))
+            .filter(|until| *until > now)
+            .min()
     }
 
-    /// Für die Uhr im Server: gibt abgelaufene Plätze frei. `true`, wenn sich etwas geändert hat.
-    pub fn expire_held_seats(&mut self) -> bool {
+    /// Für die Uhr im Server: löst einen abwesenden Host ab und gibt abgelaufene Plätze frei. `true`, wenn sich
+    /// etwas geändert hat.
+    pub fn expire_absences(&mut self) -> bool {
+        let seats_expired = self.expire_held_seats();
+        self.replace_gone_host() || seats_expired
+    }
+
+    /// Im Spiel verfällt kein Platz, sonst fehlte mitten in der Runde jemand.
+    fn expire_held_seats(&mut self) -> bool {
         if self.game.is_some() {
             return false;
         }
@@ -102,7 +120,6 @@ impl Room {
         for player in &expired {
             self.remove_player(player);
         }
-        self.replace_missing_host();
         !expired.is_empty()
     }
 

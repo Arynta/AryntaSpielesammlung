@@ -29,8 +29,9 @@ pub const DEFAULT_PLAYER_LIMIT: usize = 7;
 pub const MIN_PLAYER_LIMIT: usize = 3;
 pub const MAX_NAME_LENGTH: usize = 20;
 pub const MAX_WORD_LENGTH: usize = 30;
-/// So lange nach dem Abbruch behält man seinen Platz, wenn der Host inzwischen in die Lobby zurückgeht.
-const SEAT_HOLD: TimeDelta = TimeDelta::minutes(2);
+/// So lange darf die Verbindung fehlen. Danach verliert der Host die Leitung, und wer bei der Rückkehr in die
+/// Lobby schon offline war, seinen Platz.
+const MAX_ABSENCE: TimeDelta = TimeDelta::minutes(2);
 
 /// Der Code, den man am Tisch vorliest.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -232,8 +233,10 @@ impl Room {
             Some(Game::Tabu(_)) if !self.tabu_options.auto_teams() => self.join_smallest_team(&id),
             _ => {}
         }
+        self.players.insert(id.clone(), player);
+        self.replace_gone_host();
         self.touch();
-        Ok(self.players.entry(id).or_insert(player))
+        self.require(&id)
     }
 
     pub fn find_by_secret(&self, secret: &str) -> Option<&Player> {
@@ -260,10 +263,11 @@ impl Room {
         if self.game.is_some() && !self.is_waiting(player) {
             self.set_connected(player, false);
             self.require_mut(player)?.offline_since = None;
+            self.replace_gone_host();
             return Ok(());
         }
         self.remove_player(player);
-        self.replace_missing_host();
+        self.replace_gone_host();
         self.touch();
         Ok(())
     }
@@ -284,6 +288,7 @@ impl Room {
             Some(Game::GeoBingo(game)) => game.resolve_complete_claims(&self.players),
             _ => {}
         }
+        self.replace_gone_host();
         self.touch();
     }
 
@@ -309,14 +314,26 @@ impl Room {
         self.impostor_scores.remove(player);
     }
 
-    fn replace_missing_host(&mut self) {
-        let host_is_here = self
-            .host_id
-            .as_ref()
-            .is_some_and(|host| self.players.contains_key(host));
-        if !host_is_here {
-            self.host_id = self.players.keys().next().cloned();
+    /// Ist der Host weg, übernimmt der Erste in Beitrittsreihenfolge, der online ist. Ist niemand online, wartet
+    /// der Wechsel, bis jemand kommt. `true`, wenn der Host gewechselt hat.
+    fn replace_gone_host(&mut self) -> bool {
+        let now = self.clock.now();
+        let host = self.host_id.as_ref().and_then(|host| self.players.get(host));
+        if host.is_some_and(|host| !host.is_gone(now, MAX_ABSENCE)) {
+            return false;
         }
+        let Some(successor) = self.players.values().find(|p| p.connected).map(|p| p.id().clone()) else {
+            return false;
+        };
+        // Als Host würde ein Wartender nicht mehr warten und sähe das geheime Wort
+        let round_cannot_go_on = self.is_waiting(&successor) || self.game.as_ref().is_some_and(Game::has_game_master);
+        self.host_id = Some(successor);
+        if round_cannot_go_on {
+            self.custom_word = None;
+            self.custom_impostor_word = None;
+            self.return_to_lobby();
+        }
+        true
     }
 
     fn require(&self, player: &PlayerId) -> GameResult<&Player> {

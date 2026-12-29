@@ -586,7 +586,7 @@ fn wer_erst_in_der_lobby_offline_geht_behaelt_seinen_platz_wie_bisher() {
     room.back_to_lobby(&id("p1")).expect("Host");
     room.set_connected(&id("p4"), false);
     clock.advance(seconds(600));
-    assert!(!room.expire_held_seats());
+    assert!(!room.expire_absences());
     assert_eq!(room.players().len(), 4);
 }
 
@@ -599,22 +599,8 @@ fn freigehaltene_plaetze_enden_nicht_mitten_im_naechsten_spiel() {
     room.back_to_lobby(&id("p1")).expect("Host");
     start(&mut room, 2);
     clock.advance(seconds(120));
-    assert!(!room.expire_held_seats());
+    assert!(!room.expire_absences());
     assert_eq!(room.players().len(), 4);
-}
-
-#[test]
-fn verfaellt_der_platz_der_spielleitung_uebernimmt_der_naechste() {
-    let clock = clock();
-    let mut room = room_with(&clock, &["A", "B", "C", "D"]);
-    start(&mut room, 1);
-    room.set_connected(&id("p2"), false);
-    room.back_to_lobby(&id("p1")).expect("Host");
-    room.leave(&id("p1")).expect("im Raum");
-    assert_eq!(room.host_id(), Some(&id("p2")));
-    clock.advance(seconds(120));
-    assert!(room.expire_held_seats());
-    assert_eq!(room.host_id(), Some(&id("p3")));
 }
 
 // ---- Raum --------------------------------------------------------------

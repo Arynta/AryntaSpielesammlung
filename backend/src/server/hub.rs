@@ -44,7 +44,7 @@ pub(super) struct ConnectionId(u64);
 pub(super) enum TimerKind {
     TabuTurn,
     GeoBingo,
-    HeldSeat,
+    Absence,
 }
 
 /// Ein Weckruf, damit Züge und Abstimmungen pünktlich enden, auch wenn niemand etwas drückt.
@@ -192,19 +192,17 @@ impl Hub {
         Some(id)
     }
 
-    pub(super) fn disconnect(&mut self, id: ConnectionId) {
-        let Some(seat) = self.connections.remove(&id).and_then(|c| c.seat) else {
-            return;
-        };
+    pub(super) fn disconnect(&mut self, id: ConnectionId) -> Option<Timer> {
+        let seat = self.connections.remove(&id)?.seat?;
         // Nur offline markieren, wenn der Spieler nicht schon mit einer neuen Verbindung zurück ist
-        if self.connection_by_seat.get(&seat) == Some(&id) {
-            self.connection_by_seat.remove(&seat);
-            if let Some(room) = self.rooms.get_mut(&seat.room) {
-                room.set_connected(&seat.player, false);
-                self.broadcast(&seat.room);
-                self.bill(None);
-            }
+        if self.connection_by_seat.get(&seat) != Some(&id) {
+            return None;
         }
+        self.connection_by_seat.remove(&seat);
+        self.rooms.get_mut(&seat.room)?.set_connected(&seat.player, false);
+        self.broadcast(&seat.room);
+        self.bill(None);
+        self.absence_timer(&seat.room)
     }
 
     /// Rechnet alles, was seit dem letzten Mal gesendet wurde, dem Tageslimit und dem Verursacher an.
@@ -268,7 +266,7 @@ impl Hub {
         let changed = match timer.kind {
             TimerKind::TabuTurn => room.expire_tabu_turn(),
             TimerKind::GeoBingo => room.expire_geo_bingo(),
-            TimerKind::HeldSeat => room.expire_held_seats(),
+            TimerKind::Absence => room.expire_absences(),
         };
         self.rooms.remove_if_empty(&timer.room);
         if changed {
@@ -280,7 +278,7 @@ impl Hub {
             // Auch ohne Änderung: War diese Abstimmung schon früher entschieden, braucht die nächste Frist
             // trotzdem einen Weckruf
             TimerKind::GeoBingo => self.geo_bingo_timer(&timer.room),
-            TimerKind::HeldSeat => self.held_seat_timer(&timer.room),
+            TimerKind::Absence => self.absence_timer(&timer.room),
         }
     }
 
@@ -345,9 +343,11 @@ impl Hub {
                     .seat_of(&code, &secret.unwrap_or_default())
                     .map_err(|error| self.failed_guess(id, error))?;
                 self.require_room(&seat.room)?.set_connected(&seat.player, true);
+                let code = seat.room.clone();
                 self.sit_down(id, seat)?;
+                return Ok(self.absence_timer(&code));
             }
-            Command::Leave => self.leave(id)?,
+            Command::Leave => return self.leave(id),
             Command::SetLanguage => {
                 // Auf der Startseite gibt es noch keinen Raum, dann reicht die gemerkte Sprache
                 if let Some(connection) = self.connections.get(&id).filter(|c| c.seat.is_some()) {
@@ -512,7 +512,7 @@ impl Hub {
             Command::BackToLobby => {
                 let code = self.require_seat(id)?.room;
                 self.with_room(id, Room::back_to_lobby)?;
-                return Ok(self.held_seat_timer(&code));
+                return Ok(self.absence_timer(&code));
             }
             Command::Unknown => return Err(Text::new("error.unknownAction").arg(kind).into()),
         }
@@ -573,14 +573,14 @@ impl Hub {
         error
     }
 
-    fn leave(&mut self, id: ConnectionId) -> GameResult {
+    fn leave(&mut self, id: ConnectionId) -> GameResult<Option<Timer>> {
         let seat = self.require_seat(id)?;
         self.require_room(&seat.room)?.leave(&seat.player)?;
         self.stand_up(id);
         self.send(id, &ServerMessage::Left);
         self.rooms.remove_if_empty(&seat.room);
         self.broadcast(&seat.room);
-        Ok(())
+        Ok(self.absence_timer(&seat.room))
     }
 
     /// Meldet die Verbindung eines gekickten Spielers ab, damit sein Handy auf die Startseite geht.
@@ -758,11 +758,11 @@ impl Hub {
         })
     }
 
-    fn held_seat_timer(&mut self, code: &RoomCode) -> Option<Timer> {
-        let at = self.rooms.get_mut(code)?.next_held_seat_ends_at()?;
+    fn absence_timer(&mut self, code: &RoomCode) -> Option<Timer> {
+        let at = self.rooms.get_mut(code)?.absence_ends_at()?;
         Some(Timer {
             room: code.clone(),
-            kind: TimerKind::HeldSeat,
+            kind: TimerKind::Absence,
             at,
         })
     }
@@ -928,6 +928,19 @@ mod tests {
         clock.advance(Duration::from_mins(1));
         assert!(hub.expire(&second).is_none());
         assert_eq!(player_count(&mut phones[0]), 4);
+    }
+
+    #[test]
+    fn verliert_der_host_die_verbindung_weckt_der_server_den_nachfolger() {
+        let clock = clock();
+        let (mut hub, mut phones) = ready_room(&clock, "QUIZ_DUEL", 3);
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        let timer = hub.disconnect(phones[0].id).expect("Weckruf für den Host-Wechsel");
+        assert_eq!(phones[1].latest_state().expect("Stand")["you"]["host"], false);
+        clock.advance(Duration::from_mins(2));
+        assert!(hub.expire(&timer).is_none());
+        assert_eq!(phones[1].latest_state().expect("Stand")["you"]["host"], true);
+        assert!(hub.disconnect(phones[2].id).is_none(), "nur beim Host nötig");
     }
 
     fn player_count(phone: &mut Phone) -> usize {

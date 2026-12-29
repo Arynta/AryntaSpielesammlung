@@ -30,7 +30,9 @@ wird. Der läuft komplett im Browser.
 
 Was für alle Spiele gilt:
 
-- Wer den Raum erstellt, ist Spielleitung. Geht sie in der Lobby, übernimmt der Nächste.
+- Wer den Raum erstellt, ist Spielleitung. Geht sie oder hat sie 2 Minuten keine Verbindung, übernimmt der Nächste,
+  der online ist, auch mitten im Spiel. Hat sie nur geleitet (Buzzer, Werwolf mit Spielleitung, eigenes Wort),
+  geht es dabei zurück in die Lobby.
 - Die Spielleitung kann in der Lobby Spieler entfernen und ein Spielerlimit setzen (höchstens 20).
 - Jeder sieht nur seine eigenen geheimen Infos.
 - Seite neu laden oder Handy sperren: man landet wieder im selben Raum.

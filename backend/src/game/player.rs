@@ -1,6 +1,6 @@
 use std::fmt;
 
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, TimeDelta, Utc};
 use indexmap::IndexMap;
 use serde::Serialize;
 
@@ -87,6 +87,11 @@ impl Player {
 
     pub fn connected(&self) -> bool {
         self.connected
+    }
+
+    /// Verlassen hat er den Raum, oder die Verbindung fehlt schon zu lange.
+    pub(super) fn is_gone(&self, now: DateTime<Utc>, max_absence: TimeDelta) -> bool {
+        !self.connected && self.offline_since.is_none_or(|since| since + max_absence <= now)
     }
 
     pub fn ready(&self) -> bool {

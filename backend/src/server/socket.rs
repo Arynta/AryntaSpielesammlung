@@ -105,7 +105,10 @@ async fn serve_connection(state: AppState, socket: WebSocket, address: Option<St
     };
     // Auch nach einem Panic abmelden, sonst zählt die tote Verbindung für immer mit
     let result = AssertUnwindSafe(conversation).catch_unwind().await;
-    state.hub().disconnect(id);
+    let timer = state.hub().disconnect(id);
+    if let Some(timer) = timer {
+        state.schedule(timer);
+    }
     if let Err(panic) = result {
         resume_unwind(panic);
     }

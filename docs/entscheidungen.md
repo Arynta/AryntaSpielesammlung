@@ -669,8 +669,27 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   auch wenn die Spielleitung inzwischen in die Lobby zurückgeht.
 - **Grund:** Vorher flog dabei jeder raus, der gerade kein Netz hatte. Im Test mit schlechtem Netz traf es 17 von
   236 Abbrüchen.
-- **Wo im Code:** `SEAT_HOLD`, `Room::back_to_lobby`, `Room::expire_held_seats`, Weckruf `TimerKind::HeldSeat`.
+- **Wo im Code:** `MAX_ABSENCE`, `Room::return_to_lobby`, `Room::expire_absences`, Weckruf `TimerKind::Absence`.
 - **Achtung:**
   - Startet in diesen 2 Minuten das nächste Spiel, ist der Spieler offline dabei, wie jeder andere, der in der
     Lobby offline ist. Die Spielleitung kann ihn vorher entfernen.
   - Wer das Spiel selbst verlässt oder erst in der Lobby offline geht, ist davon nicht betroffen.
+
+### 13.5 Die Spielleitung wechselt, wenn der Host weg ist
+
+- **Entscheidung:** Verlässt der Host den Raum, übernimmt sofort der Erste in Beitrittsreihenfolge, der online
+  ist. Fehlt nur die Verbindung, erst nach 2 Minuten. Kommt der alte Host zurück, ist er normaler Mitspieler.
+- **Grund:** Vorher blieb er mitten im Spiel Host, und niemand konnte die Runde beenden. Ein kurz gesperrtes
+  Handy soll die Leitung aber nicht kosten.
+- **Zurück in die Lobby** geht es dabei, wenn kein Mitspieler einspringen kann:
+  - Der Host hat nur geleitet (`Game::has_game_master`): Der Neue sähe alle Rollen oder das eigene Wort oder
+    würde sich beim Buzzer selbst werten. Das eigene Wort wird gelöscht.
+  - Online sind nur noch Wartende. Als Host sähe ein Wartender das geheime Wort.
+- **Wo im Code:** `Room::replace_gone_host`, `Player::is_gone`, `Room::absence_ends_at`. Tests:
+  `backend/tests/host_change.rs`.
+- **Achtung:**
+  - Ein neues Spiel muss `has_game_master` richtig beantworten.
+  - Ist niemand online, wechselt der Host erst, wenn wieder jemand kommt.
+  - Reißt das Netz ab, ohne dass sich das Handy abmeldet, merkt der Server das erst nach bis zu 2 Minuten
+    (`idle_timeout`). Der Wechsel dauert dann bis zu 4 Minuten.
+  - Der Host hat im laufenden Spiel nur „Spiel beenden“, keinen Knopf „Raum verlassen“.

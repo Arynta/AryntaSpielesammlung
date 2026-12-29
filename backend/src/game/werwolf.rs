@@ -304,6 +304,10 @@ impl WerwolfGame {
         })
     }
 
+    pub(super) fn has_game_master(&self) -> bool {
+        self.game_master.is_some()
+    }
+
     pub(super) fn takes_part(&self, player: &PlayerId) -> bool {
         self.roles.contains_key(player) || self.game_master.as_ref() == Some(player)
     }
