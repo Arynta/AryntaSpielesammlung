@@ -34,10 +34,17 @@ List<Widget> datenschutzEn() => [
         ' The server remembers whether you see the site in German or English, so that hints reach you in '
             'your language.',
       ],
+      [
+        Strong('IP address.'),
+        ' To prevent abuse, the server counts how many connections, rooms and wrong room codes come from one '
+            'address. It remembers the address while you are connected or your room exists, otherwise for at '
+            'most half an hour. The legal basis is Art. 6(1)(f) GDPR, our legitimate interest is a server that '
+            'stays available.',
+      ],
     ]),
     LegalText([
-      'This data is kept only in the server’s memory, not in a database. It is deleted as soon as you '
-          'leave the room, at the latest 6 hours after the last activity in the room or when the server '
+      'This data is kept only in the server’s memory, not in a database. Name, room code, role and language are '
+          'deleted as soon as you leave the room, at the latest 6 hours after the last activity in the room or when the server '
           'restarts. The legal basis is Art. 6(1)(b) GDPR: the game cannot run without this information.',
     ]),
   ]),
@@ -84,9 +91,7 @@ List<Widget> datenschutzEn() => [
           'is based on the EU-US Data Privacy Framework or the European Commission’s standard contractual '
           'clauses, depending on the provider.',
     ]),
-    LegalText([
-      'The fonts are loaded directly from this site, not from Google or any other third party.',
-    ]),
+    LegalText(['The fonts are loaded directly from this site, not from Google or any other third party.']),
   ]),
   const LegalSection('Street images in Geo Bingo', [
     LegalText([
@@ -129,5 +134,5 @@ List<Widget> datenschutzEn() => [
       ]),
     ]),
   ),
-  const Hint('Last updated: November 2026'),
+  const Hint('Last updated: December 2026'),
 ];

@@ -33,10 +33,17 @@ List<Widget> datenschutzDe() => [
         ' Der Server merkt sich, ob du die Seite auf Deutsch oder Englisch siehst, damit Hinweise in deiner '
             'Sprache ankommen.',
       ],
+      [
+        Strong('IP-Adresse.'),
+        ' Zum Schutz vor Missbrauch zählt der Server, wie viele Verbindungen, Räume und falsche Raumcodes von '
+            'einer Adresse kommen. Er merkt sie sich, solange du verbunden bist oder dein Raum besteht, sonst '
+            'höchstens eine halbe Stunde. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, unser berechtigtes '
+            'Interesse ist ein erreichbarer Server.',
+      ],
     ]),
     LegalText([
-      'Diese Daten liegen nur im Arbeitsspeicher des Servers, nicht in einer Datenbank. Sie werden '
-          'gelöscht, sobald du den Raum verlässt, spätestens aber 6 Stunden nach der letzten Aktivität im '
+      'Diese Daten liegen nur im Arbeitsspeicher des Servers, nicht in einer Datenbank. Name, Raumcode, Rolle '
+          'und Sprache werden gelöscht, sobald du den Raum verlässt, spätestens aber 6 Stunden nach der letzten Aktivität im '
           'Raum oder wenn der Server neu startet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO: Ohne diese '
           'Angaben kann das Spiel nicht laufen.',
     ]),
@@ -131,5 +138,5 @@ List<Widget> datenschutzDe() => [
       ]),
     ]),
   ),
-  const Hint('Stand: November 2026'),
+  const Hint('Stand: Dezember 2026'),
 ];
