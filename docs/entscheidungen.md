@@ -706,3 +706,11 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Grund:** Bei doppelter Schrift fehlte auf der Startseite die Flagge, und „Lokal“ war abgeschnitten.
 - **Wo im Code:** `ShowcaseBar`, `GameRow`, `_Cover` in `impostor_card.dart`. Tests: `views_test.dart`.
 - **Achtung:** Der Name auf gesperrten Spielen wächst nicht mit, er gehört zum Bild.
+
+### 14.2 Emojis im Namen
+
+- **Entscheidung:** Zusammengesetzte Emojis (Familie, Hautton) bleiben ganz. Beim Vergleich zweier Namen zählen
+  die unsichtbaren Verbinder darin nicht.
+- **Grund:** Vorher zerfiel eine Familie in einzelne Personen. Verbinder überall zu erlauben, ließe zwei gleich
+  aussehende Namen zu.
+- **Wo im Code:** `normalize` und `looks_same` in `backend/src/game/text.rs`, `cleanName` in `common.dart`.

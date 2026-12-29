@@ -25,18 +25,25 @@ List<String> playerNames(int count, List<String> typed) => List.generate(count, 
   return name.isEmpty ? texts.playerNumber(i + 1) : name;
 });
 
-final _invisible = RegExp(r'[\p{Cc}\p{Cf}\p{Co}\p{Cn}]', unicode: true);
+final _invisible = RegExp(r'[\p{Cc}\p{Cf}\p{Co}\p{Cn}\u{FE00}-\u{FE0F}]', unicode: true);
+
+/// Ein Emoji, auch mit Hautton oder aus mehreren zusammengesetzt. Die Verbinder darin sind selbst unsichtbar.
+final _emoji = RegExp('$_pictograph(?:\\u{200D}$_pictograph)*', unicode: true);
+const _pictograph = r'(?!\p{Cn})\p{Extended_Pictographic}[\u{FE0F}\p{Emoji_Modifier}]?';
 final _whitespace = RegExp(r'\s');
 final _spaces = RegExp(r'[\s\p{Z}]+', unicode: true);
 
-/// Wie im Backend: unsichtbare Zeichen raus, Leerraum zusammenfassen.
+/// Wie im Backend: unsichtbare Zeichen raus, Leerraum zusammenfassen, Emojis ganz lassen.
 String cleanName(String raw) =>
-    raw.replaceAllMapped(_invisible, (m) => _whitespace.hasMatch(m[0]!) ? m[0]! : '').replaceAll(_spaces, ' ').trim();
+    raw.splitMapJoin(_emoji, onNonMatch: _withoutInvisible).replaceAll(_spaces, ' ').trim();
+
+String _withoutInvisible(String text) =>
+    text.replaceAllMapped(_invisible, (m) => _whitespace.hasMatch(m[0]!) ? m[0]! : '');
 
 String? duplicateName(List<String> names) {
   final seen = <String>{};
   for (final name in names) {
-    if (!seen.add(name.toLowerCase())) return name;
+    if (!seen.add(_withoutInvisible(name).toLowerCase())) return name;
   }
   return null;
 }

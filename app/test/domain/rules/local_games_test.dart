@@ -71,6 +71,14 @@ void main() {
       expect(cleanName('  Ri \t chard '), 'Ri chard');
     });
 
+    test('lässt zusammengesetzte Emojis ganz', () {
+      const family = '\u{1F469}\u200D\u{1F467}';
+      expect(cleanName('Anna $family'), 'Anna $family');
+      expect(cleanName('\u2764\uFE0F'), '\u2764\uFE0F');
+      expect(cleanName('An\u200Dna\uFE0F'), 'Anna');
+      expect(duplicateName([family, '\u{1F469}\u{1F467}']), isNotNull);
+    });
+
     test('findet doppelte Namen ohne Groß- und Kleinschreibung', () {
       expect(duplicateName(['Anna', 'Ben', 'anna']), 'anna');
       expect(duplicateName(['Anna', 'Ben']), isNull);

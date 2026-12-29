@@ -100,6 +100,25 @@ fn unsichtbare_zeichen_werden_entfernt() {
 }
 
 #[test]
+fn zusammengesetzte_emojis_bleiben_ganz() {
+    let mut room = werwolf_lobby(&[]);
+    for name in [
+        "\u{1F469}\u{200D}\u{1F467}",
+        "Ben \u{2764}\u{FE0F}",
+        "\u{1F44B}\u{1F3FD}",
+        "\u{1F469}\u{1F3FD}\u{200D}\u{1F4BB}",
+    ] {
+        assert_eq!(room.add_player(name).expect("gültig").name(), name);
+    }
+    // Sieht fast gleich aus wie ein vergebener Name
+    assert_error(room.add_player("\u{1F469}\u{1F467}"), "error.name.taken");
+    assert_error(room.add_player("ben \u{2764}"), "error.name.taken");
+    // Ohne Emoji daneben bleibt der Verbinder unsichtbar und fällt weg
+    let player = room.add_player("\u{1F600}\u{200D}Eva\u{200D}").expect("gültig");
+    assert_eq!(player.name(), "\u{1F600}Eva");
+}
+
+#[test]
 fn nur_unsichtbare_zeichen_sind_kein_name() {
     let mut room = werwolf_lobby(&[]);
     assert_error(room.add_player("\u{200B}\u{200D}\u{2060}"), "error.name.empty");

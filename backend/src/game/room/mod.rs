@@ -217,8 +217,7 @@ impl Room {
             return Err(GameError::new("error.room.full"));
         }
         let name = text::clean_name(raw_name)?;
-        let lowercase = name.to_lowercase();
-        if self.players.values().any(|p| p.name().to_lowercase() == lowercase) {
+        if self.players.values().any(|p| text::looks_same(p.name(), &name)) {
             return Err(Text::new("error.name.taken").arg(name.as_str()).into());
         }
 

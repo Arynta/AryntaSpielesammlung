@@ -19,14 +19,27 @@ static INVISIBLE: LazyLock<Regex> = LazyLock::new(|| {
     ))
     .expect("fester Ausdruck ist gültig")
 });
+/// Ein Emoji, auch mit Hautton oder aus mehreren zusammengesetzt. Die Verbinder darin sind selbst unsichtbar.
+static EMOJI_OR_INVISIBLE: LazyLock<Regex> = LazyLock::new(|| {
+    let pictograph = r"[\p{Extended_Pictographic}--\p{Cn}][\x{FE0F}\p{Emoji_Modifier}]?";
+    let emoji = format!(r"(?<emoji>{pictograph}(?:\x{{200D}}{pictograph})*)");
+    Regex::new(&format!("{emoji}|{}", INVISIBLE.as_str())).expect("fester Ausdruck ist gültig")
+});
 static SPACES: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"[\t\n\x0B\x0C\r\p{Z}]+").expect("fester Ausdruck ist gültig"));
 
 /// Entfernt unsichtbare Zeichen (z. B. Zero-Width-Space, Schreibrichtungs-Umkehr), damit sich niemand
 /// mit „Anna“ plus unsichtbarem Zeichen als Anna ausgeben kann. Jeder Leerraum wird ein Leerzeichen.
+/// Emojis bleiben ganz.
 pub(super) fn normalize(raw: &str) -> String {
-    let visible = INVISIBLE.replace_all(raw, "");
+    let visible = EMOJI_OR_INVISIBLE.replace_all(raw, "$emoji");
     SPACES.replace_all(&visible, " ").trim().to_owned()
+}
+
+/// Sind zwei Namen kaum zu unterscheiden? Groß- und Kleinschreibung und Verbinder in Emojis zählen nicht.
+pub(super) fn looks_same(a: &str, b: &str) -> bool {
+    let key = |name: &str| INVISIBLE.replace_all(name, "").to_lowercase();
+    key(a) == key(b)
 }
 
 /// Länge in UTF-16-Einheiten, so zählt auch das Eingabefeld der App.
