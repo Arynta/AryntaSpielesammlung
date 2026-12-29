@@ -831,6 +831,25 @@ mod tests {
         assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "TURN");
     }
 
+    #[test]
+    fn kategorien_und_beschreibungen_kommen_nur_wo_die_app_sie_zeigt() {
+        let (mut hub, mut phones) = ready_room(&clock(), "TABU", 4);
+        let lobby = phones[1].latest_state().expect("Lobby");
+        let is_empty = |list: &Value| list.as_array().expect("Liste").is_empty();
+        assert!(!is_empty(&lobby["tabuSettings"]["allCategories"]));
+        assert!(is_empty(&lobby["quizDuelSettings"]["allCategories"]));
+        assert!(is_empty(&lobby["impostorSettings"]["categoryNames"]));
+        for option in lobby["games"].as_array().expect("Spiele") {
+            assert_eq!(option["description"] != "", option["type"] == "TABU");
+        }
+
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        let game = phones[1].latest_state().expect("Spiel");
+        assert!(is_empty(&game["tabuSettings"]["allCategories"]));
+        assert_eq!(game["games"].as_array().expect("Spiele").len(), 1);
+        assert!(game.to_string().len() < 3000, "{} Bytes", game.to_string().len());
+    }
+
     fn claim() -> Value {
         json!({"type": "claimGeoBingoField", "field": 0, "imageId": "1", "x": 0.5, "y": 0.5, "zoom": 0})
     }

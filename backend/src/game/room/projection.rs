@@ -96,13 +96,24 @@ impl Room {
         Ok(view)
     }
 
+    /// Ob die Lobby gerade die Einstellungen dieses Spiels zeigt. Nur dann gehen Beschreibungen, Rollen und
+    /// Kategorien mit, sonst bekäme jeder Spieler bei jeder Änderung ein Vielfaches an Daten.
+    fn shows_settings_of(&self, game: GameType) -> bool {
+        self.game.is_none() && self.selected_game == game
+    }
+
     fn game_options(&self, language: Language) -> Vec<GameOption> {
         GameType::ALL
             .into_iter()
+            .filter(|game| self.game.is_none() || self.selected_game == *game)
             .map(|game| GameOption {
                 game,
                 name: game.display_name().in_language(language),
-                description: game.description().in_language(language),
+                description: if self.shows_settings_of(game) {
+                    game.description().in_language(language)
+                } else {
+                    String::new()
+                },
                 min_players: game.min_players(),
                 locked: self.settings.locked_games.contains(&game),
             })
@@ -110,13 +121,14 @@ impl Room {
     }
 
     fn impostor_settings(&self, language: Language, is_host: bool) -> ImpostorSettings {
+        let shown = self.shows_settings_of(GameType::Impostor) || self.shows_settings_of(GameType::Doppelgaenger);
         ImpostorSettings {
             impostor_sees_category: self.impostor_options.impostor_sees_category(),
             custom_word_set: self.custom_word.is_some(),
             custom_word: self.custom_word.clone().filter(|_| is_host),
             custom_impostor_word: self.custom_impostor_word.clone().filter(|_| is_host),
-            all_categories: impostor_words::category_ids(),
-            category_names: impostor_words::category_names(language),
+            all_categories: list_if(shown, impostor_words::category_ids),
+            category_names: list_if(shown, || impostor_words::category_names(language)),
             selected_categories: self.impostor_categories.clone(),
             impostor_count: self.impostor_options.impostor_count(),
             max_impostor_count: self.playing(GameType::Impostor),
@@ -133,18 +145,21 @@ impl Room {
         WerwolfSettings {
             werewolf_count: self.werewolf_count,
             effective_werewolf_count: role_distribution::werewolves(playing, self.werewolf_count),
-            all_roles: roles::special(Language::De)
-                .map(|role| RoleCard::new(role, language))
-                .collect(),
+            all_roles: list_if(self.shows_settings_of(GameType::Werwolf), || {
+                roles::special(Language::De)
+                    .map(|role| RoleCard::new(role, language))
+                    .collect()
+            }),
             selected_roles: self.werwolf_roles.clone(),
             host_is_game_master: self.werwolf_host_is_game_master,
         }
     }
 
     fn tabu_settings(&self, language: Language) -> TabuSettings {
+        let shown = self.shows_settings_of(GameType::Tabu);
         TabuSettings {
-            all_categories: cards::category_ids(),
-            category_names: cards::category_names(language),
+            all_categories: list_if(shown, cards::category_ids),
+            category_names: list_if(shown, || cards::category_names(language)),
             selected_categories: self.tabu_categories.clone(),
             turn_seconds: self.tabu_options.turn_seconds(),
             auto_teams: self.tabu_options.auto_teams(),
@@ -155,10 +170,11 @@ impl Room {
     }
 
     fn quiz_duel_settings(&self, language: Language) -> QuizDuelSettings {
+        let shown = self.shows_settings_of(GameType::QuizDuel);
         QuizDuelSettings {
             question_count: self.quiz_duel_options.question_count(),
-            all_categories: quiz_questions::category_ids(),
-            category_names: quiz_questions::category_names(language),
+            all_categories: list_if(shown, quiz_questions::category_ids),
+            category_names: list_if(shown, || quiz_questions::category_names(language)),
             selected_categories: self.quiz_categories.clone(),
         }
     }
@@ -176,4 +192,8 @@ impl Room {
             max_motif_length: GeoBingoOptions::MAX_MOTIF_LENGTH,
         }
     }
+}
+
+fn list_if<T>(shown: bool, list: impl FnOnce() -> Vec<T>) -> Vec<T> {
+    if shown { list() } else { Vec::new() }
 }

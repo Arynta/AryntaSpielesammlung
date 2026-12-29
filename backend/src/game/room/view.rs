@@ -9,6 +9,8 @@ use crate::game::{
 };
 use crate::i18n::Language;
 
+/// Kategorien, Rollen und Beschreibungen sind nur in der Lobby und nur beim gewählten Spiel gefüllt.
+///
 /// `werwolf`, `impostor`, `tabu`, `nobody_is_perfect`, `quiz_duel`, `buzzer` bzw. `geo_bingo` ist nur
 /// gefüllt, solange das jeweilige Spiel läuft.
 #[derive(Debug, Serialize)]

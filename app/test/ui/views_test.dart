@@ -108,7 +108,9 @@ void main() {
 
     await tap(
       tester,
-      find.byWidgetPredicate((w) => w is AppButton && w.label == '+' && (w.semanticLabel?.contains('Kartengröße') ?? false)),
+      find.byWidgetPredicate(
+        (w) => w is AppButton && w.label == '+' && (w.semanticLabel?.contains('Kartengröße') ?? false),
+      ),
     );
     expect(app.link.sent.last, {'type': 'configureGeoBingo', 'minutes': 15, 'size': 4});
 
@@ -364,7 +366,8 @@ void main() {
     app.show(fixtures['nobody_guessing']!);
     await tester.pumpAndSettle();
     expect(app.controller.answerInput.text, isEmpty);
-    await tap(tester, find.byType(VoteOption).last);
+    // Die eigene Antwort steht jedes Mal woanders und lässt sich nicht antippen
+    await tap(tester, find.byWidgetPredicate((w) => w is VoteOption && w.onPressed != null).last);
     expect(app.link.types.last, 'guessAnswer');
   });
 
