@@ -34,11 +34,8 @@ List<Widget> werwolfView(AppController controller, RoomView room, WerwolfView we
     if (room.you.host) Hint(texts.markDeadHint),
     ActionColumn(
       children: [
-        if (room.you.host) ...[
-          AppButton.primary(night ? texts.toDay : texts.toNight, onPressed: controller.nextPhase),
-          AppButton.quiet(texts.endGame, onPressed: controller.backToLobby),
-        ] else
-          AppButton.quiet(texts.leaveRoom, onPressed: controller.leave),
+        if (room.you.host) AppButton.primary(night ? texts.toDay : texts.toNight, onPressed: controller.nextPhase),
+        ...endOrLeave(controller, room),
       ],
     ),
   ];

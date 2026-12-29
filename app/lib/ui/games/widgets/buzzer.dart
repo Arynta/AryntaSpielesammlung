@@ -37,7 +37,7 @@ List<Widget> buzzerView(AppController controller, RoomView room, BuzzerView game
   if (room.you.host) ..._order(controller, room, game) else ..._button(controller, room, game),
   if (game.scores.isNotEmpty)
     PointTable([for (final s in game.scores) (name: room.nameOf(s.playerId), score: s.score, gained: 0)]),
-  ActionColumn(children: [endOrLeave(controller, room)]),
+  ActionColumn(children: endOrLeave(controller, room)),
 ];
 
 List<Widget> _button(AppController controller, RoomView room, BuzzerView game) {

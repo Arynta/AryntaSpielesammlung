@@ -692,4 +692,5 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   - Ist niemand online, wechselt der Host erst, wenn wieder jemand kommt.
   - Reißt das Netz ab, ohne dass sich das Handy abmeldet, merkt der Server das erst nach bis zu 2 Minuten
     (`idle_timeout`). Der Wechsel dauert dann bis zu 4 Minuten.
-  - Der Host hat im laufenden Spiel nur „Spiel beenden“, keinen Knopf „Raum verlassen“.
+  - „Raum verlassen“ steht auch beim Host in jedem Spiel (`endOrLeave`, `afterRound` in `players.dart`). Ein neues
+    Spiel nimmt diese Funktionen, statt eigene Knöpfe zu bauen.

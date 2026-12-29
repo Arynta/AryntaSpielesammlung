@@ -36,11 +36,8 @@ List<Widget> impostorView(AppController controller, RoomView room, ImpostorView 
     ],
     ActionColumn(
       children: [
-        if (room.you.host) ...[
-          if (!voting) AppButton.primary(texts.toVoting, onPressed: controller.startVoting),
-          AppButton.quiet(texts.endGame, onPressed: controller.backToLobby),
-        ] else
-          AppButton.quiet(texts.leaveRoom, onPressed: controller.leave),
+        if (room.you.host && !voting) AppButton.primary(texts.toVoting, onPressed: controller.startVoting),
+        ...endOrLeave(controller, room),
       ],
     ),
   ];

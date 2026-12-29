@@ -22,6 +22,6 @@ List<Widget> waitingView(AppController controller, RoomView room) => [
   ActionColumn(
     children: room.phase == Phase.result
         ? afterRound(controller, room, againLabel: texts.nextRound, waitingText: texts.allReadyHostStartsNextRound)
-        : [endOrLeave(controller, room)],
+        : endOrLeave(controller, room),
   ),
 ];

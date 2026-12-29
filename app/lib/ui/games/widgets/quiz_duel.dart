@@ -30,7 +30,7 @@ List<Widget> quizDuelView(AppController controller, RoomView room, QuizDuelView 
         children: [
           if (room.you.host && done.isNotEmpty && waitingFor.isNotEmpty)
             AppButton(texts.stopWaiting, onPressed: controller.skipWaiting),
-          endOrLeave(controller, room),
+          ...endOrLeave(controller, room),
         ],
       ),
     ];
@@ -68,7 +68,7 @@ List<Widget> quizDuelView(AppController controller, RoomView room, QuizDuelView 
             AppButton.primary(texts.nextQuestion, onPressed: controller.nextQuestion)
           else
             Hint(texts.hostGoesToNextQuestion),
-          endOrLeave(controller, room),
+          ...endOrLeave(controller, room),
         ],
       ),
     ];

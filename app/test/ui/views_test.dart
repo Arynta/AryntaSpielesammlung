@@ -511,6 +511,23 @@ void main() {
     expect(app.link.types, isNot(contains('selectGame')));
   });
 
+  testWidgets('Raum verlassen geht in jedem Spiel, auch für den Host', (tester) async {
+    final app = await pumpApp(tester);
+    final inGame = fixtures.entries.where((e) => e.value['phase'] != 'LOBBY');
+    expect(inGame.where((e) => (e.value['you'] as Json)['host'] as bool), isNotEmpty);
+    for (final MapEntry(key: name, value: state) in inGame) {
+      app.show(state);
+      await tester.pump(const Duration(seconds: 1));
+      expect(button('Raum verlassen'), findsOneWidget, reason: name);
+    }
+
+    app.show(fixtures['buzzer_host_pressed']!);
+    await tester.pumpAndSettle();
+    await tap(tester, button('Raum verlassen'));
+    await tap(tester, button('Ja, verlassen'));
+    expect(app.link.types.last, 'leave');
+  });
+
   testWidgets('Rückfrage: Nein bricht ab, Ja führt aus', (tester) async {
     final app = await pumpApp(tester);
     app.show(fixtures['buzzer_host_pressed']!);

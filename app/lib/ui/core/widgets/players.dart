@@ -131,10 +131,11 @@ class ReadyButton extends StatelessWidget {
   );
 }
 
-/// Der übliche Knopf unter einem laufenden Spiel: die Spielleitung beendet, alle anderen gehen.
-Widget endOrLeave(AppController controller, RoomView room) => room.you.host
-    ? AppButton.quiet(texts.endGame, onPressed: controller.backToLobby)
-    : AppButton.quiet(texts.leaveRoom, onPressed: controller.leave);
+/// Die üblichen Knöpfe unter einem laufenden Spiel: Gehen kann jeder, beenden nur die Spielleitung.
+List<Widget> endOrLeave(AppController controller, RoomView room) => [
+  if (room.you.host) AppButton.quiet(texts.endGame, onPressed: controller.backToLobby),
+  AppButton.quiet(texts.leaveRoom, onPressed: controller.leave),
+];
 
 /// Knöpfe am Ende einer Runde: bereit melden, neu starten oder zurück zur Lobby.
 List<Widget> afterRound(
@@ -149,8 +150,8 @@ List<Widget> afterRound(
     if (room.you.host) ...[
       AppButton.primary(againLabel, onPressed: room.canStart ? controller.nextRound : null),
       AppButton.quiet(texts.backToLobby, onPressed: controller.backToLobby),
-    ] else
-      AppButton.quiet(texts.leaveRoom, onPressed: controller.leave),
+    ],
+    AppButton.quiet(texts.leaveRoom, onPressed: controller.leave),
     if (hint != null) Hint(hint),
   ];
 }

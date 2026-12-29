@@ -48,7 +48,7 @@ List<Widget> nobodyIsPerfectView(AppController controller, RoomView room, Nobody
         children: [
           if (room.you.host && done.isNotEmpty && waitingFor.isNotEmpty)
             AppButton(texts.stopWaiting, onPressed: controller.skipWaiting),
-          endOrLeave(controller, room),
+          ...endOrLeave(controller, room),
         ],
       ),
     ];
@@ -79,7 +79,7 @@ List<Widget> nobodyIsPerfectView(AppController controller, RoomView room, Nobody
             AppButton.primary(texts.nextQuestion, onPressed: controller.nextQuestion)
           else
             Hint(texts.hostGoesToNextQuestion),
-          endOrLeave(controller, room),
+          ...endOrLeave(controller, room),
         ],
       ),
     ];

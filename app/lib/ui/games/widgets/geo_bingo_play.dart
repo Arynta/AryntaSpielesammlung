@@ -144,7 +144,7 @@ class _BoardPanel extends StatelessWidget {
             Hint(texts.geoBingoLookAround),
             GeoBingoBoard(game: game, playerId: room.you.id, onClaim: canClaim ? controller.claimGeoBingoField : null),
             ...geoBingoNews(room, game),
-            ActionColumn(children: [endOrLeave(controller, room)]),
+            ActionColumn(children: endOrLeave(controller, room)),
           ],
         ),
       ),

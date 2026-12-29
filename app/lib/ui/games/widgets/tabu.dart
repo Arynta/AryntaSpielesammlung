@@ -180,7 +180,7 @@ List<Widget> tabuView(AppController controller, RoomView room, TabuView game) {
         ActionColumn(children: [AppButton(texts.startFor(explainer), onPressed: controller.startTurn)]),
       scoreboard,
       if (game.lastTurn.isNotEmpty) lastTurn,
-      ActionColumn(children: [leave]),
+      ActionColumn(children: leave),
     ];
   }
 
@@ -204,7 +204,7 @@ List<Widget> tabuView(AppController controller, RoomView room, TabuView game) {
     ActionColumn(
       children: [
         if (youExplain || room.you.host) AppButton.quiet(texts.cancelTurn, onPressed: controller.cancelTurn),
-        leave,
+        ...leave,
       ],
     ),
   ];
