@@ -46,6 +46,27 @@ void main() {
     });
   }
 
+  for (final (size, scale) in const [
+    (Size(280, 653), 1.0), // zugeklapptes Falthandy
+    (Size(360, 740), 1.3),
+    (Size(360, 740), 2.0),
+    (Size(740, 360), 2.0),
+  ]) {
+    testWidgets('alle Ansichten passen bei ${size.width.toInt()} × ${size.height.toInt()} und ${scale}facher Schrift', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final app = await pumpApp(tester, size: size);
+      expect(tester.takeException(), isNull, reason: 'Startseite');
+      for (final MapEntry(key: name, value: state) in fixtures.entries) {
+        app.show(state);
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull, reason: name);
+      }
+    });
+  }
+
   testWidgets('Lobby: QR-Code enthält den Einladungslink und lässt sich schließen', (tester) async {
     final app = await pumpApp(tester, size: const Size(320, 640));
     final state = fixtures['lobby_impostor_host']!;

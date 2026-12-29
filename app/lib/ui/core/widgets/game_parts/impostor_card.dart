@@ -248,10 +248,13 @@ class _Cover extends StatelessWidget {
               const Spacer(),
               const Icon(Icons.arrow_upward, color: Colors.white, size: 32),
               const SizedBox(height: 4),
-              Text(
-                texts.revealCard,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 20),
+              // Bei großer Schrift eine Zeile, sonst passt es nicht auf niedrige Karten
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  texts.revealCard,
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 20),
+                ),
               ),
             ],
           ),

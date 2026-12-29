@@ -694,3 +694,15 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
     (`idle_timeout`). Der Wechsel dauert dann bis zu 4 Minuten.
   - „Raum verlassen“ steht auch beim Host in jedem Spiel (`endOrLeave`, `afterRound` in `players.dart`). Ein neues
     Spiel nimmt diese Funktionen, statt eigene Knöpfe zu bauen.
+
+---
+
+## 14. Robustheit im Alltag
+
+### 14.1 Große Schrift und schmale Handys
+
+- **Entscheidung:** Alle Ansichten passen bei doppelter Schrift und auf 280 Pixel Breite (zugeklapptes
+  Falthandy). Wo der Platz fest ist, wird der Text kleiner (`FittedBox`), statt abgeschnitten zu werden.
+- **Grund:** Bei doppelter Schrift fehlte auf der Startseite die Flagge, und „Lokal“ war abgeschnitten.
+- **Wo im Code:** `ShowcaseBar`, `GameRow`, `_Cover` in `impostor_card.dart`. Tests: `views_test.dart`.
+- **Achtung:** Der Name auf gesperrten Spielen wächst nicht mit, er gehört zum Bild.

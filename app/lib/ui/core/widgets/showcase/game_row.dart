@@ -92,7 +92,10 @@ class _Poster extends StatelessWidget {
           ),
           foregroundDecoration: locked ? BoxDecoration(color: Colors.black.withValues(alpha: 0.35)) : null,
           child: locked
-              ? _LockedLabel(name: game.name, width: width)
+              // Wie die Schrift auf den Bildern: richtet sich nach der Karte, nicht nach dem Handy
+              ? MediaQuery.withNoTextScaling(
+                  child: _LockedLabel(name: game.name, width: width),
+                )
               : image != null
               ? Image.asset(image, fit: BoxFit.cover, alignment: Alignment.topCenter)
               : Padding(

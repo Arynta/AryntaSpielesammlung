@@ -37,9 +37,20 @@ class ShowcaseBar extends StatelessWidget {
               padding: const EdgeInsets.only(right: 20),
               child: Text('Arynta', style: display(22, color: p.muted, letterSpacing: 1)),
             ),
-          for (final (index, label) in tabs.indexed)
-            _TabPill(label, selected: index == selectedTab, onPressed: () => onTab?.call(index)),
-          const Spacer(),
+          Expanded(
+            // Bei großer Schrift werden die Tabs kleiner, statt die Flagge aus dem Bild zu schieben
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                spacing: 8,
+                children: [
+                  for (final (index, label) in tabs.indexed)
+                    _TabPill(label, selected: index == selectedTab, onPressed: () => onTab?.call(index)),
+                ],
+              ),
+            ),
+          ),
           ?language,
           // Auf sehr schmalen Handys reicht der Platz neben der Flagge nicht. Offline zeigt es dann die Statuszeile.
           if (constraints.maxWidth >= 360)
