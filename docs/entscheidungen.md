@@ -713,6 +713,10 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   die unsichtbaren Verbinder darin nicht.
 - **Grund:** Vorher zerfiel eine Familie in einzelne Personen. Verbinder überall zu erlauben, ließe zwei gleich
   aussehende Namen zu.
+- **Schrift:** Noto Color Emoji (2 MB, zehn Teile, OFL) liegt in `app/web/ersatzschriften/` statt bei Google. Der
+  Browser lädt nur die Teile, die er für ein Emoji gerade braucht, beim Start keinen.
+- **Achtung:** Die Dateinamen gibt Flutter vor (`font_fallback_data.dart`). Passen sie nach einem Update nicht mehr,
+  bricht `pages.yml` ab. Dann die neuen Dateien von `https://fonts.gstatic.com/s/` holen.
 - **Wo im Code:** `normalize` und `looks_same` in `backend/src/game/text.rs`, `cleanName` in `common.dart`.
 
 ### 14.3 Zweimal tippen und zwei Geräte

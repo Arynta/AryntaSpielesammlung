@@ -214,8 +214,9 @@ dart run tool/record_states.dart ws://localhost:8080/ws
 Die Antworten sind zufällig. Landet beim Tippen in Nobody is Perfect die eigene Antwort der
 Spielleitung an letzter Stelle, schlägt ein Test fehl; dann einfach neu aufnehmen.
 
-Noch offen: Emoji und nicht-lateinische Schriften (z. B. Kyrillisch) erscheinen als
-Kästchen, weil die Seite keine Ersatzschriften von Google nachlädt. Screenreader müssen
+Noch offen: Nicht-lateinische Schriften (z. B. Kyrillisch) erscheinen als Kästchen, weil die
+Seite keine Ersatzschriften von Google nachlädt. Nur die für Emojis liegt bei, in
+`app/web/ersatzschriften/`. Screenreader müssen
 bei Flutter Web die Bedienhilfen erst über den unsichtbaren Knopf der Seite einschalten.
 
 ## Kostenlos online stellen

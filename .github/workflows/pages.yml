@@ -49,6 +49,12 @@ jobs:
           "--dart-define=BACKEND_URL=$BACKEND_URL"
           "--dart-define=MAPILLARY_TOKEN=$MAPILLARY_TOKEN"
           "--dart-define=GOOGLE_MAPS_KEY=$GOOGLE_MAPS_KEY"
+      # Eine neue Flutter-Version kann andere Dateinamen erwarten, dann blieben Emojis leere Kästchen
+      - name: Emoji-Schrift passt zur Flutter-Version
+        run: |
+          fonts=$(grep -oE 'notocoloremoji/[^"]+\.woff2' build/web/main.dart.js | sort -u)
+          test -n "$fonts"
+          for font in $fonts; do test -f "build/web/ersatzschriften/$font" || { echo "Fehlt: $font"; exit 1; }; done
       # Link-Vorschauen brauchen die volle Adresse des Bildes. Das grep bricht ab, falls die Zeile fehlt.
       - env:
           PAGE_URL: ${{ steps.pages.outputs.base_url }}
