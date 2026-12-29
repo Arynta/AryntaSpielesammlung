@@ -35,7 +35,8 @@ Was für alle Spiele gilt:
   geht es dabei zurück in die Lobby.
 - Die Spielleitung kann in der Lobby Spieler entfernen und ein Spielerlimit setzen (höchstens 20).
 - Jeder sieht nur seine eigenen geheimen Infos.
-- Seite neu laden oder Handy sperren: man landet wieder im selben Raum.
+- Seite neu laden oder Handy sperren: man landet wieder im selben Raum. Öffnet man ihn dabei in einem zweiten Tab,
+  zeigt der erste „Du spielst woanders weiter“.
 - Wer mitten im Spiel beitritt, wartet auf einer eigenen Seite und spielt ab der nächsten Runde mit. Beim
   Buzzer ist man sofort dabei, bei Werwolf erst nach der Rückkehr in die Lobby.
 - Wer die Verbindung verliert, wird als "offline" angezeigt. Geht die Spielleitung inzwischen in die Lobby

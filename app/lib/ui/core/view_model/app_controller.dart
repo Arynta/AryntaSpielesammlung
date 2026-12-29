@@ -77,6 +77,12 @@ class AppController extends ChangeNotifier {
   String? toast;
   bool _waitingForRejoin = false;
 
+  /// Erstellen oder Beitreten ist unterwegs. Ein zweiter Tipp würde sonst einen zweiten Raum anlegen.
+  bool _waitingForRoom = false;
+
+  /// Ein anderes Gerät oder ein anderer Tab hat den Platz übernommen.
+  bool playingElsewhere = false;
+
   /// Tabu: wann der laufende Zug endet (Uhr dieses Handys).
   DateTime? turnDeadline;
 
@@ -171,14 +177,29 @@ class AppController extends ChangeNotifier {
 
   void _setStatus(ConnectionStatus next) {
     status = next;
+    _waitingForRoom = false;
     _changed();
   }
 
   void _rejoin() {
     final current = session;
-    if (current == null) return;
+    if (current == null || playingElsewhere) return;
     _waitingForRejoin = true;
     _link.send(ClientMessage.rejoin(current.code, current.secret, language.value));
+  }
+
+  void continueHere() {
+    playingElsewhere = false;
+    _rejoin();
+    _changed();
+  }
+
+  /// Die gespeicherte Anmeldung bleibt: Im selben Browser gehört sie auch dem Tab, der jetzt spielt.
+  void quitHere() {
+    playingElsewhere = false;
+    session = null;
+    device.showRoomInAddress(null);
+    _changed();
   }
 
   void handleMessage(ServerMessage msg) {
@@ -186,6 +207,7 @@ class AppController extends ChangeNotifier {
       case Joined(:final code, :final secret):
         session = Session(code, secret);
         _waitingForRejoin = false;
+        _waitingForRoom = false;
         storage.writeJson(_sessionKey, {'code': code, 'secret': secret});
         device.showRoomInAddress(code);
       case StateMessage(:final state):
@@ -206,11 +228,15 @@ class AppController extends ChangeNotifier {
         voteDeadlines = {for (final c in geoBingo?.claims ?? const <GeoBingoClaim>[]) c.id: inMs(c.remainingMs)};
       case LeftRoom():
         _forgetRoom();
+      case Replaced():
+        playingElsewhere = true;
+        room = null;
       case Kicked():
         _forgetRoom();
         showToast(texts.toastKicked);
         return;
       case ErrorMessage(:final message, :final key):
+        _waitingForRoom = false;
         if (key == 'error.rooms.unknown' && !_waitingForRejoin) {
           codeInvalid = true;
           codeRejections++;
@@ -238,6 +264,7 @@ class AppController extends ChangeNotifier {
   void _forgetRoom() {
     session = null;
     room = null;
+    playingElsewhere = false;
     _waitingForRejoin = false;
     _clearWordInputs();
     storage.write(_sessionKey, null);
@@ -280,7 +307,12 @@ class AppController extends ChangeNotifier {
   }
 
   void create() {
-    if (_requireName()) _send(ClientMessage.create(nameInput.text, language.value));
+    if (_requireName()) _enterRoom(ClientMessage.create(nameInput.text, language.value));
+  }
+
+  void _enterRoom(ClientMessage msg) {
+    if (_waitingForRoom || session != null) return;
+    _waitingForRoom = _send(msg);
   }
 
   void join() {
@@ -290,7 +322,7 @@ class AppController extends ChangeNotifier {
       showToast(texts.toastCodeMissing);
       return;
     }
-    _send(ClientMessage.join(code, nameInput.text, language.value));
+    _enterRoom(ClientMessage.join(code, nameInput.text, language.value));
   }
 
   void codeChanged() {
@@ -622,7 +654,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> forgetDevice() async {
-    final inRoom = session != null;
+    final inRoom = session != null && !playingElsewhere;
     final question = inRoom ? texts.confirmForgetInRoom : texts.confirmForget;
     if (!await confirm(question, texts.confirmForgetYes)) return;
 

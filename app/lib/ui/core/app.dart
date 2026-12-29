@@ -270,6 +270,7 @@ class GameScreen extends StatelessWidget {
     if (local != null) return localView(context, local);
     final room = controller.room;
     if (room == null) {
+      if (controller.playingElsewhere) return elsewhereView(controller);
       return controller.session != null ? reconnectingView(controller) : homeView(context, controller);
     }
     if (room.phase == Phase.lobby) return lobbyView(context, controller, room);

@@ -16,6 +16,7 @@ sealed class ServerMessage {
     'state' => StateMessage(RoomView.fromJson(j['state'] as Json)),
     'left' => const LeftRoom(),
     'kicked' => const Kicked(),
+    'replaced' => const Replaced(),
     'error' => ErrorMessage(j['message'] as String, key: j['key'] as String?),
     'pong' => const Pong(),
     final type => throw FormatException('Unbekannte Nachricht: $type'),
@@ -39,6 +40,11 @@ class LeftRoom extends ServerMessage {
 
 class Kicked extends ServerMessage {
   const Kicked();
+}
+
+/// Dieselbe Anmeldung spielt jetzt auf einem anderen Gerät oder in einem anderen Tab.
+class Replaced extends ServerMessage {
+  const Replaced();
 }
 
 class ErrorMessage extends ServerMessage {

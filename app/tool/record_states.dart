@@ -40,7 +40,7 @@ class Client {
           client.errors.add(message);
         case Pong():
           client._pong?.complete();
-        case LeftRoom() || Kicked():
+        case LeftRoom() || Kicked() || Replaced():
           break;
       }
     });

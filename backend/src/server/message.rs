@@ -169,6 +169,8 @@ pub(super) enum ServerMessage<'a> {
     },
     Left,
     Kicked,
+    /// Der Spieler hat sich mit einer neuen Verbindung gemeldet, diese hier gehört zu keinem Platz mehr.
+    Replaced,
     Error {
         message: String,
         #[serde(skip_serializing_if = "Option::is_none")]

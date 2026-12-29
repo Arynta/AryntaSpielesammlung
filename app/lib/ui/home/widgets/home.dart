@@ -79,6 +79,17 @@ List<Widget> homeView(BuildContext context, AppController controller) {
   ];
 }
 
+List<Widget> elsewhereView(AppController controller) => [
+  ScreenTitle(texts.elsewhereTitle),
+  Lead(texts.elsewhereLead),
+  ActionColumn(
+    children: [
+      AppButton.primary(texts.elsewhereContinue, onPressed: controller.continueHere),
+      AppButton.quiet(texts.toStartPage, onPressed: controller.quitHere),
+    ],
+  ),
+];
+
 List<Widget> reconnectingView(AppController controller) => [
   const ScreenTitle('Arynta'),
   Lead.rich([texts.rejoiningBefore, Strong(controller.session!.code), texts.rejoiningAfter]),

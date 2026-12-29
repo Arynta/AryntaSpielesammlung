@@ -663,6 +663,7 @@ impl Hub {
             && let Some(connection) = self.connections.get_mut(&replaced)
         {
             connection.seat = None;
+            connection.send(&ServerMessage::Replaced);
         }
         self.broadcast(&code);
         Ok(())
@@ -1118,6 +1119,7 @@ mod tests {
         let way_back = old.create(&mut hub);
         let mut new = Phone::new(&mut hub);
         assert_eq!(new.ask(&mut hub, &way_back)["type"], "state");
+        assert_eq!(old.received().pop(), Some(json!({"type": "replaced"})));
         let answer = old.ask(&mut hub, &json!({"type": "selectGame", "game": "TABU"}));
         assert_eq!(answer["key"], "error.noRoom");
         // Schließt sich die alte Verbindung, bleibt der Spieler online

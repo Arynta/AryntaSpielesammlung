@@ -714,3 +714,15 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Grund:** Vorher zerfiel eine Familie in einzelne Personen. Verbinder überall zu erlauben, ließe zwei gleich
   aussehende Namen zu.
 - **Wo im Code:** `normalize` und `looks_same` in `backend/src/game/text.rs`, `cleanName` in `common.dart`.
+
+### 14.3 Zweimal tippen und zwei Geräte
+
+- **Entscheidung:** Solange „Erstellen“ oder „Beitreten“ unterwegs ist, zählt kein zweiter Tipp. Meldet sich
+  jemand mit derselben Anmeldung woanders an, zeigt das alte Gerät „Du spielst woanders weiter“ und holt sich den
+  Platz nur auf Knopfdruck zurück.
+- **Grund:** Ein Doppeltipp legte zwei Räume an. Der alte Tab blieb ohne Hinweis stehen.
+- **Wo im Code:** `_enterRoom`, `playingElsewhere` in `app_controller.dart`, Nachricht `replaced` vom Server.
+- **Achtung:**
+  - Das alte Gerät darf sich nicht von selbst zurückmelden, sonst nehmen sich beide endlos den Platz weg.
+  - „Zur Startseite“ lässt die gespeicherte Anmeldung stehen, denn im selben Browser gehört sie auch dem neuen Tab.
+  - Ältere Apps kennen `replaced` nicht und ignorieren die Nachricht.

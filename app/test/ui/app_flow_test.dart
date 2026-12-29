@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/ui/local/view_model/local_controller.dart';
+import 'package:arynta/data/services/connection.dart';
 import 'package:arynta/data/services/storage/storage_base.dart';
 import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/l10n/l10n.dart';
@@ -96,6 +97,72 @@ void main() {
     expect(find.text('Diesen Raum gibt es nicht.'), findsOneWidget);
     expect(storage.values, isNot(contains('werwolf.session')));
     expect(button('Neuen Raum erstellen'), findsOneWidget);
+  });
+
+  testWidgets('Zweimal tippen erstellt nur einen Raum, nach einer Antwort geht es wieder', (tester) async {
+    final app = await pumpApp(tester);
+    await tester.enterText(find.byType(TextField).first, 'Anna');
+    await tester.tap(button('Neuen Raum erstellen'));
+    await tester.tap(button('Neuen Raum erstellen'));
+    expect(app.link.types, ['create']);
+
+    app.receive({'type': 'error', 'message': 'Zu viele Räume.'});
+    await tap(tester, button('Neuen Raum erstellen'));
+    expect(app.link.types, ['create', 'create']);
+
+    // Bricht die Verbindung ab, kommt keine Antwort mehr
+    app.link.onStatus(ConnectionStatus.offline);
+    app.link.onStatus(ConnectionStatus.online);
+    await tester.enterText(find.byType(TextField).last, 'K7QX');
+    await tester.pump();
+    await tester.tap(button('Beitreten'));
+    await tester.tap(button('Beitreten'));
+    expect(app.link.types, ['create', 'create', 'join']);
+
+    // Die Antwort kann schon vor dem zweiten Tipp da sein, während noch die Startseite zu sehen ist
+    app.receive({'type': 'joined', 'code': 'K7QX', 'secret': 'geheim'});
+    await tester.tap(button('Beitreten'));
+    expect(app.link.types, ['create', 'create', 'join']);
+  });
+
+  testWidgets('Anderswo weitergespielt: Hinweis statt eingefrorener Ansicht, zurückholen nur auf Wunsch', (tester) async {
+    const session = '{"code":"ABCD","secret":"geheim"}';
+    final storage = MemoryStorage()..values['werwolf.session'] = session;
+    final app = await pumpApp(tester, storage: storage);
+    app.receive({'type': 'joined', 'code': 'ABCD', 'secret': 'geheim'});
+    app.show(loadFixtures()['buzzer_host_pressed']!);
+    app.receive({'type': 'replaced'});
+    await tester.pumpAndSettle();
+    expect(find.text('Du spielst woanders weiter'), findsOneWidget);
+    expect(app.device.screen.last, isFalse);
+
+    // Ein neuer Verbindungsaufbau nimmt dem anderen Gerät den Platz nicht weg
+    final sent = app.link.sent.length;
+    app.link.onOpen();
+    expect(app.link.sent, hasLength(sent));
+
+    await tap(tester, button('Hier weiterspielen'));
+    expect(app.link.sent.last, {'type': 'rejoin', 'code': 'ABCD', 'secret': 'geheim', 'language': 'de'});
+
+    app.receive({'type': 'replaced'});
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tap(tester, button('Zur Startseite'));
+    expect(button('Neuen Raum erstellen'), findsOneWidget);
+    // Der andere Tab im selben Browser braucht die Anmeldung noch
+    expect(storage.values['werwolf.session'], session);
+    expect(app.link.types, isNot(contains('leave')));
+  });
+
+  testWidgets('Anderswo weitergespielt: „Meine Daten löschen“ führt zur Startseite', (tester) async {
+    final storage = MemoryStorage()..values['werwolf.session'] = '{"code":"ABCD","secret":"geheim"}';
+    final app = await pumpApp(tester, storage: storage);
+    app.receive({'type': 'replaced'});
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Meine Daten löschen'));
+    await tap(tester, button('Ja, löschen'));
+    expect(button('Neuen Raum erstellen'), findsOneWidget);
+    expect(app.link.types, ['rejoin']);
   });
 
   testWidgets('Meine Daten löschen räumt alles weg', (tester) async {
