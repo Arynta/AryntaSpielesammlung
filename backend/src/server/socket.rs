@@ -1,6 +1,7 @@
 //! Eine WebSocket-Verbindung: liest die Nachrichten des Handys und schreibt die Warteschlange hinaus.
 
-use std::net::SocketAddr;
+use std::net::{IpAddr, Ipv6Addr, SocketAddr};
+use std::panic::{AssertUnwindSafe, resume_unwind};
 use std::time::Duration;
 
 use axum::extract::ws::{CloseFrame, Message, WebSocket, WebSocketUpgrade, close_code};
@@ -8,16 +9,18 @@ use axum::extract::{ConnectInfo, State};
 use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use futures_util::stream::{SplitSink, SplitStream};
-use futures_util::{SinkExt, StreamExt};
+use futures_util::{FutureExt, SinkExt, StreamExt};
 use tokio::sync::mpsc;
 use tokio::time::timeout;
-use tracing::debug;
+use tracing::{debug, warn};
 
 use super::AppState;
 use super::hub::{ConnectionId, Outbound};
 
 /// So viele Nachrichten dürfen auf eine langsame Verbindung warten.
 const OUTBOX_CAPACITY: usize = 64;
+/// Vorgabe wären je 128 KB, ein paar tausend leere Verbindungen füllten damit den Speicher des Servers.
+const SOCKET_BUFFER_BYTES: usize = 8 * 1024;
 const SEND_TIMEOUT: Duration = Duration::from_secs(5);
 /// So lange darf das Handy brauchen, um das Schließen zu bestätigen.
 const CLOSE_TIMEOUT: Duration = Duration::from_secs(1);
@@ -41,44 +44,71 @@ pub(super) async fn upgrade(
     let limit = state.config.max_message_bytes;
     ws.max_message_size(limit)
         .max_frame_size(limit)
+        .read_buffer_size(SOCKET_BUFFER_BYTES)
+        .write_buffer_size(SOCKET_BUFFER_BYTES)
         .on_upgrade(move |socket| {
             let tracker = state.tracker.clone();
             tracker.track_future(serve_connection(state, socket, address))
         })
 }
 
-/// Hinter einem Proxy steht die echte Adresse in einer Kopfzeile. Genommen wird der erste Eintrag: Ist er
-/// gefälscht, greift nur das Raumlimit nicht. Der letzte Eintrag könnte dagegen die Adresse des Proxys
-/// sein, dann teilten sich alle Spieler ein Limit.
-fn client_address(state: &AppState, headers: &HeaderMap, remote: SocketAddr) -> String {
-    state
-        .config
-        .client_ip_header
-        .as_ref()
-        .and_then(|name| headers.get(name)?.to_str().ok())
-        .and_then(|forwarded| forwarded.split(',').next())
-        .map(str::trim)
-        .filter(|address| !address.is_empty())
-        .map_or_else(|| remote.ip().to_string(), str::to_owned)
+/// Hinter einem Proxy steht die echte Adresse in einer Kopfzeile. Fehlt sie dort, ist die Adresse unbekannt:
+/// Die des Proxys zu nehmen hieße, dass sich alle Spieler ein Limit teilen und einander aussperren.
+fn client_address(state: &AppState, headers: &HeaderMap, remote: SocketAddr) -> Option<String> {
+    let Some(name) = &state.config.client_ip_header else {
+        return Some(limited_address(remote.ip()));
+    };
+    let address = headers
+        .get(name)
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.split(',').next())
+        .and_then(|first| first.trim().parse().ok())
+        .map(limited_address);
+    if address.is_none() {
+        warn!(header = %name, "Keine gültige Adresse in der Kopfzeile, die Limits pro Adresse greifen nicht");
+    }
+    address
 }
 
-async fn serve_connection(state: AppState, socket: WebSocket, address: String) {
-    let (sink, mut stream) = socket.split();
+/// Ein Anschluss bekommt bei IPv6 ein ganzes /64-Netz, also zählt nur dessen Anfang. Sonst hätte ein Skript
+/// beliebig viele Adressen.
+fn limited_address(address: IpAddr) -> String {
+    match address.to_canonical() {
+        IpAddr::V4(address) => address.to_string(),
+        IpAddr::V6(address) => {
+            let network = address.to_bits() & (u128::MAX << 64);
+            format!("{}/64", Ipv6Addr::from_bits(network))
+        }
+    }
+}
+
+async fn serve_connection(state: AppState, socket: WebSocket, address: Option<String>) {
+    let (mut sink, mut stream) = socket.split();
     let (outbox, queue) = mpsc::channel(OUTBOX_CAPACITY);
-    let id = state.hub().connect(address, outbox);
+    let Some(id) = state.hub().connect(address, outbox) else {
+        warn!("Verbindung abgelehnt, zu viele sind offen");
+        return close(&mut sink, close_code::AGAIN).await;
+    };
 
     // Endet das Schreiben (Verbindung zu, Missbrauch, zu langsam), endet auch das Lesen und umgekehrt
-    tokio::select! {
-        () = write(sink, queue, &state) => {
-            // Dem Handy Zeit geben, das Schließen zu bestätigen
-            let drain = async { while let Some(Ok(_)) = stream.next().await {} };
-            if timeout(CLOSE_TIMEOUT, drain).await.is_err() {
-                debug!("Schließen wurde nicht bestätigt");
+    let conversation = async {
+        tokio::select! {
+            () = write(sink, queue, &state) => {
+                // Dem Handy Zeit geben, das Schließen zu bestätigen
+                let drain = async { while let Some(Ok(_)) = stream.next().await {} };
+                if timeout(CLOSE_TIMEOUT, drain).await.is_err() {
+                    debug!("Schließen wurde nicht bestätigt");
+                }
             }
+            () = read(&mut stream, id, &state) => {}
         }
-        () = read(&mut stream, id, &state) => {}
-    }
+    };
+    // Auch nach einem Panic abmelden, sonst zählt die tote Verbindung für immer mit
+    let result = AssertUnwindSafe(conversation).catch_unwind().await;
     state.hub().disconnect(id);
+    if let Err(panic) = result {
+        resume_unwind(panic);
+    }
 }
 
 async fn read(stream: &mut Stream, id: ConnectionId, state: &AppState) {
@@ -140,5 +170,18 @@ async fn send(sink: &mut Sink, message: Message) -> bool {
             debug!("Senden hat zu lange gedauert");
             false
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ein_ipv6_anschluss_zaehlt_als_eine_adresse() {
+        let limited = |address: &str| limited_address(address.parse().expect("Adresse"));
+        assert_eq!(limited("2001:db8:1:2:aaaa::1"), limited("2001:db8:1:2:bbbb::9"));
+        assert_ne!(limited("2001:db8:1:2::1"), limited("2001:db8:1:3::1"));
+        assert_eq!(limited("::ffff:1.2.3.4"), "1.2.3.4");
     }
 }

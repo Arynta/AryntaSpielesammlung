@@ -112,7 +112,7 @@ Alle Einstellungen kommen aus Umgebungsvariablen, die Vorgaben stehen in
 | `ALLOWED_ORIGINS` | `localhost:5173`, `127.0.0.1:5173` | Seiten, die sich verbinden dürfen, kommagetrennt, `*` als Platzhalter |
 | `LOCKED_GAMES` | `GEO_BINGO` | Gesperrte Spiele, leer schaltet alle frei |
 | `STREET_VIEW_DAILY_LIMIT` | 0 | Google-Street-View-Viewer pro Tag |
-| `CLIENT_IP_HEADER` | leer | Kopfzeile mit der echten Adresse hinter einem Proxy |
+| `CLIENT_IP_HEADER` | leer | Kopfzeile, in die der Proxy die echte Adresse schreibt, auf Render `CF-Connecting-IP`. Sie darf nicht fälschbar sein, daran hängen die Limits pro Adresse |
 | `MAX_MESSAGES_PER_SECOND` | 20 | Bremse gegen Skripte |
 | `RUST_LOG` | `info` | Wie viel der Server protokolliert |
 

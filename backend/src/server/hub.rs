@@ -19,7 +19,7 @@ use crate::game::{
 };
 use crate::i18n::{Language, Text};
 
-use super::guard::ConnectionGuard;
+use super::guard::{AddressBudget, ConnectionGuard};
 use super::message::{Command, Envelope, ServerMessage};
 
 /// Räume ohne Aktivität werden nach dieser Zeit gelöscht.
@@ -63,8 +63,8 @@ struct Connection {
     /// Sprache des Handys, für Fehlermeldungen auch ohne Raum.
     language: Language,
     seat: Option<Seat>,
-    /// Adresse des Handys, für das Raumlimit pro Adresse.
-    address: String,
+    /// Adresse des Handys, für die Limits pro Adresse. Fehlt, wenn der Proxy sie nicht nennt.
+    address: Option<String>,
     guard: ConnectionGuard,
 }
 
@@ -116,6 +116,10 @@ pub(super) struct Hub {
     next_connection: u64,
     max_messages_per_second: u32,
     max_unknown_codes: u32,
+    max_connections: usize,
+    max_connections_per_address: usize,
+    code_guesses: AddressBudget,
+    new_rooms: AddressBudget,
 }
 
 impl Hub {
@@ -136,10 +140,21 @@ impl Hub {
             next_connection: 0,
             max_messages_per_second: config.max_messages_per_second,
             max_unknown_codes: config.max_unknown_codes,
+            max_connections: config.max_connections,
+            max_connections_per_address: config.max_connections_per_address,
+            code_guesses: AddressBudget::new(config.unknown_codes_per_address),
+            new_rooms: AddressBudget::new(config.new_rooms_per_address),
         }
     }
 
-    pub(super) fn connect(&mut self, address: String, outbox: mpsc::Sender<Outbound>) -> ConnectionId {
+    /// `None`: Insgesamt oder von dieser Adresse sind schon zu viele Verbindungen offen.
+    pub(super) fn connect(&mut self, address: Option<String>, outbox: mpsc::Sender<Outbound>) -> Option<ConnectionId> {
+        let from_same_address = || self.connections.values().filter(|c| c.address == address).count();
+        let too_many = self.connections.len() >= self.max_connections
+            || (address.is_some() && from_same_address() >= self.max_connections_per_address);
+        if too_many {
+            return None;
+        }
         let id = ConnectionId(self.next_connection);
         self.next_connection += 1;
         let guard = ConnectionGuard::new(self.max_messages_per_second, self.max_unknown_codes, Instant::now());
@@ -153,7 +168,7 @@ impl Hub {
                 guard,
             },
         );
-        id
+        Some(id)
     }
 
     pub(super) fn disconnect(&mut self, id: ConnectionId) {
@@ -227,6 +242,24 @@ impl Hub {
         if removed > 0 {
             info!(removed, open = self.rooms.len(), "Alte Räume entfernt");
         }
+        self.dismiss_from_closed_rooms();
+        let now = Instant::now();
+        self.code_guesses.forget_full(now);
+        self.new_rooms.forget_full(now);
+    }
+
+    /// Behielte eine Verbindung ihren Platz, säße sie später in einem fremden Raum, der denselben Code bekommt.
+    fn dismiss_from_closed_rooms(&mut self) {
+        let dismissed: Vec<ConnectionId> = self
+            .connections
+            .iter()
+            .filter(|(_, c)| c.seat.as_ref().is_some_and(|seat| !self.rooms.contains(&seat.room)))
+            .map(|(id, _)| *id)
+            .collect();
+        for id in dismissed {
+            self.stand_up(id);
+            self.send(id, &ServerMessage::Left);
+        }
     }
 
     fn report(&mut self, id: ConnectionId, error: &GameError) {
@@ -248,20 +281,18 @@ impl Hub {
             Command::Ping => self.send(id, &ServerMessage::Pong),
             Command::Create { name } => self.create(id, name.as_deref().unwrap_or_default())?,
             Command::Join { code, name } => {
-                let room = self.rooms.require(code.as_deref().unwrap_or_default())?;
+                let room = self.room_to_join(id, code.as_deref().unwrap_or_default())?;
                 let code = room.code().clone();
                 let player = room.add_player(name.as_deref().unwrap_or_default())?.id().clone();
                 self.sit_down(id, Seat { room: code, player })?;
             }
             Command::Rejoin { code, secret } => {
-                let room = self.rooms.require(code.as_deref().unwrap_or_default())?;
-                let player = secret
-                    .and_then(|secret| room.find_by_secret(&secret))
-                    .map(|player| player.id().clone())
-                    .ok_or_else(|| missing("error.room.notInRoom"))?;
-                room.set_connected(&player, true);
-                let code = room.code().clone();
-                self.sit_down(id, Seat { room: code, player })?;
+                let code = code.unwrap_or_default();
+                let seat = self
+                    .seat_of(&code, &secret.unwrap_or_default())
+                    .map_err(|error| self.failed_guess(id, error))?;
+                self.require_room(&seat.room)?.set_connected(&seat.player, true);
+                self.sit_down(id, seat)?;
             }
             Command::Leave => self.leave(id)?,
             Command::SetLanguage => {
@@ -432,16 +463,57 @@ impl Hub {
     }
 
     fn create(&mut self, id: ConnectionId, name: &str) -> GameResult {
-        let address = self.connections.get(&id).map(|c| c.address.as_str());
+        let now = Instant::now();
+        let address = self.connections.get(&id).and_then(|c| c.address.as_deref());
+        if self.new_rooms.is_exhausted(address, now) {
+            return Err(GameError::new("error.rooms.tooManyFromAddress"));
+        }
         let room = self.rooms.create_room(address)?;
         let code = room.code().clone();
         match room.add_player(name).map(|player| player.id().clone()) {
-            Ok(player) => self.sit_down(id, Seat { room: code, player }),
+            Ok(player) => {
+                self.new_rooms.spend(address, now);
+                self.sit_down(id, Seat { room: code, player })
+            }
             Err(error) => {
                 self.rooms.remove_if_empty(&code);
                 Err(error)
             }
         }
+    }
+
+    /// Wer zu oft danebenlag, erfährt eine Weile nicht mehr, ob es einen Raum gibt.
+    fn room_to_join(&mut self, id: ConnectionId, typed_code: &str) -> GameResult<&mut Room> {
+        let address = self.connections.get(&id).and_then(|c| c.address.as_deref());
+        if self.code_guesses.is_exhausted(address, Instant::now()) {
+            return Err(GameError::new("error.rooms.tooManyAttempts"));
+        }
+        if let Err(error) = self.rooms.require(typed_code) {
+            return Err(self.failed_guess(id, error));
+        }
+        self.rooms.require(typed_code)
+    }
+
+    /// Der Platz, den ein Handy nach dem Neuladen mit seinem Geheimnis nachweist.
+    fn seat_of(&mut self, typed_code: &str, secret: &str) -> GameResult<Seat> {
+        let room = self.rooms.require(typed_code)?;
+        let player = room
+            .find_by_secret(secret)
+            .ok_or_else(|| GameError::new("error.room.notInRoom"))?;
+        Ok(Seat {
+            room: room.code().clone(),
+            player: player.id().clone(),
+        })
+    }
+
+    fn failed_guess(&mut self, id: ConnectionId, error: GameError) -> GameError {
+        let now = Instant::now();
+        let address = self.connections.get(&id).and_then(|c| c.address.as_deref());
+        if self.code_guesses.is_exhausted(address, now) {
+            return GameError::new("error.rooms.tooManyAttempts");
+        }
+        self.code_guesses.spend(address, now);
+        error
     }
 
     fn leave(&mut self, id: ConnectionId) -> GameResult {
@@ -511,9 +583,6 @@ impl Hub {
     }
 
     fn sit_down(&mut self, id: ConnectionId, seat: Seat) -> GameResult {
-        if let Some(connection) = self.connections.get_mut(&id) {
-            connection.guard.joined();
-        }
         self.leave_previous_seat(id, &seat);
         self.stand_up(id);
         let language = self.connections.get(&id).map(|c| c.language).unwrap_or_default();
@@ -532,7 +601,12 @@ impl Hub {
             });
         }
         let code = seat.room.clone();
-        self.connection_by_seat.insert(seat, id);
+        // Sonst könnte die alte Verbindung weiter für den Spieler handeln, auch nachdem er gekickt wurde
+        if let Some(replaced) = self.connection_by_seat.insert(seat, id)
+            && let Some(connection) = self.connections.get_mut(&replaced)
+        {
+            connection.seat = None;
+        }
         self.broadcast(&code);
         Ok(())
     }
@@ -643,15 +717,46 @@ mod tests {
 
     impl Phone {
         fn new(hub: &mut Hub) -> Self {
+            Self::from_address(hub, "1.1.1.1")
+        }
+
+        fn from_address(hub: &mut Hub, address: &str) -> Self {
             let (outbox, inbox) = mpsc::channel(256);
             Self {
-                id: hub.connect("1.1.1.1".to_owned(), outbox),
+                id: hub.connect(Some(address.to_owned()), outbox).expect("Platz frei"),
                 inbox,
             }
         }
 
         fn send(&self, hub: &mut Hub, message: &Value) -> Option<Timer> {
             hub.handle_text(self.id, &message.to_string())
+        }
+
+        /// Alles, was seit dem letzten Lesen angekommen ist. Eine Sperre erscheint als `{"type": "closed"}`.
+        fn received(&mut self) -> Vec<Value> {
+            let mut messages = Vec::new();
+            while let Ok(outbound) = self.inbox.try_recv() {
+                messages.push(match outbound {
+                    Outbound::Text(text) => serde_json::from_str(&text).expect("JSON"),
+                    Outbound::CloseForAbuse => json!({"type": "closed"}),
+                });
+            }
+            messages
+        }
+
+        /// Schickt eine Nachricht und liefert die letzte Antwort darauf.
+        fn ask(&mut self, hub: &mut Hub, message: &Value) -> Value {
+            self.received();
+            self.send(hub, message);
+            self.received().pop().unwrap_or_default()
+        }
+
+        /// Erstellt einen Raum und liefert, womit man wieder hineinkommt.
+        fn create(&mut self, hub: &mut Hub) -> Value {
+            self.send(hub, &json!({"type": "create", "name": "Anna"}));
+            let joined = self.received().into_iter().find(|m| m["type"] == "joined");
+            let joined = joined.expect("Raum erstellt");
+            json!({"type": "rejoin", "code": joined["code"], "secret": joined["secret"]})
         }
 
         /// Die zuletzt empfangene Ansicht.
@@ -812,12 +917,114 @@ mod tests {
         assert_eq!(state["hostId"], players[0]["id"]);
     }
 
+    fn wrong_code() -> Value {
+        json!({"type": "join", "code": "0000", "name": "Eva"})
+    }
+
+    #[test]
+    fn eine_abgeloeste_verbindung_kann_nicht_weiter_mitspielen() {
+        let mut hub = Hub::new(&Config::from_lookup(|_| None).expect("Vorgaben"), clock());
+        let mut old = Phone::new(&mut hub);
+        let way_back = old.create(&mut hub);
+        let mut new = Phone::new(&mut hub);
+        assert_eq!(new.ask(&mut hub, &way_back)["type"], "state");
+        let answer = old.ask(&mut hub, &json!({"type": "selectGame", "game": "TABU"}));
+        assert_eq!(answer["key"], "error.noRoom");
+        // Schließt sich die alte Verbindung, bleibt der Spieler online
+        hub.disconnect(old.id);
+        let state = new.ask(&mut hub, &json!({"type": "setReady", "ready": true}));
+        assert_eq!(state["state"]["players"][0]["connected"], true);
+    }
+
+    #[test]
+    fn wird_ein_raum_aufgeraeumt_verlassen_ihn_auch_die_verbindungen() {
+        let clock = clock();
+        let config = Config::from_lookup(|_| None).expect("Vorgaben");
+        let mut hub = Hub::new(&config, Arc::<ManualClock>::clone(&clock));
+        let mut phone = Phone::new(&mut hub);
+        phone.create(&mut hub);
+        clock.advance(MAX_ROOM_IDLE + Duration::from_secs(1));
+        hub.remove_idle_rooms();
+        assert_eq!(phone.received(), [json!({"type": "left"})]);
+        assert_eq!(phone.ask(&mut hub, &json!({"type": "start"}))["key"], "error.noRoom");
+    }
+
+    #[test]
+    fn ein_eigener_raum_setzt_das_zaehlen_falscher_codes_nicht_zurueck() {
+        let mut hub = Hub::new(&Config::from_lookup(|_| None).expect("Vorgaben"), clock());
+        let mut phone = Phone::new(&mut hub);
+        let way_back = phone.create(&mut hub);
+        for _ in 0..9 {
+            phone.send(&mut hub, &wrong_code());
+        }
+        phone.send(&mut hub, &way_back);
+        assert_eq!(phone.ask(&mut hub, &wrong_code())["type"], "closed");
+    }
+
+    #[test]
+    fn codes_raten_wird_auch_ueber_viele_verbindungen_gebremst() {
+        let mut hub = Hub::new(&Config::from_lookup(|_| None).expect("Vorgaben"), clock());
+        let mut anna = Phone::new(&mut hub);
+        let way_back = anna.create(&mut hub);
+        for _ in 0..30 {
+            Phone::new(&mut hub).send(&mut hub, &wrong_code());
+        }
+        let right_code = json!({"type": "join", "code": way_back["code"], "name": "Eva"});
+        // Auch ein richtiger Code verrät jetzt nichts mehr
+        let mut guesser = Phone::new(&mut hub);
+        assert_eq!(guesser.ask(&mut hub, &right_code)["key"], "error.rooms.tooManyAttempts");
+        let without_secret = json!({"type": "rejoin", "code": way_back["code"], "secret": "falsch"});
+        assert_eq!(
+            guesser.ask(&mut hub, &without_secret)["key"],
+            "error.rooms.tooManyAttempts"
+        );
+        // Wer seinen Platz nachweist, kommt immer zurück, und andere Adressen sind nicht betroffen
+        assert_eq!(Phone::new(&mut hub).ask(&mut hub, &way_back)["type"], "state");
+        let mut elsewhere = Phone::from_address(&mut hub, "2.2.2.2");
+        assert_eq!(elsewhere.ask(&mut hub, &right_code)["type"], "state");
+    }
+
+    #[test]
+    fn raeume_am_laufenden_band_werden_gebremst() {
+        let mut hub = Hub::new(&Config::from_lookup(|_| None).expect("Vorgaben"), clock());
+        for _ in 0..20 {
+            let mut phone = Phone::new(&mut hub);
+            phone.create(&mut hub);
+            hub.disconnect(phone.id);
+        }
+        let create = json!({"type": "create", "name": "Eva"});
+        assert_eq!(
+            Phone::new(&mut hub).ask(&mut hub, &create)["key"],
+            "error.rooms.tooManyFromAddress"
+        );
+        assert_eq!(
+            Phone::from_address(&mut hub, "2.2.2.2").ask(&mut hub, &create)["type"],
+            "state"
+        );
+    }
+
+    #[test]
+    fn verbindungen_sind_insgesamt_und_pro_adresse_begrenzt() {
+        let mut config = Config::from_lookup(|_| None).expect("Vorgaben");
+        config.max_connections = 3;
+        config.max_connections_per_address = 2;
+        let mut hub = Hub::new(&config, clock());
+        let mut connect = |address: &str| hub.connect(Some(address.to_owned()), mpsc::channel(1).0);
+        assert!(connect("1.1.1.1").is_some());
+        assert!(connect("1.1.1.1").is_some());
+        assert!(connect("1.1.1.1").is_none());
+        let other = connect("2.2.2.2").expect("andere Adresse");
+        assert!(connect("3.3.3.3").is_none());
+        hub.disconnect(other);
+        assert!(hub.connect(None, mpsc::channel(1).0).is_some());
+    }
+
     #[test]
     fn eine_verstopfte_verbindung_wird_aufgegeben() {
         let config = Config::from_lookup(|_| None).expect("Vorgaben");
         let mut hub = Hub::new(&config, clock());
         let (outbox, mut inbox) = mpsc::channel(1);
-        let id = hub.connect("1.1.1.1".to_owned(), outbox);
+        let id = hub.connect(None, outbox).expect("Platz frei");
         for _ in 0..2 {
             hub.handle_text(id, r#"{"type":"ping"}"#);
         }

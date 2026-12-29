@@ -11,8 +11,8 @@ use crate::game::{
 };
 use crate::i18n::{Language, Text};
 
-use super::Room;
 use super::lobby::locked_hint;
+use super::{Room, remember};
 
 /// Holt das laufende Spiel einer Art heraus, sonst ist die Aktion gerade nicht möglich.
 macro_rules! running {
@@ -392,7 +392,7 @@ impl Room {
             GameType::NobodyIsPerfect => {
                 let count = self.nobody_is_perfect_options.question_count();
                 let picked = questions::pick(self.content_language(), count, &self.used_questions, rng);
-                self.used_questions.extend(picked.iter().map(|q| q.question.clone()));
+                remember(&mut self.used_questions, picked.iter().map(|q| q.question.clone()));
                 Game::NobodyIsPerfect(Box::new(NobodyIsPerfectGame::new(participants, picked, rng)?))
             }
             GameType::QuizDuel => {
@@ -464,14 +464,14 @@ impl Room {
         // Ein eigenes Wort gilt nur für eine Runde, danach spielt der Host wieder mit
         self.custom_word = None;
         self.custom_impostor_word = None;
-        self.used_words.extend(words);
+        remember(&mut self.used_words, words);
         Ok(next)
     }
 
     fn new_geo_bingo(&mut self, participants: Vec<PlayerId>, round: u32, rng: &mut impl Rng) -> GeoBingoGame {
         let language = self.content_language();
         let place = geo_bingo::data::pick_place(language, &self.used_places, rng);
-        self.used_places.push(place.name.clone());
+        remember(&mut self.used_places, [place.name.clone()]);
         let size = self.geo_bingo_options.size();
         let board = geo_bingo::data::pick_motifs(language, self.geo_bingo_options.motifs(), size * size, rng);
         let setup = geo_bingo::Setup {

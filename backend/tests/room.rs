@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use werwolf::clock::ManualClock;
 use werwolf::game::{
-    Game, GameType, MAX_PLAYERS, MAX_ROOMS, MIN_PLAYER_LIMIT, Phase, Role, Room, RoomRegistry, RoomSettings,
+    Game, GameType, MAX_PLAYERS, MAX_ROOMS, MIN_PLAYER_LIMIT, Phase, Role, Room, RoomCode, RoomRegistry, RoomSettings,
     WerwolfGame, role_distribution, roles,
 };
 use werwolf::i18n::Language;
@@ -82,6 +82,18 @@ fn unsichtbare_zeichen_werden_entfernt() {
     // Zero-Width-Space und Schreibrichtungs-Umkehr
     assert_error(room.add_player("An\u{200B}na"), "error.name.taken");
     assert_error(room.add_player("\u{202E}Anna"), "error.name.taken");
+    // Zählen als Buchstabe oder Zeichen, sind aber nicht zu sehen: Hangul-Füller, leere Braille-Zelle, Variante
+    for invisible in [
+        '\u{3164}',
+        '\u{115F}',
+        '\u{FFA0}',
+        '\u{2800}',
+        '\u{FE0F}',
+        '\u{034F}',
+        '\u{E0100}',
+    ] {
+        assert_error(room.add_player(&format!("Anna{invisible}")), "error.name.taken");
+    }
     // Geschützte und doppelte Leerzeichen, Steuerzeichen
     let player = room.add_player("Ben\u{00A0} Bo\u{0007}").expect("gültig");
     assert_eq!(player.name(), "Ben Bo");
@@ -97,9 +109,37 @@ fn nur_unsichtbare_zeichen_sind_kein_name() {
 fn raum_limit_schuetzt_den_server() {
     let mut registry = registry(usize::MAX);
     for _ in 0..MAX_ROOMS {
-        registry.create_room(None).expect("noch Platz");
+        let room = registry.create_room(None).expect("noch Platz");
+        room.add_player("Anna").expect("passt");
     }
     assert_error(registry.create_room(None).map(|_| ()), "error.rooms.tooMany");
+}
+
+#[test]
+fn verlassene_raeume_sperren_den_server_nicht() {
+    let clock = clock();
+    let shared = Arc::<ManualClock>::clone(&clock);
+    let mut registry = RoomRegistry::new(shared, &mut rng(7), RoomSettings::default(), usize::MAX);
+    let paused = abandoned_room(&mut registry, "5.6.7.8");
+    let crowded = abandoned_room(&mut registry, "1.2.3.4");
+    clock.advance(seconds(1));
+    for _ in 2..MAX_ROOMS {
+        abandoned_room(&mut registry, "1.2.3.4");
+    }
+    registry
+        .create_room(Some("9.9.9.9"))
+        .expect("ein verlassener Raum macht Platz");
+    assert_eq!(registry.len(), MAX_ROOMS);
+    // Weichen muss die Adresse, die die meisten Räume belegt, nicht die Runde in der Pause
+    assert!(registry.get_mut(&paused).is_some());
+    assert!(registry.get_mut(&crowded).is_none());
+}
+
+fn abandoned_room(registry: &mut RoomRegistry, address: &str) -> RoomCode {
+    let room = registry.create_room(Some(address)).expect("noch Platz");
+    let player = room.add_player("Anna").expect("passt").id().clone();
+    room.set_connected(&player, false);
+    room.code().clone()
 }
 
 #[test]

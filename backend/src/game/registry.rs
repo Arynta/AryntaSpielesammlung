@@ -1,3 +1,4 @@
+use std::cmp::Reverse;
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Duration;
@@ -50,11 +51,11 @@ impl RoomRegistry {
 
     /// `address`: woher die Anfrage kommt, ohne Adresse gilt kein Limit pro Adresse.
     pub fn create_room(&mut self, address: Option<&str>) -> GameResult<&mut Room> {
-        if self.rooms.len() >= MAX_ROOMS {
-            return Err(GameError::new("error.rooms.tooMany"));
-        }
         if address.is_some_and(|address| self.open_rooms_of(address) >= self.max_rooms_per_address) {
             return Err(GameError::new("error.rooms.tooManyFromAddress"));
+        }
+        if self.rooms.len() >= MAX_ROOMS && !self.remove_abandoned_room() {
+            return Err(GameError::new("error.rooms.tooMany"));
         }
         let rng = &mut self.rng;
         let code = (0..CODE_ATTEMPTS)
@@ -74,14 +75,42 @@ impl RoomRegistry {
         self.get_mut(&code).ok_or_else(|| GameError::new("error.rooms.unknown"))
     }
 
+    pub fn contains(&self, code: &RoomCode) -> bool {
+        self.rooms.contains_key(code)
+    }
+
     pub fn get_mut(&mut self, code: &RoomCode) -> Option<&mut Room> {
         self.rooms.get_mut(code)
     }
 
     pub fn remove_if_empty(&mut self, code: &RoomCode) {
         if self.rooms.get(code).is_some_and(Room::is_empty) {
-            self.rooms.remove(code);
+            self.remove(code);
         }
+    }
+
+    fn remove(&mut self, code: &RoomCode) {
+        self.rooms.remove(code);
+        self.creator_by_code.remove(code);
+    }
+
+    /// Macht im vollen Server Platz: Von den Räumen ohne Verbindung weicht einer der Adresse, die davon die
+    /// meisten hat, und dort der älteste. So trifft es zuerst ein Skript und nicht eine Runde in der Pause.
+    fn remove_abandoned_room(&mut self) -> bool {
+        let abandoned: Vec<&Room> = self.rooms.values().filter(|r| !r.has_connected_players()).collect();
+        let creator = |room: &Room| self.creator_by_code.get(room.code());
+        let mut rooms_by_creator: HashMap<Option<&String>, usize> = HashMap::new();
+        for room in &abandoned {
+            *rooms_by_creator.entry(creator(room)).or_insert(0) += 1;
+        }
+        let code = abandoned
+            .iter()
+            .max_by_key(|room| (rooms_by_creator[&creator(room)], Reverse(room.last_activity())))
+            .map(|room| room.code().clone());
+        if let Some(code) = &code {
+            self.remove(code);
+        }
+        code.is_some()
     }
 
     /// Wirft Räume weg, in denen länger nichts passiert ist. Gibt die Anzahl entfernter Räume zurück.
@@ -89,6 +118,7 @@ impl RoomRegistry {
         let cutoff = self.clock.now() - max_idle;
         let before = self.rooms.len();
         self.rooms.retain(|_, room| room.last_activity() >= cutoff);
+        self.creator_by_code.retain(|code, _| self.rooms.contains_key(code));
         before - self.rooms.len()
     }
 
@@ -102,9 +132,7 @@ impl RoomRegistry {
 
     /// Zählt nur Räume, in denen noch jemand verbunden ist. Sonst sperrten verlassene Räume eine Adresse
     /// stundenlang, und hinter Mobilfunk-Anbietern teilen sich viele Menschen eine Adresse.
-    fn open_rooms_of(&mut self, address: &str) -> usize {
-        // Geschlossene Räume vergessen, egal ob sie leer wurden oder abgelaufen sind
-        self.creator_by_code.retain(|code, _| self.rooms.contains_key(code));
+    fn open_rooms_of(&self, address: &str) -> usize {
         self.creator_by_code
             .iter()
             .filter(|(_, creator)| *creator == address)

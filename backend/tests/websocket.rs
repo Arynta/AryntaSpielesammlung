@@ -335,6 +335,29 @@ async fn raumlimit_gilt_pro_adresse_hinter_dem_proxy() {
 }
 
 #[tokio::test]
+async fn nennt_der_proxy_keine_adresse_teilen_sich_nicht_alle_ein_limit() {
+    let server = server_with(|config| {
+        config.max_rooms_per_address = 1;
+        config.client_ip_header = Some("cf-connecting-ip".parse().expect("Name"));
+    })
+    .await;
+    let mut anna = server.connect().await;
+    anna.create("Anna").await;
+    let mut ben = server.connect().await;
+    ben.create("Ben").await;
+}
+
+#[tokio::test]
+async fn zu_viele_verbindungen_werden_abgelehnt() {
+    let server = server_with(|config| config.max_connections_per_address = 1).await;
+    let mut first = server.connect().await;
+    first.create("Anna").await;
+    assert_eq!(server.connect().await.closed().await, Some(CloseCode::Again));
+    first.send(json!({"type": "ping"})).await;
+    first.expect("pong").await;
+}
+
+#[tokio::test]
 async fn zu_viele_nachrichten_schliessen_die_verbindung() {
     let server = server_with(|config| config.max_messages_per_second = 3).await;
     let mut phone = server.connect().await;

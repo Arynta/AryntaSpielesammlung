@@ -253,6 +253,21 @@ fn buzzer_zieht_neue_karte_ohne_punkt() {
 }
 
 #[test]
+fn ein_skript_kann_den_zug_nicht_endlos_aufblaehen() {
+    let mut room = running_turn(&["A", "B", "C", "D"]);
+    let player = explainer(&room);
+    for _ in 0..1000 {
+        room.word_skip(&player).expect("überspringen");
+    }
+    assert_eq!(view(&room, "p1").turn_results.len(), 200);
+    // Punkte stehen trotzdem alle drin, sonst nähme ein Abbruch sie nicht zurück
+    correct(&mut room);
+    let team = game(&room).current_team();
+    room.cancel_turn(&player).expect("abbrechen");
+    assert_eq!(game(&room).score(team), 0);
+}
+
+#[test]
 fn nur_der_aufpasser_hat_den_buzzer() {
     let mut room = running_turn(&FOUR);
     let (explainer, watcher) = (explainer(&room), watcher(&room));

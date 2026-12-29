@@ -16,9 +16,10 @@ services:
       - key: ALLOWED_ORIGINS
         sync: false
       # Render steht als Proxy davor. Ohne diese Zeile hätten alle Spieler dieselbe Adresse
-      # und teilten sich das Raumlimit pro Adresse (backend/src/config.rs, max_rooms_per_address).
+      # und teilten sich die Limits pro Adresse (backend/src/config.rs). Nicht X-Forwarded-For nehmen:
+      # Dessen ersten Eintrag kann jeder selbst schicken und die Limits so umgehen.
       - key: CLIENT_IP_HEADER
-        value: X-Forwarded-For
+        value: CF-Connecting-IP
       # Geo-Bingo: Google-Street-View-Viewer pro Tag, danach Mapillary. Leer oder 0 = nur Mapillary.
       # Erst auf 150 setzen, wenn GOOGLE_MAPS_KEY und das Google-Kontingent eingerichtet sind
       # (README, Schritt 6).

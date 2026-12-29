@@ -92,6 +92,10 @@ pub mod cards {
     }
 }
 
+/// So viele Karten zeigt die Liste eines Zuges höchstens. Kein Mensch schafft mehr, ein Skript blähte sonst
+/// jede Nachricht an alle Handys auf.
+const MAX_TURN_RESULTS: usize = 200;
+
 /// Einstellungen, die der Host in der Lobby wählt.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct TabuOptions {
@@ -445,7 +449,11 @@ impl TabuGame {
         self.draw_card();
     }
 
+    /// Punkte stehen immer drin, ein abgebrochener Zug nimmt sie anhand der Liste zurück.
     fn record(&mut self, outcome: Outcome, scoring_team: Option<usize>) {
+        if scoring_team.is_none() && self.turn_results.len() >= MAX_TURN_RESULTS {
+            return;
+        }
         if let Some(card) = self.card {
             self.turn_results.push(CardResult {
                 word: card.word.clone(),

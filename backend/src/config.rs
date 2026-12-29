@@ -18,6 +18,13 @@ pub struct ConfigError {
     value: String,
 }
 
+/// So viele Versuche auf einmal, danach kommt nach jeder `refill`-Zeit einer dazu.
+#[derive(Debug, Clone, Copy)]
+pub struct RateLimit {
+    pub limit: u32,
+    pub refill: Duration,
+}
+
 #[derive(Debug, Clone)]
 pub struct Config {
     /// `PORT`. Render gibt den Port darüber vor.
@@ -30,14 +37,21 @@ pub struct Config {
     /// `STREET_VIEW_DAILY_LIMIT`: Google-Street-View-Viewer pro Tag, 0 = nur Mapillary. Google schenkt
     /// 5.000 im Monat, 150 am Tag bleiben darunter (docs/entscheidungen.md).
     pub street_view_daily_limit: u32,
-    /// `CLIENT_IP_HEADER`: Kopfzeile mit der echten Adresse hinter einem Proxy. Auf Render
-    /// `X-Forwarded-For`, ohne Wert gilt die Adresse der Verbindung.
+    /// `CLIENT_IP_HEADER`: Kopfzeile mit der echten Adresse hinter einem Proxy, ohne Wert gilt die Adresse der
+    /// Verbindung. Es muss eine sein, die der Proxy selbst setzt: auf Render `CF-Connecting-IP`. Den ersten
+    /// Eintrag in `X-Forwarded-For` kann dort jeder fälschen.
     pub client_ip_header: Option<HeaderName>,
     /// `MAX_MESSAGES_PER_SECOND`. Dieses und die folgenden Limits schützen gegen Skripte
     /// (docs/entscheidungen.md).
     pub max_messages_per_second: u32,
     pub max_unknown_codes: u32,
+    /// Gilt über alle Verbindungen einer Adresse, sonst rät ein Skript mit immer neuen weiter.
+    pub unknown_codes_per_address: RateLimit,
     pub max_rooms_per_address: usize,
+    /// Bremst auch Räume, die gleich wieder verlassen werden und deshalb oben nicht zählen.
+    pub new_rooms_per_address: RateLimit,
+    pub max_connections: usize,
+    pub max_connections_per_address: usize,
     pub max_message_bytes: usize,
     /// Die App schickt alle 25 Sekunden ein Ping, still ist nur eine tote Verbindung.
     pub idle_timeout: Duration,
@@ -84,7 +98,17 @@ impl Config {
             client_ip_header,
             max_messages_per_second: number(&lookup, "MAX_MESSAGES_PER_SECOND", 20)?,
             max_unknown_codes: 10,
+            unknown_codes_per_address: RateLimit {
+                limit: 30,
+                refill: Duration::from_secs(10),
+            },
             max_rooms_per_address: 10,
+            new_rooms_per_address: RateLimit {
+                limit: 20,
+                refill: Duration::from_mins(1),
+            },
+            max_connections: 2000,
+            max_connections_per_address: 100,
             max_message_bytes: 8192,
             idle_timeout: Duration::from_mins(2),
         })

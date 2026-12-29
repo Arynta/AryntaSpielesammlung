@@ -58,6 +58,21 @@ impl fmt::Display for RoomCode {
     }
 }
 
+/// Mehr als jede eingebaute Liste Einträge hat.
+const MAX_REMEMBERED: usize = 5000;
+
+/// Merkt sich, was schon dran war, jedes nur einmal. Die Obergrenze hält ein Skript auf, das den Speicher mit
+/// immer neuen eigenen Wörtern füllt.
+fn remember(used: &mut Vec<String>, entries: impl IntoIterator<Item = String>) {
+    for entry in entries {
+        if !used.contains(&entry) {
+            used.push(entry);
+        }
+    }
+    let surplus = used.len().saturating_sub(MAX_REMEMBERED);
+    used.drain(..surplus);
+}
+
 /// Was alle Räume eines Servers gemeinsam haben.
 #[derive(Debug, Clone, Default)]
 pub struct RoomSettings {
@@ -324,5 +339,20 @@ impl Room {
 
     fn touch(&mut self) {
         self.last_activity = self.clock.now();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gemerktes_steht_einmal_drin_und_waechst_nicht_endlos() {
+        let mut used = Vec::new();
+        remember(&mut used, ["Hund".to_owned(), "Hund".to_owned()]);
+        assert_eq!(used, ["Hund"]);
+        remember(&mut used, (0..MAX_REMEMBERED).map(|i| i.to_string()));
+        assert_eq!(used.len(), MAX_REMEMBERED);
+        assert!(!used.contains(&"Hund".to_owned()), "das Älteste fällt weg");
     }
 }

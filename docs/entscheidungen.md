@@ -149,8 +149,11 @@ Grenzen gegen Missbrauch durch Skripte.
 | Grenze | Wert | Einstellung | Was passiert |
 |---|---|---|---|
 | Nachrichten pro Verbindung | 20 pro Sekunde | `max_messages_per_second` (Umgebung `MAX_MESSAGES_PER_SECOND`) | Verbindung wird geschlossen (Code 1008), die App verbindet neu |
-| Unbekannte Raumcodes hintereinander | 10 | `max_unknown_codes` | Verbindung wird geschlossen; ein Treffer setzt den Zähler zurück |
+| Unbekannte Raumcodes pro Verbindung | 10 | `max_unknown_codes` | Verbindung wird geschlossen; ein Treffer setzt den Zähler nicht zurück |
+| Unbekannte Raumcodes pro Adresse | 30 auf einmal, danach einer alle 10 s | `unknown_codes_per_address` | Fehler `error.rooms.tooManyAttempts`, auch bei einem richtigen Code |
 | Offene Räume pro Adresse | 10 | `max_rooms_per_address` | Fehler `error.rooms.tooManyFromAddress` |
+| Neue Räume pro Adresse | 20 auf einmal, danach einer pro Minute | `new_rooms_per_address` | derselbe Fehler |
+| Offene Verbindungen | 2000, pro Adresse 100 | `max_connections`, `max_connections_per_address` | Verbindung wird geschlossen (Code 1013), die App versucht es weiter |
 | Größe einer Nachricht | 8 KB | `max_message_bytes` | Server beendet die Verbindung |
 | Stille Verbindung | 2 Minuten | `idle_timeout` | Server beendet die Verbindung (die App pingt alle 25 s) |
 
@@ -167,27 +170,43 @@ Ein Mensch schafft das nicht, auch nicht beim schnellen Drücken von „Richtig�
 ### 4.2 Raumcodes raten
 
 4 Zeichen aus 31 ergeben rund 920.000 Codes. Ohne Grenze findet ein Skript offene Lobbys schnell.
-Die Grenze pro Verbindung stoppt einfache Skripte. Wer immer neue Verbindungen öffnet, wird nur
-gebremst. Längere Codes wären sicherer, sind am Tisch aber schlechter vorzulesen.
+Die Grenze pro Verbindung stoppt einfache Skripte, die pro Adresse auch solche, die immer neue Verbindungen
+öffnen: Danach bleiben rund 8.600 Versuche am Tag, knapp 1 % aller Codes. Ist das Kontingent leer, kommt
+trotzdem jeder zurück in seinen Raum, der sein Geheimnis kennt. Längere Codes wären sicherer, sind am Tisch aber schlechter vorzulesen.
 
 ### 4.3 Räume pro Adresse
 
 - Es zählen nur Räume, in denen **noch jemand verbunden** ist. Grund: Verlassene Räume bleiben bis zu
   6 Stunden stehen, und hinter Mobilfunk-Anbietern teilen sich viele Menschen eine Adresse.
-- **Adresse hinter Render:** Render steht als Proxy davor. `render.yaml` setzt
-  `CLIENT_IP_HEADER=X-Forwarded-For`, genommen wird der **erste** Eintrag. Ist er gefälscht, greift nur
-  das Raumlimit nicht. Der letzte Eintrag könnte dagegen die Adresse eines Proxys sein, dann teilten
-  sich alle Spieler ein Limit, und echte Leute würden gesperrt.
-- **Lücke:** Renders Dokumentation sagt nicht, welche Kopfzeile die echte Adresse enthält. Nach dem
-  ersten Deploy prüfen (z. B. Logs oder ein kurzer Test-Endpunkt, der die Kopfzeilen ausgibt) und
-  `CLIENT_IP_HEADER` notfalls anpassen.
+- **Voller Server:** Sind alle 200 Räume belegt, weicht ein Raum ohne Verbindung, und zwar einer der
+  Adresse mit den meisten solchen Räumen (`RoomRegistry::remove_abandoned_room`). Vorher konnte ein Skript
+  200 Räume anlegen, sofort verlassen und den Server so 6 Stunden sperren.
+- **Adresse hinter Render:** Render steht als Proxy davor, davor Cloudflare. `render.yaml` setzt
+  `CLIENT_IP_HEADER=CF-Connecting-IP`. Früher war es der erste Eintrag in `X-Forwarded-For`, den kann aber
+  jeder selbst mitschicken und so alle Limits pro Adresse umgehen
+  ([Test mit Render](https://github.com/johnbeynon/header-test)).
+- **Fehlt die Kopfzeile**, gelten die Limits pro Adresse nicht, und im Log steht „Keine gültige Adresse in
+  der Kopfzeile“. Die Adresse des Proxys zu nehmen hieße, dass alle Spieler einander aussperren.
+- **IPv6** zählt pro /64-Netz, denn so viel bekommt ein einzelner Anschluss.
+- **Lücke:** Renders eigene Dokumentation nennt die Kopfzeile nicht. Nach dem Deploy im Log nachsehen, ob
+  die Meldung oben erscheint.
 
-### 4.4 Bewusst offen gelassen
+### 4.4 Alte Verbindungen und aufgeblähte Runden (Prüfung Dezember 2026)
+
+- **Ein Spieler, eine Verbindung:** Meldet sich ein Handy neu an, verliert die alte Verbindung ihren Platz.
+  Sonst könnte sie weiter für den Spieler handeln. Mit zwei offenen Tabs zählt also nur der neuere.
+- **Aufgeräumte Räume:** Wer noch verbunden ist, bekommt `left` und landet auf der Startseite. Sonst säße er
+  später in einem fremden Raum, der zufällig denselben Code bekommt.
+- **Tabu** zeigt höchstens 200 Karten pro Zug, und ein Raum merkt sich höchstens 5000 benutzte Wörter oder
+  Fragen je Liste. Vorher konnte ein Skript damit Nachrichten und Speicher beliebig aufblähen.
+
+### 4.5 Bewusst offen gelassen
 
 | Punkt | Warum offen |
 |---|---|
 | Ähnlich aussehende Buchstaben in Namen („Аnna“ mit kyrillischem А) | Niedriges Risiko, der Host sieht alle Spieler und kann entfernen. |
 | CSP erlaubt `connect-src` zu jedem Server | Greift nur, wenn trotz CSP fremder Code liefe. Die Backend-Adresse ist in `flutter_bootstrap.js` nicht bekannt. |
+| `chrono` und `chrono-tz` werden nicht mehr gepflegt (RUSTSEC-2026-0543 und -0555) | Eine Lücke ist nicht gemeldet. Ein Umstieg, z. B. auf `jiff`, betrifft alle Spiele mit Uhr und ist eine eigene Aufgabe. |
 | Verbindungen ohne `Origin`-Kopfzeile sind erlaubt | Gewollt für die spätere Android- und iOS-App. Gegen Skripte hilft `Origin` ohnehin nicht. |
 
 ---

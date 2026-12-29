@@ -1,16 +1,20 @@
+use std::collections::HashMap;
 use std::time::{Duration, Instant};
+
+use crate::config::RateLimit;
 
 const WINDOW: Duration = Duration::from_secs(1);
 
 /// Bremst eine einzelne Verbindung, die sich wie ein Skript verhält: zu viele Nachrichten pro Sekunde
-/// oder zu viele Raumcodes hintereinander, die es nicht gibt (Raten fremder Räume).
+/// oder zu viele Raumcodes, die es nicht gibt (Raten fremder Räume). Ein Treffer setzt nichts zurück, sonst
+/// rät ein Skript endlos weiter, indem es zwischendurch in den eigenen Raum zurückkehrt.
 #[derive(Debug)]
 pub(super) struct ConnectionGuard {
     max_messages_per_second: u32,
     max_unknown_codes: u32,
     window_start: Instant,
     messages_in_window: u32,
-    unknown_codes_in_a_row: u32,
+    unknown_codes: u32,
 }
 
 impl ConnectionGuard {
@@ -20,7 +24,7 @@ impl ConnectionGuard {
             max_unknown_codes,
             window_start: now,
             messages_in_window: 0,
-            unknown_codes_in_a_row: 0,
+            unknown_codes: 0,
         }
     }
 
@@ -36,13 +40,45 @@ impl ConnectionGuard {
 
     /// `false`: Das war ein Raumcode zu viel, der nicht existiert.
     pub(super) fn allow_unknown_code(&mut self) -> bool {
-        self.unknown_codes_in_a_row = self.unknown_codes_in_a_row.saturating_add(1);
-        self.unknown_codes_in_a_row < self.max_unknown_codes
+        self.unknown_codes = self.unknown_codes.saturating_add(1);
+        self.unknown_codes < self.max_unknown_codes
+    }
+}
+
+/// Kontingent pro Adresse, das sich mit der Zeit wieder füllt. Ohne bekannte Adresse gilt es nicht, sonst
+/// teilten sich hinter einem falsch eingestellten Proxy alle Spieler eins.
+#[derive(Debug)]
+pub(super) struct AddressBudget {
+    rate: RateLimit,
+    /// Wann das Kontingent einer Adresse wieder ganz voll ist.
+    full_again: HashMap<String, Instant>,
+}
+
+impl AddressBudget {
+    pub(super) fn new(rate: RateLimit) -> Self {
+        Self {
+            rate,
+            full_again: HashMap::new(),
+        }
     }
 
-    /// Wer einen Raum gefunden hat, darf wieder von vorne raten (z. B. nach einem Tippfehler).
-    pub(super) fn joined(&mut self) {
-        self.unknown_codes_in_a_row = 0;
+    pub(super) fn is_exhausted(&self, address: Option<&str>, now: Instant) -> bool {
+        let last_attempt = self.rate.refill * self.rate.limit.saturating_sub(1);
+        address
+            .and_then(|address| self.full_again.get(address))
+            .is_some_and(|full_again| full_again.saturating_duration_since(now) > last_attempt)
+    }
+
+    pub(super) fn spend(&mut self, address: Option<&str>, now: Instant) {
+        if let Some(address) = address {
+            let full_again = self.full_again.entry(address.to_owned()).or_insert(now);
+            *full_again = (*full_again).max(now) + self.rate.refill;
+        }
+    }
+
+    /// Vergisst Adressen, deren Kontingent wieder voll ist.
+    pub(super) fn forget_full(&mut self, now: Instant) {
+        self.full_again.retain(|_, full_again| *full_again > now);
     }
 }
 
@@ -79,12 +115,42 @@ mod tests {
     }
 
     #[test]
-    fn nach_einem_treffer_beginnt_das_zaehlen_neu() {
-        let mut guard = ConnectionGuard::new(20, 3, Instant::now());
-        guard.allow_unknown_code();
-        guard.allow_unknown_code();
-        guard.joined();
-        assert!(guard.allow_unknown_code());
-        assert!(guard.allow_unknown_code());
+    fn das_kontingent_einer_adresse_fuellt_sich_langsam_wieder() {
+        let now = Instant::now();
+        let refill = Duration::from_secs(10);
+        let mut budget = AddressBudget::new(RateLimit { limit: 2, refill });
+        budget.spend(Some("a"), now);
+        assert!(!budget.is_exhausted(Some("a"), now));
+        budget.spend(Some("a"), now);
+        assert!(budget.is_exhausted(Some("a"), now));
+        assert!(!budget.is_exhausted(Some("b"), now));
+        assert!(!budget.is_exhausted(Some("a"), now + refill));
+        budget.spend(Some("a"), now + refill);
+        assert!(budget.is_exhausted(Some("a"), now + refill));
+    }
+
+    #[test]
+    fn ohne_adresse_gibt_es_kein_kontingent() {
+        let now = Instant::now();
+        let mut budget = AddressBudget::new(RateLimit {
+            limit: 1,
+            refill: WINDOW,
+        });
+        budget.spend(None, now);
+        assert!(!budget.is_exhausted(None, now));
+    }
+
+    #[test]
+    fn adressen_werden_nur_so_lange_wie_noetig_gemerkt() {
+        let now = Instant::now();
+        let mut budget = AddressBudget::new(RateLimit {
+            limit: 5,
+            refill: WINDOW,
+        });
+        budget.spend(Some("a"), now);
+        budget.forget_full(now);
+        assert_eq!(budget.full_again.len(), 1);
+        budget.forget_full(now + WINDOW);
+        assert!(budget.full_again.is_empty());
     }
 }
