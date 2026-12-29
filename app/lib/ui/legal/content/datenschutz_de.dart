@@ -36,9 +36,9 @@ List<Widget> datenschutzDe() => [
       [
         Strong('IP-Adresse.'),
         ' Zum Schutz vor Missbrauch zählt der Server, wie viele Verbindungen, Räume und falsche Raumcodes von '
-            'einer Adresse kommen. Er merkt sie sich, solange du verbunden bist oder dein Raum besteht, sonst '
-            'höchstens eine halbe Stunde. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, unser berechtigtes '
-            'Interesse ist ein erreichbarer Server.',
+            'einer Adresse kommen und wie viele Daten sie verursacht. Er merkt sie sich, solange du verbunden '
+            'bist oder dein Raum besteht, sonst höchstens zwei Stunden. Rechtsgrundlage ist '
+            'Art. 6 Abs. 1 lit. f DSGVO, unser berechtigtes Interesse ist ein erreichbarer Server.',
       ],
     ]),
     LegalText([

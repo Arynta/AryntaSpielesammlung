@@ -114,6 +114,7 @@ Alle Einstellungen kommen aus Umgebungsvariablen, die Vorgaben stehen in
 | `STREET_VIEW_DAILY_LIMIT` | 0 | Google-Street-View-Viewer pro Tag |
 | `CLIENT_IP_HEADER` | leer | Kopfzeile, in die der Proxy die echte Adresse schreibt, auf Render `CF-Connecting-IP`. Sie darf nicht fälschbar sein, daran hängen die Limits pro Adresse |
 | `MAX_MESSAGES_PER_SECOND` | 20 | Bremse gegen Skripte |
+| `DAILY_SEND_LIMIT_MB` | 150 | So viele MB schickt der Server am Tag höchstens, damit Render kostenlos bleibt. Danach geht online bis Mitternacht (UTC) nichts mehr, lokal schon. 0 schaltet das Online-Spiel ab |
 | `RUST_LOG` | `info` | Wie viel der Server protokolliert |
 
 ## App bauen und testen

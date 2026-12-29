@@ -1,6 +1,11 @@
 use std::collections::HashMap;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use chrono::NaiveDate;
+use tracing::warn;
+
+use crate::clock::Clock;
 use crate::config::RateLimit;
 
 const WINDOW: Duration = Duration::from_secs(1);
@@ -69,16 +74,54 @@ impl AddressBudget {
             .is_some_and(|full_again| full_again.saturating_duration_since(now) > last_attempt)
     }
 
-    pub(super) fn spend(&mut self, address: Option<&str>, now: Instant) {
+    pub(super) fn spend(&mut self, address: Option<&str>, amount: u32, now: Instant) {
         if let Some(address) = address {
             let full_again = self.full_again.entry(address.to_owned()).or_insert(now);
-            *full_again = (*full_again).max(now) + self.rate.refill;
+            *full_again = (*full_again).max(now) + self.rate.refill * amount;
         }
     }
 
     /// Vergisst Adressen, deren Kontingent wieder voll ist.
     pub(super) fn forget_full(&mut self, now: Instant) {
         self.full_again.retain(|_, full_again| *full_again > now);
+    }
+}
+
+/// Wie viel der Server heute noch senden darf, damit er im Gratis-Kontingent von Render bleibt. Der Zähler
+/// liegt nur im Speicher und fängt nach einem Neustart bei null an (docs/entscheidungen.md, Abschnitt 4.6).
+#[derive(Debug)]
+pub(super) struct DailySendBudget {
+    clock: Arc<dyn Clock>,
+    limit: u64,
+    day: NaiveDate,
+    used: u64,
+}
+
+impl DailySendBudget {
+    pub(super) fn new(clock: Arc<dyn Clock>, limit_mb: u32) -> Self {
+        Self {
+            day: clock.now().date_naive(),
+            clock,
+            limit: u64::from(limit_mb) * 1_000_000,
+            used: 0,
+        }
+    }
+
+    pub(super) fn is_exhausted(&self) -> bool {
+        self.day == self.clock.now().date_naive() && self.used >= self.limit
+    }
+
+    pub(super) fn spend(&mut self, bytes: u32) {
+        let today = self.clock.now().date_naive();
+        if self.day != today {
+            self.day = today;
+            self.used = 0;
+        }
+        let had_some_left = self.used < self.limit;
+        self.used += u64::from(bytes);
+        if had_some_left && self.used >= self.limit {
+            warn!("Tageslimit fürs Senden erreicht, bis Mitternacht (UTC) ist kein Online-Spiel mehr möglich");
+        }
     }
 }
 
@@ -119,13 +162,13 @@ mod tests {
         let now = Instant::now();
         let refill = Duration::from_secs(10);
         let mut budget = AddressBudget::new(RateLimit { limit: 2, refill });
-        budget.spend(Some("a"), now);
+        budget.spend(Some("a"), 1, now);
         assert!(!budget.is_exhausted(Some("a"), now));
-        budget.spend(Some("a"), now);
+        budget.spend(Some("a"), 1, now);
         assert!(budget.is_exhausted(Some("a"), now));
         assert!(!budget.is_exhausted(Some("b"), now));
         assert!(!budget.is_exhausted(Some("a"), now + refill));
-        budget.spend(Some("a"), now + refill);
+        budget.spend(Some("a"), 1, now + refill);
         assert!(budget.is_exhausted(Some("a"), now + refill));
     }
 
@@ -136,7 +179,7 @@ mod tests {
             limit: 1,
             refill: WINDOW,
         });
-        budget.spend(None, now);
+        budget.spend(None, 1, now);
         assert!(!budget.is_exhausted(None, now));
     }
 
@@ -147,7 +190,7 @@ mod tests {
             limit: 5,
             refill: WINDOW,
         });
-        budget.spend(Some("a"), now);
+        budget.spend(Some("a"), 1, now);
         budget.forget_full(now);
         assert_eq!(budget.full_again.len(), 1);
         budget.forget_full(now + WINDOW);

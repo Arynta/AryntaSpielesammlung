@@ -154,6 +154,8 @@ Grenzen gegen Missbrauch durch Skripte.
 | Offene Räume pro Adresse | 10 | `max_rooms_per_address` | Fehler `error.rooms.tooManyFromAddress` |
 | Neue Räume pro Adresse | 20 auf einmal, danach einer pro Minute | `new_rooms_per_address` | derselbe Fehler |
 | Offene Verbindungen | 2000, pro Adresse 100 | `max_connections`, `max_connections_per_address` | Verbindung wird geschlossen (Code 1013), die App versucht es weiter |
+| Gesendete Daten pro Adresse | 30 MB auf einmal, danach 5 KB pro Sekunde | `sent_bytes_per_address` | Verbindung wird geschlossen (Code 1013), die App verbindet neu und behält den Raum |
+| Gesendete Daten insgesamt | 150 MB am Tag | `daily_send_limit_mb` (Umgebung `DAILY_SEND_LIMIT_MB`) | Fehler `error.dailyLimit` bis Mitternacht (UTC), nur Ping und Raum verlassen gehen noch |
 | Größe einer Nachricht | 8 KB | `max_message_bytes` | Server beendet die Verbindung |
 | Stille Verbindung | 2 Minuten | `idle_timeout` | Server beendet die Verbindung (die App pingt alle 25 s) |
 
@@ -208,7 +210,27 @@ trotzdem jeder zurück in seinen Raum, der sein Geheimnis kennt. Längere Codes 
   Kopfzeilen, und im Meta-Tag wirkt sie nicht.
 - **Wo im Code:** `app/web/flutter_bootstrap.js`, Test in `app/test/web/bootstrap.test.mjs`.
 
-### 4.6 Bewusst offen gelassen
+### 4.6 Der Server muss kostenlos bleiben
+
+- **Regeln von Render** ([Datenmenge](https://render.com/docs/outbound-bandwidth), [Gratis-Tarif](https://render.com/docs/free),
+  Stand Dezember 2026): 5 GB ausgehende Daten im Monat sind gratis, WebSocket zählt mit. Danach pausiert der
+  Dienst bis Monatsende. **Nur mit hinterlegter Zahlungsart** kostet jedes weitere GB 0,15 $, eine Obergrenze
+  dafür bietet Render nicht an.
+- **Sicher kostenlos ist es deshalb nur ohne Zahlungsart bei Render.** Das Limit im Server ist die zweite
+  Sicherung und sorgt dafür, dass der Dienst nicht mitten im Monat ausfällt.
+- **Tageslimit:** 150 MB am Tag sind höchstens 4,65 GB im Monat. Der Rest ist Luft für Webaufrufe wie
+  `/health`, die nicht mitzählen.
+- **Limit pro Adresse:** Sonst verbraucht ein einziges Skript das Tageslimit für alle. Angerechnet wird dem,
+  dessen Aktion das Senden ausgelöst hat, also auch die Daten an die Mitspieler.
+- **Kleinere Nachrichten:** Beschreibungen, Rollen und Kategorien gehen nur in der Lobby und nur beim gewählten
+  Spiel mit (`Room::shows_settings_of`). Im Schnitt sind es 2,8 statt 8,4 KB. Alte Apps kommen damit zurecht,
+  weil die Felder bleiben und nur leer sind.
+- **Lücke:** Der Zähler liegt im Speicher und beginnt nach jedem Neustart bei null, auch nach dem Einschlafen
+  (15 Minuten ohne Besuch). Ein Angreifer mit vielen Adressen und Geduld kommt so über das Monatslimit. Dann
+  pausiert der Dienst, Kosten entstehen ohne Zahlungsart nicht.
+- **Wo im Code:** `backend/src/server/guard.rs` (`DailySendBudget`, `AddressBudget`), `hub.rs` (`bill`).
+
+### 4.7 Bewusst offen gelassen
 
 | Punkt | Warum offen |
 |---|---|

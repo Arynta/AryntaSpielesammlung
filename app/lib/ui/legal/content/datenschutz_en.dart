@@ -37,8 +37,8 @@ List<Widget> datenschutzEn() => [
       [
         Strong('IP address.'),
         ' To prevent abuse, the server counts how many connections, rooms and wrong room codes come from one '
-            'address. It remembers the address while you are connected or your room exists, otherwise for at '
-            'most half an hour. The legal basis is Art. 6(1)(f) GDPR, our legitimate interest is a server that '
+            'address and how much data it causes. It remembers the address while you are connected or your room '
+            'exists, otherwise for at most two hours. The legal basis is Art. 6(1)(f) GDPR, our legitimate interest is a server that '
             'stays available.',
       ],
     ]),

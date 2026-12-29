@@ -50,6 +50,11 @@ pub struct Config {
     pub max_rooms_per_address: usize,
     /// Bremst auch Räume, die gleich wieder verlassen werden und deshalb oben nicht zählen.
     pub new_rooms_per_address: RateLimit,
+    /// `DAILY_SEND_LIMIT_MB`: So viel schickt der Server am Tag höchstens, danach ist bis Mitternacht (UTC) kein
+    /// Online-Spiel mehr möglich. Render schenkt 5 GB im Monat, 150 MB am Tag bleiben darunter.
+    pub daily_send_limit_mb: u32,
+    /// In Bytes. Sonst verbraucht ein einziges Skript das Tageslimit für alle.
+    pub sent_bytes_per_address: RateLimit,
     pub max_connections: usize,
     pub max_connections_per_address: usize,
     pub max_message_bytes: usize,
@@ -106,6 +111,12 @@ impl Config {
             new_rooms_per_address: RateLimit {
                 limit: 20,
                 refill: Duration::from_mins(1),
+            },
+            daily_send_limit_mb: number(&lookup, "DAILY_SEND_LIMIT_MB", 150)?,
+            // 30 MB auf einmal, danach 5 KB pro Sekunde: Ein Tabu-Abend mit 8 Spielern braucht weniger
+            sent_bytes_per_address: RateLimit {
+                limit: 30_000_000,
+                refill: Duration::from_micros(200),
             },
             max_connections: 2000,
             max_connections_per_address: 100,

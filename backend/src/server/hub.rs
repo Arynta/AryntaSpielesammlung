@@ -4,6 +4,7 @@
 
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
 use chrono::{DateTime, Utc};
@@ -19,7 +20,7 @@ use crate::game::{
 };
 use crate::i18n::{Language, Text};
 
-use super::guard::{AddressBudget, ConnectionGuard};
+use super::guard::{AddressBudget, ConnectionGuard, DailySendBudget};
 use super::message::{Command, Envelope, ServerMessage};
 
 /// Räume ohne Aktivität werden nach dieser Zeit gelöscht.
@@ -32,6 +33,9 @@ pub(super) enum Outbound {
     /// Die Verbindung wird wegen Missbrauchs geschlossen.
     CloseForAbuse,
 }
+
+/// Rahmen von WebSocket, TLS und TCP, geschätzt und lieber zu hoch.
+const MESSAGE_OVERHEAD: u32 = 100;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) struct ConnectionId(u64);
@@ -66,6 +70,8 @@ struct Connection {
     /// Adresse des Handys, für die Limits pro Adresse. Fehlt, wenn der Proxy sie nicht nennt.
     address: Option<String>,
     guard: ConnectionGuard,
+    /// Gesendete Bytes aller Verbindungen, die noch niemandem angerechnet sind.
+    unbilled_bytes: Arc<AtomicU32>,
 }
 
 impl Connection {
@@ -74,10 +80,17 @@ impl Connection {
         let Some(outbox) = &self.outbox else {
             return;
         };
+        let size = match &message {
+            Outbound::Text(text) => u32::try_from(text.len()).unwrap_or(u32::MAX),
+            Outbound::CloseForAbuse => 0,
+        };
         if let Err(error) = outbox.try_send(message) {
             debug!(%error, "Konnte Nachricht nicht senden, Verbindung wird geschlossen");
             self.outbox = None;
+            return;
         }
+        self.unbilled_bytes
+            .fetch_add(size.saturating_add(MESSAGE_OVERHEAD), Ordering::Relaxed);
     }
 
     fn send(&mut self, message: &ServerMessage<'_>) {
@@ -120,6 +133,9 @@ pub(super) struct Hub {
     max_connections_per_address: usize,
     code_guesses: AddressBudget,
     new_rooms: AddressBudget,
+    sent_bytes: AddressBudget,
+    daily_send_budget: DailySendBudget,
+    unbilled_bytes: Arc<AtomicU32>,
 }
 
 impl Hub {
@@ -133,6 +149,7 @@ impl Hub {
             )),
         };
         Self {
+            daily_send_budget: DailySendBudget::new(Arc::clone(&clock), config.daily_send_limit_mb),
             rooms: RoomRegistry::new(clock, &mut rng, settings, config.max_rooms_per_address),
             rng,
             connections: HashMap::new(),
@@ -144,6 +161,8 @@ impl Hub {
             max_connections_per_address: config.max_connections_per_address,
             code_guesses: AddressBudget::new(config.unknown_codes_per_address),
             new_rooms: AddressBudget::new(config.new_rooms_per_address),
+            sent_bytes: AddressBudget::new(config.sent_bytes_per_address),
+            unbilled_bytes: Arc::default(),
         }
     }
 
@@ -166,6 +185,7 @@ impl Hub {
                 seat: None,
                 address,
                 guard,
+                unbilled_bytes: Arc::clone(&self.unbilled_bytes),
             },
         );
         Some(id)
@@ -181,8 +201,16 @@ impl Hub {
             if let Some(room) = self.rooms.get_mut(&seat.room) {
                 room.set_connected(&seat.player, false);
                 self.broadcast(&seat.room);
+                self.bill(None);
             }
         }
+    }
+
+    /// Rechnet alles, was seit dem letzten Mal gesendet wurde, dem Tageslimit und dem Verursacher an.
+    fn bill(&mut self, address: Option<&str>) {
+        let bytes = self.unbilled_bytes.swap(0, Ordering::Relaxed);
+        self.daily_send_budget.spend(bytes);
+        self.sent_bytes.spend(address, bytes, Instant::now());
     }
 
     /// Verarbeitet eine Nachricht und liefert die Weckrufe, die dafür nötig sind.
@@ -193,6 +221,20 @@ impl Hub {
             connection.close_for_abuse();
             return None;
         }
+        let address = connection.address.clone();
+        if self.sent_bytes.is_exhausted(address.as_deref(), Instant::now()) {
+            warn!("Verbindung geschlossen, ihre Adresse hat zu viele Daten verursacht");
+            // Kein Fehlertext: Die App verbindet neu und behält den Raum
+            connection.outbox = None;
+            return None;
+        }
+        let timer = self.answer(id, raw);
+        self.bill(address.as_deref());
+        timer
+    }
+
+    fn answer(&mut self, id: ConnectionId, raw: &str) -> Option<Timer> {
+        let connection = self.connections.get_mut(&id)?;
         let parsed = serde_json::from_str::<Envelope>(raw).and_then(|envelope| {
             let command = match envelope.kind {
                 Some(_) => serde_json::from_str(raw)?,
@@ -228,6 +270,7 @@ impl Hub {
         };
         if changed {
             self.broadcast(&timer.room);
+            self.bill(None);
         }
         match timer.kind {
             TimerKind::TabuTurn => None,
@@ -243,9 +286,11 @@ impl Hub {
             info!(removed, open = self.rooms.len(), "Alte Räume entfernt");
         }
         self.dismiss_from_closed_rooms();
+        self.bill(None);
         let now = Instant::now();
         self.code_guesses.forget_full(now);
         self.new_rooms.forget_full(now);
+        self.sent_bytes.forget_full(now);
     }
 
     /// Behielte eine Verbindung ihren Platz, säße sie später in einem fremden Raum, der denselben Code bekommt.
@@ -277,6 +322,10 @@ impl Hub {
     fn handle(&mut self, id: ConnectionId, command: Command, kind: &str) -> GameResult<Option<Timer>> {
         let missing = |key| GameError::new(key);
         let flag = |value: Option<bool>| value.unwrap_or(false);
+        let is_free = matches!(command, Command::Ping | Command::Leave);
+        if !is_free && self.daily_send_budget.is_exhausted() {
+            return Err(GameError::new("error.dailyLimit"));
+        }
         match command {
             Command::Ping => self.send(id, &ServerMessage::Pong),
             Command::Create { name } => self.create(id, name.as_deref().unwrap_or_default())?,
@@ -472,7 +521,7 @@ impl Hub {
         let code = room.code().clone();
         match room.add_player(name).map(|player| player.id().clone()) {
             Ok(player) => {
-                self.new_rooms.spend(address, now);
+                self.new_rooms.spend(address, 1, now);
                 self.sit_down(id, Seat { room: code, player })
             }
             Err(error) => {
@@ -512,7 +561,7 @@ impl Hub {
         if self.code_guesses.is_exhausted(address, now) {
             return GameError::new("error.rooms.tooManyAttempts");
         }
-        self.code_guesses.spend(address, now);
+        self.code_guesses.spend(address, 1, now);
         error
     }
 
@@ -707,6 +756,7 @@ mod tests {
     use serde_json::{Value, json};
 
     use crate::clock::ManualClock;
+    use crate::config::RateLimit;
 
     use super::*;
 
@@ -848,6 +898,60 @@ mod tests {
         assert!(is_empty(&game["tabuSettings"]["allCategories"]));
         assert_eq!(game["games"].as_array().expect("Spiele").len(), 1);
         assert!(game.to_string().len() < 3000, "{} Bytes", game.to_string().len());
+    }
+
+    fn hub_with(clock: &Arc<ManualClock>, change: impl FnOnce(&mut Config)) -> Hub {
+        let mut config = Config::from_lookup(|_| None).expect("Vorgaben");
+        config.max_messages_per_second = 1000;
+        change(&mut config);
+        Hub::new(&config, Arc::<ManualClock>::clone(clock))
+    }
+
+    #[test]
+    fn nach_dem_tageslimit_geht_es_erst_am_naechsten_tag_weiter() {
+        let clock = clock();
+        let mut hub = hub_with(&clock, |config| config.daily_send_limit_mb = 1);
+        let mut anna = Phone::new(&mut hub);
+        anna.create(&mut hub);
+        let ready = json!({"type": "setReady", "ready": true});
+        let messages = (0..1000)
+            .take_while(|_| anna.ask(&mut hub, &ready)["type"] == "state")
+            .count();
+        assert!((200..900).contains(&messages), "{messages} Nachrichten");
+        assert_eq!(anna.ask(&mut hub, &ready)["key"], "error.dailyLimit");
+
+        let mut ben = Phone::from_address(&mut hub, "2.2.2.2");
+        let create = json!({"type": "create", "name": "Ben"});
+        assert_eq!(ben.ask(&mut hub, &create)["key"], "error.dailyLimit");
+        assert_eq!(ben.ask(&mut hub, &json!({"type": "ping"}))["type"], "pong");
+
+        clock.advance(Duration::from_hours(6));
+        assert_eq!(ben.ask(&mut hub, &create)["type"], "state");
+        assert_eq!(anna.ask(&mut hub, &ready)["type"], "state");
+    }
+
+    #[test]
+    fn ein_skript_verbraucht_das_tageslimit_nicht_fuer_alle() {
+        let mut hub = hub_with(&clock(), |config| {
+            config.sent_bytes_per_address = RateLimit {
+                limit: 100_000,
+                refill: Duration::from_millis(1),
+            };
+        });
+        let mut script = Phone::new(&mut hub);
+        script.create(&mut hub);
+        let ready = json!({"type": "setReady", "ready": true});
+        let messages = (0..1000)
+            .take_while(|_| script.ask(&mut hub, &ready)["type"] == "state")
+            .count();
+        assert!((20..100).contains(&messages), "{messages} Nachrichten");
+        assert!(hub.connections[&script.id].outbox.is_none(), "Verbindung endet");
+
+        let create = json!({"type": "create", "name": "Ben"});
+        assert_eq!(
+            Phone::from_address(&mut hub, "2.2.2.2").ask(&mut hub, &create)["type"],
+            "state"
+        );
     }
 
     fn claim() -> Value {
