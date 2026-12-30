@@ -8,7 +8,7 @@ import '../../../../data/repositories/game_data.dart';
 import '../../themes/theme.dart';
 
 const _night = Color(0xFF0B1036);
-const _pointerRed = Color(0xFFD01F30);
+const _knobRed = Color(0xFFD01F30);
 
 /// Farbe der Streifen nach Punkten.
 const _zoneColors = {4: Color(0xFFEE6A47), 3: Color(0xFF6CC5B0), 2: Color(0xFFF2B632)};
@@ -26,7 +26,12 @@ const _edgeDegrees = 8.0;
 /// Ab hier unten gehört die Berührung der Seite, damit man an der Skala vorbeiscrollen kann.
 const _touchHeight = 240.0;
 
-typedef DialPointer = ({int position, String initial, bool yours});
+/// Woran man einen Spieler erkennt, am Zeiger und in der Punkteliste.
+typedef PlayerMark = ({String initial, Color color});
+typedef DialPointer = ({int position, PlayerMark mark});
+
+/// Platznummern wie „S12“ brauchen kleinere Schrift.
+double markFontSize(String initial) => initial.length > 2 ? 11 : 15;
 
 class WavelengthDial extends StatelessWidget {
   const WavelengthDial({
@@ -216,7 +221,7 @@ class DialPainter extends CustomPainter {
     canvas.drawPath(_slice(0, WavelengthRules.scaleEnd), Paint()..color = Colors.white);
     if (target case final target?) _paintZones(canvas, target);
     _paintPointers(canvas);
-    canvas.drawCircle(_center, _knobRadius, Paint()..color = _pointerRed);
+    canvas.drawCircle(_center, _knobRadius, Paint()..color = _knobRed);
   }
 
   void _paintZones(Canvas canvas, int target) {
@@ -241,7 +246,7 @@ class DialPainter extends CustomPainter {
   void _paintPointers(Canvas canvas) {
     final sorted = [...pointers]..sort((a, b) => a.position.compareTo(b.position));
     for (final (i, pointer) in sorted.indexed) {
-      final color = pointer.yours ? _pointerRed : _night;
+      final (:initial, :color) = pointer.mark;
       canvas.drawLine(
         _center,
         pointOf(pointer.position, 134),
@@ -250,12 +255,12 @@ class DialPainter extends CustomPainter {
           ..strokeWidth = pointers.length == 1 ? 8 : 4
           ..strokeCap = StrokeCap.round,
       );
-      if (pointer.initial.isEmpty) continue;
+      if (initial.isEmpty) continue;
       // Nachbarn auf verschiedener Höhe, sonst verdecken sie sich
       final at = pointOf(pointer.position, 120 - 32.0 * (i % 3));
       canvas.drawCircle(at, 15, Paint()..color = Colors.white);
       canvas.drawCircle(at, 13.5, Paint()..color = color);
-      _paintText(canvas, pointer.initial, at, pointer.initial.length > 2 ? 11 : 15, Colors.white);
+      _paintText(canvas, initial, at, markFontSize(initial), Colors.white);
     }
   }
 

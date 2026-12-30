@@ -508,6 +508,45 @@ void main() {
     expect(app.link.types.last, 'nextQuestion');
   });
 
+  testWidgets('Wavelength: Gleiche Anfangsbuchstaben haben verschiedene Farben, am Zeiger und in der Liste', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester);
+    Future<Map<int, PlayerMark>> marksSeenBy(String fixture) async {
+      final state = fixtures[fixture]!;
+      app.show({
+        ...state,
+        'players': [
+          for (final player in state['players'] as List) {...player as Json, 'name': 'R${player['id']}'},
+        ],
+      });
+      await tester.pumpAndSettle();
+      final dial = tester.widget<WavelengthDial>(find.byType(WavelengthDial));
+      return {for (final pointer in dial.pointers) pointer.position: pointer.mark};
+    }
+
+    final marks = await marksSeenBy('wavelength_reveal_host');
+    expect(marks.values.map((mark) => mark.initial).toSet(), {'R'});
+    expect(marks.values.map((mark) => mark.color).toSet(), hasLength(marks.length));
+
+    final tips = app.controller.room!.wavelength!.tips;
+    for (final tip in tips) {
+      final row = find.ancestor(of: find.text('R${tip.playerId}'), matching: find.byType(NameLine));
+      final badge = find.descendant(of: row, matching: find.byType(PlayerBadge));
+      expect(tester.widget<PlayerBadge>(badge).mark, marks[tip.position], reason: tip.playerId);
+    }
+
+    expect(await marksSeenBy('wavelength_reveal_guest'), marks, reason: 'auf jedem Handy dieselben Farben');
+  });
+
+  test('Jeder Spieler eines vollen Raums hat eine eigene Farbe, auf der weiße Schrift lesbar ist', () {
+    final colors = {for (var seat = 0; seat < maxPlayers; seat++) playerColor(seat)};
+    expect(colors, hasLength(maxPlayers));
+    for (final color in colors) {
+      expect(1.05 / (color.computeLuminance() + 0.05), greaterThanOrEqualTo(4.5), reason: '$color');
+    }
+  });
+
   test('Wavelength: Jede Stelle der Skala lässt sich treffen', () {
     for (var position = 0; position <= WavelengthRules.scaleEnd; position++) {
       expect(positionAt(pointOf(position, 120)), position);

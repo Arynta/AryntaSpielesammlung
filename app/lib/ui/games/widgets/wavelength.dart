@@ -19,6 +19,9 @@ List<Widget> wavelengthView(AppController controller, RoomView room, WavelengthV
 
 String _label(WavelengthView game) => texts.wavelengthRoundLabel(game.roundNumber, game.roundCount);
 
+PlayerMark _markOf(RoomView room, WavelengthView game, String playerId) =>
+    (initial: pointerInitial(room.nameOf(playerId)), color: playerColor(game.participantIds.indexOf(playerId)));
+
 bool _givesClue(RoomView room, WavelengthView game) => game.clueGiverId == room.you.id;
 
 /// Mit den Streifen ums Ziel, wenn man es kennen darf.
@@ -79,6 +82,7 @@ List<Widget> _guessing(AppController controller, RoomView room, WavelengthView g
         left: game.left,
         right: game.right,
         clue: game.clue,
+        color: _markOf(room, game, room.you.id).color,
         confirmed: game.yourTip,
         confirmLabel: game.yourTip == null ? texts.confirmPointer : texts.changePointer,
         onConfirm: controller.tipPosition,
@@ -99,7 +103,7 @@ List<Widget> _guessing(AppController controller, RoomView room, WavelengthView g
 List<Widget> _reveal(AppController controller, RoomView room, WavelengthView game) => [
   PhaseHead(label: _label(game), title: texts.reveal, lead: texts.clueBy(room.nameOf(game.clueGiverId))),
   _revealedDial(room, game),
-  PointTable(_points(room, game)),
+  _pointTable(room, game),
   ActionColumn(
     children: [
       if (room.you.host)
@@ -125,7 +129,7 @@ List<Widget> _gameOver(AppController controller, RoomView room, WavelengthView g
           : texts.tie(winners.map(room.nameOf).join(texts.and)),
       lead: texts.withPoints(best),
     ),
-    PointTable(_points(room, game), title: texts.finalScore),
+    _pointTable(room, game, title: texts.finalScore),
     // Übersprungene letzte Runde: Es gibt nichts aufzulösen
     if (game.clue != null) _revealedDial(room, game),
     ActionColumn(
@@ -136,16 +140,11 @@ List<Widget> _gameOver(AppController controller, RoomView room, WavelengthView g
 
 Widget _revealedDial(RoomView room, WavelengthView game) => _dial(
   game,
-  pointers: [
-    for (final tip in game.tips)
-      (
-        position: tip.position,
-        initial: pointerInitial(room.nameOf(tip.playerId)),
-        yours: tip.playerId == room.you.id,
-      ),
-  ],
+  pointers: [for (final tip in game.tips) (position: tip.position, mark: _markOf(room, game, tip.playerId))],
 );
 
-List<({String name, int score, int gained})> _points(RoomView room, WavelengthView game) => [
-  for (final s in game.scores) (name: room.nameOf(s.playerId), score: s.score, gained: s.gained),
-];
+Widget _pointTable(RoomView room, WavelengthView game, {String? title}) => PointTable(
+  [for (final s in game.scores) (name: room.nameOf(s.playerId), score: s.score, gained: s.gained)],
+  title: title,
+  badges: [for (final s in game.scores) PlayerBadge(_markOf(room, game, s.playerId))],
+);

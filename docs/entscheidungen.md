@@ -812,6 +812,9 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   - Das Spiel heißt wie das Brettspiel „Wavelength“, dem die Idee ähnelt. Zeichnung und Gegensätze sind eigene,
     Bilder oder Karten von dort nicht übernehmen. Ob der Name geschützt ist, ist nicht geprüft.
   - Bei großer Schrift stehen die Texte unter der Scheibe statt darin.
+  - Jeder Spieler hat eine eigene Farbe (`playerColors` in `theme.dart`), am Zeiger und vor dem Namen in der
+    Punkteliste. Sonst ließen sich zwei Namen mit gleichem Anfangsbuchstaben nicht unterscheiden. Die Farbe hängt am
+    Platz in `participantIds` und ist deshalb auf allen Handys gleich, bis ein neues Spiel beginnt.
 
 ### 15.3 Neue Spiele und noch offene Seiten
 

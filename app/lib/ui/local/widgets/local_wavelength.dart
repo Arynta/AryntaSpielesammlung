@@ -15,6 +15,9 @@ String _label(WavelengthMatch match) => texts.wavelengthRoundLabel(match.index +
 String _pointerLabel(String name, int seat) =>
     name == texts.playerNumber(seat + 1) ? '${pointerInitial(name)}${seat + 1}' : pointerInitial(name);
 
+PlayerMark _markOf(LocalController local, int seat) =>
+    (initial: _pointerLabel(local.players[seat], seat), color: playerColor(seat));
+
 List<Widget> localDialPass(LocalController local, WavelengthMatch match) {
   final name = local.players[local.index];
   return [
@@ -58,6 +61,7 @@ List<Widget> localDialGuess(LocalController local, WavelengthMatch match) => [
     left: match.pair.left,
     right: match.pair.right,
     clue: match.clue,
+    color: playerColor(local.index),
     confirmLabel: texts.guessAndPass,
     onConfirm: local.confirmPointer,
   ),
@@ -72,14 +76,17 @@ List<Widget> localDialReveal(LocalController local, WavelengthMatch match) {
     target: match.target,
     pointers: [
       for (var seat = 0; seat < local.players.length; seat++)
-        if (match.tips[seat] case final position?)
-          (position: position, initial: _pointerLabel(local.players[seat], seat), yours: false),
+        if (match.tips[seat] case final position?) (position: position, mark: _markOf(local, seat)),
     ],
   );
-  final points = PointTable([
-    for (var seat = 0; seat < local.players.length; seat++)
-      (name: local.players[seat], score: match.scores[seat], gained: match.gained[seat]),
-  ], title: over ? texts.finalScore : texts.points);
+  final points = PointTable(
+    [
+      for (var seat = 0; seat < local.players.length; seat++)
+        (name: local.players[seat], score: match.scores[seat], gained: match.gained[seat]),
+    ],
+    title: over ? texts.finalScore : texts.points,
+    badges: [for (var seat = 0; seat < local.players.length; seat++) PlayerBadge(_markOf(local, seat))],
+  );
 
   if (!over) {
     return [

@@ -21,6 +21,32 @@ TextStyle display(double size, {double height = 1, Color? color, double? letterS
 );
 
 const teamColors = [Color(0xFFE0614F), Color(0xFF4F8FE0), Color(0xFF4FB86D), Color(0xFFE3C24A)];
+
+/// Eine Farbe pro Spieler, genug für einen vollen Raum. Alle dunkel genug für weiße Schrift, die am besten
+/// unterscheidbaren zuerst.
+const playerColors = [
+  Color(0xFFD01F30),
+  Color(0xFF0000FF),
+  Color(0xFF008700),
+  Color(0xFFC300F0),
+  Color(0xFF784B00),
+  Color(0xFF3C7896),
+  Color(0xFF5A0069),
+  Color(0xFF003C00),
+  Color(0xFF000096),
+  Color(0xFF693CC3),
+  Color(0xFF5A0F00),
+  Color(0xFFA50087),
+  Color(0xFF004B69),
+  Color(0xFF1E69FF),
+  Color(0xFF965A78),
+  Color(0xFF96002D),
+  Color(0xFFE10087),
+  Color(0xFF0F694B),
+  Color(0xFF78784B),
+  Color(0xFF693C5A),
+];
+
 const dangerColor = Color(0xFFB3261E);
 const dangerBorder = Color(0xFFD3463D);
 

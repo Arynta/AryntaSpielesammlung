@@ -559,7 +559,7 @@ void main() {
           }
           expect(dial().target, local.dial!.target);
           expect(dial().pointers, hasLength(players - 1));
-          expect(dial().pointers.map((p) => p.initial), [
+          expect(dial().pointers.map((p) => p.mark.initial), [
             for (var seat = 1; seat <= players; seat++)
               if (seat != giver + 1) 'S$seat',
           ]);

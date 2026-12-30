@@ -228,8 +228,17 @@ class ListLine extends StatelessWidget {
 
 /// Name links, Anmerkung rechts.
 class NameLine extends StatelessWidget {
-  const NameLine({super.key, required this.name, this.nameStyle, this.note, this.noteColor, this.trailing});
+  const NameLine({
+    super.key,
+    this.leading,
+    required this.name,
+    this.nameStyle,
+    this.note,
+    this.noteColor,
+    this.trailing,
+  });
 
+  final Widget? leading;
   final String name;
   final TextStyle? nameStyle;
   final Widget? note;
@@ -241,6 +250,7 @@ class NameLine extends StatelessWidget {
     child: Row(
       spacing: 10,
       children: [
+        ?leading,
         Expanded(child: Text(name, style: nameStyle)),
         if (note != null)
           Flexible(

@@ -238,18 +238,22 @@ class RevealList extends StatelessWidget {
 
 /// Punktestand, Bester oben. `gained`: Punkte für die letzte Frage.
 class PointTable extends StatelessWidget {
-  const PointTable(this.rows, {super.key, this.title});
+  const PointTable(this.rows, {super.key, this.title, this.badges});
 
   final List<({String name, int score, int gained})> rows;
   final String? title;
+
+  /// Steht vor den Namen, in der Reihenfolge von [rows].
+  final List<Widget>? badges;
 
   @override
   Widget build(BuildContext context) => Gap(
     spacing: 0,
     children: [
       Padding(padding: const EdgeInsets.only(bottom: 8), child: SectionTitle(title ?? texts.points)),
-      for (final r in _stableSort(rows, (a, b) => b.score - a.score))
+      for (final (i, r) in _stableSort(rows.indexed.toList(), (a, b) => b.$2.score - a.$2.score))
         NameLine(
+          leading: badges?[i],
           name: r.name,
           note: Text.rich(
             TextSpan(

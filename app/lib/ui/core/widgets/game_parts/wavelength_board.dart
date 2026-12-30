@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../data/repositories/game_data.dart';
 import '../../../../l10n/l10n.dart';
+import '../../themes/theme.dart';
 import '../widgets.dart';
 import 'wavelength_dial.dart';
 
@@ -40,6 +41,40 @@ class WavelengthScale extends StatelessWidget {
 /// Der Buchstabe am Zeiger, bei der Auflösung.
 String pointerInitial(String name) => name.characters.first.toUpperCase();
 
+/// [seat] ist der Platz in der Spielrunde, damit die Farbe auf jedem Handy dieselbe ist.
+Color playerColor(int seat) => playerColors[seat % playerColors.length];
+
+/// Das Zeichen vom Zeiger, zum Wiederfinden in der Punkteliste.
+class PlayerBadge extends StatelessWidget {
+  const PlayerBadge(this.mark, {super.key});
+
+  final PlayerMark mark;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Container(
+      width: 30,
+      height: 30,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: mark.color,
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white, width: 1.5),
+      ),
+      child: Text(
+        mark.initial,
+        textScaler: TextScaler.noScaling,
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: markFontSize(mark.initial),
+          height: 1,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ),
+  );
+}
+
 class ClueInput extends StatelessWidget {
   const ClueInput({super.key, required this.controller, required this.submitLabel, required this.onSubmit});
 
@@ -69,6 +104,7 @@ class PointerInput extends StatefulWidget {
     required this.left,
     required this.right,
     required this.clue,
+    required this.color,
     required this.confirmLabel,
     required this.onConfirm,
     this.confirmed,
@@ -77,6 +113,7 @@ class PointerInput extends StatefulWidget {
   final String left;
   final String right;
   final String? clue;
+  final Color color;
   final String confirmLabel;
   final ValueChanged<int> onConfirm;
 
@@ -99,7 +136,7 @@ class _PointerInputState extends State<PointerInput> {
         left: widget.left,
         right: widget.right,
         clue: widget.clue,
-        pointers: [(position: _position, initial: '', yours: true)],
+        pointers: [(position: _position, mark: (initial: '', color: widget.color))],
         onMoved: _move,
       ),
       Semantics(
