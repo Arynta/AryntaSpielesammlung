@@ -1,4 +1,4 @@
-// Die Skala von Punktlandung: Sternenscheibe mit Wellenrand, weißer Fläche, Streifen fürs Ziel und Zeigern.
+// Die Skala von Wavelength: Sternenscheibe mit Wellenrand, weißer Fläche, Streifen fürs Ziel und Zeigern.
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
@@ -28,8 +28,8 @@ const _touchHeight = 240.0;
 
 typedef DialPointer = ({int position, String initial, bool yours});
 
-class PunktlandungDial extends StatelessWidget {
-  const PunktlandungDial({
+class WavelengthDial extends StatelessWidget {
+  const WavelengthDial({
     super.key,
     required this.left,
     required this.right,
@@ -109,14 +109,14 @@ class PunktlandungDial extends StatelessWidget {
 int positionAt(Offset point) {
   final fromCenter = point - _center;
   final degrees = math.atan2(math.max(0, -fromCenter.dy), fromCenter.dx) * 180 / math.pi;
-  return ((180 - _edgeDegrees - degrees) / (180 - 2 * _edgeDegrees) * PunktlandungRules.scaleEnd).round().clamp(
+  return ((180 - _edgeDegrees - degrees) / (180 - 2 * _edgeDegrees) * WavelengthRules.scaleEnd).round().clamp(
     0,
-    PunktlandungRules.scaleEnd,
+    WavelengthRules.scaleEnd,
   );
 }
 
 double _angleOf(num position) =>
-    (180 + _edgeDegrees + (180 - 2 * _edgeDegrees) * position / PunktlandungRules.scaleEnd) * math.pi / 180;
+    (180 + _edgeDegrees + (180 - 2 * _edgeDegrees) * position / WavelengthRules.scaleEnd) * math.pi / 180;
 
 /// Punkt der Zeichnung zu einer Stelle auf der Skala, im Abstand [radius] von der Mitte.
 @visibleForTesting
@@ -213,7 +213,7 @@ class DialPainter extends CustomPainter {
     for (final (at, radius) in _stars) {
       canvas.drawCircle(at, radius, Paint()..color = Colors.white);
     }
-    canvas.drawPath(_slice(0, PunktlandungRules.scaleEnd), Paint()..color = Colors.white);
+    canvas.drawPath(_slice(0, WavelengthRules.scaleEnd), Paint()..color = Colors.white);
     if (target case final target?) _paintZones(canvas, target);
     _paintPointers(canvas);
     canvas.drawCircle(_center, _knobRadius, Paint()..color = _pointerRed);
@@ -221,17 +221,17 @@ class DialPainter extends CustomPainter {
 
   void _paintZones(Canvas canvas, int target) {
     // Von außen nach innen, die besseren Streifen liegen oben
-    for (final zone in PunktlandungRules.zones.reversed) {
+    for (final zone in WavelengthRules.zones.reversed) {
       canvas.drawPath(
         _slice(target - zone.farthest, target + zone.farthest),
         Paint()..color = _zoneColors[zone.points]!,
       );
     }
     var nearest = 0;
-    for (final zone in PunktlandungRules.zones) {
+    for (final zone in WavelengthRules.zones) {
       final middle = nearest == 0 ? 0.0 : (nearest + zone.farthest) / 2;
       for (final at in {target - middle, target + middle}) {
-        if (at < 1 || at > PunktlandungRules.scaleEnd - 1) continue;
+        if (at < 1 || at > WavelengthRules.scaleEnd - 1) continue;
         _paintText(canvas, '${zone.points}', pointOf(at, _faceRadius - 13), 16, _night);
       }
       nearest = zone.farthest;
@@ -292,8 +292,8 @@ class DialPainter extends CustomPainter {
 
 /// Tortenstück der weißen Fläche zwischen zwei Stellen, am Rand der Skala abgeschnitten.
 Path _slice(num from, num to) {
-  final start = _angleOf(from.clamp(0, PunktlandungRules.scaleEnd));
-  final end = _angleOf(to.clamp(0, PunktlandungRules.scaleEnd));
+  final start = _angleOf(from.clamp(0, WavelengthRules.scaleEnd));
+  final end = _angleOf(to.clamp(0, WavelengthRules.scaleEnd));
   return Path()
     ..moveTo(_center.dx, _center.dy)
     ..arcTo(Rect.fromCircle(center: _center, radius: _faceRadius), start, end - start, false)
@@ -307,7 +307,7 @@ final _wave = () {
   for (var i = 0; i <= steps; i++) {
     final along = i / steps;
     final point = pointOf(
-      along * PunktlandungRules.scaleEnd,
+      along * WavelengthRules.scaleEnd,
       radius + height * math.cos((along - 0.5) * 2 * math.pi * waves),
     );
     path.lineTo(point.dx, point.dy);

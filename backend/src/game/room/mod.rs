@@ -19,8 +19,8 @@ use crate::i18n::{Language, Text};
 
 use super::player::{Player, PlayerId, Roster};
 use super::{
-    Game, GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, PunktlandungOptions, QuizDuelOptions,
-    StreetViewBudget, TabuOptions, cards, impostor_words, quiz_questions, roles, text,
+    Game, GameType, GeoBingoOptions, ImpostorOptions, NobodyIsPerfectOptions, QuizDuelOptions, StreetViewBudget,
+    TabuOptions, WavelengthOptions, cards, impostor_words, quiz_questions, roles, text,
 };
 
 pub const MAX_PLAYERS: usize = 20;
@@ -119,7 +119,7 @@ pub struct Room {
     /// IDs der Kategorien, aus denen die Tabu-Karten kommen. Reihenfolge wie in der Kartendatei.
     tabu_categories: Vec<String>,
     used_quiz_questions: Vec<String>,
-    punktlandung_options: PunktlandungOptions,
+    wavelength_options: WavelengthOptions,
     used_opposite_pairs: Vec<String>,
     buzzer_lockout: bool,
     geo_bingo_options: GeoBingoOptions,
@@ -165,7 +165,7 @@ impl Room {
             quiz_categories: quiz_questions::category_ids(),
             tabu_categories: cards::preselected_category_ids(),
             used_quiz_questions: Vec::new(),
-            punktlandung_options: PunktlandungOptions::default(),
+            wavelength_options: WavelengthOptions::default(),
             used_opposite_pairs: Vec::new(),
             buzzer_lockout: true,
             geo_bingo_options: GeoBingoOptions::default(),
@@ -288,7 +288,7 @@ impl Room {
             Some(Game::Impostor(game)) => game.close_voting_if_complete(&self.players),
             Some(Game::NobodyIsPerfect(game)) => game.close_stage_if_complete(&self.players),
             Some(Game::QuizDuel(game)) => game.close_stage_if_complete(&self.players),
-            Some(Game::Punktlandung(game)) => game.close_stage_if_complete(&self.players),
+            Some(Game::Wavelength(game)) => game.close_stage_if_complete(&self.players),
             Some(Game::GeoBingo(game)) => game.resolve_complete_claims(&self.players),
             _ => {}
         }

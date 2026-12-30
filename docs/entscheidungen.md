@@ -55,7 +55,7 @@ Servers, Spielinhalte und die Rechtsseiten.
 
 ### 1.4 Spielinhalte in der Sprache der Spielleitung
 
-- **Entscheidung:** Wörter, Tabu-Karten, Nobody-is-Perfect- und Quiz-Fragen, Gegensätze der Punktlandung sowie Geo-Bingo-Motive
+- **Entscheidung:** Wörter, Tabu-Karten, Nobody-is-Perfect- und Quiz-Fragen, Gegensätze von Wavelength sowie Geo-Bingo-Motive
   und -Orte kommen beim Spielstart in der Sprache des Hosts. Oberfläche, Hinweise und Werwolf-Rollen folgen
   dagegen dem eigenen Handy.
 - **Grund:** Beim Impostor müssen alle dasselbe Wort haben, und bei Tabu wird am Tisch in einer Sprache
@@ -605,7 +605,7 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 ### 12.1 Lokal gespielte Wörter und Fragen bleiben im Gerät gemerkt
 
 - **Entscheidung:** Der lokale Modus speichert die schon gespielten Impostor-Wörter, Nobody-is-Perfect-
-  und Quiz-Fragen und die Gegensätze der Punktlandung unter `arynta.localPlayed`. Sind alle verbraucht, werden
+  und Quiz-Fragen und die Gegensätze von Wavelength unter `arynta.localPlayed`. Sind alle verbraucht, werden
   sie gestrichen und es geht von vorne los.
 - **Grund:** Vorher war nach jedem Neuladen alles vergessen, und dieselben Wörter kamen am nächsten Abend
   wieder.
@@ -778,7 +778,7 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Texte aus Satzteilen:** `app/test/l10n/texts_test.dart` prüft, dass Deutsch und Englisch an denselben Stellen
   Leerzeichen haben. Auf Englisch stand sonst „Anna andBen“ da.
 
-## 15. Punktlandung
+## 15. Wavelength
 
 ### 15.1 Regeln
 
@@ -790,12 +790,12 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   - Schreibt jemand keinen Hinweis, kann die Spielleitung ihn überspringen. Die Runde entfällt dann.
 - **Grund:** Durch den Durchschnitt lohnt sich ein guter Hinweis, egal wie viele mitspielen. Zu zweit hätten
   damit aber immer beide gleich viele Punkte. Dort war gewünscht, gegeneinander statt als Team zu spielen.
-- **Wo im Code:** `backend/src/game/punktlandung.rs`, `backend/games/punktlandung-pairs*.json`,
-  `app/lib/ui/games/widgets/punktlandung.dart`.
+- **Wo im Code:** `backend/src/game/wavelength.rs`, `backend/games/wavelength-pairs*.json`,
+  `app/lib/ui/games/widgets/wavelength.dart`.
 - **Achtung:**
   - Zu zweit lohnt sich ein schlechter Hinweis. Das nimmt die Regel in Kauf.
-  - Die Grenzen und Streifen stehen im Server (`PunktlandungOptions`, `ZONES`) und in der App
-    (`PunktlandungRules` in `game_data.dart`). Beim Ändern beide anpassen.
+  - Die Grenzen und Streifen stehen im Server (`WavelengthOptions`, `ZONES`) und in der App
+    (`WavelengthRules` in `game_data.dart`). Beim Ändern beide anpassen.
   - Das Ziel bekommt vor der Auflösung nur der Hinweisgeber geschickt, die Zeiger der anderen niemand.
   - Haben alle anderen getippt und verliert der Letzte die Verbindung, wird sofort aufgelöst, wie bei
     Nobody is Perfect und Quiz-Duell.
@@ -807,16 +807,16 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   stellt ihn am Regler darunter. Erst „Zeiger festlegen“ schickt ihn ab.
 - **Grund:** Die Zeichnung ist in jeder Größe scharf und lädt nichts nach. Der Regler geht auch mit Tastatur und
   Vorlesefunktion. Ein Zeiger, der live übertragen wird, würde das Tageslimit unnötig belasten.
-- **Wo im Code:** `app/lib/ui/core/widgets/game_parts/punktlandung_dial.dart`.
+- **Wo im Code:** `app/lib/ui/core/widgets/game_parts/wavelength_dial.dart`.
 - **Achtung:**
-  - Die Idee ähnelt dem Brettspiel „Wavelength“. Name, Zeichnung und Gegensätze sind eigene, Bilder oder Karten
-    von dort nicht übernehmen.
+  - Das Spiel heißt wie das Brettspiel „Wavelength“, dem die Idee ähnelt. Zeichnung und Gegensätze sind eigene,
+    Bilder oder Karten von dort nicht übernehmen. Ob der Name geschützt ist, ist nicht geprüft.
   - Bei großer Schrift stehen die Texte unter der Scheibe statt darin.
 
 ### 15.3 Neue Spiele und noch offene Seiten
 
 - **Entscheidung:** Die App lässt Spiele weg, die sie nicht kennt (`GameType.knows`), und kommt mit einem Server
-  ohne Punktlandung zurecht.
+  ohne Wavelength zurecht.
 - **Grund:** Server und Webseite gehen nicht im selben Moment online. Vorher konnte eine noch offene Seite die ganze
   Lobby nicht mehr lesen, sobald der Server ein neues Spiel anbot.
 - **Achtung:** Wählt die Spielleitung das neue Spiel, muss eine alte Seite trotzdem neu geladen werden.
@@ -826,7 +826,7 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Entscheidung:** Gleiche Regeln wie online. Das Handy geht erst an den Hinweisgeber, dann ab dem Platz nach ihm
   reihum an alle, die raten. Vor jedem Wechsel steht ein Bildschirm ohne Skala.
 - **Grund:** So sieht beim Weitergeben niemand das Ziel oder den Zeiger eines anderen.
-- **Wo im Code:** `app/lib/domain/rules/punktlandung_rules.dart`, `app/lib/ui/local/widgets/local_punktlandung.dart`.
+- **Wo im Code:** `app/lib/domain/rules/wavelength_rules.dart`, `app/lib/ui/local/widgets/local_wavelength.dart`.
 - **Achtung:**
   - Die Punkteregel gibt es zweimal, im Server (`reveal`) und in der App (`revealTarget`). Beim Ändern beide anpassen.
   - Ein festgelegter Zeiger lässt sich lokal nicht mehr ändern, weil das Handy schon beim Nächsten ist.

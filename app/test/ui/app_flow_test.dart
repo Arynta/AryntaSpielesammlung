@@ -529,17 +529,17 @@ void main() {
     });
 
     for (final players in [2, 3]) {
-      testWidgets('Punktlandung zu $players: Ziel und Zeiger bleiben bis zur Auflösung geheim', (tester) async {
+      testWidgets('Wavelength zu $players: Ziel und Zeiger bleiben bis zur Auflösung geheim', (tester) async {
         final storage = MemoryStorage()
-          ..values['arynta.local'] = '{"game":"PUNKTLANDUNG","playerCount":$players,"cluesPerPlayer":1}';
+          ..values['arynta.local'] = '{"game":"WAVELENGTH","playerCount":$players,"cluesPerPlayer":1}';
         final local = await open(tester, storage: storage);
-        PunktlandungDial dial() => tester.widget<PunktlandungDial>(find.byType(PunktlandungDial));
+        WavelengthDial dial() => tester.widget<WavelengthDial>(find.byType(WavelengthDial));
         expect(local.setup.playerCount, players);
         await tap(tester, button("Los geht's"));
 
         for (var round = 1; round <= players; round++) {
           final giver = local.dial!.clueGiver;
-          expect(find.byType(PunktlandungDial), findsNothing);
+          expect(find.byType(WavelengthDial), findsNothing);
           await tap(tester, button('Ich bin Spieler ${giver + 1}, Skala zeigen'));
           expect(dial().target, local.dial!.target);
           await tap(tester, button('Abgeben und weitergeben'));
@@ -548,7 +548,7 @@ void main() {
           await tap(tester, button('Abgeben und weitergeben'));
 
           for (var guesser = 1; guesser < players; guesser++) {
-            expect(find.byType(PunktlandungDial), findsNothing, reason: 'erst das Handy weitergeben');
+            expect(find.byType(WavelengthDial), findsNothing, reason: 'erst das Handy weitergeben');
             await tap(tester, buttonStarting('Ich bin'));
             expect(dial().target, isNull);
             expect(dial().clue, 'Kaffee');
@@ -573,9 +573,9 @@ void main() {
       });
     }
 
-    testWidgets('Zu zweit geht nur Punktlandung: Beim Wechsel kommen wieder genug Plätze dazu', (tester) async {
+    testWidgets('Zu zweit geht nur Wavelength: Beim Wechsel kommen wieder genug Plätze dazu', (tester) async {
       final local = await open(tester);
-      await tap(tester, find.byKey(const ValueKey(GameType.punktlandung)));
+      await tap(tester, find.byKey(const ValueKey(GameType.wavelength)));
       local.changePlayers(-10);
       expect(local.setup.playerCount, 2);
       await tap(tester, find.byKey(const ValueKey(GameType.impostor)));

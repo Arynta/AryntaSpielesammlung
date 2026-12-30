@@ -16,7 +16,7 @@ const LED_BY_NOBODY: [GameType; 7] = [
     GameType::Tabu,
     GameType::NobodyIsPerfect,
     GameType::QuizDuel,
-    GameType::Punktlandung,
+    GameType::Wavelength,
 ];
 
 fn running(clock: &Arc<ManualClock>, game: GameType) -> Room {

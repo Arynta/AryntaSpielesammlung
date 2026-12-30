@@ -1,4 +1,4 @@
-//! Punktlandung: Einer sieht zwischen zwei Gegensätzen ein geheimes Ziel und gibt dazu einen Hinweis.
+//! Wavelength: Einer sieht zwischen zwei Gegensätzen ein geheimes Ziel und gibt dazu einen Hinweis.
 //! Alle anderen stellen ihren Zeiger dorthin, wo sie das Ziel vermuten. Je näher, desto mehr Punkte.
 
 use std::collections::HashMap;
@@ -13,7 +13,7 @@ use crate::error::{GameError, GameResult};
 use crate::i18n::Text;
 
 use super::player::{PlayerId, Roster, is_connected};
-use super::{Phase, PunktlandungScore, PunktlandungTip, PunktlandungView, text};
+use super::{Phase, WavelengthScore, WavelengthTip, WavelengthView, text};
 
 /// Zwei Gegensätze, die Enden der Skala.
 #[derive(Debug, PartialEq, Eq, Deserialize)]
@@ -39,7 +39,7 @@ pub mod opposite_pairs {
         pairs: Vec<OppositePair>,
     }
 
-    static FILES: LazyLock<PerLanguage<PairFile>> = game_data!("punktlandung-pairs");
+    static FILES: LazyLock<PerLanguage<PairFile>> = game_data!("wavelength-pairs");
 
     pub fn all(language: Language) -> &'static [OppositePair] {
         &LazyLock::force(&FILES).get(language).pairs
@@ -63,17 +63,17 @@ pub mod opposite_pairs {
 
 /// Einstellungen, die der Host in der Lobby wählt.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct PunktlandungOptions {
+pub struct WavelengthOptions {
     clues_per_player: usize,
 }
 
-impl Default for PunktlandungOptions {
+impl Default for WavelengthOptions {
     fn default() -> Self {
         Self { clues_per_player: 2 }
     }
 }
 
-impl PunktlandungOptions {
+impl WavelengthOptions {
     pub const MIN_CLUES: usize = 1;
     pub const MAX_CLUES: usize = 3;
     pub const MAX_CLUE_LENGTH: usize = 40;
@@ -84,7 +84,7 @@ impl PunktlandungOptions {
             .filter(|c| (Self::MIN_CLUES..=Self::MAX_CLUES).contains(c))
             .ok_or_else(|| {
                 GameError::from(
-                    Text::new("error.punktlandung.clueCount")
+                    Text::new("error.wavelength.clueCount")
                         .arg(Self::MIN_CLUES)
                         .arg(Self::MAX_CLUES),
                 )
@@ -102,11 +102,11 @@ type Position = u32;
 
 const SCALE_END: Position = 100;
 /// Größter Abstand zum Ziel und die Punkte dafür, das Beste zuerst. Gleiche Werte in der App
-/// (`PunktlandungRules`), sie zeichnet danach die Streifen.
+/// (`WavelengthRules`), sie zeichnet danach die Streifen.
 const ZONES: [(u32, u32); 3] = [(3, 4), (9, 3), (15, 2)];
 
 #[derive(Debug)]
-pub struct PunktlandungGame {
+pub struct WavelengthGame {
     /// In dieser Reihenfolge geben die Spieler ihre Hinweise.
     participants: Vec<PlayerId>,
     /// Ein Paar pro Hinweis.
@@ -122,14 +122,14 @@ pub struct PunktlandungGame {
     phase: Phase,
 }
 
-impl PunktlandungGame {
+impl WavelengthGame {
     pub(super) fn new(
         mut participants: Vec<PlayerId>,
         pairs: Vec<&'static OppositePair>,
         rng: &mut impl Rng,
     ) -> GameResult<Self> {
         if pairs.is_empty() || participants.is_empty() {
-            return Err(GameError::new("error.punktlandung.noPairs"));
+            return Err(GameError::new("error.wavelength.noPairs"));
         }
         let mut rng = StdRng::from_rng(rng);
         participants.shuffle(&mut rng);
@@ -170,18 +170,18 @@ impl PunktlandungGame {
     }
 
     pub(super) fn submit_clue(&mut self, player: &PlayerId, raw: &str) -> GameResult {
-        self.require_phase(Phase::Writing, "error.punktlandung.notWriting")?;
+        self.require_phase(Phase::Writing, "error.wavelength.notWriting")?;
         self.require_participant(player)?;
         if player != self.clue_giver() {
-            return Err(GameError::new("error.punktlandung.notYourClue"));
+            return Err(GameError::new("error.wavelength.notYourClue"));
         }
         let clue = text::normalize(raw);
         if clue.is_empty() {
-            return Err(GameError::new("error.punktlandung.emptyClue"));
+            return Err(GameError::new("error.wavelength.emptyClue"));
         }
-        if text::length(&clue) > PunktlandungOptions::MAX_CLUE_LENGTH {
-            return Err(Text::new("error.punktlandung.clueTooLong")
-                .arg(PunktlandungOptions::MAX_CLUE_LENGTH)
+        if text::length(&clue) > WavelengthOptions::MAX_CLUE_LENGTH {
+            return Err(Text::new("error.wavelength.clueTooLong")
+                .arg(WavelengthOptions::MAX_CLUE_LENGTH)
                 .into());
         }
         self.clue = Some(clue);
@@ -191,15 +191,15 @@ impl PunktlandungGame {
 
     /// Zeiger setzen oder ändern, solange noch nicht alle fertig sind.
     pub(super) fn tip(&mut self, player: &PlayerId, position: i32, roster: &Roster) -> GameResult {
-        self.require_phase(Phase::Guessing, "error.punktlandung.notGuessing")?;
+        self.require_phase(Phase::Guessing, "error.wavelength.notGuessing")?;
         self.require_participant(player)?;
         if player == self.clue_giver() {
-            return Err(GameError::new("error.punktlandung.ownClue"));
+            return Err(GameError::new("error.wavelength.ownClue"));
         }
         let position = Position::try_from(position)
             .ok()
             .filter(|position| *position <= SCALE_END)
-            .ok_or_else(|| GameError::new("error.punktlandung.unknownPosition"))?;
+            .ok_or_else(|| GameError::new("error.wavelength.unknownPosition"))?;
         self.tips.insert(player.clone(), position);
         self.close_stage_if_complete(roster);
         Ok(())
@@ -223,13 +223,13 @@ impl PunktlandungGame {
             Phase::Writing if self.is_last_round() => self.phase = Phase::Result,
             Phase::Writing => self.start_next_round(),
             Phase::Guessing => self.reveal(),
-            _ => return Err(GameError::new("error.punktlandung.nobodyToWaitFor")),
+            _ => return Err(GameError::new("error.wavelength.nobodyToWaitFor")),
         }
         Ok(())
     }
 
     pub(super) fn next_round(&mut self) -> GameResult {
-        self.require_phase(Phase::Reveal, "error.punktlandung.notRevealed")?;
+        self.require_phase(Phase::Reveal, "error.wavelength.notRevealed")?;
         self.start_next_round();
         Ok(())
     }
@@ -274,11 +274,11 @@ impl PunktlandungGame {
         self.participants.contains(player)
     }
 
-    pub(super) fn view_for(&self, player: &PlayerId) -> PunktlandungView {
+    pub(super) fn view_for(&self, player: &PlayerId) -> WavelengthView {
         let revealed = matches!(self.phase, Phase::Reveal | Phase::Result);
         let knows_target = revealed || player == self.clue_giver();
         let pair = self.pairs[self.index];
-        PunktlandungView {
+        WavelengthView {
             round_number: self.round(),
             round_count: self.pairs.len(),
             left: pair.left.clone(),
@@ -293,7 +293,7 @@ impl PunktlandungGame {
             scores: self
                 .participants
                 .iter()
-                .map(|id| PunktlandungScore {
+                .map(|id| WavelengthScore {
                     player_id: id.clone(),
                     score: self.score(id),
                     gained: self.gained.get(id).copied().unwrap_or(0),
@@ -302,10 +302,10 @@ impl PunktlandungGame {
         }
     }
 
-    fn revealed_tips(&self) -> Vec<PunktlandungTip> {
+    fn revealed_tips(&self) -> Vec<WavelengthTip> {
         self.tips
             .iter()
-            .map(|(player, position)| PunktlandungTip {
+            .map(|(player, position)| WavelengthTip {
                 player_id: player.clone(),
                 position: *position,
             })

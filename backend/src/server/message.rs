@@ -89,7 +89,7 @@ pub(super) enum Command {
         /// Buchstabe der Antwort.
         choice: Option<String>,
     },
-    ConfigurePunktlandung {
+    ConfigureWavelength {
         clues_per_player: Option<i32>,
     },
     SubmitClue {

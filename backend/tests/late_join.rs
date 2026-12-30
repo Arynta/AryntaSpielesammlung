@@ -27,7 +27,7 @@ const GAME_VIEWS: [&str; 8] = [
     "tabu",
     "nobodyIsPerfect",
     "quizDuel",
-    "punktlandung",
+    "wavelength",
     "buzzer",
     "geoBingo",
 ];
@@ -46,7 +46,7 @@ fn wer_spaeter_kommt_sieht_nichts_vom_laufenden_spiel() {
         GameType::Tabu,
         GameType::NobodyIsPerfect,
         GameType::QuizDuel,
-        GameType::Punktlandung,
+        GameType::Wavelength,
     ] {
         let (room, late) = joined_late(game);
         let view = view(&room, &late);
@@ -88,8 +88,8 @@ fn wer_wartet_kann_nicht_mitspielen() {
     let (mut nobody, late) = joined_late(GameType::NobodyIsPerfect);
     assert_error(nobody.submit_answer(&late, "Lüge"), "error.notInRound");
 
-    let (mut punktlandung, late) = joined_late(GameType::Punktlandung);
-    assert_error(punktlandung.submit_clue(&late, "Kaffee"), "error.notInRound");
+    let (mut wavelength, late) = joined_late(GameType::Wavelength);
+    assert_error(wavelength.submit_clue(&late, "Kaffee"), "error.notInRound");
 
     let (mut geo, late) = joined_late(GameType::GeoBingo);
     let spot = Spot::new("123456", 0.5, 0.5, 0.0).expect("gültig");

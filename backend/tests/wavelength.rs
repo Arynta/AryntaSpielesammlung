@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 use common::*;
 use werwolf::game::{
-    Game, GameType, Phase, PlayerId, PunktlandungGame, PunktlandungOptions, PunktlandungView, Room, opposite_pairs,
+    Game, GameType, Phase, PlayerId, Room, WavelengthGame, WavelengthOptions, WavelengthView, opposite_pairs,
 };
 use werwolf::i18n::Language;
 
@@ -12,21 +12,21 @@ const THREE: [&str; 3] = ["Anna", "Ben", "Cem"];
 
 fn started(names: &[&str], clues_per_player: i32) -> Room {
     let mut room = room_with(&clock(), names);
-    room.select_game(&id("p1"), GameType::Punktlandung).expect("wählbar");
-    room.configure_punktlandung(&id("p1"), clues_per_player).expect("Host");
+    room.select_game(&id("p1"), GameType::Wavelength).expect("wählbar");
+    room.configure_wavelength(&id("p1"), clues_per_player).expect("Host");
     start(&mut room, 3);
     room
 }
 
-fn game(room: &Room) -> &PunktlandungGame {
+fn game(room: &Room) -> &WavelengthGame {
     match room.game() {
-        Some(Game::Punktlandung(game)) => game,
-        other => panic!("keine Punktlandung: {other:?}"),
+        Some(Game::Wavelength(game)) => game,
+        other => panic!("kein Wavelength: {other:?}"),
     }
 }
 
-fn view(room: &Room, player: &PlayerId) -> PunktlandungView {
-    room.view_for(player).expect("Ansicht").punktlandung.expect("läuft")
+fn view(room: &Room, player: &PlayerId) -> WavelengthView {
+    room.view_for(player).expect("Ansicht").wavelength.expect("läuft")
 }
 
 fn giver(room: &Room) -> PlayerId {
@@ -133,7 +133,7 @@ fn tipp_laesst_sich_aendern_bis_alle_fertig_sind() {
     room.tip_position(&players[1], 50).expect("Tipp");
     assert_eq!(room.phase(), Phase::Reveal);
     assert_eq!(view(&room, &players[1]).tips[0].position, 90);
-    assert_error(room.tip_position(&players[0], 5), "error.punktlandung.notGuessing");
+    assert_error(room.tip_position(&players[0], 5), "error.wavelength.notGuessing");
 }
 
 #[test]
@@ -141,17 +141,17 @@ fn hinweis_wird_bereinigt_und_geprueft() {
     let mut room = started(&THREE, 2);
     let giver = giver(&room);
     let other = guessers(&room)[0].clone();
-    assert_error(room.submit_clue(&other, "Tee"), "error.punktlandung.notYourClue");
-    assert_error(room.submit_clue(&giver, " \u{200B} "), "error.punktlandung.emptyClue");
-    let longest = "x".repeat(PunktlandungOptions::MAX_CLUE_LENGTH);
+    assert_error(room.submit_clue(&other, "Tee"), "error.wavelength.notYourClue");
+    assert_error(room.submit_clue(&giver, " \u{200B} "), "error.wavelength.emptyClue");
+    let longest = "x".repeat(WavelengthOptions::MAX_CLUE_LENGTH);
     assert_error(
         room.submit_clue(&giver, &format!("{longest}x")),
-        "error.punktlandung.clueTooLong",
+        "error.wavelength.clueTooLong",
     );
-    assert_error(room.tip_position(&other, 50), "error.punktlandung.notGuessing");
+    assert_error(room.tip_position(&other, 50), "error.wavelength.notGuessing");
     room.submit_clue(&giver, "  Heißer   Tee ").expect("gültig");
     assert_eq!(view(&room, &other).clue.as_deref(), Some("Heißer Tee"));
-    assert_error(room.submit_clue(&giver, "Doch Kaffee"), "error.punktlandung.notWriting");
+    assert_error(room.submit_clue(&giver, "Doch Kaffee"), "error.wavelength.notWriting");
 }
 
 #[test]
@@ -160,13 +160,10 @@ fn tipp_nur_auf_der_skala_und_nicht_vom_hinweisgeber() {
     give_clue(&mut room);
     let player = guessers(&room)[0].clone();
     for outside in [-1, 101, i32::MIN, i32::MAX] {
-        assert_error(
-            room.tip_position(&player, outside),
-            "error.punktlandung.unknownPosition",
-        );
+        assert_error(room.tip_position(&player, outside), "error.wavelength.unknownPosition");
     }
     let giver = giver(&room);
-    assert_error(room.tip_position(&giver, 50), "error.punktlandung.ownClue");
+    assert_error(room.tip_position(&giver, 50), "error.wavelength.ownClue");
     room.tip_position(&player, 0).expect("ganz links");
     room.tip_position(&player, 100).expect("ganz rechts");
 }
@@ -247,7 +244,7 @@ fn ohne_hinweis_kann_der_host_die_runde_ueberspringen() {
     room.skip_waiting(&host).expect("Host");
     room.skip_waiting(&host).expect("Host");
     assert_eq!(room.phase(), Phase::Result, "nach der letzten Runde ist Schluss");
-    assert_error(room.skip_waiting(&host), "error.punktlandung.nobodyToWaitFor");
+    assert_error(room.skip_waiting(&host), "error.wavelength.nobodyToWaitFor");
 }
 
 #[test]
@@ -268,12 +265,12 @@ fn anzahl_der_hinweise_wird_geprueft() {
     let mut room = room_with(&clock(), &THREE);
     for wrong in [-1, 0, 4] {
         assert_error(
-            room.configure_punktlandung(&id("p1"), wrong),
-            "error.punktlandung.clueCount",
+            room.configure_wavelength(&id("p1"), wrong),
+            "error.wavelength.clueCount",
         );
     }
-    assert_error(room.configure_punktlandung(&id("p2"), 1), "error.room.hostOnly");
-    let settings = room.view_for(&id("p2")).expect("Ansicht").punktlandung_settings;
+    assert_error(room.configure_wavelength(&id("p2"), 1), "error.room.hostOnly");
+    let settings = room.view_for(&id("p2")).expect("Ansicht").wavelength_settings;
     assert_eq!(settings.clues_per_player, 2);
 }
 
@@ -291,7 +288,7 @@ fn gegensaetze_sind_in_beiden_sprachen_brauchbar() {
         }
     }
     // Das größte Spiel kommt ohne Wiederholung aus
-    assert!(german.len() >= werwolf::game::MAX_PLAYERS * PunktlandungOptions::MAX_CLUES);
+    assert!(german.len() >= werwolf::game::MAX_PLAYERS * WavelengthOptions::MAX_CLUES);
 }
 
 #[test]

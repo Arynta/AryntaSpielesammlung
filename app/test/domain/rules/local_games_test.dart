@@ -60,14 +60,14 @@ void main() {
     });
   });
 
-  group('Punktlandung', () {
-    PunktlandungMatch match(int players, {int clues = 1}) {
+  group('Wavelength', () {
+    WavelengthMatch match(int players, {int clues = 1}) {
       final random = seeded(3);
-      return PunktlandungMatch(players, pickOppositePairs(players * clues, [], random), random);
+      return WavelengthMatch(players, pickOppositePairs(players * clues, [], random), random);
     }
 
     /// Alle Ratenden tippen im genannten Abstand zum Ziel, der Reihe nach.
-    void play(PunktlandungMatch match, List<int> distances) {
+    void play(WavelengthMatch match, List<int> distances) {
       expect(submitClue(match, 'Kaffee'), isNull);
       for (final distance in distances) {
         final target = match.target;

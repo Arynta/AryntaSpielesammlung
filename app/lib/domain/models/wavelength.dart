@@ -1,20 +1,20 @@
-// Punktlandung: Einstellungen, Skala, Zeiger und Punkte.
+// Wavelength: Einstellungen, Skala, Zeiger und Punkte.
 import 'json.dart';
 
-class PunktlandungSettings {
-  const PunktlandungSettings({this.cluesPerPlayer = 2});
-  PunktlandungSettings.fromJson(Json j) : cluesPerPlayer = j['cluesPerPlayer'] as int;
+class WavelengthSettings {
+  const WavelengthSettings({this.cluesPerPlayer = 2});
+  WavelengthSettings.fromJson(Json j) : cluesPerPlayer = j['cluesPerPlayer'] as int;
   final int cluesPerPlayer;
 }
 
-class PunktlandungTip {
-  PunktlandungTip.fromJson(Json j) : playerId = j['playerId'] as String, position = j['position'] as int;
+class WavelengthTip {
+  WavelengthTip.fromJson(Json j) : playerId = j['playerId'] as String, position = j['position'] as int;
   final String playerId;
   final int position;
 }
 
-class PunktlandungScore {
-  PunktlandungScore.fromJson(Json j)
+class WavelengthScore {
+  WavelengthScore.fromJson(Json j)
     : playerId = j['playerId'] as String,
       score = j['score'] as int,
       gained = j['gained'] as int;
@@ -26,8 +26,8 @@ class PunktlandungScore {
 }
 
 /// Stellen auf der Skala gehen von 0 (ganz links) bis 100 (ganz rechts).
-class PunktlandungView {
-  PunktlandungView.fromJson(Json j)
+class WavelengthView {
+  WavelengthView.fromJson(Json j)
     : roundNumber = j['roundNumber'] as int,
       roundCount = j['roundCount'] as int,
       left = j['left'] as String,
@@ -38,8 +38,8 @@ class PunktlandungView {
       participantIds = parseStrings(j['participantIds']),
       tippedIds = parseStrings(j['tippedIds']),
       yourTip = j['yourTip'] as int?,
-      tips = parseList(j['tips'], PunktlandungTip.fromJson),
-      scores = parseList(j['scores'], PunktlandungScore.fromJson);
+      tips = parseList(j['tips'], WavelengthTip.fromJson),
+      scores = parseList(j['scores'], WavelengthScore.fromJson);
   final int roundNumber;
   final int roundCount;
   final String left;
@@ -54,6 +54,6 @@ class PunktlandungView {
   final int? yourTip;
 
   /// Alle Zeiger, erst nach der Auflösung.
-  final List<PunktlandungTip> tips;
-  final List<PunktlandungScore> scores;
+  final List<WavelengthTip> tips;
+  final List<WavelengthScore> scores;
 }

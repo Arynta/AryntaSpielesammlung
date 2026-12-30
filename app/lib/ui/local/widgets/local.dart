@@ -7,14 +7,14 @@ import 'local_cards.dart';
 import 'local_tabu.dart';
 import 'local_nobody_is_perfect.dart';
 import 'local_quiz_duel.dart';
-import 'local_punktlandung.dart';
+import 'local_wavelength.dart';
 
 export 'local_setup.dart';
 export 'local_cards.dart';
 export 'local_tabu.dart';
 export 'local_nobody_is_perfect.dart';
 export 'local_quiz_duel.dart';
-export 'local_punktlandung.dart';
+export 'local_wavelength.dart';
 
 List<Widget> localView(BuildContext context, LocalController local) => switch (local.stage) {
   Stage.setup => localSetupView(context, local),

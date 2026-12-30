@@ -26,7 +26,7 @@ const localGameTypes = [
   GameType.tabu,
   GameType.nobodyIsPerfect,
   GameType.quizDuel,
-  GameType.punktlandung,
+  GameType.wavelength,
 ];
 
 /// Löscht alles, was der lokale Modus gespeichert hat (für „Meine Daten löschen“).
@@ -100,7 +100,7 @@ class LocalController extends ChangeNotifier {
   DateTime? deadline;
   rules.NobodyIsPerfectMatch? fib;
   rules.QuizDuelMatch? quiz;
-  rules.PunktlandungMatch? dial;
+  rules.WavelengthMatch? dial;
 
   /// Was gerade im Antwortfeld steht.
   final answerInput = TextEditingController();
@@ -175,7 +175,7 @@ class LocalController extends ChangeNotifier {
   );
 
   void changeClueCount(int step) => configure(
-    (s) => s.cluesPerPlayer = (s.cluesPerPlayer + step).clamp(PunktlandungRules.minClues, PunktlandungRules.maxClues),
+    (s) => s.cluesPerPlayer = (s.cluesPerPlayer + step).clamp(WavelengthRules.minClues, WavelengthRules.maxClues),
   );
 
   void toggleQuizCategory(String id, bool selected) => configure(
@@ -242,13 +242,13 @@ class LocalController extends ChangeNotifier {
         );
         quiz = rules.QuizDuelMatch(setup.playerCount, questions, _random);
         _startQuizQuestion();
-      case GameType.punktlandung:
+      case GameType.wavelength:
         final pairs = rules.pickOppositePairs(
           setup.playerCount * setup.cluesPerPlayer,
           _played.oppositePairs,
           _random,
         );
-        dial = rules.PunktlandungMatch(setup.playerCount, pairs, _random);
+        dial = rules.WavelengthMatch(setup.playerCount, pairs, _random);
         _startClue();
       case GameType.tabu:
         final teams = rules.makeTeams(setup.playerCount, setup.teamCount, setup.autoTeams, setup.teams, _random);
@@ -461,7 +461,7 @@ class LocalController extends ChangeNotifier {
     _changed();
   }
 
-  // ---- Punktlandung ----------------------------------------------------
+  // ---- Wavelength ----------------------------------------------------
 
   void _startClue() {
     answerInput.clear();

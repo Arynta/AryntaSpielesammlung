@@ -74,9 +74,9 @@ class LocalSetup {
     );
     setup.cluesPerPlayer = number(
       'cluesPerPlayer',
-      PunktlandungRules.defaultClues,
-      PunktlandungRules.minClues,
-      PunktlandungRules.maxClues,
+      WavelengthRules.defaultClues,
+      WavelengthRules.minClues,
+      WavelengthRules.maxClues,
     );
     return setup;
   }
@@ -108,12 +108,12 @@ class LocalSetup {
   int questionCount = NobodyIsPerfectRules.defaultQuestions;
   List<String> quizCategories;
   int quizQuestionCount = QuizDuelRules.defaultQuestions;
-  int cluesPerPlayer = PunktlandungRules.defaultClues;
+  int cluesPerPlayer = WavelengthRules.defaultClues;
 
   /// Weniger Plätze lassen sich beim gewählten Spiel nicht einstellen.
   int get fewestPlayers => switch (game) {
     GameType.quizDuel => minLocalQuizPlayers,
-    GameType.punktlandung => minPlayers[GameType.punktlandung]!,
+    GameType.wavelength => minPlayers[GameType.wavelength]!,
     _ => minPlayers[GameType.impostor]!,
   };
 
@@ -146,7 +146,7 @@ class LocalSetup {
     if (duplicate != null) return texts.duplicateName(duplicate);
     return switch (game) {
       GameType.tabu => rules.tabuProblem(playerCount, teamCount, autoTeams, teams),
-      GameType.nobodyIsPerfect || GameType.quizDuel || GameType.punktlandung => null,
+      GameType.nobodyIsPerfect || GameType.quizDuel || GameType.wavelength => null,
       GameType.impostor || GameType.doppelgaenger => rules.impostorProblem(playerCount, impostorCount),
       _ => rules.werwolfProblem(playerCount, werewolfCount, roles),
     };

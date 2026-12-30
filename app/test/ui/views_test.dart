@@ -419,18 +419,18 @@ void main() {
     expect(app.link.types.last, 'nextQuestion');
   });
 
-  testWidgets('Punktlandung: Host stellt die Hinweise ein, der Hinweis geht an den Server', (tester) async {
+  testWidgets('Wavelength: Host stellt die Hinweise ein, der Hinweis geht an den Server', (tester) async {
     final app = await pumpApp(tester);
-    app.show(fixtures['lobby_punktlandung_host']!);
+    app.show(fixtures['lobby_wavelength_host']!);
     app.controller.setSettingsOpen(true);
     await tester.pumpAndSettle();
     await tap(
       tester,
       find.byWidgetPredicate((w) => w is AppButton && w.label == '+' && (w.semanticLabel?.contains('Hinweise') ?? false)),
     );
-    expect(app.link.sent.last, {'type': 'configurePunktlandung', 'cluesPerPlayer': 2});
+    expect(app.link.sent.last, {'type': 'configureWavelength', 'cluesPerPlayer': 2});
 
-    app.show(fixtures['punktlandung_writing_giver']!);
+    app.show(fixtures['wavelength_writing_giver']!);
     await tester.pumpAndSettle();
     await tap(tester, button('Hinweis geben'));
     expect(app.controller.toast, 'Schreib zuerst einen Hinweis.');
@@ -439,17 +439,17 @@ void main() {
     expect(app.link.sent.last, {'type': 'submitClue', 'clue': 'Kaffee'});
   });
 
-  testWidgets('Punktlandung: Zeiger ziehen schickt erst beim Festlegen etwas ab', (tester) async {
+  testWidgets('Wavelength: Zeiger ziehen schickt erst beim Festlegen etwas ab', (tester) async {
     final app = await pumpApp(tester);
-    final state = fixtures['punktlandung_guessing_open']!;
+    final state = fixtures['wavelength_guessing_open']!;
     app.show(state);
     await tester.pumpAndSettle();
-    final dial = find.byType(PunktlandungDial);
+    final dial = find.byType(WavelengthDial);
     await tester.ensureVisible(dial);
     await tester.pumpAndSettle();
     final place = tester.getRect(dial);
     Offset at(int position) => place.topLeft + pointOf(position, 120) * (place.width / 400);
-    int shown() => tester.widget<PunktlandungDial>(dial).pointers.single.position;
+    int shown() => tester.widget<WavelengthDial>(dial).pointers.single.position;
 
     final finger = await tester.startGesture(at(50));
     for (final position in [40, 30, 20]) {
@@ -470,9 +470,9 @@ void main() {
     expect(app.link.sent.last, {'type': 'tipPosition', 'position': 20});
   });
 
-  testWidgets('Punktlandung: Der Regler geht auch mit der Tastatur', (tester) async {
+  testWidgets('Wavelength: Der Regler geht auch mit der Tastatur', (tester) async {
     final app = await pumpApp(tester);
-    app.show(fixtures['punktlandung_guessing_open']!);
+    app.show(fixtures['wavelength_guessing_open']!);
     await tester.pumpAndSettle();
     bool onSlider() => FocusManager.instance.primaryFocus?.context?.findAncestorWidgetOfExactType<Slider>() != null;
     for (var i = 0; i < 20 && !onSlider(); i++) {
@@ -486,40 +486,40 @@ void main() {
     expect(app.link.sent.last, {'type': 'tipPosition', 'position': 51});
   });
 
-  testWidgets('Punktlandung: Das Ziel sieht vor der Auflösung nur der Hinweisgeber', (tester) async {
+  testWidgets('Wavelength: Das Ziel sieht vor der Auflösung nur der Hinweisgeber', (tester) async {
     final app = await pumpApp(tester);
-    int? shownTarget() => tester.widget<PunktlandungDial>(find.byType(PunktlandungDial)).target;
+    int? shownTarget() => tester.widget<WavelengthDial>(find.byType(WavelengthDial)).target;
     for (final (name, visible) in const [
-      ('punktlandung_writing_giver', true),
-      ('punktlandung_writing_other', false),
-      ('punktlandung_guessing_giver', true),
-      ('punktlandung_guessing_open', false),
-      ('punktlandung_reveal_guest', true),
+      ('wavelength_writing_giver', true),
+      ('wavelength_writing_other', false),
+      ('wavelength_guessing_giver', true),
+      ('wavelength_guessing_open', false),
+      ('wavelength_reveal_guest', true),
     ]) {
       app.show(fixtures[name]!);
       await tester.pumpAndSettle();
       expect(shownTarget(), visible ? isNotNull : isNull, reason: name);
     }
-    expect(tester.widget<PunktlandungDial>(find.byType(PunktlandungDial)).pointers, hasLength(4));
+    expect(tester.widget<WavelengthDial>(find.byType(WavelengthDial)).pointers, hasLength(4));
 
-    app.show(fixtures['punktlandung_reveal_host']!);
+    app.show(fixtures['wavelength_reveal_host']!);
     await tester.pumpAndSettle();
     await tap(tester, button('Nächster Hinweis'));
     expect(app.link.types.last, 'nextQuestion');
   });
 
-  test('Punktlandung: Jede Stelle der Skala lässt sich treffen', () {
-    for (var position = 0; position <= PunktlandungRules.scaleEnd; position++) {
+  test('Wavelength: Jede Stelle der Skala lässt sich treffen', () {
+    for (var position = 0; position <= WavelengthRules.scaleEnd; position++) {
       expect(positionAt(pointOf(position, 120)), position);
     }
     // Unterhalb der Mitte zählt das nähere Ende
     expect(positionAt(const Offset(20, 235)), 0);
-    expect(positionAt(const Offset(380, 235)), PunktlandungRules.scaleEnd);
+    expect(positionAt(const Offset(380, 235)), WavelengthRules.scaleEnd);
   });
 
-  testWidgets('Älterer Server ohne Punktlandung: Lobby bleibt lesbar', (tester) async {
+  testWidgets('Älterer Server ohne Wavelength: Lobby bleibt lesbar', (tester) async {
     final app = await pumpApp(tester);
-    final state = {...fixtures['lobby_impostor_host']!}..remove('punktlandungSettings');
+    final state = {...fixtures['lobby_impostor_host']!}..remove('wavelengthSettings');
     app.show(state);
     await tester.pumpAndSettle();
     expect(app.controller.room, isNotNull);
@@ -642,11 +642,11 @@ void main() {
 
   testWidgets('Kachel ohne Bild: Der Name bricht nicht mitten im Wort um', (tester) async {
     final app = await pumpApp(tester, size: const Size(390, 844));
-    app.show(fixtures['lobby_punktlandung_host']!);
+    app.show(fixtures['lobby_wavelength_host']!);
     await tester.pumpAndSettle();
     final name = find.descendant(
-      of: find.byKey(const ValueKey(GameType.punktlandung)),
-      matching: find.text('Punktlandung'),
+      of: find.byKey(const ValueKey(GameType.wavelength)),
+      matching: find.text('Wavelength'),
     );
     final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: name, matching: find.byType(RichText)));
     expect(paragraph.getBoxesForSelection(const TextSelection(baseOffset: 0, extentOffset: 12)), hasLength(1));

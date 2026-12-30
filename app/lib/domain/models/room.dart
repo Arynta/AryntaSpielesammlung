@@ -6,7 +6,7 @@ import 'tabu.dart';
 import 'werwolf.dart';
 import 'nobody_is_perfect.dart';
 import 'quiz_duel.dart';
-import 'punktlandung.dart';
+import 'wavelength.dart';
 import 'buzzer.dart';
 import 'geo_bingo.dart';
 
@@ -80,8 +80,8 @@ class RoomView {
       nobodyIsPerfectSettings = NobodyIsPerfectSettings.fromJson(j['nobodyIsPerfectSettings'] as Json),
       quizDuelSettings = QuizDuelSettings.fromJson(j['quizDuelSettings'] as Json),
       // Fehlt bei einem älteren Server
-      punktlandungSettings =
-          parseOptional(j['punktlandungSettings'], PunktlandungSettings.fromJson) ?? const PunktlandungSettings(),
+      wavelengthSettings =
+          parseOptional(j['wavelengthSettings'], WavelengthSettings.fromJson) ?? const WavelengthSettings(),
       buzzerSettings = BuzzerSettings.fromJson(j['buzzerSettings'] as Json),
       geoBingoSettings = GeoBingoSettings.fromJson(j['geoBingoSettings'] as Json),
       playerLimit = PlayerLimit.fromJson(j['playerLimit'] as Json),
@@ -97,7 +97,7 @@ class RoomView {
       tabu = parseOptional(j['tabu'], TabuView.fromJson),
       nobodyIsPerfect = parseOptional(j['nobodyIsPerfect'], NobodyIsPerfectView.fromJson),
       quizDuel = parseOptional(j['quizDuel'], QuizDuelView.fromJson),
-      punktlandung = parseOptional(j['punktlandung'], PunktlandungView.fromJson),
+      wavelength = parseOptional(j['wavelength'], WavelengthView.fromJson),
       buzzer = parseOptional(j['buzzer'], BuzzerView.fromJson),
       geoBingo = parseOptional(j['geoBingo'], GeoBingoView.fromJson);
   final String code;
@@ -108,7 +108,7 @@ class RoomView {
   final TabuSettings tabuSettings;
   final NobodyIsPerfectSettings nobodyIsPerfectSettings;
   final QuizDuelSettings quizDuelSettings;
-  final PunktlandungSettings punktlandungSettings;
+  final WavelengthSettings wavelengthSettings;
   final BuzzerSettings buzzerSettings;
   final GeoBingoSettings geoBingoSettings;
   final PlayerLimit playerLimit;
@@ -124,7 +124,7 @@ class RoomView {
   final TabuView? tabu;
   final NobodyIsPerfectView? nobodyIsPerfect;
   final QuizDuelView? quizDuel;
-  final PunktlandungView? punktlandung;
+  final WavelengthView? wavelength;
   final BuzzerView? buzzer;
   final GeoBingoView? geoBingo;
 

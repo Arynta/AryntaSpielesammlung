@@ -4,7 +4,7 @@
 use crate::error::{GameError, GameResult};
 use crate::game::{
     GameType, GeoBingoOptions, ImpostorOptions, ImpostorWordDistance, NobodyIsPerfectOptions, PlayerId,
-    PunktlandungOptions, QuizDuelOptions, TabuOptions, cards, impostor_words, quiz_questions, roles, text,
+    QuizDuelOptions, TabuOptions, WavelengthOptions, cards, impostor_words, quiz_questions, roles, text,
 };
 use crate::i18n::Text;
 
@@ -215,12 +215,12 @@ impl Room {
         Ok(())
     }
 
-    pub fn configure_punktlandung(&mut self, requester: &PlayerId, clues_per_player: i32) -> GameResult {
+    pub fn configure_wavelength(&mut self, requester: &PlayerId, clues_per_player: i32) -> GameResult {
         self.require_host(requester)?;
         self.require_lobby()?;
-        let options = PunktlandungOptions::new(clues_per_player)?;
-        let changed = options != self.punktlandung_options;
-        self.punktlandung_options = options;
+        let options = WavelengthOptions::new(clues_per_player)?;
+        let changed = options != self.wavelength_options;
+        self.wavelength_options = options;
         self.apply(changed);
         Ok(())
     }

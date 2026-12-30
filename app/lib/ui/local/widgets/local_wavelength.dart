@@ -1,4 +1,4 @@
-// Lokaler Modus: Punktlandung.
+// Lokaler Modus: Wavelength.
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -9,13 +9,13 @@ import '../../../domain/rules/local_games.dart';
 import '../../core/widgets/shared.dart';
 import '../../core/widgets/widgets.dart';
 
-String _label(PunktlandungMatch match) => texts.punktlandungRoundLabel(match.index + 1, match.pairs.length);
+String _label(WavelengthMatch match) => texts.wavelengthRoundLabel(match.index + 1, match.pairs.length);
 
 /// Ohne eingegebenen Namen mit Nummer, sonst stünde an jedem Zeiger nur ein S für „Spieler“.
 String _pointerLabel(String name, int seat) =>
     name == texts.playerNumber(seat + 1) ? '${pointerInitial(name)}${seat + 1}' : pointerInitial(name);
 
-List<Widget> localDialPass(LocalController local, PunktlandungMatch match) {
+List<Widget> localDialPass(LocalController local, WavelengthMatch match) {
   final name = local.players[local.index];
   return [
     PhaseHead(
@@ -32,13 +32,13 @@ List<Widget> localDialPass(LocalController local, PunktlandungMatch match) {
   ];
 }
 
-List<Widget> localDialClue(LocalController local, PunktlandungMatch match) => [
+List<Widget> localDialClue(LocalController local, WavelengthMatch match) => [
   PhaseHead(
     label: _label(match),
     title: texts.yourClueName(local.players[local.index]),
     lead: texts.clueWritingLead,
   ),
-  PunktlandungScale(left: match.pair.left, right: match.pair.right, target: match.target),
+  WavelengthScale(left: match.pair.left, right: match.pair.right, target: match.target),
   ClueInput(
     key: const ValueKey('local-clue'),
     controller: local.answerInput,
@@ -47,7 +47,7 @@ List<Widget> localDialClue(LocalController local, PunktlandungMatch match) => [
   ),
 ];
 
-List<Widget> localDialGuess(LocalController local, PunktlandungMatch match) => [
+List<Widget> localDialGuess(LocalController local, WavelengthMatch match) => [
   PhaseHead(
     label: _label(match),
     title: texts.whereIsItName(local.players[local.index]),
@@ -63,9 +63,9 @@ List<Widget> localDialGuess(LocalController local, PunktlandungMatch match) => [
   ),
 ];
 
-List<Widget> localDialReveal(LocalController local, PunktlandungMatch match) {
+List<Widget> localDialReveal(LocalController local, WavelengthMatch match) {
   final over = local.stage == Stage.dialOver;
-  final scale = PunktlandungScale(
+  final scale = WavelengthScale(
     left: match.pair.left,
     right: match.pair.right,
     clue: match.clue,
@@ -102,7 +102,7 @@ List<Widget> localDialReveal(LocalController local, PunktlandungMatch match) {
   ];
   return [
     PhaseHead(
-      label: texts.punktlandungOver,
+      label: texts.wavelengthOver,
       title: winners.length == 1 ? texts.wins(winners.first) : texts.tie(winners.join(texts.and)),
       lead: texts.withPoints(best),
     ),

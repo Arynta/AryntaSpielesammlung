@@ -431,15 +431,15 @@ impl Hub {
             Command::GuessAnswer { choice } => self.with_room(id, |room, player| {
                 room.guess_answer(player, &choice.unwrap_or_default())
             })?,
-            Command::ConfigurePunktlandung { clues_per_player } => {
-                let count = clues_per_player.ok_or_else(|| missing("error.punktlandung.countMissing"))?;
-                self.with_room(id, |room, player| room.configure_punktlandung(player, count))?;
+            Command::ConfigureWavelength { clues_per_player } => {
+                let count = clues_per_player.ok_or_else(|| missing("error.wavelength.countMissing"))?;
+                self.with_room(id, |room, player| room.configure_wavelength(player, count))?;
             }
             Command::SubmitClue { clue } => {
                 self.with_room(id, |room, player| room.submit_clue(player, &clue.unwrap_or_default()))?;
             }
             Command::TipPosition { position } => {
-                let position = position.ok_or_else(|| missing("error.punktlandung.unknownPosition"))?;
+                let position = position.ok_or_else(|| missing("error.wavelength.unknownPosition"))?;
                 self.with_room(id, |room, player| room.tip_position(player, position))?;
             }
             Command::SkipWaiting => self.with_room(id, Room::skip_waiting)?,

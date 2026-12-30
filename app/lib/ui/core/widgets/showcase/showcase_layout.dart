@@ -23,7 +23,7 @@ const gameTints = {
   GameType.tabu: Color(0xFFA6561C),
   GameType.nobodyIsPerfect: Color(0xFF1F6B57),
   GameType.quizDuel: Color(0xFF1E5F8A),
-  GameType.punktlandung: Color(0xFF1B2466),
+  GameType.wavelength: Color(0xFF1B2466),
   GameType.buzzer: Color(0xFF7A2468),
   GameType.geoBingo: Color(0xFF2F6B3A),
 };

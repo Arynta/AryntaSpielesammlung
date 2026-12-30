@@ -49,10 +49,10 @@ List<ShowcaseGame> get _games => [
     minPlayers: minLocalQuizPlayers,
   ),
   (
-    type: GameType.punktlandung,
-    name: texts.punktlandung,
-    description: texts.localPunktlandungDescription,
-    minPlayers: minPlayers[GameType.punktlandung]!,
+    type: GameType.wavelength,
+    name: texts.wavelength,
+    description: texts.localWavelengthDescription,
+    minPlayers: minPlayers[GameType.wavelength]!,
   ),
 ];
 
@@ -111,7 +111,7 @@ List<Widget> localSetupView(BuildContext context, LocalController local) {
         ActionColumn(
           children: [
             AppButton.primary(
-              const [GameType.nobodyIsPerfect, GameType.quizDuel, GameType.punktlandung].contains(setup.game)
+              const [GameType.nobodyIsPerfect, GameType.quizDuel, GameType.wavelength].contains(setup.game)
                   ? texts.letsGo
                   : texts.dealCards,
               onPressed: problem == null ? local.startRound : null,
@@ -140,8 +140,8 @@ Widget _gameSettings(LocalController local) {
         onCount: local.changeQuizQuestionCount,
         onCategory: local.toggleQuizCategory,
       );
-    case GameType.punktlandung:
-      return PunktlandungOptionsView(cluesPerPlayer: setup.cluesPerPlayer, onCount: local.changeClueCount);
+    case GameType.wavelength:
+      return WavelengthOptionsView(cluesPerPlayer: setup.cluesPerPlayer, onCount: local.changeClueCount);
     case GameType.tabu:
       return Gap(
         children: [

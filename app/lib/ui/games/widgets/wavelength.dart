@@ -1,4 +1,4 @@
-// Online-Ansichten für Punktlandung: Hinweis geben, Zeiger stellen, Auflösung und Spielende.
+// Online-Ansichten für Wavelength: Hinweis geben, Zeiger stellen, Auflösung und Spielende.
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -10,19 +10,19 @@ import '../../core/widgets/players.dart';
 import '../../core/widgets/shared.dart';
 import '../../core/widgets/widgets.dart';
 
-List<Widget> punktlandungView(AppController controller, RoomView room, PunktlandungView game) => switch (room.phase) {
+List<Widget> wavelengthView(AppController controller, RoomView room, WavelengthView game) => switch (room.phase) {
   Phase.writing => _writing(controller, room, game),
   Phase.guessing => _guessing(controller, room, game),
   Phase.reveal => _reveal(controller, room, game),
   _ => _gameOver(controller, room, game),
 };
 
-String _label(PunktlandungView game) => texts.punktlandungRoundLabel(game.roundNumber, game.roundCount);
+String _label(WavelengthView game) => texts.wavelengthRoundLabel(game.roundNumber, game.roundCount);
 
-bool _givesClue(RoomView room, PunktlandungView game) => game.clueGiverId == room.you.id;
+bool _givesClue(RoomView room, WavelengthView game) => game.clueGiverId == room.you.id;
 
 /// Mit den Streifen ums Ziel, wenn man es kennen darf.
-Widget _dial(PunktlandungView game, {List<DialPointer> pointers = const []}) => PunktlandungScale(
+Widget _dial(WavelengthView game, {List<DialPointer> pointers = const []}) => WavelengthScale(
   left: game.left,
   right: game.right,
   clue: game.clue,
@@ -30,7 +30,7 @@ Widget _dial(PunktlandungView game, {List<DialPointer> pointers = const []}) => 
   pointers: pointers,
 );
 
-List<Widget> _writing(AppController controller, RoomView room, PunktlandungView game) {
+List<Widget> _writing(AppController controller, RoomView room, WavelengthView game) {
   final yours = _givesClue(room, game);
   final giver = room.nameOf(game.clueGiverId);
   return [
@@ -56,7 +56,7 @@ List<Widget> _writing(AppController controller, RoomView room, PunktlandungView 
   ];
 }
 
-List<Widget> _guessing(AppController controller, RoomView room, PunktlandungView game) {
+List<Widget> _guessing(AppController controller, RoomView room, WavelengthView game) {
   final yours = _givesClue(room, game);
   final done = game.tippedIds.toSet();
   final waitingFor = [
@@ -96,7 +96,7 @@ List<Widget> _guessing(AppController controller, RoomView room, PunktlandungView
   ];
 }
 
-List<Widget> _reveal(AppController controller, RoomView room, PunktlandungView game) => [
+List<Widget> _reveal(AppController controller, RoomView room, WavelengthView game) => [
   PhaseHead(label: _label(game), title: texts.reveal, lead: texts.clueBy(room.nameOf(game.clueGiverId))),
   _revealedDial(room, game),
   PointTable(_points(room, game)),
@@ -111,7 +111,7 @@ List<Widget> _reveal(AppController controller, RoomView room, PunktlandungView g
   ),
 ];
 
-List<Widget> _gameOver(AppController controller, RoomView room, PunktlandungView game) {
+List<Widget> _gameOver(AppController controller, RoomView room, WavelengthView game) {
   final best = game.scores.fold(0, (top, s) => math.max(top, s.score));
   final winners = [
     for (final s in game.scores)
@@ -119,7 +119,7 @@ List<Widget> _gameOver(AppController controller, RoomView room, PunktlandungView
   ];
   return [
     PhaseHead(
-      label: texts.punktlandungOver,
+      label: texts.wavelengthOver,
       title: winners.length == 1
           ? texts.wins(room.nameOf(winners.first))
           : texts.tie(winners.map(room.nameOf).join(texts.and)),
@@ -134,7 +134,7 @@ List<Widget> _gameOver(AppController controller, RoomView room, PunktlandungView
   ];
 }
 
-Widget _revealedDial(RoomView room, PunktlandungView game) => _dial(
+Widget _revealedDial(RoomView room, WavelengthView game) => _dial(
   game,
   pointers: [
     for (final tip in game.tips)
@@ -146,6 +146,6 @@ Widget _revealedDial(RoomView room, PunktlandungView game) => _dial(
   ],
 );
 
-List<({String name, int score, int gained})> _points(RoomView room, PunktlandungView game) => [
+List<({String name, int score, int gained})> _points(RoomView room, WavelengthView game) => [
   for (final s in game.scores) (name: room.nameOf(s.playerId), score: s.score, gained: s.gained),
 ];

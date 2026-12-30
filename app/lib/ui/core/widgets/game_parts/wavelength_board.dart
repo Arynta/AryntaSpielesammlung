@@ -1,14 +1,14 @@
-// Bausteine für Punktlandung: Skala mit Vorlesetext, Hinweisfeld und Zeiger.
+// Bausteine für Wavelength: Skala mit Vorlesetext, Hinweisfeld und Zeiger.
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../data/repositories/game_data.dart';
 import '../../../../l10n/l10n.dart';
 import '../widgets.dart';
-import 'punktlandung_dial.dart';
+import 'wavelength_dial.dart';
 
 /// Skala zum Ansehen. Mit [target] erscheinen die Streifen ums Ziel.
-class PunktlandungScale extends StatelessWidget {
-  const PunktlandungScale({
+class WavelengthScale extends StatelessWidget {
+  const WavelengthScale({
     super.key,
     required this.left,
     required this.right,
@@ -26,7 +26,7 @@ class PunktlandungScale extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ends = texts.dialEnds(left, right);
-    return PunktlandungDial(
+    return WavelengthDial(
       left: left,
       right: right,
       clue: clue,
@@ -54,7 +54,7 @@ class ClueInput extends StatelessWidget {
         label: texts.yourClue,
         controller: controller,
         hint: texts.yourClueHint,
-        maxLength: PunktlandungRules.maxClueLength,
+        maxLength: WavelengthRules.maxClueLength,
         onSubmitted: onSubmit,
       ),
       AppButton.primary(submitLabel, onPressed: onSubmit),
@@ -88,14 +88,14 @@ class PointerInput extends StatefulWidget {
 }
 
 class _PointerInputState extends State<PointerInput> {
-  late int _position = widget.confirmed ?? PunktlandungRules.scaleEnd ~/ 2;
+  late int _position = widget.confirmed ?? WavelengthRules.scaleEnd ~/ 2;
 
   void _move(int position) => setState(() => _position = position);
 
   @override
   Widget build(BuildContext context) => Gap(
     children: [
-      PunktlandungDial(
+      WavelengthDial(
         left: widget.left,
         right: widget.right,
         clue: widget.clue,
@@ -106,8 +106,8 @@ class _PointerInputState extends State<PointerInput> {
         label: texts.yourPointer,
         child: Slider(
           value: _position.toDouble(),
-          max: PunktlandungRules.scaleEnd.toDouble(),
-          divisions: PunktlandungRules.scaleEnd,
+          max: WavelengthRules.scaleEnd.toDouble(),
+          divisions: WavelengthRules.scaleEnd,
           semanticFormatterCallback: (value) => texts.pointerBetween(value.round(), widget.left, widget.right),
           onChanged: (value) => _move(value.round()),
         ),

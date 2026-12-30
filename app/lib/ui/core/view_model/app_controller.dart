@@ -124,7 +124,7 @@ class AppController extends ChangeNotifier {
   /// Geo-Bingo: eigener Begriff, den der Host gerade tippt, bevor er ihn hinzufügt.
   final geoBingoMotifInput = TextEditingController();
 
-  /// Nobody is Perfect und Punktlandung: was im Textfeld steht, noch nicht abgeschickt.
+  /// Nobody is Perfect und Wavelength: was im Textfeld steht, noch nicht abgeschickt.
   final answerInput = TextEditingController();
 
   /// Bekommt den Fokus, wenn der Name fehlt.
@@ -572,8 +572,8 @@ class AppController extends ChangeNotifier {
   }
 
   void changeClueCount(int step) {
-    final current = room?.punktlandungSettings;
-    if (current != null) _send(ClientMessage.configurePunktlandung(current.cluesPerPlayer + step));
+    final current = room?.wavelengthSettings;
+    if (current != null) _send(ClientMessage.configureWavelength(current.cluesPerPlayer + step));
   }
 
   void changeQuizQuestionCount(int step) {

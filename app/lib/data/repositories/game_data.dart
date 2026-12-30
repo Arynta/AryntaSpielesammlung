@@ -81,7 +81,7 @@ class QuizCategory {
   final List<QuizQuestion> questions;
 }
 
-/// Zwei Gegensätze, die Enden der Skala von Punktlandung.
+/// Zwei Gegensätze, die Enden der Skala von Wavelength.
 class OppositePair {
   OppositePair.fromJson(Json j) : left = j['left'] as String, right = j['right'] as String;
   final String left;
@@ -193,7 +193,7 @@ class GameData {
       cardFile: await json('tabu-cards'),
       questionFile: await json('nobody-is-perfect-questions'),
       quizFile: await json('quiz-duell-questions'),
-      pairFile: await json('punktlandung-pairs'),
+      pairFile: await json('wavelength-pairs'),
     );
   }
 
@@ -225,7 +225,7 @@ const minPlayers = {
   GameType.tabu: 4,
   GameType.nobodyIsPerfect: 3,
   GameType.quizDuel: 2,
-  GameType.punktlandung: 2,
+  GameType.wavelength: 2,
   GameType.buzzer: 2,
   GameType.geoBingo: 2,
 };
@@ -262,8 +262,8 @@ abstract final class QuizDuelRules {
   static const defaultQuestions = 10;
 }
 
-// Gleiche Werte wie im Backend (PunktlandungOptions, ZONES)
-abstract final class PunktlandungRules {
+// Gleiche Werte wie im Backend (WavelengthOptions, ZONES)
+abstract final class WavelengthRules {
   static const minClues = 1;
   static const maxClues = 3;
   static const defaultClues = 2;

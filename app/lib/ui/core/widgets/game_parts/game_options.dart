@@ -484,8 +484,8 @@ class QuizDuelOptionsView extends StatelessWidget {
   );
 }
 
-class PunktlandungOptionsView extends StatelessWidget {
-  const PunktlandungOptionsView({super.key, required this.cluesPerPlayer, required this.onCount});
+class WavelengthOptionsView extends StatelessWidget {
+  const WavelengthOptionsView({super.key, required this.cluesPerPlayer, required this.onCount});
 
   final int cluesPerPlayer;
   final ValueChanged<int> onCount;
@@ -496,11 +496,11 @@ class PunktlandungOptionsView extends StatelessWidget {
       AppStepper(
         label: texts.cluesPerPlayer,
         value: cluesPerPlayer,
-        min: PunktlandungRules.minClues,
-        max: PunktlandungRules.maxClues,
+        min: WavelengthRules.minClues,
+        max: WavelengthRules.maxClues,
         onStep: onCount,
       ),
-      Hint(texts.punktlandungScoringHint),
+      Hint(texts.wavelengthScoringHint),
     ],
   );
 }
