@@ -69,7 +69,10 @@ class RoomView {
   RoomView.fromJson(Json j)
     : code = j['code'] as String,
       game = GameType.parse(j['game']),
-      games = parseList(j['games'], GameOption.fromJson),
+      games = [
+        for (final option in (j['games'] as List).cast<Json>())
+          if (GameType.knows(option['type'])) GameOption.fromJson(option),
+      ],
       impostorSettings = ImpostorSettings.fromJson(j['impostorSettings'] as Json),
       werwolfSettings = WerwolfSettings.fromJson(j['werwolfSettings'] as Json),
       tabuSettings = TabuSettings.fromJson(j['tabuSettings'] as Json),

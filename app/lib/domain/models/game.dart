@@ -14,6 +14,9 @@ enum GameType {
   const GameType(this.wire);
   final String wire;
   static GameType parse(Object? raw) => values.firstWhere((v) => v.wire == raw);
+
+  /// Eine schon länger offene Seite kennt Spiele nicht, die der Server inzwischen anbietet.
+  static bool knows(Object? raw) => values.any((v) => v.wire == raw);
 }
 
 enum Phase {

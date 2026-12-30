@@ -532,6 +532,17 @@ void main() {
     expect(app.link.types, isNot(contains('selectGame')));
   });
 
+  testWidgets('Ein Spiel, das die offene Seite noch nicht kennt, fehlt nur in der Auswahl', (tester) async {
+    final app = await pumpApp(tester);
+    final state = jsonDecode(jsonEncode(fixtures['lobby_impostor_host'])) as Json;
+    final games = state['games'] as List;
+    games.insert(0, {...games.first as Json, 'type': 'SPIEL_VON_MORGEN', 'name': 'Spiel von morgen'});
+    app.show(state);
+    await tester.pumpAndSettle();
+    expect(find.text('Spiel von morgen'), findsNothing);
+    expect(app.controller.room!.games, hasLength(games.length - 1));
+  });
+
   testWidgets('Raum verlassen geht in jedem Spiel, auch für den Host', (tester) async {
     final app = await pumpApp(tester);
     final inGame = fixtures.entries.where((e) => e.value['phase'] != 'LOBBY');
