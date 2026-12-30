@@ -1,1 +1,1 @@
-enum ShareResult { shared, copied, cancelled }
+enum ShareResult { shared, copied, cancelled, failed }

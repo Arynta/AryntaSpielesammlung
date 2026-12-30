@@ -28,17 +28,23 @@ String inviteUrl(String code) {
 /// [text] ist die Einladung in der Sprache der Oberfläche.
 Future<ShareResult> shareRoom(String code, String text) async {
   final url = inviteUrl(code);
-  try {
-    if (web.window.navigator.has('share')) {
+  if (web.window.navigator.has('share')) {
+    try {
       await web.window.navigator
           .share(web.ShareData(title: 'Arynta', text: text, url: url))
           .toDart;
       return ShareResult.shared;
+    } catch (error) {
+      if (error.toString().startsWith('AbortError')) return ShareResult.cancelled;
+      debugPrint('Teilen nicht möglich, kopiere den Link: $error');
     }
+  }
+  try {
     await Clipboard.setData(ClipboardData(text: url));
     return ShareResult.copied;
-  } catch (_) {
-    return ShareResult.cancelled; // Teilen abgebrochen, nichts zu tun
+  } catch (error) {
+    debugPrint('Kopieren nicht möglich: $error');
+    return ShareResult.failed;
   }
 }
 

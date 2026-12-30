@@ -766,3 +766,16 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Sprache:** Ohne eigene Wahl gilt die erste Sprache des Geräts, die es gibt, sonst Englisch (`Language.forDevice`).
 - **Tageslimit beim Zurückmelden:** Die App geht auf die Startseite, behält aber den gespeicherten Platz. Bei allen
   anderen Fehlern vergisst sie ihn.
+
+### 14.8 Wenn beim Start, Teilen oder Verbinden etwas schiefgeht
+
+- **Datei lädt nicht:** Bricht beim Start eine Datei ab, steht statt „Lädt …“ der Knopf „Neu laden“ da. Der Raumcode
+  in der Adresse bleibt erhalten. Wo: `showFailure` in `flutter_bootstrap.js`, `index.html`, `start.css`.
+- **Teilen:** Kann der Browser nicht teilen, wird der Link kopiert. Geht auch das nicht, verweist ein Hinweis auf
+  QR-Code und Raumcode. Nur wer das Teilen selbst abbricht, sieht nichts. Wo: `shareRoom` in `device_web.dart`.
+- **Uhrzeit und Akku auf Android:** Die Symbole richten sich nach der Farbe dahinter, auch auf dem hellen Balken beim
+  Verbindungsabbruch. Wo: `statusIconsOn` in `theme.dart`.
+- **Google-Backup:** Auf Android ist es aus (`allowBackup="false"`), damit Name und Raum-Schlüssel auf dem Gerät
+  bleiben. Nach einem Handywechsel gibt man den Namen neu ein.
+- **Texte aus Satzteilen:** `app/test/l10n/texts_test.dart` prüft, dass Deutsch und Englisch an denselben Stellen
+  Leerzeichen haben. Auf Englisch stand sonst „Anna andBen“ da.

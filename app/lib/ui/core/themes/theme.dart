@@ -1,4 +1,5 @@
 // Die Farben hängen an der Spielphase: Dunkelrot (Start/Lobby), Nacht, Tag.
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/models.dart';
@@ -121,6 +122,15 @@ extension PaletteContext on BuildContext {
   /// Null, wenn das Gerät um weniger Bewegung bittet.
   Duration motion(int milliseconds) =>
       MediaQuery.disableAnimationsOf(this) ? Duration.zero : Duration(milliseconds: milliseconds);
+}
+
+/// Uhrzeit und Akku oben am Handy: dunkel auf hellem Hintergrund, hell auf dunklem.
+SystemUiOverlayStyle statusIconsOn(Color background) {
+  final brightness = ThemeData.estimateBrightnessForColor(background);
+  return SystemUiOverlayStyle(
+    statusBarIconBrightness: brightness == Brightness.dark ? Brightness.light : Brightness.dark,
+    statusBarBrightness: brightness, // iPhones erwarten die Helligkeit des Hintergrunds
+  );
 }
 
 ThemeData _theme(Palette p) {

@@ -29,9 +29,16 @@
     <!-- Bis Flutter das erste Bild zeigt. flutter_bootstrap.js nimmt es wieder weg. -->
     <div id="start" role="status">
       <strong>ARYNTA</strong>
-      <span>Lädt … / Loading …</span>
-      <i></i>
+      <span class="loading">Lädt … / Loading …</span>
+      <i class="loading"></i>
+      <span class="failure">Das Laden hat nicht geklappt. / Loading failed.</span>
+      <a class="failure" id="reload" href="">Neu laden / Reload</a>
     </div>
-    <script src="flutter_bootstrap.js" async></script>
+    <!-- Fehlt schon der Startcode, kann er sich nicht selbst melden -->
+    <script
+      src="flutter_bootstrap.js"
+      async
+      onerror="document.getElementById('start').className = 'failed'; document.getElementById('reload').href = location.href"
+    ></script>
   </body>
 </html>

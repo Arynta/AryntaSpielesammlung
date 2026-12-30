@@ -44,6 +44,7 @@ class AppController extends ChangeNotifier {
     this.beep = device.beep,
     this.vibrate = device.vibrate,
     this.warnBeforeLeaving = device.warnBeforeLeaving,
+    this.share = device.shareRoom,
     required Iterable<String> deviceLanguages,
     String initialCode = '',
   }) {
@@ -68,6 +69,7 @@ class AppController extends ChangeNotifier {
 
   /// Solange an, fragt der Browser vor dem Neuladen oder Schließen der Seite nach.
   final void Function(bool on) warnBeforeLeaving;
+  final Future<device.ShareResult> Function(String code, String text) share;
   late final GameLink _link;
 
   /// Bis die Oberfläche ihren Dialog einsetzt, wird nichts bestätigt.
@@ -627,7 +629,14 @@ class AppController extends ChangeNotifier {
   Future<void> shareRoom() async {
     final code = room?.code;
     if (code == null) return;
-    if (await device.shareRoom(code, texts.shareInvite(code)) == device.ShareResult.copied) showToast(texts.toastLinkCopied);
+    switch (await share(code, texts.shareInvite(code))) {
+      case device.ShareResult.copied:
+        showToast(texts.toastLinkCopied);
+      case device.ShareResult.failed:
+        showToast(texts.toastShareFailed);
+      case device.ShareResult.shared || device.ShareResult.cancelled:
+        break;
+    }
   }
 
   Future<void> leave() async {

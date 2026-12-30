@@ -90,7 +90,9 @@ class _AryntaAppState extends State<AryntaApp> {
       builder: (context, _) => AnimatedTheme(
         data: themeFor(controller.local == null ? controller.room?.phase : null),
         duration: context.motion(700),
-        child: child!,
+        child: Builder(
+          builder: (context) => AnnotatedRegion(value: statusIconsOn(context.palette.bg), child: child!),
+        ),
       ),
     ),
     routes: {

@@ -30,7 +30,7 @@ lib/
     ├── games/widgets/        Online-Ansichten pro Spiel
     ├── local/                Lokaler Modus: view_model/ und widgets/
     └── legal/widgets/        Impressum und Datenschutz
-test/                         gleicher Aufbau wie lib/, dazu helpers/, fixtures/ und web/ (Startcode)
+test/                         gleicher Aufbau wie lib/, dazu helpers/, fixtures/, web/ (Startcode), l10n/ und android/
 tool/                         Hilfsskripte (Daten kopieren, Server-Antworten aufzeichnen)
 web/                          index.html, Ladebildschirm, Impressum und Datenschutz als HTML
 assets/fonts/                 Schriften und ihre Lizenzen

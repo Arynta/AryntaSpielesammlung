@@ -31,6 +31,15 @@ if (!debugBuild) {
 const hideLoading = () => document.getElementById("start")?.remove();
 window.addEventListener("flutter-first-frame", hideLoading);
 
+// Bricht beim Start eine Datei ab, bliebe sonst für immer "Lädt …" stehen. Läuft die App erst, gibt es #start nicht mehr.
+const showFailure = () => document.getElementById("start")?.classList.add("failed");
+window.addEventListener("error", showFailure, true); // fehlende Dateien meldet der Browser nur in der Capture-Phase
+window.addEventListener("unhandledrejection", showFailure);
+document.getElementById("reload")?.addEventListener("click", (event) => {
+  event.preventDefault(); // der Link selbst verlöre den Raumcode aus der Adresse
+  location.reload();
+});
+
 // Schutz vor Clickjacking: Eine fremde Seite könnte die App unsichtbar einbetten und Klicks umlenken.
 // "frame-ancestors" wirkt nicht im Meta-Tag, und GitHub Pages erlaubt keine eigenen Kopfzeilen.
 if (window.top !== window.self) {

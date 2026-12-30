@@ -16,16 +16,19 @@ class StatusBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        width: double.infinity,
-        color: p.accent,
-        padding: EdgeInsets.fromLTRB(16, 11 + MediaQuery.paddingOf(context).top, 16, 11),
-        child: Text(
-          status == ConnectionStatus.waking ? texts.statusWaking : texts.statusReconnecting,
-          textAlign: TextAlign.center,
-          style: TextStyle(color: p.onAccent, fontSize: 15),
+    return AnnotatedRegion(
+      value: statusIconsOn(p.accent),
+      child: Semantics(
+        liveRegion: true,
+        child: Container(
+          width: double.infinity,
+          color: p.accent,
+          padding: EdgeInsets.fromLTRB(16, 11 + MediaQuery.paddingOf(context).top, 16, 11),
+          child: Text(
+            status == ConnectionStatus.waking ? texts.statusWaking : texts.statusReconnecting,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: p.onAccent, fontSize: 15),
+          ),
         ),
       ),
     );

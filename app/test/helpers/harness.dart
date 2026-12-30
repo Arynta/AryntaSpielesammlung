@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:arynta/ui/core/view_model/app_controller.dart';
 import 'package:arynta/data/services/connection.dart';
+import 'package:arynta/data/services/device/share_result.dart';
 import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/data/services/storage/storage_base.dart';
 import 'package:arynta/ui/core/app.dart';
@@ -52,6 +53,7 @@ class FakeDevice {
 
   /// Jedes Umschalten: true heißt „vor dem Neuladen fragen“.
   final leaveWarnings = <bool>[];
+  ShareResult shareResult = ShareResult.copied;
 }
 
 /// Ansichten, die tool/record_states.dart vom echten Server mitgeschrieben hat.
@@ -117,6 +119,7 @@ Future<TestApp> pumpApp(
     beep: () => device.beeps++,
     vibrate: () => device.vibrations++,
     warnBeforeLeaving: device.leaveWarnings.add,
+    share: (_, _) async => device.shareResult,
     deviceLanguages: deviceLanguages,
     initialCode: initialCode,
     createLink: (onMessage, onStatus, onOpen) => link = FakeLink(onStatus, onOpen),

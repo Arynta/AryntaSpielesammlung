@@ -2,7 +2,9 @@
     <!-- Ohne diese Zeile erreicht die Release-App den Spielserver nicht. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- Kein Google-Backup: Name und Raum-Schlüssel bleiben nur auf dem Gerät -->
     <application
+        android:allowBackup="false"
         android:label="Arynta"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

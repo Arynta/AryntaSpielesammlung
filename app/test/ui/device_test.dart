@@ -1,7 +1,10 @@
 // Was das Handy während eines Spiels tut: Display anlassen, tönen und vibrieren.
+import 'package:arynta/data/services/connection.dart';
+import 'package:arynta/data/services/device/share_result.dart';
 import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/ui/games/widgets/buzzer.dart';
 import 'package:arynta/ui/local/view_model/local_controller.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/harness.dart';
@@ -77,6 +80,36 @@ void main() {
       await tester.pumpAndSettle();
       expect(app.controller.local, isNull);
     });
+  });
+
+  testWidgets('Link teilen sagt, wenn es nicht klappt', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['lobby_impostor_host']!);
+    for (final (result, toast) in [
+      (ShareResult.cancelled, null),
+      (ShareResult.failed, 'Teilen klappt hier nicht. Zeig den QR-Code oder sag den Raumcode an.'),
+      (ShareResult.copied, 'Link kopiert'),
+    ]) {
+      app.device.shareResult = result;
+      await app.controller.shareRoom();
+      expect(app.controller.toast, toast);
+    }
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('Uhrzeit und Akku bleiben auf jedem Hintergrund lesbar', (tester) async {
+    final app = await pumpApp(tester);
+    Future<Brightness?> iconsWhen(void Function() change) async {
+      change();
+      await tester.pumpAndSettle();
+      return SystemChrome.latestStyle?.statusBarIconBrightness;
+    }
+
+    expect(await iconsWhen(() {}), Brightness.light);
+    expect(await iconsWhen(() => app.link.onStatus(ConnectionStatus.offline)), Brightness.dark);
+    expect(await iconsWhen(() => app.link.onStatus(ConnectionStatus.online)), Brightness.light);
+    final day = fixtures.values.firstWhere((state) => state['phase'] == 'DAY');
+    expect(await iconsWhen(() => app.show(day)), Brightness.dark);
   });
 
   group('Ton und Vibration', () {

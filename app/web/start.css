@@ -14,6 +14,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 16px;
+  text-align: center;
   color: #c4aba8;
   font: 1rem system-ui, sans-serif;
 }
@@ -22,6 +23,20 @@ body {
   color: #e2c48e;
   font-size: 2rem;
   letter-spacing: 0.15em;
+}
+
+#start:not(.failed) .failure,
+#start.failed .loading {
+  display: none;
+}
+
+#start a {
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: #e2c48e;
+  color: #1c0d0b;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 #start i {
