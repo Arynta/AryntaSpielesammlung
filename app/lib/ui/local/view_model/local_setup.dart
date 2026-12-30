@@ -36,10 +36,7 @@ class LocalSetup {
     setup.seesCategory = saved['seesCategory'] != false;
     setup.randomStartPlayer = saved['randomStartPlayer'] != false;
     setup.impostorsSeeEachOther = saved['impostorsSeeEachOther'] != false;
-    setup.impostorWordDistance = ImpostorWordDistance.parse(
-      saved['impostorWordDistance'],
-      randomImpostorWord: saved['randomImpostorWord'] == true,
-    );
+    setup.impostorWordDistance = ImpostorWordDistance.parse(saved['impostorWordDistance']);
     final categories = [
       for (final c in gameData.categoryIds)
         if (list('categories').contains(c)) c,

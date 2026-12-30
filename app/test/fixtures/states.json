@@ -103,8 +103,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -347,8 +346,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -514,8 +512,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -698,8 +695,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -882,8 +878,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -1068,8 +1063,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -1323,8 +1317,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -1578,8 +1571,7 @@
    "maxImpostorCount": 6,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -1830,8 +1822,7 @@
    "maxImpostorCount": 4,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -1997,8 +1988,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -2180,8 +2170,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -2440,8 +2429,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -2607,8 +2595,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -2791,8 +2778,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -3123,8 +3109,7 @@
    "maxImpostorCount": 4,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -3339,8 +3324,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": 1,
@@ -3690,8 +3674,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": 1,
@@ -3992,8 +3975,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": 1,
@@ -4239,8 +4221,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": 1,
@@ -4420,8 +4401,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": 1,
@@ -4643,8 +4623,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": 1,
@@ -4824,8 +4803,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": 1,
@@ -5005,8 +4983,7 @@
    "maxImpostorCount": 6,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": 1,
@@ -5181,8 +5158,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -5410,8 +5386,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -5662,8 +5637,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -5865,8 +5839,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -6071,8 +6044,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -6277,8 +6249,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -6483,8 +6454,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -6714,8 +6684,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -6945,8 +6914,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -7167,8 +7135,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -7389,8 +7356,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -7656,8 +7622,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -7972,8 +7937,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -8195,8 +8159,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -8369,8 +8332,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -8591,8 +8553,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -8813,8 +8774,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -9066,8 +9026,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -9373,8 +9332,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -9680,8 +9638,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -9988,8 +9945,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -10345,8 +10301,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -10582,8 +10537,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -10770,8 +10724,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -10999,8 +10952,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -11253,8 +11205,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -11507,8 +11458,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -11761,8 +11711,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -12064,8 +12013,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -12279,8 +12227,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -12445,8 +12392,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -12635,8 +12581,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -12825,8 +12770,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -13026,8 +12970,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -13216,8 +13159,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -13406,8 +13348,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -13598,8 +13539,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -13837,8 +13777,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -14052,8 +13991,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -14218,8 +14156,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -14427,8 +14364,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -14657,8 +14593,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -14887,8 +14822,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,
@@ -15122,8 +15056,7 @@
    "maxImpostorCount": 5,
    "randomStartPlayer": true,
    "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair",
-   "randomImpostorWord": false
+   "impostorWordDistance": "pair"
   },
   "werwolfSettings": {
    "werewolfCount": null,

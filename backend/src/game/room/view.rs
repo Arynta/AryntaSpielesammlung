@@ -103,8 +103,6 @@ pub struct ImpostorSettings {
     pub random_start_player: bool,
     pub impostors_see_each_other: bool,
     pub impostor_word_distance: ImpostorWordDistance,
-    /// Für ältere Apps, die nur das Häkchen „zufällig aus der Kategorie“ kennen.
-    pub random_impostor_word: bool,
 }
 
 /// `werewolf_count` fehlt bei automatischer Anzahl. `effective_werewolf_count` sagt, wie viele es mit

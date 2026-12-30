@@ -269,7 +269,7 @@ async fn die_sprache_gilt_ab_dem_erstellen_beitreten_und_wiedereinsteigen() {
 }
 
 #[tokio::test]
-async fn impostor_wort_stufe_kommt_an_und_aeltere_apps_bekommen_mittel() {
+async fn impostor_wort_stufe_kommt_an_und_ist_ohne_angabe_sehr_nah() {
     let server = start_server().await;
     let mut anna = server.connect().await;
     anna.create("Anna").await;
@@ -284,11 +284,9 @@ async fn impostor_wort_stufe_kommt_an_und_aeltere_apps_bekommen_mittel() {
     anna.send(options(json!({"impostorWordDistance": "any"}))).await;
     let state = anna.expect("state").await["state"].clone();
     assert_eq!(state["impostorSettings"]["impostorWordDistance"], "any");
-    // Ältere Apps kennen nur das Häkchen „zufällig aus der Kategorie“
-    anna.send(options(json!({"randomImpostorWord": true}))).await;
+    anna.send(options(json!({}))).await;
     let state = anna.expect("state").await["state"].clone();
-    assert_eq!(state["impostorSettings"]["impostorWordDistance"], "category");
-    assert_eq!(state["impostorSettings"]["randomImpostorWord"], true);
+    assert_eq!(state["impostorSettings"]["impostorWordDistance"], "pair");
 }
 
 #[tokio::test]

@@ -25,9 +25,7 @@ enum ImpostorWordDistance {
   /// Jede Runde eine der drei anderen Stufen.
   mixed;
 
-  /// Ältere Server und gespeicherte Einstellungen kennen nur das Häkchen „zufällig aus der Kategorie“.
-  static ImpostorWordDistance parse(Object? raw, {required bool randomImpostorWord}) =>
-      values.asNameMap()[raw] ?? (randomImpostorWord ? category : pair);
+  static ImpostorWordDistance parse(Object? raw) => values.asNameMap()[raw] ?? pair;
 }
 
 class ImpostorSettings {
@@ -44,10 +42,7 @@ class ImpostorSettings {
       randomStartPlayer = j['randomStartPlayer'] as bool,
       // Fehlt bei einem älteren Server, dort sehen sie sich immer
       impostorsSeeEachOther = j['impostorsSeeEachOther'] as bool? ?? true,
-      impostorWordDistance = ImpostorWordDistance.parse(
-        j['impostorWordDistance'],
-        randomImpostorWord: j['randomImpostorWord'] == true,
-      );
+      impostorWordDistance = ImpostorWordDistance.parse(j['impostorWordDistance']);
   final bool impostorSeesCategory;
   final bool customWordSet;
 

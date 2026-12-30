@@ -52,12 +52,10 @@ pub(super) enum Command {
     SetImpostorOptions {
         impostor_count: Option<i32>,
         random_start_player: Option<bool>,
-        /// Fehlt bei älteren Apps, dann sehen sie sich.
+        /// Fehlt = sie sehen sich.
         impostors_see_each_other: Option<bool>,
-        /// Fehlt bei älteren Apps, dann gilt `random_impostor_word`.
+        /// Fehlt = das Gegenstück aus dem Wortpaar.
         impostor_word_distance: Option<ImpostorWordDistance>,
-        /// Nur ältere Apps: an = irgendein Wort der Kategorie, sonst das Gegenstück.
-        random_impostor_word: Option<bool>,
     },
     ConfigureWerwolf {
         /// Fehlt = automatisch.

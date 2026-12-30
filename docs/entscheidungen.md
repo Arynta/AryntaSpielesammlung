@@ -541,9 +541,6 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   `impostor_words::all_words_in` (online), `drawImpostorWord` in `impostor_rules.dart` (lokal). Feld
   `impostorWordDistance` in `setImpostorOptions` und `impostorSettings`. Tests in `tests/doppelgaenger.rs`
   (`sehr_nah_…`, `mittel_…`, `weit_weg_…`, `zufaellig_…`) und `local_games_test.dart`.
-- **Ältere Apps:** Sie kennen nur das frühere Häkchen `randomImpostorWord`. Der Server liest es weiter
-  (an = Mittel, aus = Sehr nah) und schickt es weiter mit (an nur bei Mittel). Lokal gespeicherte
-  Einstellungen werden genauso übernommen.
 - **Achtung:** Bei einem eigenen Wortpaar der Spielleitung wirkt die Stufe nicht, beide Wörter sind fest.
 
 ## 10. Tabu-Kategorien und Valorant

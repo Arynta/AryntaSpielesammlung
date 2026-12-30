@@ -102,8 +102,6 @@ class ClientMessage {
          'randomStartPlayer': randomStartPlayer,
          'impostorsSeeEachOther': impostorsSeeEachOther,
          'impostorWordDistance': impostorWordDistance.name,
-         // Für einen älteren Server, der nur das Häkchen kennt
-         'randomImpostorWord': impostorWordDistance == ImpostorWordDistance.category,
        });
   ClientMessage.configureWerwolf({
     required int? werewolfCount,

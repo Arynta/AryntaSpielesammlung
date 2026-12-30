@@ -15,9 +15,7 @@ use tracing::{debug, info, warn};
 use crate::clock::Clock;
 use crate::config::Config;
 use crate::error::{GameError, GameResult};
-use crate::game::{
-    GameType, ImpostorWordDistance, PlayerId, Room, RoomCode, RoomRegistry, RoomSettings, Spot, StreetViewBudget,
-};
+use crate::game::{GameType, PlayerId, Room, RoomCode, RoomRegistry, RoomSettings, Spot, StreetViewBudget};
 use crate::i18n::{Language, Text};
 
 use super::guard::{AddressBudget, ConnectionGuard, DailySendBudget};
@@ -379,15 +377,10 @@ impl Hub {
                 random_start_player,
                 impostors_see_each_other,
                 impostor_word_distance,
-                random_impostor_word,
             } => {
                 let count = impostor_count.ok_or_else(|| missing("error.impostor.countMissing"))?;
                 let see_each_other = impostors_see_each_other.unwrap_or(true);
-                let distance = impostor_word_distance.unwrap_or(if flag(random_impostor_word) {
-                    ImpostorWordDistance::Category
-                } else {
-                    ImpostorWordDistance::Pair
-                });
+                let distance = impostor_word_distance.unwrap_or_default();
                 self.with_room(id, |room, player| {
                     room.set_impostor_options(player, count, flag(random_start_player), see_each_other, distance)
                 })?;

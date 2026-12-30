@@ -3,9 +3,8 @@
 use crate::error::GameResult;
 use crate::game::{
     BuzzerSettings, Game, GameOption, GameType, GeoBingoOptions, GeoBingoSettings, ImpostorSettings,
-    ImpostorWordDistance, NobodyIsPerfectSettings, Phase, PlayerId, PlayerLimit, PlayerView, QuizDuelSettings,
-    RoleCard, RoomView, TabuSettings, WerwolfSettings, You, cards, impostor_words, quiz_questions, role_distribution,
-    roles,
+    NobodyIsPerfectSettings, Phase, PlayerId, PlayerLimit, PlayerView, QuizDuelSettings, RoleCard, RoomView,
+    TabuSettings, WerwolfSettings, You, cards, impostor_words, quiz_questions, role_distribution, roles,
 };
 use crate::i18n::Language;
 
@@ -135,7 +134,6 @@ impl Room {
             random_start_player: self.impostor_options.random_start_player(),
             impostors_see_each_other: self.impostor_options.impostors_see_each_other(),
             impostor_word_distance: self.impostor_options.impostor_word_distance(),
-            random_impostor_word: self.impostor_options.impostor_word_distance() == ImpostorWordDistance::Category,
         }
     }
 
