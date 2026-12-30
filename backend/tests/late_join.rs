@@ -21,12 +21,13 @@ fn view(room: &Room, player: &PlayerId) -> Value {
     serde_json::to_value(room.view_for(player).expect("Ansicht")).expect("JSON")
 }
 
-const GAME_VIEWS: [&str; 7] = [
+const GAME_VIEWS: [&str; 8] = [
     "werwolf",
     "impostor",
     "tabu",
     "nobodyIsPerfect",
     "quizDuel",
+    "punktlandung",
     "buzzer",
     "geoBingo",
 ];
@@ -45,6 +46,7 @@ fn wer_spaeter_kommt_sieht_nichts_vom_laufenden_spiel() {
         GameType::Tabu,
         GameType::NobodyIsPerfect,
         GameType::QuizDuel,
+        GameType::Punktlandung,
     ] {
         let (room, late) = joined_late(game);
         let view = view(&room, &late);
@@ -85,6 +87,9 @@ fn wer_wartet_kann_nicht_mitspielen() {
 
     let (mut nobody, late) = joined_late(GameType::NobodyIsPerfect);
     assert_error(nobody.submit_answer(&late, "Lüge"), "error.notInRound");
+
+    let (mut punktlandung, late) = joined_late(GameType::Punktlandung);
+    assert_error(punktlandung.submit_clue(&late, "Kaffee"), "error.notInRound");
 
     let (mut geo, late) = joined_late(GameType::GeoBingo);
     let spot = Spot::new("123456", 0.5, 0.5, 0.0).expect("gültig");

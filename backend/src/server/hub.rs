@@ -431,6 +431,17 @@ impl Hub {
             Command::GuessAnswer { choice } => self.with_room(id, |room, player| {
                 room.guess_answer(player, &choice.unwrap_or_default())
             })?,
+            Command::ConfigurePunktlandung { clues_per_player } => {
+                let count = clues_per_player.ok_or_else(|| missing("error.punktlandung.countMissing"))?;
+                self.with_room(id, |room, player| room.configure_punktlandung(player, count))?;
+            }
+            Command::SubmitClue { clue } => {
+                self.with_room(id, |room, player| room.submit_clue(player, &clue.unwrap_or_default()))?;
+            }
+            Command::TipPosition { position } => {
+                let position = position.ok_or_else(|| missing("error.punktlandung.unknownPosition"))?;
+                self.with_room(id, |room, player| room.tip_position(player, position))?;
+            }
             Command::SkipWaiting => self.with_room(id, Room::skip_waiting)?,
             Command::NextQuestion => self.with_room(id, Room::next_question)?,
             Command::ConfigureQuizDuel { question_count } => {

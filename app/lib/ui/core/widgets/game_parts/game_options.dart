@@ -484,6 +484,27 @@ class QuizDuelOptionsView extends StatelessWidget {
   );
 }
 
+class PunktlandungOptionsView extends StatelessWidget {
+  const PunktlandungOptionsView({super.key, required this.cluesPerPlayer, required this.onCount});
+
+  final int cluesPerPlayer;
+  final ValueChanged<int> onCount;
+
+  @override
+  Widget build(BuildContext context) => SettingsGroup(
+    children: [
+      AppStepper(
+        label: texts.cluesPerPlayer,
+        value: cluesPerPlayer,
+        min: PunktlandungRules.minClues,
+        max: PunktlandungRules.maxClues,
+        onStep: onCount,
+      ),
+      Hint(texts.punktlandungScoringHint),
+    ],
+  );
+}
+
 class NobodyIsPerfectOptionsView extends StatelessWidget {
   const NobodyIsPerfectOptionsView({super.key, required this.questionCount, required this.onCount});
 

@@ -9,13 +9,14 @@ use werwolf::clock::ManualClock;
 use werwolf::game::{GameType, Phase, Room};
 
 const NAMES: [&str; 5] = ["A", "B", "C", "D", "E"];
-const LED_BY_NOBODY: [GameType; 6] = [
+const LED_BY_NOBODY: [GameType; 7] = [
     GameType::Werwolf,
     GameType::Impostor,
     GameType::Doppelgaenger,
     GameType::Tabu,
     GameType::NobodyIsPerfect,
     GameType::QuizDuel,
+    GameType::Punktlandung,
 ];
 
 fn running(clock: &Arc<ManualClock>, game: GameType) -> Room {

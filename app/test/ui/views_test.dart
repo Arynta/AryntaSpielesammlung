@@ -4,9 +4,12 @@ import 'dart:convert';
 import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/ui/games/widgets/buzzer.dart';
+import 'package:arynta/ui/games/widgets/punktlandung_dial.dart';
 import 'package:arynta/ui/core/widgets/shared.dart';
 import 'package:arynta/ui/core/widgets/widgets.dart';
 import 'package:arynta/ui/lobby/widgets/invite_qr_dialog.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -417,6 +420,112 @@ void main() {
     expect(app.link.types.last, 'nextQuestion');
   });
 
+  testWidgets('Punktlandung: Host stellt die Hinweise ein, der Hinweis geht an den Server', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['lobby_punktlandung_host']!);
+    app.controller.setSettingsOpen(true);
+    await tester.pumpAndSettle();
+    await tap(
+      tester,
+      find.byWidgetPredicate((w) => w is AppButton && w.label == '+' && (w.semanticLabel?.contains('Hinweise') ?? false)),
+    );
+    expect(app.link.sent.last, {'type': 'configurePunktlandung', 'cluesPerPlayer': 2});
+
+    app.show(fixtures['punktlandung_writing_giver']!);
+    await tester.pumpAndSettle();
+    await tap(tester, button('Hinweis geben'));
+    expect(app.controller.toast, 'Schreib zuerst einen Hinweis.');
+    await tester.enterText(find.byType(TextField), 'Kaffee');
+    await tap(tester, button('Hinweis geben'));
+    expect(app.link.sent.last, {'type': 'submitClue', 'clue': 'Kaffee'});
+  });
+
+  testWidgets('Punktlandung: Zeiger ziehen schickt erst beim Festlegen etwas ab', (tester) async {
+    final app = await pumpApp(tester);
+    final state = fixtures['punktlandung_guessing_open']!;
+    app.show(state);
+    await tester.pumpAndSettle();
+    final dial = find.byType(PunktlandungDial);
+    await tester.ensureVisible(dial);
+    await tester.pumpAndSettle();
+    final place = tester.getRect(dial);
+    Offset at(int position) => place.topLeft + pointOf(position, 120) * (place.width / 400);
+    int shown() => tester.widget<PunktlandungDial>(dial).pointers.single.position;
+
+    final finger = await tester.startGesture(at(50));
+    for (final position in [40, 30, 20]) {
+      await finger.moveTo(at(position));
+      await tester.pump();
+    }
+    await finger.up();
+    await tester.pumpAndSettle();
+    expect(shown(), 20);
+    expect(tester.getRect(dial), place, reason: 'Die Seite scrollt beim Ziehen nicht');
+    expect(app.link.types, isNot(contains('tipPosition')));
+
+    // Neue Ansicht derselben Runde, z. B. weil ein anderer getippt hat
+    app.show(state);
+    await tester.pumpAndSettle();
+    expect(shown(), 20);
+    await tap(tester, button('Zeiger festlegen'));
+    expect(app.link.sent.last, {'type': 'tipPosition', 'position': 20});
+  });
+
+  testWidgets('Punktlandung: Der Regler geht auch mit der Tastatur', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['punktlandung_guessing_open']!);
+    await tester.pumpAndSettle();
+    bool onSlider() => FocusManager.instance.primaryFocus?.context?.findAncestorWidgetOfExactType<Slider>() != null;
+    for (var i = 0; i < 20 && !onSlider(); i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+    }
+    expect(onSlider(), isTrue);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    await tap(tester, button('Zeiger festlegen'));
+    expect(app.link.sent.last, {'type': 'tipPosition', 'position': 51});
+  });
+
+  testWidgets('Punktlandung: Das Ziel sieht vor der Auflösung nur der Hinweisgeber', (tester) async {
+    final app = await pumpApp(tester);
+    int? shownTarget() => tester.widget<PunktlandungDial>(find.byType(PunktlandungDial)).target;
+    for (final (name, visible) in const [
+      ('punktlandung_writing_giver', true),
+      ('punktlandung_writing_other', false),
+      ('punktlandung_guessing_giver', true),
+      ('punktlandung_guessing_open', false),
+      ('punktlandung_reveal_guest', true),
+    ]) {
+      app.show(fixtures[name]!);
+      await tester.pumpAndSettle();
+      expect(shownTarget(), visible ? isNotNull : isNull, reason: name);
+    }
+    expect(tester.widget<PunktlandungDial>(find.byType(PunktlandungDial)).pointers, hasLength(4));
+
+    app.show(fixtures['punktlandung_reveal_host']!);
+    await tester.pumpAndSettle();
+    await tap(tester, button('Nächster Hinweis'));
+    expect(app.link.types.last, 'nextQuestion');
+  });
+
+  test('Punktlandung: Jede Stelle der Skala lässt sich treffen', () {
+    for (var position = 0; position <= PunktlandungRules.scaleEnd; position++) {
+      expect(positionAt(pointOf(position, 120)), position);
+    }
+    // Unterhalb der Mitte zählt das nähere Ende
+    expect(positionAt(const Offset(20, 235)), 0);
+    expect(positionAt(const Offset(380, 235)), PunktlandungRules.scaleEnd);
+  });
+
+  testWidgets('Älterer Server ohne Punktlandung: Lobby bleibt lesbar', (tester) async {
+    final app = await pumpApp(tester);
+    final state = {...fixtures['lobby_impostor_host']!}..remove('punktlandungSettings');
+    app.show(state);
+    await tester.pumpAndSettle();
+    expect(app.controller.room, isNotNull);
+  });
+
   testWidgets('Buzzer zählt schon beim Antippen', (tester) async {
     final app = await pumpApp(tester);
     app.show(fixtures['buzzer_player_open']!);
@@ -530,6 +639,18 @@ void main() {
     expect(find.text('Bald verfügbar'), findsOneWidget);
     await tap(tester, find.text('Geo-Bingo'));
     expect(app.link.types, isNot(contains('selectGame')));
+  });
+
+  testWidgets('Kachel ohne Bild: Der Name bricht nicht mitten im Wort um', (tester) async {
+    final app = await pumpApp(tester, size: const Size(390, 844));
+    app.show(fixtures['lobby_punktlandung_host']!);
+    await tester.pumpAndSettle();
+    final name = find.descendant(
+      of: find.byKey(const ValueKey(GameType.punktlandung)),
+      matching: find.text('Punktlandung'),
+    );
+    final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: name, matching: find.byType(RichText)));
+    expect(paragraph.getBoxesForSelection(const TextSelection(baseOffset: 0, extentOffset: 12)), hasLength(1));
   });
 
   testWidgets('Ein Spiel, das die offene Seite noch nicht kennt, fehlt nur in der Auswahl', (tester) async {

@@ -307,6 +307,38 @@ Future<void> main(List<String> args) async {
   keep('quiz_over_guest', ben);
   await act(host, ClientMessage.backToLobby());
 
+  // ---- Punktlandung ----
+  await act(host, ClientMessage.selectGame(GameType.punktlandung));
+  await act(host, ClientMessage.configurePunktlandung(1));
+  keep('lobby_punktlandung_host', host);
+  keep('lobby_punktlandung_guest', ben);
+  await readyAll();
+  await act(host, ClientMessage.start());
+  for (var round = 1; round <= all.length; round++) {
+    final giver = byId(host.room.punktlandung!.clueGiverId);
+    final guessers = all.where((c) => c != giver).toList();
+    check(giver.room.punktlandung!.target != null, 'Hinweisgeber sieht das Ziel');
+    check(guessers.every((c) => c.raw!['punktlandung']['target'] == null), 'Ziel bleibt geheim');
+    if (round == 1) keep('punktlandung_writing_giver', giver);
+    if (round == 1) keep('punktlandung_writing_other', guessers.first);
+    await act(giver, ClientMessage.submitClue('Heißer Kaffee am Morgen'));
+    if (round == 1) keep('punktlandung_guessing_open', guessers.last);
+    for (final (i, c) in guessers.indexed) {
+      await act(c, ClientMessage.tipPosition(20 + 20 * i));
+      if (round == 1 && i == 0) keep('punktlandung_guessing_confirmed', c);
+      if (round == 1 && i == 0) keep('punktlandung_guessing_giver', giver);
+    }
+    if (round < all.length) {
+      if (round == 1) keep('punktlandung_reveal_host', host);
+      if (round == 1) keep('punktlandung_reveal_guest', ben);
+      await act(host, ClientMessage.nextQuestion());
+    }
+  }
+  check(host.room.phase == Phase.result, 'Punktlandung-Ergebnis');
+  keep('punktlandung_over_host', host);
+  keep('punktlandung_over_guest', ben);
+  await act(host, ClientMessage.backToLobby());
+
   // ---- Buzzer ----
   await act(host, ClientMessage.selectGame(GameType.buzzer));
   await act(host, ClientMessage.configureBuzzer(false));

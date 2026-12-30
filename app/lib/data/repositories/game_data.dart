@@ -214,6 +214,7 @@ const minPlayers = {
   GameType.tabu: 4,
   GameType.nobodyIsPerfect: 3,
   GameType.quizDuel: 2,
+  GameType.punktlandung: 3,
   GameType.buzzer: 2,
   GameType.geoBingo: 2,
 };
@@ -248,6 +249,17 @@ abstract final class QuizDuelRules {
   static const minQuestions = 5;
   static const maxQuestions = 30;
   static const defaultQuestions = 10;
+}
+
+// Gleiche Werte wie im Backend (PunktlandungOptions, ZONES)
+abstract final class PunktlandungRules {
+  static const minClues = 1;
+  static const maxClues = 3;
+  static const maxClueLength = 40;
+  static const scaleEnd = 100;
+
+  /// Größter Abstand zum Ziel und die Punkte dafür, das Beste zuerst.
+  static const zones = [(farthest: 3, points: 4), (farthest: 9, points: 3), (farthest: 15, points: 2)];
 }
 
 /// Lokal kann man das Quiz-Duell auch allein spielen.

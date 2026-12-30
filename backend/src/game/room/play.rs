@@ -6,8 +6,9 @@ use rand::seq::SliceRandom;
 
 use crate::error::{GameError, GameResult};
 use crate::game::{
-    BuzzerGame, Game, GameType, GeoBingoGame, ImpostorGame, NobodyIsPerfectGame, PlayerId, QuizDuelGame, SecretWord,
-    Spot, StreetViewSource, TabuGame, WerwolfGame, geo_bingo, questions, quiz_questions,
+    BuzzerGame, Game, GameType, GeoBingoGame, ImpostorGame, NobodyIsPerfectGame, PlayerId, PunktlandungGame,
+    QuizDuelGame, SecretWord, Spot, StreetViewSource, TabuGame, WerwolfGame, geo_bingo, opposite_pairs, questions,
+    quiz_questions,
 };
 use crate::i18n::{Language, Text};
 
@@ -36,8 +37,8 @@ impl Room {
         Ok(())
     }
 
-    /// Impostor: neue Runde mit neuem Wort. Tabu, Nobody is Perfect, Quiz-Duell: neues Spiel. Alles erst,
-    /// wenn alle bereit sind.
+    /// Impostor: neue Runde mit neuem Wort. Tabu, Nobody is Perfect, Quiz-Duell, Punktlandung: neues Spiel.
+    /// Alles erst, wenn alle bereit sind.
     pub fn next_round(&mut self, requester: &PlayerId, rng: &mut impl Rng) -> GameResult {
         self.require_host(requester)?;
         let Some(finished) = self.game.as_ref().filter(|game| game.between_rounds()) else {
@@ -48,6 +49,7 @@ impl Room {
             Game::Tabu(_) => (GameType::Tabu, 1),
             Game::NobodyIsPerfect(_) => (GameType::NobodyIsPerfect, 1),
             Game::QuizDuel(_) => (GameType::QuizDuel, 1),
+            Game::Punktlandung(_) => (GameType::Punktlandung, 1),
             Game::GeoBingo(game) => (GameType::GeoBingo, game.round() + 1),
             Game::Werwolf(_) | Game::Buzzer(_) => return Err(GameError::new("error.room.notNow")),
         };
@@ -171,11 +173,26 @@ impl Room {
         }
     }
 
-    // ---- Nobody is Perfect und Quiz-Duell ------------------------------
+    // ---- Nobody is Perfect, Quiz-Duell und Punktlandung ----------------
 
     pub fn submit_answer(&mut self, requester: &PlayerId, answer: &str) -> GameResult {
         self.require(requester)?;
         running!(self, NobodyIsPerfect)?.submit_answer(requester, answer, &self.players)?;
+        self.touch();
+        Ok(())
+    }
+
+    pub fn submit_clue(&mut self, requester: &PlayerId, clue: &str) -> GameResult {
+        self.require(requester)?;
+        running!(self, Punktlandung)?.submit_clue(requester, clue)?;
+        self.touch();
+        Ok(())
+    }
+
+    /// Den Zeiger auf der Skala setzen, 0 ist ganz links und 100 ganz rechts.
+    pub fn tip_position(&mut self, requester: &PlayerId, position: i32) -> GameResult {
+        self.require(requester)?;
+        running!(self, Punktlandung)?.tip(requester, position, &self.players)?;
         self.touch();
         Ok(())
     }
@@ -197,6 +214,7 @@ impl Room {
         match &mut self.game {
             Some(Game::NobodyIsPerfect(game)) => game.skip_waiting()?,
             Some(Game::QuizDuel(game)) => game.skip_waiting()?,
+            Some(Game::Punktlandung(game)) => game.skip_waiting()?,
             _ => return Err(GameError::new("error.room.notNow")),
         }
         self.touch();
@@ -208,6 +226,7 @@ impl Room {
         match &mut self.game {
             Some(Game::NobodyIsPerfect(game)) => game.next_question()?,
             Some(Game::QuizDuel(game)) => game.next_question()?,
+            Some(Game::Punktlandung(game)) => game.next_round()?,
             _ => return Err(GameError::new("error.room.notNow")),
         }
         self.touch();
@@ -364,7 +383,11 @@ impl Room {
                 .problem(playing)
                 .or_else(|| self.custom_impostor_word_missing().then(impostor_word_missing)),
             GameType::Tabu => self.tabu_problem(),
-            GameType::NobodyIsPerfect | GameType::QuizDuel | GameType::Buzzer | GameType::GeoBingo => None,
+            GameType::NobodyIsPerfect
+            | GameType::QuizDuel
+            | GameType::Punktlandung
+            | GameType::Buzzer
+            | GameType::GeoBingo => None,
         };
         if settings_problem.is_some() {
             return settings_problem;
@@ -390,7 +413,11 @@ impl Room {
             GameType::Impostor | GameType::Doppelgaenger => self.custom_word.is_some(),
             GameType::Werwolf => self.werwolf_host_is_game_master,
             GameType::Buzzer => true,
-            GameType::Tabu | GameType::NobodyIsPerfect | GameType::QuizDuel | GameType::GeoBingo => false,
+            GameType::Tabu
+            | GameType::NobodyIsPerfect
+            | GameType::QuizDuel
+            | GameType::Punktlandung
+            | GameType::GeoBingo => false,
         }
     }
 
@@ -448,6 +475,12 @@ impl Room {
                     rng,
                 );
                 Game::QuizDuel(Box::new(QuizDuelGame::new(participants, picked, rng)?))
+            }
+            GameType::Punktlandung => {
+                let count = self.punktlandung_options.clues_per_player() * participants.len();
+                let picked = opposite_pairs::pick(self.content_language(), count, &self.used_opposite_pairs, rng);
+                remember(&mut self.used_opposite_pairs, picked.iter().map(|p| p.left.clone()));
+                Game::Punktlandung(Box::new(PunktlandungGame::new(participants, picked, rng)?))
             }
             GameType::Buzzer => Game::Buzzer(BuzzerGame::new(participants, self.buzzer_lockout)),
             GameType::GeoBingo => Game::GeoBingo(self.new_geo_bingo(participants, round, rng)),

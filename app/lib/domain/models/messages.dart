@@ -133,6 +133,10 @@ class ClientMessage {
     : this._('configureNobodyIsPerfect', {'questionCount': questionCount});
   ClientMessage.submitAnswer(String answer) : this._('submitAnswer', {'answer': answer});
   ClientMessage.guessAnswer(String choice) : this._('guessAnswer', {'choice': choice});
+  ClientMessage.configurePunktlandung(int cluesPerPlayer)
+    : this._('configurePunktlandung', {'cluesPerPlayer': cluesPerPlayer});
+  ClientMessage.submitClue(String clue) : this._('submitClue', {'clue': clue});
+  ClientMessage.tipPosition(int position) : this._('tipPosition', {'position': position});
   ClientMessage.skipWaiting() : this._('skipWaiting');
   ClientMessage.nextQuestion() : this._('nextQuestion');
   ClientMessage.configureQuizDuel(int questionCount)

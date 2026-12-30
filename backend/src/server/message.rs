@@ -89,6 +89,16 @@ pub(super) enum Command {
         /// Buchstabe der Antwort.
         choice: Option<String>,
     },
+    ConfigurePunktlandung {
+        clues_per_player: Option<i32>,
+    },
+    SubmitClue {
+        clue: Option<String>,
+    },
+    TipPosition {
+        /// Stelle auf der Skala, 0 ist ganz links und 100 ganz rechts.
+        position: Option<i32>,
+    },
     SkipWaiting,
     NextQuestion,
     ConfigureQuizDuel {

@@ -8,6 +8,7 @@ enum GameType {
   tabu('TABU'),
   nobodyIsPerfect('NOBODY_IS_PERFECT'),
   quizDuel('QUIZ_DUEL'),
+  punktlandung('PUNKTLANDUNG'),
   buzzer('BUZZER'),
   geoBingo('GEO_BINGO');
 

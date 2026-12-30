@@ -55,7 +55,7 @@ Servers, Spielinhalte und die Rechtsseiten.
 
 ### 1.4 Spielinhalte in der Sprache der Spielleitung
 
-- **Entscheidung:** Wörter, Tabu-Karten, Nobody-is-Perfect- und Quiz-Fragen sowie Geo-Bingo-Motive
+- **Entscheidung:** Wörter, Tabu-Karten, Nobody-is-Perfect- und Quiz-Fragen, Gegensätze der Punktlandung sowie Geo-Bingo-Motive
   und -Orte kommen beim Spielstart in der Sprache des Hosts. Oberfläche, Hinweise und Werwolf-Rollen folgen
   dagegen dem eigenen Handy.
 - **Grund:** Beim Impostor müssen alle dasselbe Wort haben, und bei Tabu wird am Tisch in einer Sprache
@@ -777,3 +777,43 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   bleiben. Nach einem Handywechsel gibt man den Namen neu ein.
 - **Texte aus Satzteilen:** `app/test/l10n/texts_test.dart` prüft, dass Deutsch und Englisch an denselben Stellen
   Leerzeichen haben. Auf Englisch stand sonst „Anna andBen“ da.
+
+## 15. Punktlandung
+
+### 15.1 Regeln
+
+- **Entscheidung:**
+  - Reihum gibt jeder 1 bis 3 Hinweise, voreingestellt sind 2. Die Reihenfolge ist zufällig.
+  - Die Skala geht von 0 bis 100. Abstand zum Ziel bis 3: 4 Punkte, bis 9: 3 Punkte, bis 15: 2 Punkte.
+  - Wer den Hinweis gibt, bekommt den gerundeten Durchschnitt der anderen.
+  - Schreibt jemand keinen Hinweis, kann die Spielleitung ihn überspringen. Die Runde entfällt dann.
+- **Grund:** Durch den Durchschnitt lohnt sich ein guter Hinweis, egal wie viele mitspielen.
+- **Wo im Code:** `backend/src/game/punktlandung.rs`, `backend/games/punktlandung-pairs*.json`,
+  `app/lib/ui/games/widgets/punktlandung.dart`.
+- **Achtung:**
+  - Die Grenzen und Streifen stehen im Server (`PunktlandungOptions`, `ZONES`) und in der App
+    (`PunktlandungRules` in `game_data.dart`). Beim Ändern beide anpassen.
+  - Das Ziel bekommt vor der Auflösung nur der Hinweisgeber geschickt, die Zeiger der anderen niemand.
+  - Haben alle anderen getippt und verliert der Letzte die Verbindung, wird sofort aufgelöst, wie bei
+    Nobody is Perfect und Quiz-Duell.
+  - Ob ein Hinweis gegen die Regeln ist (Zahl, Wort von der Skala), prüft der Server nicht. Das klärt der Tisch.
+
+### 15.2 Selbst gezeichnete Skala
+
+- **Entscheidung:** Die Skala ist im Code gezeichnet, ohne Bilddatei. Den Zeiger zieht man auf der Scheibe oder
+  stellt ihn am Regler darunter. Erst „Zeiger festlegen“ schickt ihn ab.
+- **Grund:** Die Zeichnung ist in jeder Größe scharf und lädt nichts nach. Der Regler geht auch mit Tastatur und
+  Vorlesefunktion. Ein Zeiger, der live übertragen wird, würde das Tageslimit unnötig belasten.
+- **Wo im Code:** `app/lib/ui/games/widgets/punktlandung_dial.dart`.
+- **Achtung:**
+  - Die Idee ähnelt dem Brettspiel „Wavelength“. Name, Zeichnung und Gegensätze sind eigene, Bilder oder Karten
+    von dort nicht übernehmen.
+  - Bei großer Schrift stehen die Texte unter der Scheibe statt darin.
+
+### 15.3 Neue Spiele und noch offene Seiten
+
+- **Entscheidung:** Die App lässt Spiele weg, die sie nicht kennt (`GameType.knows`), und kommt mit einem Server
+  ohne Punktlandung zurecht.
+- **Grund:** Server und Webseite gehen nicht im selben Moment online. Vorher konnte eine noch offene Seite die ganze
+  Lobby nicht mehr lesen, sobald der Server ein neues Spiel anbot.
+- **Achtung:** Wählt die Spielleitung das neue Spiel, muss eine alte Seite trotzdem neu geladen werden.

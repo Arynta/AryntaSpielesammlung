@@ -1,6 +1,6 @@
 {
  "lobby_impostor_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -43,6 +43,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -161,6 +168,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -239,11 +249,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_impostor_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -286,6 +297,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -404,6 +422,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -482,11 +503,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "impostor_word_crew": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -570,6 +592,196 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "WORD",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p2",
+   "name": "Ben",
+   "host": false,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": {
+   "part": "CREW",
+   "word": "Krokodil",
+   "category": "Tiere",
+   "fellowImpostors": [],
+   "startPlayerId": "p2",
+   "gameMasterId": null,
+   "participantIds": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "votedIds": [],
+   "yourVote": null,
+   "result": null
+  },
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": null,
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "impostor_word_impostor": {
+  "code": "PNS4",
+  "game": "IMPOSTOR",
+  "games": [
+   {
+    "type": "IMPOSTOR",
+    "name": "Impostor",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "SEHERIN"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 60,
+   "autoTeams": true,
+   "teamCount": 2,
+   "targetScore": 30,
+   "teams": [
+    [],
+    []
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 8
+  },
+  "quizDuelSettings": {
+   "questionCount": 10,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "history",
+    "geography",
+    "science",
+    "biology",
+    "space",
+    "literature",
+    "art",
+    "society",
+    "everyday"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -645,194 +857,11 @@
   },
   "werwolf": null,
   "impostor": {
-   "part": "CREW",
-   "word": "Hamster",
-   "category": "Tiere",
-   "fellowImpostors": [],
-   "startPlayerId": "p1",
-   "gameMasterId": null,
-   "participantIds": [
-    "p1",
-    "p2",
-    "p3",
-    "p4",
-    "p5"
-   ],
-   "votedIds": [],
-   "yourVote": null,
-   "result": null
-  },
-  "tabu": null,
-  "nobodyIsPerfect": null,
-  "quizDuel": null,
-  "buzzer": null,
-  "geoBingo": null
- },
- "impostor_word_impostor": {
-  "code": "B9G5",
-  "game": "IMPOSTOR",
-  "games": [
-   {
-    "type": "IMPOSTOR",
-    "name": "Impostor",
-    "description": "",
-    "minPlayers": 3,
-    "locked": false
-   }
-  ],
-  "impostorSettings": {
-   "impostorSeesCategory": true,
-   "customWordSet": false,
-   "customWord": null,
-   "customImpostorWord": null,
-   "allCategories": [],
-   "categoryNames": [],
-   "selectedCategories": [
-    "animals",
-    "places"
-   ],
-   "impostorCount": 1,
-   "maxImpostorCount": 5,
-   "randomStartPlayer": true,
-   "impostorsSeeEachOther": true,
-   "impostorWordDistance": "pair"
-  },
-  "werwolfSettings": {
-   "werewolfCount": null,
-   "effectiveWerewolfCount": 1,
-   "allRoles": [],
-   "selectedRoles": [
-    "SEHERIN"
-   ],
-   "hostIsGameMaster": false
-  },
-  "tabuSettings": {
-   "allCategories": [],
-   "categoryNames": [],
-   "selectedCategories": [
-    "animals",
-    "food",
-    "places",
-    "jobs",
-    "household",
-    "sports",
-    "vehicles",
-    "nature",
-    "leisure",
-    "clothing",
-    "body",
-    "school",
-    "fantasy",
-    "everyday"
-   ],
-   "turnSeconds": 60,
-   "autoTeams": true,
-   "teamCount": 2,
-   "targetScore": 30,
-   "teams": [
-    [],
-    []
-   ]
-  },
-  "nobodyIsPerfectSettings": {
-   "questionCount": 8
-  },
-  "quizDuelSettings": {
-   "questionCount": 10,
-   "allCategories": [],
-   "categoryNames": [],
-   "selectedCategories": [
-    "rivers",
-    "history",
-    "geography",
-    "science",
-    "biology",
-    "space",
-    "literature",
-    "art",
-    "society",
-    "everyday"
-   ]
-  },
-  "buzzerSettings": {
-   "lockout": true
-  },
-  "geoBingoSettings": {
-   "minutes": 10,
-   "minMinutes": 5,
-   "maxMinutes": 30,
-   "size": 3,
-   "minSize": 3,
-   "maxSize": 6,
-   "motifs": [],
-   "maxMotifs": 36,
-   "maxMotifLength": 30
-  },
-  "playerLimit": {
-   "value": 8,
-   "min": 5,
-   "max": 20
-  },
-  "phase": "WORD",
-  "round": 1,
-  "hostId": "p1",
-  "players": [
-   {
-    "id": "p1",
-    "name": "Anna",
-    "alive": true,
-    "connected": true,
-    "ready": false,
-    "waiting": false
-   },
-   {
-    "id": "p2",
-    "name": "Ben",
-    "alive": true,
-    "connected": true,
-    "ready": false,
-    "waiting": false
-   },
-   {
-    "id": "p3",
-    "name": "Cem",
-    "alive": true,
-    "connected": true,
-    "ready": false,
-    "waiting": false
-   },
-   {
-    "id": "p4",
-    "name": "Dana",
-    "alive": true,
-    "connected": true,
-    "ready": false,
-    "waiting": false
-   },
-   {
-    "id": "p5",
-    "name": "Elif",
-    "alive": true,
-    "connected": true,
-    "ready": false,
-    "waiting": false
-   }
-  ],
-  "canStart": false,
-  "startHint": null,
-  "you": {
-   "id": "p4",
-   "name": "Dana",
-   "host": false,
-   "ready": false
-  },
-  "werwolf": null,
-  "impostor": {
    "part": "IMPOSTOR",
    "word": null,
    "category": "Tiere",
    "fellowImpostors": [],
-   "startPlayerId": "p1",
+   "startPlayerId": "p2",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -848,11 +877,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "impostor_voting": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -936,6 +966,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -1004,18 +1037,18 @@
   "canStart": false,
   "startHint": null,
   "you": {
-   "id": "p1",
-   "name": "Anna",
-   "host": true,
+   "id": "p2",
+   "name": "Ben",
+   "host": false,
    "ready": false
   },
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Hamster",
+   "word": "Krokodil",
    "category": "Tiere",
    "fellowImpostors": [],
-   "startPlayerId": "p1",
+   "startPlayerId": "p2",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -1025,19 +1058,20 @@
     "p5"
    ],
    "votedIds": [
-    "p1"
+    "p2"
    ],
-   "yourVote": "p4",
+   "yourVote": "p1",
    "result": null
   },
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "impostor_result_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1121,6 +1155,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -1196,11 +1233,11 @@
   },
   "werwolf": null,
   "impostor": {
-   "part": "CREW",
-   "word": "Hamster",
+   "part": "IMPOSTOR",
+   "word": null,
    "category": "Tiere",
    "fellowImpostors": [],
-   "startPlayerId": "p1",
+   "startPlayerId": "p2",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -1210,43 +1247,43 @@
     "p5"
    ],
    "votedIds": [
-    "p1",
     "p2",
+    "p1",
     "p3",
     "p4",
     "p5"
    ],
-   "yourVote": "p4",
+   "yourVote": "p2",
    "result": {
     "impostorIds": [
-     "p4"
+     "p1"
     ],
     "impostorNames": [
-     "Dana"
+     "Anna"
     ],
-    "word": "Hamster",
+    "word": "Krokodil",
     "impostorWord": null,
     "category": "Tiere",
     "impostorCaught": true,
     "votes": [
      {
-      "playerId": "p4",
-      "name": "Dana",
-      "votes": 4
-     },
-     {
       "playerId": "p1",
       "name": "Anna",
-      "votes": 1
+      "votes": 4
      },
      {
       "playerId": "p2",
       "name": "Ben",
-      "votes": 0
+      "votes": 1
      },
      {
       "playerId": "p3",
       "name": "Cem",
+      "votes": 0
+     },
+     {
+      "playerId": "p4",
+      "name": "Dana",
       "votes": 0
      },
      {
@@ -1258,8 +1295,8 @@
     "scores": [
      {
       "playerId": "p1",
-      "score": 1,
-      "gained": 1
+      "score": 0,
+      "gained": 0
      },
      {
       "playerId": "p2",
@@ -1273,8 +1310,8 @@
      },
      {
       "playerId": "p4",
-      "score": 0,
-      "gained": 0
+      "score": 1,
+      "gained": 1
      },
      {
       "playerId": "p5",
@@ -1287,11 +1324,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "impostor_result_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1375,6 +1413,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -1451,10 +1492,10 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Hamster",
+   "word": "Krokodil",
    "category": "Tiere",
    "fellowImpostors": [],
-   "startPlayerId": "p1",
+   "startPlayerId": "p2",
    "gameMasterId": null,
    "participantIds": [
     "p1",
@@ -1464,43 +1505,43 @@
     "p5"
    ],
    "votedIds": [
-    "p1",
     "p2",
+    "p1",
     "p3",
     "p4",
     "p5"
    ],
-   "yourVote": "p4",
+   "yourVote": "p1",
    "result": {
     "impostorIds": [
-     "p4"
+     "p1"
     ],
     "impostorNames": [
-     "Dana"
+     "Anna"
     ],
-    "word": "Hamster",
+    "word": "Krokodil",
     "impostorWord": null,
     "category": "Tiere",
     "impostorCaught": true,
     "votes": [
      {
-      "playerId": "p4",
-      "name": "Dana",
-      "votes": 4
-     },
-     {
       "playerId": "p1",
       "name": "Anna",
-      "votes": 1
+      "votes": 4
      },
      {
       "playerId": "p2",
       "name": "Ben",
-      "votes": 0
+      "votes": 1
      },
      {
       "playerId": "p3",
       "name": "Cem",
+      "votes": 0
+     },
+     {
+      "playerId": "p4",
+      "name": "Dana",
       "votes": 0
      },
      {
@@ -1512,8 +1553,8 @@
     "scores": [
      {
       "playerId": "p1",
-      "score": 1,
-      "gained": 1
+      "score": 0,
+      "gained": 0
      },
      {
       "playerId": "p2",
@@ -1527,8 +1568,8 @@
      },
      {
       "playerId": "p4",
-      "score": 0,
-      "gained": 0
+      "score": 1,
+      "gained": 1
      },
      {
       "playerId": "p5",
@@ -1541,11 +1582,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "waiting_between_rounds": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1629,6 +1671,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -1715,11 +1760,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_impostor_custom_word": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -1762,6 +1808,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -1881,6 +1934,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -1958,11 +2014,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "impostor_game_master": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -2046,6 +2103,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -2125,7 +2185,7 @@
    "word": "Leuchtturm",
    "category": null,
    "fellowImpostors": [],
-   "startPlayerId": "p4",
+   "startPlayerId": "p2",
    "gameMasterId": "p1",
    "participantIds": [
     "p2",
@@ -2140,11 +2200,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "impostor_voting_game_master": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "IMPOSTOR",
   "games": [
    {
@@ -2229,6 +2290,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -2307,7 +2371,7 @@
    "word": "Leuchtturm",
    "category": null,
    "fellowImpostors": [],
-   "startPlayerId": "p4",
+   "startPlayerId": "p2",
    "gameMasterId": "p1",
    "participantIds": [
     "p2",
@@ -2322,11 +2386,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_doppelgaenger_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "DOPPELGAENGER",
   "games": [
    {
@@ -2369,6 +2434,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -2488,6 +2560,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -2565,11 +2640,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "doppelgaenger_word": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "DOPPELGAENGER",
   "games": [
    {
@@ -2653,6 +2729,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -2729,8 +2808,8 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Whirlpool",
-   "category": "Orte",
+   "word": "Kaninchen",
+   "category": "Tiere",
    "fellowImpostors": [],
    "startPlayerId": "p3",
    "gameMasterId": null,
@@ -2748,11 +2827,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "doppelgaenger_result_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "DOPPELGAENGER",
   "games": [
    {
@@ -2837,6 +2917,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -2912,8 +2995,8 @@
   "werwolf": null,
   "impostor": {
    "part": "CREW",
-   "word": "Sauna",
-   "category": "Orte",
+   "word": "Hase",
+   "category": "Tiere",
    "fellowImpostors": [],
    "startPlayerId": "p3",
    "gameMasterId": null,
@@ -2939,9 +3022,9 @@
     "impostorNames": [
      "Ben"
     ],
-    "word": "Sauna",
-    "impostorWord": "Whirlpool",
-    "category": "Orte",
+    "word": "Hase",
+    "impostorWord": "Kaninchen",
+    "category": "Tiere",
     "impostorCaught": false,
     "votes": [
      {
@@ -2973,7 +3056,7 @@
     "scores": [
      {
       "playerId": "p1",
-      "score": 2,
+      "score": 1,
       "gained": 1
      },
      {
@@ -2988,7 +3071,7 @@
      },
      {
       "playerId": "p4",
-      "score": 0,
+      "score": 1,
       "gained": 0
      },
      {
@@ -3002,11 +3085,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_doppelgaenger_custom_words": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "DOPPELGAENGER",
   "games": [
    {
@@ -3049,6 +3133,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -3168,6 +3259,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -3245,11 +3339,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_werwolf_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -3292,6 +3387,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -3517,6 +3619,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -3595,11 +3700,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_werwolf_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -3642,6 +3748,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -3867,6 +3980,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -3945,11 +4061,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "werwolf_night_game_master": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -4035,6 +4152,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -4112,7 +4232,7 @@
    "role": null,
    "knownWolves": [],
    "leftoverRoles": [
-    "Werwolf",
+    "Dorfbewohner",
     "Dieb"
    ],
    "overview": [
@@ -4131,22 +4251,22 @@
      "playerId": "p3",
      "playerName": "Cem",
      "role": {
-      "id": "SEHERIN",
-      "name": "Seherin",
-      "team": "DORF",
-      "teamName": "Das Dorf",
-      "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+      "id": "WERWOLF",
+      "name": "Werwolf",
+      "team": "WOELFE",
+      "teamName": "Die Werwölfe",
+      "description": "Du wachst nachts auf und tötest gemeinsam mit den anderen Wölfen einen Dorfbewohner."
      }
     },
     {
      "playerId": "p4",
      "playerName": "Dana",
      "role": {
-      "id": "DORFBEWOHNER",
-      "name": "Dorfbewohner",
+      "id": "SEHERIN",
+      "name": "Seherin",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
+      "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
      }
     },
     {
@@ -4174,7 +4294,7 @@
      "name": "Seherin",
      "task": "Zeigt auf einen Spieler und erfährt, wer er ist.",
      "playerNames": [
-      "Cem"
+      "Dana"
      ],
      "dead": false
     },
@@ -4182,7 +4302,9 @@
      "roleId": "WERWOLF",
      "name": "Die Werwölfe",
      "task": "Wachen zusammen auf und einigen sich auf ein Opfer.",
-     "playerNames": [],
+     "playerNames": [
+      "Cem"
+     ],
      "dead": false
     }
    ]
@@ -4191,11 +4313,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "werwolf_night_player": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -4280,6 +4403,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -4371,11 +4497,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "werwolf_day_game_master": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -4460,6 +4587,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -4538,7 +4668,7 @@
    "role": null,
    "knownWolves": [],
    "leftoverRoles": [
-    "Werwolf",
+    "Dorfbewohner",
     "Dieb"
    ],
    "overview": [
@@ -4557,22 +4687,22 @@
      "playerId": "p3",
      "playerName": "Cem",
      "role": {
-      "id": "SEHERIN",
-      "name": "Seherin",
-      "team": "DORF",
-      "teamName": "Das Dorf",
-      "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+      "id": "WERWOLF",
+      "name": "Werwolf",
+      "team": "WOELFE",
+      "teamName": "Die Werwölfe",
+      "description": "Du wachst nachts auf und tötest gemeinsam mit den anderen Wölfen einen Dorfbewohner."
      }
     },
     {
      "playerId": "p4",
      "playerName": "Dana",
      "role": {
-      "id": "DORFBEWOHNER",
-      "name": "Dorfbewohner",
+      "id": "SEHERIN",
+      "name": "Seherin",
       "team": "DORF",
       "teamName": "Das Dorf",
-      "description": "Du hast keine besonderen Fähigkeiten. Entlarve die Werwölfe durch Logik und Diskussion."
+      "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
      }
     },
     {
@@ -4593,11 +4723,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "werwolf_day_player": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -4682,6 +4813,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -4773,11 +4907,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "werwolf_day_dead": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -4862,6 +4997,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -4938,11 +5076,11 @@
   "werwolf": {
    "gameMaster": false,
    "role": {
-    "id": "SEHERIN",
-    "name": "Seherin",
-    "team": "DORF",
-    "teamName": "Das Dorf",
-    "description": "Du darfst jede Nacht die wahre Identität eines Spielers erfahren."
+    "id": "WERWOLF",
+    "name": "Werwolf",
+    "team": "WOELFE",
+    "teamName": "Die Werwölfe",
+    "description": "Du wachst nachts auf und tötest gemeinsam mit den anderen Wölfen einen Dorfbewohner."
    },
    "knownWolves": [],
    "leftoverRoles": [],
@@ -4953,11 +5091,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "waiting_werwolf": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -5042,6 +5181,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -5128,11 +5270,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "werwolf_night_wolf": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "WERWOLF",
   "games": [
    {
@@ -5217,6 +5360,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -5284,8 +5430,8 @@
   "canStart": false,
   "startHint": null,
   "you": {
-   "id": "p2",
-   "name": "Ben",
+   "id": "p5",
+   "name": "Elif",
    "host": false,
    "ready": false
   },
@@ -5307,11 +5453,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_tabu_teams_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -5354,6 +5501,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -5480,6 +5634,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -5558,11 +5715,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_tabu_teams_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -5605,6 +5763,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -5732,6 +5897,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -5809,11 +5977,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_ready_explainer": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -5904,6 +6073,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -6014,11 +6186,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_ready_watcher": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -6109,6 +6282,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -6219,11 +6395,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_ready_other": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -6314,6 +6491,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -6424,11 +6604,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_turn_explainer": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -6519,6 +6700,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -6619,32 +6803,32 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 0,
-   "remainingMs": 179989,
+   "remainingMs": 179990,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": {
-    "word": "Zeugnis",
+    "word": "Popcorn",
     "forbidden": [
-     "Noten",
-     "Schule",
-     "Schuljahr",
-     "Eltern",
-     "Ferien"
+     "Kino",
+     "Mais",
+     "platzen",
+     "süß",
+     "salzig"
     ]
    },
    "turnResults": [
     {
-     "word": "Zirkus",
+     "word": "Eule",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Sandburg",
+     "word": "Bäckerei",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Wasserpistole",
+     "word": "Frühstück",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -6654,11 +6838,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_turn_watcher": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -6749,6 +6934,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -6849,32 +7037,32 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 1,
-   "remainingMs": 179988,
+   "remainingMs": 179990,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": {
-    "word": "Zeugnis",
+    "word": "Popcorn",
     "forbidden": [
-     "Noten",
-     "Schule",
-     "Schuljahr",
-     "Eltern",
-     "Ferien"
+     "Kino",
+     "Mais",
+     "platzen",
+     "süß",
+     "salzig"
     ]
    },
    "turnResults": [
     {
-     "word": "Zirkus",
+     "word": "Eule",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Sandburg",
+     "word": "Bäckerei",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Wasserpistole",
+     "word": "Frühstück",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -6884,11 +7072,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_turn_guesser": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -6979,6 +7168,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -7079,23 +7271,23 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 0,
-   "remainingMs": 179988,
+   "remainingMs": 179990,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": null,
    "turnResults": [
     {
-     "word": "Zirkus",
+     "word": "Eule",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Sandburg",
+     "word": "Bäckerei",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Wasserpistole",
+     "word": "Frühstück",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -7105,11 +7297,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_turn_other": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -7200,6 +7393,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -7300,23 +7496,23 @@
    "explainerId": "p1",
    "watcherId": "p2",
    "yourTeam": 1,
-   "remainingMs": 179988,
+   "remainingMs": 179990,
    "turnSeconds": 180,
    "targetScore": 10,
    "card": null,
    "turnResults": [
     {
-     "word": "Zirkus",
+     "word": "Eule",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Sandburg",
+     "word": "Bäckerei",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Wasserpistole",
+     "word": "Frühstück",
      "outcome": "BUZZED",
      "scoringTeam": null
     }
@@ -7326,11 +7522,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_over_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -7421,6 +7618,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -7528,19 +7728,29 @@
    "turnResults": [],
    "lastTurn": [
     {
-     "word": "Zirkus",
+     "word": "Eule",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Sandburg",
+     "word": "Bäckerei",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Wasserpistole",
+     "word": "Frühstück",
      "outcome": "BUZZED",
      "scoringTeam": null
+    },
+    {
+     "word": "Popcorn",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Tornado",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
     },
     {
      "word": "Zeugnis",
@@ -7548,42 +7758,32 @@
      "scoringTeam": 0
     },
     {
-     "word": "Säge",
+     "word": "Eichhörnchen",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Storch",
+     "word": "Morgentau",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Kellner",
+     "word": "Eiffelturm",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Rucksack",
+     "word": "Zirkus",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Nase",
+     "word": "Murmel",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Hund",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Golf",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Schere",
+     "word": "Schlüssel",
      "outcome": "CORRECT",
      "scoringTeam": 0
     }
@@ -7592,11 +7792,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "tabu_over_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "TABU",
   "games": [
    {
@@ -7687,6 +7888,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -7794,19 +7998,29 @@
    "turnResults": [],
    "lastTurn": [
     {
-     "word": "Zirkus",
+     "word": "Eule",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Sandburg",
+     "word": "Bäckerei",
      "outcome": "SKIPPED",
      "scoringTeam": null
     },
     {
-     "word": "Wasserpistole",
+     "word": "Frühstück",
      "outcome": "BUZZED",
      "scoringTeam": null
+    },
+    {
+     "word": "Popcorn",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
+    },
+    {
+     "word": "Tornado",
+     "outcome": "CORRECT",
+     "scoringTeam": 0
     },
     {
      "word": "Zeugnis",
@@ -7814,42 +8028,32 @@
      "scoringTeam": 0
     },
     {
-     "word": "Säge",
+     "word": "Eichhörnchen",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Storch",
+     "word": "Morgentau",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Kellner",
+     "word": "Eiffelturm",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Rucksack",
+     "word": "Zirkus",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Nase",
+     "word": "Murmel",
      "outcome": "CORRECT",
      "scoringTeam": 0
     },
     {
-     "word": "Hund",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Golf",
-     "outcome": "CORRECT",
-     "scoringTeam": 0
-    },
-    {
-     "word": "Schere",
+     "word": "Schlüssel",
      "outcome": "CORRECT",
      "scoringTeam": 0
     }
@@ -7858,11 +8062,12 @@
   },
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_nobody_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -7905,6 +8110,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -8002,6 +8214,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -8080,11 +8295,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_nobody_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -8127,6 +8343,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -8225,6 +8448,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -8302,11 +8528,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "nobody_writing_submitted": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -8397,6 +8624,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -8476,7 +8706,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist ein Lorbass?",
+   "question": "Wie nennt man den Punkt auf dem i?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -8523,11 +8753,12 @@
    ]
   },
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "nobody_writing_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -8619,6 +8850,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -8697,7 +8931,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist ein Lorbass?",
+   "question": "Wie nennt man den Punkt auf dem i?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -8744,11 +8978,12 @@
    ]
   },
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "nobody_guessing": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -8839,6 +9074,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -8918,7 +9156,7 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist ein Lorbass?",
+   "question": "Wie nennt man den Punkt auf dem i?",
    "answer": null,
    "participantIds": [
     "p1",
@@ -8938,23 +9176,23 @@
    "choices": [
     {
      "id": "A",
-     "text": "Ein Lümmel oder Taugenichts (ostpreußisch)"
-    },
-    {
-     "id": "B",
-     "text": "Erfunden von Dana 1"
-    },
-    {
-     "id": "C",
-     "text": "Erfunden von Ben 1"
-    },
-    {
-     "id": "D",
      "text": "Erfunden von Elif 1"
     },
     {
-     "id": "E",
+     "id": "B",
      "text": "Erfunden von Cem 1"
+    },
+    {
+     "id": "C",
+     "text": "Erfunden von Dana 1"
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Ben 1"
+    },
+    {
+     "id": "E",
+     "text": "Tüttel"
     },
     {
      "id": "F",
@@ -8965,7 +9203,7 @@
    "guessedIds": [
     "p1"
    ],
-   "yourGuess": "C",
+   "yourGuess": "D",
    "reveal": [],
    "scores": [
     {
@@ -8996,11 +9234,12 @@
    ]
   },
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "nobody_reveal_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -9092,6 +9331,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -9170,8 +9412,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist ein Lorbass?",
-   "answer": "Ein Lümmel oder Taugenichts (ostpreußisch)",
+   "question": "Wie nennt man den Punkt auf dem i?",
+   "answer": "Tüttel",
    "participantIds": [
     "p1",
     "p2",
@@ -9190,23 +9432,23 @@
    "choices": [
     {
      "id": "A",
-     "text": "Ein Lümmel oder Taugenichts (ostpreußisch)"
-    },
-    {
-     "id": "B",
-     "text": "Erfunden von Dana 1"
-    },
-    {
-     "id": "C",
-     "text": "Erfunden von Ben 1"
-    },
-    {
-     "id": "D",
      "text": "Erfunden von Elif 1"
     },
     {
-     "id": "E",
+     "id": "B",
      "text": "Erfunden von Cem 1"
+    },
+    {
+     "id": "C",
+     "text": "Erfunden von Dana 1"
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Ben 1"
+    },
+    {
+     "id": "E",
+     "text": "Tüttel"
     },
     {
      "id": "F",
@@ -9221,29 +9463,37 @@
     "p4",
     "p5"
    ],
-   "yourGuess": "C",
+   "yourGuess": "D",
    "reveal": [
     {
      "id": "A",
-     "text": "Ein Lümmel oder Taugenichts (ostpreußisch)",
-     "correct": true,
-     "authorId": null,
+     "text": "Erfunden von Elif 1",
+     "correct": false,
+     "authorId": "p5",
      "guesserIds": [
       "p2",
       "p3",
-      "p4",
-      "p5"
+      "p4"
      ]
     },
     {
      "id": "B",
+     "text": "Erfunden von Cem 1",
+     "correct": false,
+     "authorId": "p3",
+     "guesserIds": [
+      "p5"
+     ]
+    },
+    {
+     "id": "C",
      "text": "Erfunden von Dana 1",
      "correct": false,
      "authorId": "p4",
      "guesserIds": []
     },
     {
-     "id": "C",
+     "id": "D",
      "text": "Erfunden von Ben 1",
      "correct": false,
      "authorId": "p2",
@@ -9252,17 +9502,10 @@
      ]
     },
     {
-     "id": "D",
-     "text": "Erfunden von Elif 1",
-     "correct": false,
-     "authorId": "p5",
-     "guesserIds": []
-    },
-    {
      "id": "E",
-     "text": "Erfunden von Cem 1",
-     "correct": false,
-     "authorId": "p3",
+     "text": "Tüttel",
+     "correct": true,
+     "authorId": null,
      "guesserIds": []
     },
     {
@@ -9281,8 +9524,8 @@
     },
     {
      "playerId": "p2",
-     "score": 2,
-     "gained": 2
+     "score": 1,
+     "gained": 1
     },
     {
      "playerId": "p3",
@@ -9291,22 +9534,23 @@
     },
     {
      "playerId": "p4",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
-     "gained": 1
+     "score": 3,
+     "gained": 3
     }
    ]
   },
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "nobody_reveal_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -9397,6 +9641,9 @@
     "society",
     "everyday"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -9476,8 +9723,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 1,
    "questionCount": 3,
-   "question": "Was ist ein Lorbass?",
-   "answer": "Ein Lümmel oder Taugenichts (ostpreußisch)",
+   "question": "Wie nennt man den Punkt auf dem i?",
+   "answer": "Tüttel",
    "participantIds": [
     "p1",
     "p2",
@@ -9496,30 +9743,30 @@
    "choices": [
     {
      "id": "A",
-     "text": "Ein Lümmel oder Taugenichts (ostpreußisch)"
-    },
-    {
-     "id": "B",
-     "text": "Erfunden von Dana 1"
-    },
-    {
-     "id": "C",
-     "text": "Erfunden von Ben 1"
-    },
-    {
-     "id": "D",
      "text": "Erfunden von Elif 1"
     },
     {
-     "id": "E",
+     "id": "B",
      "text": "Erfunden von Cem 1"
+    },
+    {
+     "id": "C",
+     "text": "Erfunden von Dana 1"
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Ben 1"
+    },
+    {
+     "id": "E",
+     "text": "Tüttel"
     },
     {
      "id": "F",
      "text": "Erfunden von Anna 1"
     }
    ],
-   "yourChoiceId": "C",
+   "yourChoiceId": "D",
    "guessedIds": [
     "p1",
     "p2",
@@ -9531,25 +9778,33 @@
    "reveal": [
     {
      "id": "A",
-     "text": "Ein Lümmel oder Taugenichts (ostpreußisch)",
-     "correct": true,
-     "authorId": null,
+     "text": "Erfunden von Elif 1",
+     "correct": false,
+     "authorId": "p5",
      "guesserIds": [
       "p2",
       "p3",
-      "p4",
-      "p5"
+      "p4"
      ]
     },
     {
      "id": "B",
+     "text": "Erfunden von Cem 1",
+     "correct": false,
+     "authorId": "p3",
+     "guesserIds": [
+      "p5"
+     ]
+    },
+    {
+     "id": "C",
      "text": "Erfunden von Dana 1",
      "correct": false,
      "authorId": "p4",
      "guesserIds": []
     },
     {
-     "id": "C",
+     "id": "D",
      "text": "Erfunden von Ben 1",
      "correct": false,
      "authorId": "p2",
@@ -9558,17 +9813,10 @@
      ]
     },
     {
-     "id": "D",
-     "text": "Erfunden von Elif 1",
-     "correct": false,
-     "authorId": "p5",
-     "guesserIds": []
-    },
-    {
      "id": "E",
-     "text": "Erfunden von Cem 1",
-     "correct": false,
-     "authorId": "p3",
+     "text": "Tüttel",
+     "correct": true,
+     "authorId": null,
      "guesserIds": []
     },
     {
@@ -9587,8 +9835,8 @@
     },
     {
      "playerId": "p2",
-     "score": 2,
-     "gained": 2
+     "score": 1,
+     "gained": 1
     },
     {
      "playerId": "p3",
@@ -9597,22 +9845,23 @@
     },
     {
      "playerId": "p4",
-     "score": 1,
-     "gained": 1
+     "score": 0,
+     "gained": 0
     },
     {
      "playerId": "p5",
-     "score": 1,
-     "gained": 1
+     "score": 3,
+     "gained": 3
     }
    ]
   },
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "nobody_over_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -9704,6 +9953,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -9782,8 +10034,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 3,
    "questionCount": 3,
-   "question": "Was ist ein Kreuzschnabel?",
-   "answer": "Ein Finkenvogel, dessen Schnabelspitzen über Kreuz liegen",
+   "question": "Was sind Bärtierchen?",
+   "answer": "Winzige Tiere, die Austrocknung, Kälte und sogar das Weltall überleben",
    "participantIds": [
     "p1",
     "p2",
@@ -9802,30 +10054,30 @@
    "choices": [
     {
      "id": "A",
-     "text": "Erfunden von Elif 3"
+     "text": "Winzige Tiere, die Austrocknung, Kälte und sogar das Weltall überleben"
     },
     {
      "id": "B",
-     "text": "Erfunden von Cem 3"
-    },
-    {
-     "id": "C",
-     "text": "Erfunden von Dana 3"
-    },
-    {
-     "id": "D",
-     "text": "Ein Finkenvogel, dessen Schnabelspitzen über Kreuz liegen"
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Ben 3"
     },
     {
-     "id": "F",
+     "id": "C",
+     "text": "Erfunden von Cem 3"
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Dana 3"
+    },
+    {
+     "id": "E",
      "text": "Erfunden von Anna 3"
+    },
+    {
+     "id": "F",
+     "text": "Erfunden von Elif 3"
     }
    ],
-   "yourChoiceId": "F",
+   "yourChoiceId": "E",
    "guessedIds": [
     "p1",
     "p2",
@@ -9833,44 +10085,22 @@
     "p4",
     "p5"
    ],
-   "yourGuess": "E",
+   "yourGuess": "B",
    "reveal": [
     {
      "id": "A",
-     "text": "Erfunden von Elif 3",
-     "correct": false,
-     "authorId": "p5",
+     "text": "Winzige Tiere, die Austrocknung, Kälte und sogar das Weltall überleben",
+     "correct": true,
+     "authorId": null,
      "guesserIds": [
       "p2",
       "p3",
-      "p4"
-     ]
-    },
-    {
-     "id": "B",
-     "text": "Erfunden von Cem 3",
-     "correct": false,
-     "authorId": "p3",
-     "guesserIds": [
+      "p4",
       "p5"
      ]
     },
     {
-     "id": "C",
-     "text": "Erfunden von Dana 3",
-     "correct": false,
-     "authorId": "p4",
-     "guesserIds": []
-    },
-    {
-     "id": "D",
-     "text": "Ein Finkenvogel, dessen Schnabelspitzen über Kreuz liegen",
-     "correct": true,
-     "authorId": null,
-     "guesserIds": []
-    },
-    {
-     "id": "E",
+     "id": "B",
      "text": "Erfunden von Ben 3",
      "correct": false,
      "authorId": "p2",
@@ -9879,10 +10109,31 @@
      ]
     },
     {
-     "id": "F",
+     "id": "C",
+     "text": "Erfunden von Cem 3",
+     "correct": false,
+     "authorId": "p3",
+     "guesserIds": []
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Dana 3",
+     "correct": false,
+     "authorId": "p4",
+     "guesserIds": []
+    },
+    {
+     "id": "E",
      "text": "Erfunden von Anna 3",
      "correct": false,
      "authorId": "p1",
+     "guesserIds": []
+    },
+    {
+     "id": "F",
+     "text": "Erfunden von Elif 3",
+     "correct": false,
+     "authorId": "p5",
      "guesserIds": []
     }
    ],
@@ -9895,7 +10146,7 @@
     {
      "playerId": "p2",
      "score": 4,
-     "gained": 1
+     "gained": 2
     },
     {
      "playerId": "p3",
@@ -9905,21 +10156,22 @@
     {
      "playerId": "p4",
      "score": 1,
-     "gained": 0
+     "gained": 1
     },
     {
      "playerId": "p5",
      "score": 4,
-     "gained": 3
+     "gained": 1
     }
    ]
   },
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "nobody_over_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "NOBODY_IS_PERFECT",
   "games": [
    {
@@ -10011,6 +10263,9 @@
     "everyday"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -10089,8 +10344,8 @@
   "nobodyIsPerfect": {
    "questionNumber": 3,
    "questionCount": 3,
-   "question": "Was ist ein Kreuzschnabel?",
-   "answer": "Ein Finkenvogel, dessen Schnabelspitzen über Kreuz liegen",
+   "question": "Was sind Bärtierchen?",
+   "answer": "Winzige Tiere, die Austrocknung, Kälte und sogar das Weltall überleben",
    "participantIds": [
     "p1",
     "p2",
@@ -10109,30 +10364,30 @@
    "choices": [
     {
      "id": "A",
-     "text": "Erfunden von Elif 3"
+     "text": "Winzige Tiere, die Austrocknung, Kälte und sogar das Weltall überleben"
     },
     {
      "id": "B",
-     "text": "Erfunden von Cem 3"
-    },
-    {
-     "id": "C",
-     "text": "Erfunden von Dana 3"
-    },
-    {
-     "id": "D",
-     "text": "Ein Finkenvogel, dessen Schnabelspitzen über Kreuz liegen"
-    },
-    {
-     "id": "E",
      "text": "Erfunden von Ben 3"
     },
     {
-     "id": "F",
+     "id": "C",
+     "text": "Erfunden von Cem 3"
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Dana 3"
+    },
+    {
+     "id": "E",
      "text": "Erfunden von Anna 3"
+    },
+    {
+     "id": "F",
+     "text": "Erfunden von Elif 3"
     }
    ],
-   "yourChoiceId": "E",
+   "yourChoiceId": "B",
    "guessedIds": [
     "p1",
     "p2",
@@ -10144,40 +10399,18 @@
    "reveal": [
     {
      "id": "A",
-     "text": "Erfunden von Elif 3",
-     "correct": false,
-     "authorId": "p5",
+     "text": "Winzige Tiere, die Austrocknung, Kälte und sogar das Weltall überleben",
+     "correct": true,
+     "authorId": null,
      "guesserIds": [
       "p2",
       "p3",
-      "p4"
-     ]
-    },
-    {
-     "id": "B",
-     "text": "Erfunden von Cem 3",
-     "correct": false,
-     "authorId": "p3",
-     "guesserIds": [
+      "p4",
       "p5"
      ]
     },
     {
-     "id": "C",
-     "text": "Erfunden von Dana 3",
-     "correct": false,
-     "authorId": "p4",
-     "guesserIds": []
-    },
-    {
-     "id": "D",
-     "text": "Ein Finkenvogel, dessen Schnabelspitzen über Kreuz liegen",
-     "correct": true,
-     "authorId": null,
-     "guesserIds": []
-    },
-    {
-     "id": "E",
+     "id": "B",
      "text": "Erfunden von Ben 3",
      "correct": false,
      "authorId": "p2",
@@ -10186,10 +10419,31 @@
      ]
     },
     {
-     "id": "F",
+     "id": "C",
+     "text": "Erfunden von Cem 3",
+     "correct": false,
+     "authorId": "p3",
+     "guesserIds": []
+    },
+    {
+     "id": "D",
+     "text": "Erfunden von Dana 3",
+     "correct": false,
+     "authorId": "p4",
+     "guesserIds": []
+    },
+    {
+     "id": "E",
      "text": "Erfunden von Anna 3",
      "correct": false,
      "authorId": "p1",
+     "guesserIds": []
+    },
+    {
+     "id": "F",
+     "text": "Erfunden von Elif 3",
+     "correct": false,
+     "authorId": "p5",
      "guesserIds": []
     }
    ],
@@ -10202,7 +10456,7 @@
     {
      "playerId": "p2",
      "score": 4,
-     "gained": 1
+     "gained": 2
     },
     {
      "playerId": "p3",
@@ -10212,21 +10466,22 @@
     {
      "playerId": "p4",
      "score": 1,
-     "gained": 0
+     "gained": 1
     },
     {
      "playerId": "p5",
      "score": 4,
-     "gained": 3
+     "gained": 1
     }
    ]
   },
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_quiz_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -10269,6 +10524,13 @@
     "name": "Quiz-Duell",
     "description": "Alle bekommen dieselbe Frage mit vier Antworten. Wer weiß am meisten?",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -10380,6 +10642,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -10458,11 +10723,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_quiz_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -10505,6 +10771,13 @@
     "name": "Quiz-Duell",
     "description": "Alle bekommen dieselbe Frage mit vier Antworten. Wer weiß am meisten?",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -10617,6 +10890,9 @@
     "space"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -10694,11 +10970,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "quiz_guessing": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -10781,6 +11058,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -10861,23 +11141,23 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Welcher Fluss mündet am Deutschen Eck in Koblenz in den Rhein?",
+   "question": "Wie heißt die Region jenseits der Neptunbahn mit vielen eisigen Körpern und Zwergplaneten?",
    "choices": [
     {
      "id": "A",
-     "text": "Nahe"
+     "text": "Kuipergürtel"
     },
     {
      "id": "B",
-     "text": "Ruhr"
+     "text": "Asteroidengürtel"
     },
     {
      "id": "C",
-     "text": "Lahn"
+     "text": "Van-Allen-Gürtel"
     },
     {
      "id": "D",
-     "text": "Mosel"
+     "text": "Heliosphäre"
     }
    ],
    "correctId": null,
@@ -10922,11 +11202,12 @@
     }
    ]
   },
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "quiz_reveal_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -11010,6 +11291,9 @@
     "space"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -11089,27 +11373,27 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Welcher Fluss mündet am Deutschen Eck in Koblenz in den Rhein?",
+   "question": "Wie heißt die Region jenseits der Neptunbahn mit vielen eisigen Körpern und Zwergplaneten?",
    "choices": [
     {
      "id": "A",
-     "text": "Nahe"
+     "text": "Kuipergürtel"
     },
     {
      "id": "B",
-     "text": "Ruhr"
+     "text": "Asteroidengürtel"
     },
     {
      "id": "C",
-     "text": "Lahn"
+     "text": "Van-Allen-Gürtel"
     },
     {
      "id": "D",
-     "text": "Mosel"
+     "text": "Heliosphäre"
     }
    ],
-   "correctId": "D",
-   "explanation": "Am Deutschen Eck treffen Mosel und Rhein aufeinander. Vorher fließt die Mosel durch Trier.",
+   "correctId": "A",
+   "explanation": "Der Kuipergürtel beginnt hinter dem Neptun. Dort ziehen Pluto und viele andere eisige Körper ihre Bahnen.",
    "participantIds": [
     "p1",
     "p2",
@@ -11150,8 +11434,8 @@
    "scores": [
     {
      "playerId": "p1",
-     "score": 0,
-     "gained": 0
+     "score": 1,
+     "gained": 1
     },
     {
      "playerId": "p2",
@@ -11175,11 +11459,12 @@
     }
    ]
   },
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "quiz_reveal_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -11262,6 +11547,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -11342,27 +11630,27 @@
   "quizDuel": {
    "questionNumber": 1,
    "questionCount": 5,
-   "question": "Welcher Fluss mündet am Deutschen Eck in Koblenz in den Rhein?",
+   "question": "Wie heißt die Region jenseits der Neptunbahn mit vielen eisigen Körpern und Zwergplaneten?",
    "choices": [
     {
      "id": "A",
-     "text": "Nahe"
+     "text": "Kuipergürtel"
     },
     {
      "id": "B",
-     "text": "Ruhr"
+     "text": "Asteroidengürtel"
     },
     {
      "id": "C",
-     "text": "Lahn"
+     "text": "Van-Allen-Gürtel"
     },
     {
      "id": "D",
-     "text": "Mosel"
+     "text": "Heliosphäre"
     }
    ],
-   "correctId": "D",
-   "explanation": "Am Deutschen Eck treffen Mosel und Rhein aufeinander. Vorher fließt die Mosel durch Trier.",
+   "correctId": "A",
+   "explanation": "Der Kuipergürtel beginnt hinter dem Neptun. Dort ziehen Pluto und viele andere eisige Körper ihre Bahnen.",
    "participantIds": [
     "p1",
     "p2",
@@ -11403,8 +11691,8 @@
    "scores": [
     {
      "playerId": "p1",
-     "score": 0,
-     "gained": 0
+     "score": 1,
+     "gained": 1
     },
     {
      "playerId": "p2",
@@ -11428,11 +11716,12 @@
     }
    ]
   },
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "quiz_over_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -11515,6 +11804,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
   },
   "buzzerSettings": {
    "lockout": true
@@ -11595,27 +11887,27 @@
   "quizDuel": {
    "questionNumber": 5,
    "questionCount": 5,
-   "question": "Auf welchem Planeten dauert eine Drehung um sich selbst länger als ein Umlauf um die Sonne?",
+   "question": "Welcher Planet unseres Sonnensystems hat die höchste Oberflächentemperatur?",
    "choices": [
     {
      "id": "A",
-     "text": "Venus"
-    },
-    {
-     "id": "B",
-     "text": "Neptun"
-    },
-    {
-     "id": "C",
      "text": "Mars"
     },
     {
-     "id": "D",
+     "id": "B",
      "text": "Merkur"
+    },
+    {
+     "id": "C",
+     "text": "Venus"
+    },
+    {
+     "id": "D",
+     "text": "Jupiter"
     }
    ],
-   "correctId": "A",
-   "explanation": "Die Venus braucht für eine Drehung etwa 243 Erdtage, für einen Umlauf nur etwa 225. Außerdem dreht sie sich andersherum als die Erde.",
+   "correctId": "C",
+   "explanation": "Die dichte Atmosphäre aus Kohlenstoffdioxid hält die Wärme fest. Mit rund 460 Grad ist die Venus heißer als der Merkur, obwohl dieser näher an der Sonne liegt.",
    "participantIds": [
     "p1",
     "p2",
@@ -11657,7 +11949,7 @@
     {
      "playerId": "p1",
      "score": 2,
-     "gained": 1
+     "gained": 0
     },
     {
      "playerId": "p2",
@@ -11681,11 +11973,12 @@
     }
    ]
   },
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "quiz_over_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "QUIZ_DUEL",
   "games": [
    {
@@ -11769,6 +12062,9 @@
     "space"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 2
+  },
   "buzzerSettings": {
    "lockout": true
   },
@@ -11848,27 +12144,27 @@
   "quizDuel": {
    "questionNumber": 5,
    "questionCount": 5,
-   "question": "Auf welchem Planeten dauert eine Drehung um sich selbst länger als ein Umlauf um die Sonne?",
+   "question": "Welcher Planet unseres Sonnensystems hat die höchste Oberflächentemperatur?",
    "choices": [
     {
      "id": "A",
-     "text": "Venus"
-    },
-    {
-     "id": "B",
-     "text": "Neptun"
-    },
-    {
-     "id": "C",
      "text": "Mars"
     },
     {
-     "id": "D",
+     "id": "B",
      "text": "Merkur"
+    },
+    {
+     "id": "C",
+     "text": "Venus"
+    },
+    {
+     "id": "D",
+     "text": "Jupiter"
     }
    ],
-   "correctId": "A",
-   "explanation": "Die Venus braucht für eine Drehung etwa 243 Erdtage, für einen Umlauf nur etwa 225. Außerdem dreht sie sich andersherum als die Erde.",
+   "correctId": "C",
+   "explanation": "Die dichte Atmosphäre aus Kohlenstoffdioxid hält die Wärme fest. Mit rund 460 Grad ist die Venus heißer als der Merkur, obwohl dieser näher an der Sonne liegt.",
    "participantIds": [
     "p1",
     "p2",
@@ -11910,7 +12206,7 @@
     {
      "playerId": "p1",
      "score": 2,
-     "gained": 1
+     "gained": 0
     },
     {
      "playerId": "p2",
@@ -11931,6 +12227,2475 @@
      "playerId": "p5",
      "score": 1,
      "gained": 0
+    }
+   ]
+  },
+  "punktlandung": null,
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "lobby_punktlandung_host": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "WERWOLF",
+    "name": "Werwolf",
+    "description": "",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR",
+    "name": "Impostor",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "DOPPELGAENGER",
+    "name": "Doppelgänger",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "TABU",
+    "name": "Tabu",
+    "description": "",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "NOBODY_IS_PERFECT",
+    "name": "Nobody is Perfect",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "QUIZ_DUEL",
+    "name": "Quiz-Duell",
+    "description": "",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "Einer sieht ein geheimes Ziel zwischen zwei Gegensätzen und gibt einen Hinweis. Wer stellt den Zeiger am nächsten?",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "BUZZER",
+    "name": "Buzzer",
+    "description": "",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "GEO_BINGO",
+    "name": "Geo-Bingo",
+    "description": "",
+    "minPlayers": 2,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "LOBBY",
+  "round": 0,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": "Warte, bis alle bereit sind (0 von 5).",
+  "you": {
+   "id": "p1",
+   "name": "Anna",
+   "host": true,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": null,
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "lobby_punktlandung_guest": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "WERWOLF",
+    "name": "Werwolf",
+    "description": "",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "IMPOSTOR",
+    "name": "Impostor",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "DOPPELGAENGER",
+    "name": "Doppelgänger",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "TABU",
+    "name": "Tabu",
+    "description": "",
+    "minPlayers": 4,
+    "locked": false
+   },
+   {
+    "type": "NOBODY_IS_PERFECT",
+    "name": "Nobody is Perfect",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "QUIZ_DUEL",
+    "name": "Quiz-Duell",
+    "description": "",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "Einer sieht ein geheimes Ziel zwischen zwei Gegensätzen und gibt einen Hinweis. Wer stellt den Zeiger am nächsten?",
+    "minPlayers": 3,
+    "locked": false
+   },
+   {
+    "type": "BUZZER",
+    "name": "Buzzer",
+    "description": "",
+    "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "GEO_BINGO",
+    "name": "Geo-Bingo",
+    "description": "",
+    "minPlayers": 2,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "LOBBY",
+  "round": 0,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": "Warte, bis alle bereit sind (0 von 5).",
+  "you": {
+   "id": "p2",
+   "name": "Ben",
+   "host": false,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": null,
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_writing_giver": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "WRITING",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p5",
+   "name": "Elif",
+   "host": false,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 1,
+   "roundCount": 5,
+   "left": "Eckig",
+   "right": "Rund",
+   "clueGiverId": "p5",
+   "clue": null,
+   "target": 39,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [],
+   "yourTip": null,
+   "tips": [],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p1",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 0,
+     "gained": 0
+    }
+   ]
+  },
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_writing_other": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "WRITING",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p1",
+   "name": "Anna",
+   "host": true,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 1,
+   "roundCount": 5,
+   "left": "Eckig",
+   "right": "Rund",
+   "clueGiverId": "p5",
+   "clue": null,
+   "target": null,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [],
+   "yourTip": null,
+   "tips": [],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p1",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 0,
+     "gained": 0
+    }
+   ]
+  },
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_guessing_open": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "GUESSING",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p4",
+   "name": "Dana",
+   "host": false,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 1,
+   "roundCount": 5,
+   "left": "Eckig",
+   "right": "Rund",
+   "clueGiverId": "p5",
+   "clue": "Heißer Kaffee am Morgen",
+   "target": null,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [],
+   "yourTip": null,
+   "tips": [],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p1",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 0,
+     "gained": 0
+    }
+   ]
+  },
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_guessing_confirmed": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "GUESSING",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p1",
+   "name": "Anna",
+   "host": true,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 1,
+   "roundCount": 5,
+   "left": "Eckig",
+   "right": "Rund",
+   "clueGiverId": "p5",
+   "clue": "Heißer Kaffee am Morgen",
+   "target": null,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [
+    "p1"
+   ],
+   "yourTip": 20,
+   "tips": [],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p1",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 0,
+     "gained": 0
+    }
+   ]
+  },
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_guessing_giver": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "GUESSING",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p5",
+   "name": "Elif",
+   "host": false,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 1,
+   "roundCount": 5,
+   "left": "Eckig",
+   "right": "Rund",
+   "clueGiverId": "p5",
+   "clue": "Heißer Kaffee am Morgen",
+   "target": 39,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [
+    "p1"
+   ],
+   "yourTip": null,
+   "tips": [],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p1",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 0,
+     "gained": 0
+    }
+   ]
+  },
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_reveal_host": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "REVEAL",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p1",
+   "name": "Anna",
+   "host": true,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 1,
+   "roundCount": 5,
+   "left": "Eckig",
+   "right": "Rund",
+   "clueGiverId": "p5",
+   "clue": "Heißer Kaffee am Morgen",
+   "target": 39,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "yourTip": 20,
+   "tips": [
+    {
+     "playerId": "p1",
+     "position": 20
+    },
+    {
+     "playerId": "p2",
+     "position": 40
+    },
+    {
+     "playerId": "p3",
+     "position": 60
+    },
+    {
+     "playerId": "p4",
+     "position": 80
+    }
+   ],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 1,
+     "gained": 1
+    },
+    {
+     "playerId": "p1",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 4,
+     "gained": 4
+    }
+   ]
+  },
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_reveal_guest": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "REVEAL",
+  "round": 1,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": null,
+  "you": {
+   "id": "p2",
+   "name": "Ben",
+   "host": false,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 1,
+   "roundCount": 5,
+   "left": "Eckig",
+   "right": "Rund",
+   "clueGiverId": "p5",
+   "clue": "Heißer Kaffee am Morgen",
+   "target": 39,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "yourTip": 40,
+   "tips": [
+    {
+     "playerId": "p1",
+     "position": 20
+    },
+    {
+     "playerId": "p2",
+     "position": 40
+    },
+    {
+     "playerId": "p3",
+     "position": 60
+    },
+    {
+     "playerId": "p4",
+     "position": 80
+    }
+   ],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 1,
+     "gained": 1
+    },
+    {
+     "playerId": "p1",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 0,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 4,
+     "gained": 4
+    }
+   ]
+  },
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_over_host": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "RESULT",
+  "round": 5,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": "Warte, bis alle bereit sind (0 von 5).",
+  "you": {
+   "id": "p1",
+   "name": "Anna",
+   "host": true,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 5,
+   "roundCount": 5,
+   "left": "Nutzlose Superkraft",
+   "right": "Geniale Superkraft",
+   "clueGiverId": "p2",
+   "clue": "Heißer Kaffee am Morgen",
+   "target": 90,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [
+    "p1",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "yourTip": 20,
+   "tips": [
+    {
+     "playerId": "p1",
+     "position": 20
+    },
+    {
+     "playerId": "p3",
+     "position": 40
+    },
+    {
+     "playerId": "p4",
+     "position": 60
+    },
+    {
+     "playerId": "p5",
+     "position": 80
+    }
+   ],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 7,
+     "gained": 2
+    },
+    {
+     "playerId": "p1",
+     "score": 1,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 6,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 4,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 8,
+     "gained": 1
+    }
+   ]
+  },
+  "buzzer": null,
+  "geoBingo": null
+ },
+ "punktlandung_over_guest": {
+  "code": "PNS4",
+  "game": "PUNKTLANDUNG",
+  "games": [
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
+    "locked": false
+   }
+  ],
+  "impostorSettings": {
+   "impostorSeesCategory": true,
+   "customWordSet": false,
+   "customWord": null,
+   "customImpostorWord": null,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "places"
+   ],
+   "impostorCount": 1,
+   "maxImpostorCount": 5,
+   "randomStartPlayer": true,
+   "impostorsSeeEachOther": true,
+   "impostorWordDistance": "pair"
+  },
+  "werwolfSettings": {
+   "werewolfCount": null,
+   "effectiveWerewolfCount": 1,
+   "allRoles": [],
+   "selectedRoles": [
+    "GUENSTLING"
+   ],
+   "hostIsGameMaster": false
+  },
+  "tabuSettings": {
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "animals",
+    "food",
+    "places",
+    "jobs",
+    "household",
+    "sports",
+    "vehicles",
+    "nature",
+    "leisure",
+    "clothing",
+    "body",
+    "school",
+    "fantasy",
+    "everyday"
+   ],
+   "turnSeconds": 180,
+   "autoTeams": false,
+   "teamCount": 2,
+   "targetScore": 10,
+   "teams": [
+    [
+     "p1",
+     "p3",
+     "p5"
+    ],
+    [
+     "p2",
+     "p4"
+    ]
+   ]
+  },
+  "nobodyIsPerfectSettings": {
+   "questionCount": 3
+  },
+  "quizDuelSettings": {
+   "questionCount": 5,
+   "allCategories": [],
+   "categoryNames": [],
+   "selectedCategories": [
+    "rivers",
+    "space"
+   ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
+  "buzzerSettings": {
+   "lockout": true
+  },
+  "geoBingoSettings": {
+   "minutes": 10,
+   "minMinutes": 5,
+   "maxMinutes": 30,
+   "size": 3,
+   "minSize": 3,
+   "maxSize": 6,
+   "motifs": [],
+   "maxMotifs": 36,
+   "maxMotifLength": 30
+  },
+  "playerLimit": {
+   "value": 8,
+   "min": 5,
+   "max": 20
+  },
+  "phase": "RESULT",
+  "round": 5,
+  "hostId": "p1",
+  "players": [
+   {
+    "id": "p1",
+    "name": "Anna",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p2",
+    "name": "Ben",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p3",
+    "name": "Cem",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p4",
+    "name": "Dana",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   },
+   {
+    "id": "p5",
+    "name": "Elif",
+    "alive": true,
+    "connected": true,
+    "ready": false,
+    "waiting": false
+   }
+  ],
+  "canStart": false,
+  "startHint": "Warte, bis alle bereit sind (0 von 5).",
+  "you": {
+   "id": "p2",
+   "name": "Ben",
+   "host": false,
+   "ready": false
+  },
+  "werwolf": null,
+  "impostor": null,
+  "tabu": null,
+  "nobodyIsPerfect": null,
+  "quizDuel": null,
+  "punktlandung": {
+   "roundNumber": 5,
+   "roundCount": 5,
+   "left": "Nutzlose Superkraft",
+   "right": "Geniale Superkraft",
+   "clueGiverId": "p2",
+   "clue": "Heißer Kaffee am Morgen",
+   "target": 90,
+   "participantIds": [
+    "p5",
+    "p1",
+    "p3",
+    "p4",
+    "p2"
+   ],
+   "tippedIds": [
+    "p1",
+    "p3",
+    "p4",
+    "p5"
+   ],
+   "yourTip": null,
+   "tips": [
+    {
+     "playerId": "p1",
+     "position": 20
+    },
+    {
+     "playerId": "p3",
+     "position": 40
+    },
+    {
+     "playerId": "p4",
+     "position": 60
+    },
+    {
+     "playerId": "p5",
+     "position": 80
+    }
+   ],
+   "scores": [
+    {
+     "playerId": "p5",
+     "score": 7,
+     "gained": 2
+    },
+    {
+     "playerId": "p1",
+     "score": 1,
+     "gained": 0
+    },
+    {
+     "playerId": "p3",
+     "score": 6,
+     "gained": 0
+    },
+    {
+     "playerId": "p4",
+     "score": 4,
+     "gained": 0
+    },
+    {
+     "playerId": "p2",
+     "score": 8,
+     "gained": 1
     }
    ]
   },
@@ -11938,7 +14703,7 @@
   "geoBingo": null
  },
  "lobby_buzzer_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -11981,6 +14746,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -12070,6 +14842,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -12148,11 +14923,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_buzzer_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -12195,6 +14971,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -12285,6 +15068,9 @@
     "space"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
   "buzzerSettings": {
    "lockout": false
   },
@@ -12362,11 +15148,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "buzzer_host_empty": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -12449,6 +15236,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -12527,6 +15317,7 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": {
    "lockout": false,
    "presses": [],
@@ -12555,7 +15346,7 @@
   "geoBingo": null
  },
  "buzzer_player_open": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -12638,6 +15429,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -12716,6 +15510,7 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": {
    "lockout": false,
    "presses": [],
@@ -12744,7 +15539,7 @@
   "geoBingo": null
  },
  "buzzer_host_pressed": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -12827,6 +15622,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -12905,6 +15703,7 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": {
    "lockout": false,
    "presses": [
@@ -12916,7 +15715,7 @@
     {
      "playerId": "p3",
      "rank": 2,
-     "offsetMs": 3
+     "offsetMs": 2
     }
    ],
    "yourRank": null,
@@ -12944,7 +15743,7 @@
   "geoBingo": null
  },
  "buzzer_player_first": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -13027,6 +15826,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -13105,6 +15907,7 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": {
    "lockout": false,
    "presses": [],
@@ -13133,7 +15936,7 @@
   "geoBingo": null
  },
  "buzzer_player_second": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -13216,6 +16019,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -13294,6 +16100,7 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": {
    "lockout": false,
    "presses": [],
@@ -13322,7 +16129,7 @@
   "geoBingo": null
  },
  "buzzer_player_wrong": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -13405,6 +16212,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -13483,6 +16293,7 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": {
    "lockout": false,
    "presses": [],
@@ -13513,7 +16324,7 @@
   "geoBingo": null
  },
  "buzzer_player_scores": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "BUZZER",
   "games": [
    {
@@ -13596,6 +16407,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -13674,6 +16488,7 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": {
    "lockout": false,
    "presses": [],
@@ -13702,7 +16517,7 @@
   "geoBingo": null
  },
  "lobby_geo_bingo_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -13745,6 +16560,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -13834,6 +16656,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -13912,11 +16737,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "lobby_geo_bingo_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -13959,6 +16785,13 @@
     "name": "Quiz-Duell",
     "description": "",
     "minPlayers": 2,
+    "locked": false
+   },
+   {
+    "type": "PUNKTLANDUNG",
+    "name": "Punktlandung",
+    "description": "",
+    "minPlayers": 3,
     "locked": false
    },
    {
@@ -14049,6 +16882,9 @@
     "space"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
   "buzzerSettings": {
    "lockout": false
   },
@@ -14126,11 +16962,12 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": null
  },
  "geo_bingo_start": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -14214,6 +17051,9 @@
     "space"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
   "buzzerSettings": {
    "lockout": false
   },
@@ -14291,22 +17131,23 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Krakau, Hauptmarkt",
-   "lat": 50.0617,
-   "lng": 19.9373,
+   "place": "Dresden, Neumarkt",
+   "lat": 51.0519,
+   "lng": 13.7415,
    "source": "MAPILLARY",
    "board": [
-    "Balkon",
-    "Hund",
-    "Fluss oder Meer",
-    "Markise",
-    "Baum",
-    "Lieferwagen",
-    "Uhr",
-    "Brücke",
-    "Kirche"
+    "Säule",
+    "Stoppschild",
+    "Statue",
+    "Café-Tische",
+    "Fahne",
+    "Bus",
+    "Straßenbahn",
+    "Bushaltestelle",
+    "Turm"
    ],
    "remainingMs": 899999,
    "scores": [
@@ -14338,7 +17179,7 @@
   }
  },
  "geo_bingo_claimer": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -14422,6 +17263,9 @@
     "space"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
   "buzzerSettings": {
    "lockout": false
   },
@@ -14499,24 +17343,25 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Krakau, Hauptmarkt",
-   "lat": 50.0617,
-   "lng": 19.9373,
+   "place": "Dresden, Neumarkt",
+   "lat": 51.0519,
+   "lng": 13.7415,
    "source": "MAPILLARY",
    "board": [
-    "Balkon",
-    "Hund",
-    "Fluss oder Meer",
-    "Markise",
-    "Baum",
-    "Lieferwagen",
-    "Uhr",
-    "Brücke",
-    "Kirche"
+    "Säule",
+    "Stoppschild",
+    "Statue",
+    "Café-Tische",
+    "Fahne",
+    "Bus",
+    "Straßenbahn",
+    "Bushaltestelle",
+    "Turm"
    ],
-   "remainingMs": 899967,
+   "remainingMs": 899980,
    "scores": [
     {
      "playerId": "p1",
@@ -14567,7 +17412,7 @@
   }
  },
  "geo_bingo_vote": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -14650,6 +17495,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -14728,24 +17576,25 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Krakau, Hauptmarkt",
-   "lat": 50.0617,
-   "lng": 19.9373,
+   "place": "Dresden, Neumarkt",
+   "lat": 51.0519,
+   "lng": 13.7415,
    "source": "MAPILLARY",
    "board": [
-    "Balkon",
-    "Hund",
-    "Fluss oder Meer",
-    "Markise",
-    "Baum",
-    "Lieferwagen",
-    "Uhr",
-    "Brücke",
-    "Kirche"
+    "Säule",
+    "Stoppschild",
+    "Statue",
+    "Café-Tische",
+    "Fahne",
+    "Bus",
+    "Straßenbahn",
+    "Bushaltestelle",
+    "Turm"
    ],
-   "remainingMs": 899967,
+   "remainingMs": 899981,
    "scores": [
     {
      "playerId": "p1",
@@ -14796,7 +17645,7 @@
   }
  },
  "geo_bingo_over_host": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -14879,6 +17728,9 @@
     "rivers",
     "space"
    ]
+  },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
   },
   "buzzerSettings": {
    "lockout": false
@@ -14957,24 +17809,25 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Krakau, Hauptmarkt",
-   "lat": 50.0617,
-   "lng": 19.9373,
+   "place": "Dresden, Neumarkt",
+   "lat": 51.0519,
+   "lng": 13.7415,
    "source": "MAPILLARY",
    "board": [
-    "Balkon",
-    "Hund",
-    "Fluss oder Meer",
-    "Markise",
-    "Baum",
-    "Lieferwagen",
-    "Uhr",
-    "Brücke",
-    "Kirche"
+    "Säule",
+    "Stoppschild",
+    "Statue",
+    "Café-Tische",
+    "Fahne",
+    "Bus",
+    "Straßenbahn",
+    "Bushaltestelle",
+    "Turm"
    ],
-   "remainingMs": 899940,
+   "remainingMs": 899955,
    "scores": [
     {
      "playerId": "p1",
@@ -15030,7 +17883,7 @@
   }
  },
  "geo_bingo_over_guest": {
-  "code": "B9G5",
+  "code": "PNS4",
   "game": "GEO_BINGO",
   "games": [
    {
@@ -15114,6 +17967,9 @@
     "space"
    ]
   },
+  "punktlandungSettings": {
+   "cluesPerPlayer": 1
+  },
   "buzzerSettings": {
    "lockout": false
   },
@@ -15191,24 +18047,25 @@
   "tabu": null,
   "nobodyIsPerfect": null,
   "quizDuel": null,
+  "punktlandung": null,
   "buzzer": null,
   "geoBingo": {
-   "place": "Krakau, Hauptmarkt",
-   "lat": 50.0617,
-   "lng": 19.9373,
+   "place": "Dresden, Neumarkt",
+   "lat": 51.0519,
+   "lng": 13.7415,
    "source": "MAPILLARY",
    "board": [
-    "Balkon",
-    "Hund",
-    "Fluss oder Meer",
-    "Markise",
-    "Baum",
-    "Lieferwagen",
-    "Uhr",
-    "Brücke",
-    "Kirche"
+    "Säule",
+    "Stoppschild",
+    "Statue",
+    "Café-Tische",
+    "Fahne",
+    "Bus",
+    "Straßenbahn",
+    "Bushaltestelle",
+    "Turm"
    ],
-   "remainingMs": 899939,
+   "remainingMs": 899955,
    "scores": [
     {
      "playerId": "p1",

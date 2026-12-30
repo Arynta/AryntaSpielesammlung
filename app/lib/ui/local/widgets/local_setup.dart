@@ -178,6 +178,7 @@ Widget _gameSettings(LocalController local) {
         onCategory: local.toggleCategory,
       );
     case GameType.werwolf:
+    case GameType.punktlandung:
     case GameType.buzzer:
     case GameType.geoBingo:
       return WerwolfOptionsView(

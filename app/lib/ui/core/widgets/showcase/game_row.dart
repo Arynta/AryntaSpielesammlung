@@ -102,14 +102,17 @@ class _Poster extends StatelessWidget {
                   padding: const EdgeInsets.all(10),
                   child: Align(
                     alignment: Alignment.bottomCenter,
-                    child: Text(
-                      game.name,
-                      textAlign: TextAlign.center,
-                      style: display(
-                        width / 6,
-                        height: 1.05,
-                        color: Colors.white,
-                      ).copyWith(shadows: const [Shadow(blurRadius: 8)]),
+                    // Lange Namen werden kleiner, sonst brechen sie mitten im Wort um
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        game.name,
+                        style: display(
+                          width / 6,
+                          height: 1.05,
+                          color: Colors.white,
+                        ).copyWith(shadows: const [Shadow(blurRadius: 8)]),
+                      ),
                     ),
                   ),
                 ),

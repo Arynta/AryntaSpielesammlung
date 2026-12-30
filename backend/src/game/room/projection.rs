@@ -3,8 +3,9 @@
 use crate::error::GameResult;
 use crate::game::{
     BuzzerSettings, Game, GameOption, GameType, GeoBingoOptions, GeoBingoSettings, ImpostorSettings,
-    NobodyIsPerfectSettings, Phase, PlayerId, PlayerLimit, PlayerView, QuizDuelSettings, RoleCard, RoomView,
-    TabuSettings, WerwolfSettings, You, cards, impostor_words, quiz_questions, role_distribution, roles,
+    NobodyIsPerfectSettings, Phase, PlayerId, PlayerLimit, PlayerView, PunktlandungSettings, QuizDuelSettings,
+    RoleCard, RoomView, TabuSettings, WerwolfSettings, You, cards, impostor_words, quiz_questions, role_distribution,
+    roles,
 };
 use crate::i18n::Language;
 
@@ -39,6 +40,9 @@ impl Room {
                 question_count: self.nobody_is_perfect_options.question_count(),
             },
             quiz_duel_settings: self.quiz_duel_settings(language),
+            punktlandung_settings: PunktlandungSettings {
+                clues_per_player: self.punktlandung_options.clues_per_player(),
+            },
             buzzer_settings: BuzzerSettings {
                 lockout: self.buzzer_lockout,
             },
@@ -76,6 +80,7 @@ impl Room {
             tabu: None,
             nobody_is_perfect: None,
             quiz_duel: None,
+            punktlandung: None,
             buzzer: None,
             geo_bingo: None,
         };
@@ -89,6 +94,7 @@ impl Room {
             Some(Game::Tabu(game)) => view.tabu = Some(game.view_for(player, now, language)),
             Some(Game::NobodyIsPerfect(game)) => view.nobody_is_perfect = Some(game.view_for(player)),
             Some(Game::QuizDuel(game)) => view.quiz_duel = Some(game.view_for(player)),
+            Some(Game::Punktlandung(game)) => view.punktlandung = Some(game.view_for(player)),
             Some(Game::Buzzer(game)) => view.buzzer = Some(game.view_for(player, is_host)),
             Some(Game::GeoBingo(game)) => view.geo_bingo = Some(game.view_for(player, now)),
         }

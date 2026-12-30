@@ -124,7 +124,7 @@ class AppController extends ChangeNotifier {
   /// Geo-Bingo: eigener Begriff, den der Host gerade tippt, bevor er ihn hinzufügt.
   final geoBingoMotifInput = TextEditingController();
 
-  /// Nobody is Perfect: was im Antwortfeld steht, noch nicht abgeschickt.
+  /// Nobody is Perfect und Punktlandung: was im Textfeld steht, noch nicht abgeschickt.
   final answerInput = TextEditingController();
 
   /// Bekommt den Fokus, wenn der Name fehlt.
@@ -241,7 +241,7 @@ class AppController extends ChangeNotifier {
       case StateMessage(:final state):
         // Ein eigenes Wort gilt nur für eine Runde, also beim Spielstart auch das Eingabefeld leeren
         if (room?.phase == Phase.lobby && state.phase != Phase.lobby) _clearWordInputs();
-        // Neue Nobody-is-Perfect-Frage, neues leeres Antwortfeld
+        // Neue Frage oder neuer Hinweis, neues leeres Textfeld
         if (state.phase != Phase.writing || state.round != room?.round) answerInput.clear();
         _give(signalFor(room, state));
         room = state;
@@ -571,6 +571,11 @@ class AppController extends ChangeNotifier {
     if (current != null) _send(ClientMessage.configureNobodyIsPerfect(current.questionCount + step));
   }
 
+  void changeClueCount(int step) {
+    final current = room?.punktlandungSettings;
+    if (current != null) _send(ClientMessage.configurePunktlandung(current.cluesPerPlayer + step));
+  }
+
   void changeQuizQuestionCount(int step) {
     final current = room?.quizDuelSettings;
     if (current != null) _send(ClientMessage.configureQuizDuel(current.questionCount + step));
@@ -684,6 +689,15 @@ class AppController extends ChangeNotifier {
   }
 
   void guessAnswer(String choice) => _send(ClientMessage.guessAnswer(choice));
+  void submitClue() {
+    if (answerInput.text.trim().isEmpty) {
+      showToast(texts.toastClueMissing);
+      return;
+    }
+    _send(ClientMessage.submitClue(answerInput.text));
+  }
+
+  void tipPosition(int position) => _send(ClientMessage.tipPosition(position));
   void skipWaiting() => _send(ClientMessage.skipWaiting());
   void nextQuestion() => _send(ClientMessage.nextQuestion());
   void pressBuzzer() {

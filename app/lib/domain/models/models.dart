@@ -8,6 +8,7 @@ export 'room.dart';
 export 'werwolf.dart';
 export 'nobody_is_perfect.dart';
 export 'quiz_duel.dart';
+export 'punktlandung.dart';
 export 'buzzer.dart';
 export 'geo_bingo.dart';
 export 'messages.dart';

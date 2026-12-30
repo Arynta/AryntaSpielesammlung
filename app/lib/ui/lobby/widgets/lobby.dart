@@ -241,6 +241,14 @@ class _Settings extends StatelessWidget {
           onCount: controller.changeQuizQuestionCount,
           onCategory: controller.toggleQuizCategory,
         );
+      case GameType.punktlandung:
+        final count = room.punktlandungSettings.cluesPerPlayer;
+        if (!host) {
+          return SettingsSummary([
+            ['${texts.cluesPerPlayer}: ', Strong('$count')],
+          ]);
+        }
+        return PunktlandungOptionsView(cluesPerPlayer: count, onCount: controller.changeClueCount);
       case GameType.buzzer:
         return BuzzerSettingsView(controller: controller, room: room);
       case GameType.geoBingo:

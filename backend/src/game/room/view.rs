@@ -11,8 +11,8 @@ use crate::i18n::Language;
 
 /// Kategorien, Rollen und Beschreibungen sind nur in der Lobby und nur beim gewählten Spiel gefüllt.
 ///
-/// `werwolf`, `impostor`, `tabu`, `nobody_is_perfect`, `quiz_duel`, `buzzer` bzw. `geo_bingo` ist nur
-/// gefüllt, solange das jeweilige Spiel läuft.
+/// `werwolf`, `impostor`, `tabu`, `nobody_is_perfect`, `quiz_duel`, `punktlandung`, `buzzer` bzw. `geo_bingo`
+/// ist nur gefüllt, solange das jeweilige Spiel läuft.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RoomView {
@@ -24,6 +24,7 @@ pub struct RoomView {
     pub tabu_settings: TabuSettings,
     pub nobody_is_perfect_settings: NobodyIsPerfectSettings,
     pub quiz_duel_settings: QuizDuelSettings,
+    pub punktlandung_settings: PunktlandungSettings,
     pub buzzer_settings: BuzzerSettings,
     pub geo_bingo_settings: GeoBingoSettings,
     pub player_limit: PlayerLimit,
@@ -39,6 +40,7 @@ pub struct RoomView {
     pub tabu: Option<TabuView>,
     pub nobody_is_perfect: Option<NobodyIsPerfectView>,
     pub quiz_duel: Option<QuizDuelView>,
+    pub punktlandung: Option<PunktlandungView>,
     pub buzzer: Option<BuzzerView>,
     pub geo_bingo: Option<GeoBingoView>,
 }
@@ -210,6 +212,48 @@ pub struct NobodyIsPerfectView {
     pub your_guess: Option<String>,
     pub reveal: Vec<NobodyIsPerfectReveal>,
     pub scores: Vec<NobodyIsPerfectScore>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PunktlandungSettings {
+    pub clues_per_player: usize,
+}
+
+/// Wohin ein Spieler seinen Zeiger gestellt hat.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PunktlandungTip {
+    pub player_id: PlayerId,
+    pub position: u32,
+}
+
+/// `gained`: Punkte aus der zuletzt aufgelösten Runde.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PunktlandungScore {
+    pub player_id: PlayerId,
+    pub score: u32,
+    pub gained: u32,
+}
+
+/// Stellen auf der Skala gehen von 0 (ganz links) bis 100 (ganz rechts). `target` bekommt vor der Auflösung
+/// nur, wer den Hinweis gibt. Die fremden `tips` gibt es erst danach, vorher nur, wer schon getippt hat.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PunktlandungView {
+    pub round_number: u32,
+    pub round_count: usize,
+    pub left: String,
+    pub right: String,
+    pub clue_giver_id: PlayerId,
+    pub clue: Option<String>,
+    pub target: Option<u32>,
+    pub participant_ids: Vec<PlayerId>,
+    pub tipped_ids: Vec<PlayerId>,
+    pub your_tip: Option<u32>,
+    pub tips: Vec<PunktlandungTip>,
+    pub scores: Vec<PunktlandungScore>,
 }
 
 /// Kategorien wie bei [`ImpostorSettings`].

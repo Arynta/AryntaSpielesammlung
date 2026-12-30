@@ -255,6 +255,7 @@ class LocalController extends ChangeNotifier {
         werwolf = null;
         _startPassing();
       case GameType.werwolf:
+      case GameType.punktlandung:
       case GameType.buzzer:
       case GameType.geoBingo:
         werwolf = rules.dealWerwolf(setup.playerCount, setup.werewolfCount, setup.roles, _random);
