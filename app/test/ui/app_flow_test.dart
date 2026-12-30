@@ -99,6 +99,21 @@ void main() {
     expect(button('Neuen Raum erstellen'), findsOneWidget);
   });
 
+  testWidgets('Eigene Wörter stehen nach dem Spielstart nicht mehr im Feld', (tester) async {
+    final states = loadFixtures();
+    final app = await pumpApp(tester);
+    final inputs = [app.controller.customWordInput, app.controller.customImpostorWordInput];
+    app.show(states['lobby_doppelgaenger_host']!);
+    for (final input in inputs) {
+      input.text = 'Leuchtturm';
+    }
+    app.show(states['lobby_doppelgaenger_host']!);
+    expect(inputs.map((i) => i.text), everyElement('Leuchtturm'), reason: 'in der Lobby bleibt der Text stehen');
+
+    app.show(states['doppelgaenger_word']!);
+    expect(inputs.map((i) => i.text), everyElement(isEmpty));
+  });
+
   testWidgets('Tageslimit beim Zurückmelden: Startseite, aber der Platz bleibt gespeichert', (tester) async {
     const session = '{"code":"ABCD","secret":"geheim"}';
     final storage = MemoryStorage()..values['werwolf.session'] = session;

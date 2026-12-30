@@ -10,7 +10,8 @@ Jeder Abschnitt hat dieselbe Form: **Entscheidung**, **Grund**, **Wo im Code**, 
 
 ## 1. Zweisprachigkeit (Deutsch und Englisch)
 
-Oben rechts in der Kopfleiste schaltet eine Flagge zwischen Deutsch (Standard) und Englisch um.
+Oben rechts in der Kopfleiste schaltet eine Flagge zwischen Deutsch und Englisch um. Ohne eigene
+Wahl gilt die Sprache des Geräts, sonst Englisch (siehe 14.7).
 Die Wahl bleibt im Browser gespeichert. „Komplett auf Englisch“ heißt: App-Texte, Meldungen des
 Servers, Spielinhalte und die Rechtsseiten.
 

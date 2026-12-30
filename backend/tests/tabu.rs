@@ -175,6 +175,8 @@ fn nur_der_erklaerer_startet_den_zug() {
     assert_eq!(room.phase(), Phase::Turn);
     assert_eq!(view(&room, "p1").remaining_ms, 60_000);
     clock.advance(seconds(45));
+    let explainer = explainer(&room);
+    assert_error(room.start_turn(&explainer), "error.tabu.cannotStartTurn");
     assert_eq!(view(&room, "p1").remaining_ms, 15_000);
 }
 
@@ -239,6 +241,8 @@ fn ueberspringen_zieht_neue_karte_ohne_punkt() {
     let mut room = running_turn(&FOUR);
     let first = word(&room);
     let explainer = explainer(&room);
+    let watcher = watcher(&room);
+    assert_error(room.word_skip(&watcher), "error.tabu.onlyExplainerSkip");
     room.word_skip(&explainer).expect("überspringen");
     expect_discarded(&room, first, Outcome::Skipped);
 }

@@ -74,6 +74,18 @@ fn vier_antworten_und_die_richtige_erst_nach_der_aufloesung() {
 }
 
 #[test]
+fn ob_der_tipp_stimmt_zeigt_erst_die_aufloesung() {
+    let mut room = started("rivers");
+    let gained = |room: &Room| view(room, "p1").scores[0].gained;
+
+    let right = choice(&room, true);
+    room.guess_answer(&id("p1"), &right).expect("tippen");
+    assert_eq!(gained(&room), 0);
+    room.skip_waiting(&id("p1")).expect("auflösen");
+    assert_eq!(gained(&room), 1);
+}
+
+#[test]
 fn tipp_laesst_sich_bis_zur_aufloesung_aendern() {
     let mut room = started("rivers");
 

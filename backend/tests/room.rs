@@ -6,9 +6,10 @@ use common::*;
 use std::sync::Arc;
 
 use werwolf::clock::ManualClock;
+use werwolf::error::GameResult;
 use werwolf::game::{
-    Game, GameType, MAX_PLAYERS, MAX_ROOMS, MIN_PLAYER_LIMIT, Phase, Role, Room, RoomCode, RoomRegistry, RoomSettings,
-    WerwolfGame, role_distribution, roles,
+    Game, GameType, ImpostorWordDistance, MAX_PLAYERS, MAX_ROOMS, MIN_PLAYER_LIMIT, Phase, Role, Room, RoomCode,
+    RoomRegistry, RoomSettings, WerwolfGame, role_distribution, roles,
 };
 use werwolf::i18n::Language;
 
@@ -466,6 +467,74 @@ fn falsche_rollenauswahl_wird_abgelehnt() {
         room.configure_werwolf(&id("p2"), None, Some(&[]), false),
         "error.room.hostOnly",
     );
+}
+
+type Change = fn(&mut Room, &str) -> GameResult;
+
+/// Alle Einstellungen der Spiele, jeweils mit erlaubten Werten.
+const SETTINGS: [(&str, Change); 13] = [
+    ("Impostor", |r, p| r.configure_impostor(&id(p), true, "", "")),
+    ("Impostor-Optionen", |r, p| {
+        r.set_impostor_options(&id(p), 1, true, true, ImpostorWordDistance::Pair)
+    }),
+    ("Impostor-Kategorien", |r, p| {
+        r.set_impostor_categories(&id(p), &words(&["places"]))
+    }),
+    ("Werwolf", |r, p| r.configure_werwolf(&id(p), None, Some(&[]), false)),
+    ("Tabu", |r, p| r.configure_tabu(&id(p), 60, true, 2, 30)),
+    ("Tabu-Kategorien", |r, p| {
+        r.set_tabu_categories(&id(p), &words(&["valorant"]))
+    }),
+    ("Teams", |r, p| r.choose_team(&id(p), Some(&id("p3")), 0)),
+    ("Nobody is Perfect", |r, p| r.configure_nobody_is_perfect(&id(p), 5)),
+    ("Quiz-Duell", |r, p| r.configure_quiz_duel(&id(p), 5)),
+    ("Quiz-Kategorien", |r, p| {
+        r.set_quiz_duel_categories(&id(p), &words(&["rivers"]))
+    }),
+    ("Buzzer", |r, p| r.configure_buzzer(&id(p), true)),
+    ("Geo-Bingo", |r, p| r.configure_geo_bingo(&id(p), 10, 3)),
+    ("Geo-Bingo-Begriffe", |r, p| r.set_geo_bingo_motifs(&id(p), &[])),
+];
+
+fn error_key(result: GameResult) -> Option<String> {
+    result.err().map(|error| error.key().to_owned())
+}
+
+#[test]
+fn einstellungen_aendert_nur_der_host_und_nur_in_der_lobby() {
+    for (name, change) in SETTINGS {
+        let mut room = werwolf_lobby(&["A", "B", "C", "D"]);
+        assert_eq!(
+            error_key(change(&mut room, "p2")).as_deref(),
+            Some("error.room.hostOnly"),
+            "{name}"
+        );
+        assert_eq!(error_key(change(&mut room, "p1")), None, "{name}");
+
+        let mut running = started_werwolf(&["A", "B", "C", "D"]);
+        assert_eq!(
+            error_key(change(&mut running, "p1")).as_deref(),
+            Some("error.room.lobbyOnly"),
+            "{name}"
+        );
+    }
+}
+
+#[test]
+fn nur_der_host_steuert_den_ablauf() {
+    let guest = id("p2");
+    let mut room = started_werwolf(&["A", "B", "C", "D"]);
+    assert_error(room.next_phase(&guest), "error.room.hostOnly");
+    assert_error(room.start_voting(&guest), "error.room.hostOnly");
+    assert_error(room.next_round(&guest, &mut rng(1)), "error.room.hostOnly");
+    assert_error(room.back_to_lobby(&guest), "error.room.hostOnly");
+    assert_eq!(room.phase(), Phase::Night);
+}
+
+#[test]
+fn ein_laufendes_spiel_startet_nicht_noch_einmal() {
+    let mut room = started_werwolf(&["A", "B", "C", "D"]);
+    assert_error(room.start(&id("p1"), &mut rng(1)), "error.room.alreadyStarted");
 }
 
 #[test]

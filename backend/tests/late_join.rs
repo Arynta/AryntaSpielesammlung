@@ -4,7 +4,7 @@ mod common;
 
 use common::*;
 use serde_json::Value;
-use werwolf::game::{GameType, PlayerId, Room};
+use werwolf::game::{GameType, PlayerId, Room, Spot};
 
 const NAMES: [&str; 5] = ["A", "B", "C", "D", "E"];
 
@@ -60,6 +60,7 @@ fn wer_spaeter_kommt_sieht_nichts_vom_laufenden_spiel() {
 fn auch_die_impostor_aufloesung_bleibt_verborgen_und_ab_der_naechsten_runde_spielt_man_mit() {
     let (mut room, late) = joined_late(GameType::Impostor);
     room.start_voting(&id("p1")).expect("Host");
+    assert_error(room.start_voting(&id("p1")), "error.impostor.votingStarted");
     assert_error(room.vote(&late, &id("p1")), "error.notInRound");
     assert_error(room.vote(&id("p1"), &late), "error.impostor.unknownTarget");
     for (voter, target) in [("p1", "p2"), ("p2", "p1"), ("p3", "p1"), ("p4", "p1"), ("p5", "p1")] {
@@ -75,6 +76,19 @@ fn auch_die_impostor_aufloesung_bleibt_verborgen_und_ab_der_naechsten_runde_spie
     room.next_round(&id("p1"), &mut rng(8)).expect("Host");
     assert!(view(&room, &late)["impostor"].is_object());
     assert!(!is_marked_waiting(&room, &late));
+}
+
+#[test]
+fn wer_wartet_kann_nicht_mitspielen() {
+    let (mut quiz, late) = joined_late(GameType::QuizDuel);
+    assert_error(quiz.guess_answer(&late, "A"), "error.notInRound");
+
+    let (mut nobody, late) = joined_late(GameType::NobodyIsPerfect);
+    assert_error(nobody.submit_answer(&late, "Lüge"), "error.notInRound");
+
+    let (mut geo, late) = joined_late(GameType::GeoBingo);
+    let spot = Spot::new("123456", 0.5, 0.5, 0.0).expect("gültig");
+    assert_error(geo.claim_geo_bingo_field(&late, 0, spot), "error.notInRound");
 }
 
 #[test]
