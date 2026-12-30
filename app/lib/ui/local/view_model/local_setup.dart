@@ -72,6 +72,12 @@ class LocalSetup {
       QuizDuelRules.minQuestions,
       QuizDuelRules.maxQuestions,
     );
+    setup.cluesPerPlayer = number(
+      'cluesPerPlayer',
+      PunktlandungRules.defaultClues,
+      PunktlandungRules.minClues,
+      PunktlandungRules.maxClues,
+    );
     return setup;
   }
 
@@ -102,9 +108,14 @@ class LocalSetup {
   int questionCount = NobodyIsPerfectRules.defaultQuestions;
   List<String> quizCategories;
   int quizQuestionCount = QuizDuelRules.defaultQuestions;
+  int cluesPerPlayer = PunktlandungRules.defaultClues;
 
   /// Weniger Plätze lassen sich beim gewählten Spiel nicht einstellen.
-  int get fewestPlayers => game == GameType.quizDuel ? minLocalQuizPlayers : minPlayers[GameType.impostor]!;
+  int get fewestPlayers => switch (game) {
+    GameType.quizDuel => minLocalQuizPlayers,
+    GameType.punktlandung => minPlayers[GameType.punktlandung]!,
+    _ => minPlayers[GameType.impostor]!,
+  };
 
   void save(Storage storage) => storage.writeJson(localSetupKey, {
     'game': game.wire,
@@ -127,6 +138,7 @@ class LocalSetup {
     'quizCategories': quizCategories,
     'tabuCategories': tabuCategories,
     'quizQuestionCount': quizQuestionCount,
+    'cluesPerPlayer': cluesPerPlayer,
   });
 
   String? get problem {
@@ -134,7 +146,7 @@ class LocalSetup {
     if (duplicate != null) return texts.duplicateName(duplicate);
     return switch (game) {
       GameType.tabu => rules.tabuProblem(playerCount, teamCount, autoTeams, teams),
-      GameType.nobodyIsPerfect || GameType.quizDuel => null,
+      GameType.nobodyIsPerfect || GameType.quizDuel || GameType.punktlandung => null,
       GameType.impostor || GameType.doppelgaenger => rules.impostorProblem(playerCount, impostorCount),
       _ => rules.werwolfProblem(playerCount, werewolfCount, roles),
     };

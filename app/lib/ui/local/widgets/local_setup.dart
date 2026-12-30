@@ -48,6 +48,12 @@ List<ShowcaseGame> get _games => [
     description: texts.localQuizDescription,
     minPlayers: minLocalQuizPlayers,
   ),
+  (
+    type: GameType.punktlandung,
+    name: texts.punktlandung,
+    description: texts.localPunktlandungDescription,
+    minPlayers: minPlayers[GameType.punktlandung]!,
+  ),
 ];
 
 List<Widget> localSetupView(BuildContext context, LocalController local) {
@@ -105,7 +111,9 @@ List<Widget> localSetupView(BuildContext context, LocalController local) {
         ActionColumn(
           children: [
             AppButton.primary(
-              const [GameType.nobodyIsPerfect, GameType.quizDuel].contains(setup.game) ? texts.letsGo : texts.dealCards,
+              const [GameType.nobodyIsPerfect, GameType.quizDuel, GameType.punktlandung].contains(setup.game)
+                  ? texts.letsGo
+                  : texts.dealCards,
               onPressed: problem == null ? local.startRound : null,
             ),
             if (problem != null) Hint(problem),
@@ -132,6 +140,8 @@ Widget _gameSettings(LocalController local) {
         onCount: local.changeQuizQuestionCount,
         onCategory: local.toggleQuizCategory,
       );
+    case GameType.punktlandung:
+      return PunktlandungOptionsView(cluesPerPlayer: setup.cluesPerPlayer, onCount: local.changeClueCount);
     case GameType.tabu:
       return Gap(
         children: [
@@ -178,7 +188,6 @@ Widget _gameSettings(LocalController local) {
         onCategory: local.toggleCategory,
       );
     case GameType.werwolf:
-    case GameType.punktlandung:
     case GameType.buzzer:
     case GameType.geoBingo:
       return WerwolfOptionsView(

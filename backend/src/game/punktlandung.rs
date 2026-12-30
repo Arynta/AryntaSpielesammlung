@@ -244,13 +244,16 @@ impl PunktlandungGame {
     }
 
     /// Jeder bekommt Punkte nach Abstand, der Hinweisgeber den gerundeten Durchschnitt der anderen.
+    /// Zu zweit geht er leer aus, sonst hätten beide immer gleich viele Punkte.
     fn reveal(&mut self) {
         self.gained = self
             .tips
             .iter()
             .map(|(player, position)| (player.clone(), points_for(position.abs_diff(self.target))))
             .collect();
-        if let Some(average) = rounded_average(self.gained.values().copied()) {
+        if self.participants.len() > 2
+            && let Some(average) = rounded_average(self.gained.values().copied())
+        {
             self.gained.insert(self.clue_giver().clone(), average);
         }
         for (player, points) in &self.gained {

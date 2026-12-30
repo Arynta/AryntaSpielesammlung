@@ -7,12 +7,14 @@ import 'local_cards.dart';
 import 'local_tabu.dart';
 import 'local_nobody_is_perfect.dart';
 import 'local_quiz_duel.dart';
+import 'local_punktlandung.dart';
 
 export 'local_setup.dart';
 export 'local_cards.dart';
 export 'local_tabu.dart';
 export 'local_nobody_is_perfect.dart';
 export 'local_quiz_duel.dart';
+export 'local_punktlandung.dart';
 
 List<Widget> localView(BuildContext context, LocalController local) => switch (local.stage) {
   Stage.setup => localSetupView(context, local),
@@ -30,4 +32,8 @@ List<Widget> localView(BuildContext context, LocalController local) => switch (l
   Stage.quizPass => localQuizPass(local, local.quiz!),
   Stage.quizGuess => localQuizGuess(local, local.quiz!),
   Stage.quizReveal || Stage.quizOver => localQuizReveal(local, local.quiz!),
+  Stage.dialPass => localDialPass(local, local.dial!),
+  Stage.dialClue => localDialClue(local, local.dial!),
+  Stage.dialGuess => localDialGuess(local, local.dial!),
+  Stage.dialReveal || Stage.dialOver => localDialReveal(local, local.dial!),
 };

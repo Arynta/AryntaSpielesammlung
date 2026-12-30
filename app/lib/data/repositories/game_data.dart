@@ -81,6 +81,13 @@ class QuizCategory {
   final List<QuizQuestion> questions;
 }
 
+/// Zwei Gegensätze, die Enden der Skala von Punktlandung.
+class OppositePair {
+  OppositePair.fromJson(Json j) : left = j['left'] as String, right = j['right'] as String;
+  final String left;
+  final String right;
+}
+
 class TabuCategory {
   TabuCategory.fromJson(Json j)
     : id = j['id'] as String,
@@ -104,13 +111,15 @@ class GameData {
     required Json cardFile,
     required Json questionFile,
     required Json quizFile,
+    required Json pairFile,
   })
     : roles = [for (final r in roleFile['roles'] as List) RoleData.fromJson(r as Json)],
       teamNames = {for (final t in roleFile['teams'] as List) (t as Json)['id'] as String: t['name'] as String},
       categories = [for (final c in wordFile['categories'] as List) WordCategory.fromJson(c as Json)],
       tabuCategories = [for (final c in cardFile['categories'] as List) TabuCategory.fromJson(c as Json)],
       questions = [for (final q in questionFile['questions'] as List) NobodyIsPerfectQuestion.fromJson(q as Json)],
-      quizCategories = [for (final c in quizFile['categories'] as List) QuizCategory.fromJson(c as Json)];
+      quizCategories = [for (final c in quizFile['categories'] as List) QuizCategory.fromJson(c as Json)],
+      oppositePairs = [for (final p in pairFile['pairs'] as List) OppositePair.fromJson(p as Json)];
 
   final List<RoleData> roles;
 
@@ -134,6 +143,7 @@ class GameData {
   ];
   final List<NobodyIsPerfectQuestion> questions;
   final List<QuizCategory> quizCategories;
+  final List<OppositePair> oppositePairs;
 
   List<String> get quizCategoryIds => [for (final c in quizCategories) c.id];
 
@@ -183,6 +193,7 @@ class GameData {
       cardFile: await json('tabu-cards'),
       questionFile: await json('nobody-is-perfect-questions'),
       quizFile: await json('quiz-duell-questions'),
+      pairFile: await json('punktlandung-pairs'),
     );
   }
 
@@ -214,7 +225,7 @@ const minPlayers = {
   GameType.tabu: 4,
   GameType.nobodyIsPerfect: 3,
   GameType.quizDuel: 2,
-  GameType.punktlandung: 3,
+  GameType.punktlandung: 2,
   GameType.buzzer: 2,
   GameType.geoBingo: 2,
 };
@@ -255,6 +266,7 @@ abstract final class QuizDuelRules {
 abstract final class PunktlandungRules {
   static const minClues = 1;
   static const maxClues = 3;
+  static const defaultClues = 2;
   static const maxClueLength = 40;
   static const scaleEnd = 100;
 

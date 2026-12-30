@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/ui/games/widgets/buzzer.dart';
-import 'package:arynta/ui/games/widgets/punktlandung_dial.dart';
 import 'package:arynta/ui/core/widgets/shared.dart';
 import 'package:arynta/ui/core/widgets/widgets.dart';
 import 'package:arynta/ui/lobby/widgets/invite_qr_dialog.dart';

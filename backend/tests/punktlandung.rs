@@ -293,3 +293,20 @@ fn gegensaetze_sind_in_beiden_sprachen_brauchbar() {
     // Das größte Spiel kommt ohne Wiederholung aus
     assert!(german.len() >= werwolf::game::MAX_PLAYERS * PunktlandungOptions::MAX_CLUES);
 }
+
+#[test]
+fn zu_zweit_punktet_nur_wer_raet() {
+    let mut room = started(&["Anna", "Ben"], 1);
+    let first = giver(&room);
+    let second = guessers(&room)[0].clone();
+    play_round(&mut room, &[0]);
+    assert_eq!(room.phase(), Phase::Reveal);
+    assert_eq!(game(&room).score(&second), 4);
+    assert_eq!(game(&room).score(&first), 0, "sonst wäre jedes Spiel unentschieden");
+    room.next_question(&id("p1")).expect("Host");
+    assert_eq!(giver(&room), second);
+    play_round(&mut room, &[9]);
+    assert_eq!(room.phase(), Phase::Result);
+    assert_eq!(game(&room).score(&second), 4);
+    assert_eq!(game(&room).score(&first), 3);
+}

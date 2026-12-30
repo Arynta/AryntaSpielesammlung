@@ -528,6 +528,60 @@ void main() {
       expect(find.byType(RoleOverview), findsOneWidget);
     });
 
+    for (final players in [2, 3]) {
+      testWidgets('Punktlandung zu $players: Ziel und Zeiger bleiben bis zur Auflösung geheim', (tester) async {
+        final storage = MemoryStorage()
+          ..values['arynta.local'] = '{"game":"PUNKTLANDUNG","playerCount":$players,"cluesPerPlayer":1}';
+        final local = await open(tester, storage: storage);
+        PunktlandungDial dial() => tester.widget<PunktlandungDial>(find.byType(PunktlandungDial));
+        expect(local.setup.playerCount, players);
+        await tap(tester, button("Los geht's"));
+
+        for (var round = 1; round <= players; round++) {
+          final giver = local.dial!.clueGiver;
+          expect(find.byType(PunktlandungDial), findsNothing);
+          await tap(tester, button('Ich bin Spieler ${giver + 1}, Skala zeigen'));
+          expect(dial().target, local.dial!.target);
+          await tap(tester, button('Abgeben und weitergeben'));
+          expect(local.stage, Stage.dialClue, reason: 'ohne Hinweis geht es nicht weiter');
+          await tester.enterText(find.byType(EditableText), 'Kaffee');
+          await tap(tester, button('Abgeben und weitergeben'));
+
+          for (var guesser = 1; guesser < players; guesser++) {
+            expect(find.byType(PunktlandungDial), findsNothing, reason: 'erst das Handy weitergeben');
+            await tap(tester, buttonStarting('Ich bin'));
+            expect(dial().target, isNull);
+            expect(dial().clue, 'Kaffee');
+            expect(dial().pointers.single.position, 50, reason: 'der Zeiger des Vorgängers ist weg');
+            await tester.tapAt(tester.getRect(find.byType(Slider)).centerLeft + const Offset(30, 0));
+            await tester.pumpAndSettle();
+            await tap(tester, button('Tipp abgeben und weitergeben'));
+          }
+          expect(dial().target, local.dial!.target);
+          expect(dial().pointers, hasLength(players - 1));
+          expect(dial().pointers.map((p) => p.initial), [
+            for (var seat = 1; seat <= players; seat++)
+              if (seat != giver + 1) 'S$seat',
+          ]);
+          expect(tester.takeException(), isNull);
+          if (round < players) await tap(tester, button('Nächster Hinweis'));
+        }
+        expect(local.stage, Stage.dialOver);
+        await tap(tester, button('Nochmal spielen'));
+        expect(local.stage, Stage.dialPass);
+        expect(local.dial!.scores, everyElement(0));
+      });
+    }
+
+    testWidgets('Zu zweit geht nur Punktlandung: Beim Wechsel kommen wieder genug Plätze dazu', (tester) async {
+      final local = await open(tester);
+      await tap(tester, find.byKey(const ValueKey(GameType.punktlandung)));
+      local.changePlayers(-10);
+      expect(local.setup.playerCount, 2);
+      await tap(tester, find.byKey(const ValueKey(GameType.impostor)));
+      expect(local.setup.playerCount, 3);
+    });
+
     testWidgets('Tabu: Punkte zählen, Zeit läuft ab', (tester) async {
       final local = await open(tester);
       await tap(tester, find.byKey(const ValueKey(GameType.tabu)));

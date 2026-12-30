@@ -19,7 +19,15 @@ class LocalPlayed {
   final List<String> questions = [];
   final List<String> quizQuestions = [];
 
-  Map<String, List<String>> get _lists => {'words': words, 'questions': questions, 'quizQuestions': quizQuestions};
+  /// Linke Enden der Gegensätze.
+  final List<String> oppositePairs = [];
+
+  Map<String, List<String>> get _lists => {
+    'words': words,
+    'questions': questions,
+    'quizQuestions': quizQuestions,
+    'oppositePairs': oppositePairs,
+  };
 
   /// Doppelte fallen weg, sonst würde der Eintrag mit jeder Runde wachsen.
   void save() => _storage.writeJson(localPlayedKey, {

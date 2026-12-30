@@ -26,6 +26,7 @@ const localGameTypes = [
   GameType.tabu,
   GameType.nobodyIsPerfect,
   GameType.quizDuel,
+  GameType.punktlandung,
 ];
 
 /// Löscht alles, was der lokale Modus gespeichert hat (für „Meine Daten löschen“).
@@ -52,6 +53,11 @@ enum Stage {
   quizGuess,
   quizReveal,
   quizOver,
+  dialPass,
+  dialClue,
+  dialGuess,
+  dialReveal,
+  dialOver,
 }
 
 class LocalController extends ChangeNotifier {
@@ -94,6 +100,7 @@ class LocalController extends ChangeNotifier {
   DateTime? deadline;
   rules.NobodyIsPerfectMatch? fib;
   rules.QuizDuelMatch? quiz;
+  rules.PunktlandungMatch? dial;
 
   /// Was gerade im Antwortfeld steht.
   final answerInput = TextEditingController();
@@ -167,6 +174,10 @@ class LocalController extends ChangeNotifier {
     ),
   );
 
+  void changeClueCount(int step) => configure(
+    (s) => s.cluesPerPlayer = (s.cluesPerPlayer + step).clamp(PunktlandungRules.minClues, PunktlandungRules.maxClues),
+  );
+
   void toggleQuizCategory(String id, bool selected) => configure(
     (s) => s.quizCategories = [
       for (final c in gameData.quizCategoryIds)
@@ -231,6 +242,14 @@ class LocalController extends ChangeNotifier {
         );
         quiz = rules.QuizDuelMatch(setup.playerCount, questions, _random);
         _startQuizQuestion();
+      case GameType.punktlandung:
+        final pairs = rules.pickOppositePairs(
+          setup.playerCount * setup.cluesPerPlayer,
+          _played.oppositePairs,
+          _random,
+        );
+        dial = rules.PunktlandungMatch(setup.playerCount, pairs, _random);
+        _startClue();
       case GameType.tabu:
         final teams = rules.makeTeams(setup.playerCount, setup.teamCount, setup.autoTeams, setup.teams, _random);
         match = rules.TabuMatch(teams, setup.targetScore, categories: setup.tabuCategories);
@@ -255,7 +274,6 @@ class LocalController extends ChangeNotifier {
         werwolf = null;
         _startPassing();
       case GameType.werwolf:
-      case GameType.punktlandung:
       case GameType.buzzer:
       case GameType.geoBingo:
         werwolf = rules.dealWerwolf(setup.playerCount, setup.werewolfCount, setup.roles, _random);
@@ -325,7 +343,15 @@ class LocalController extends ChangeNotifier {
 
   /// Zurück zu den Einstellungen. Mitten in einer Runde erst nachfragen.
   Future<void> backToSetup() async {
-    if (const [Stage.setup, Stage.reveal, Stage.tabuOver, Stage.fibOver, Stage.quizOver].contains(stage)) {
+    const betweenRounds = [
+      Stage.setup,
+      Stage.reveal,
+      Stage.tabuOver,
+      Stage.fibOver,
+      Stage.quizOver,
+      Stage.dialOver,
+    ];
+    if (betweenRounds.contains(stage)) {
       _toSetup();
       _changed();
       return;
@@ -432,6 +458,53 @@ class LocalController extends ChangeNotifier {
   void nextQuizQuestion() {
     rules.nextQuizQuestion(quiz!, _random);
     _startQuizQuestion();
+    _changed();
+  }
+
+  // ---- Punktlandung ----------------------------------------------------
+
+  void _startClue() {
+    answerInput.clear();
+    index = dial!.clueGiver;
+    stage = Stage.dialPass;
+  }
+
+  void showDialTurn() {
+    stage = dial!.clue == null ? Stage.dialClue : Stage.dialGuess;
+    _changed();
+  }
+
+  void submitClue() {
+    final problem = rules.submitClue(dial!, answerInput.text);
+    if (problem != null) {
+      toast(problem);
+      return;
+    }
+    answerInput.clear();
+    _passToNextGuesser();
+  }
+
+  void confirmPointer(int position) {
+    dial!.tips[index] = position;
+    _passToNextGuesser();
+  }
+
+  /// Nach dem Letzten wird aufgelöst.
+  void _passToNextGuesser() {
+    final next = dial!.nextGuesser;
+    if (next != null) {
+      index = next;
+      stage = Stage.dialPass;
+    } else {
+      rules.revealTarget(dial!);
+      stage = rules.isLastClue(dial!) ? Stage.dialOver : Stage.dialReveal;
+    }
+    _changed();
+  }
+
+  void nextClue() {
+    rules.nextClue(dial!, _random);
+    _startClue();
     _changed();
   }
 

@@ -86,8 +86,8 @@ impl GameType {
     pub const fn min_players(self) -> usize {
         match self {
             Self::Werwolf | Self::Tabu => 4,
-            Self::Impostor | Self::Doppelgaenger | Self::NobodyIsPerfect | Self::Punktlandung => 3,
-            Self::QuizDuel | Self::Buzzer | Self::GeoBingo => 2,
+            Self::Impostor | Self::Doppelgaenger | Self::NobodyIsPerfect => 3,
+            Self::QuizDuel | Self::Punktlandung | Self::Buzzer | Self::GeoBingo => 2,
         }
     }
 

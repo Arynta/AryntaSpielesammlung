@@ -605,12 +605,12 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 ### 12.1 Lokal gespielte Wörter und Fragen bleiben im Gerät gemerkt
 
 - **Entscheidung:** Der lokale Modus speichert die schon gespielten Impostor-Wörter, Nobody-is-Perfect-
-  und Quiz-Fragen unter `arynta.localPlayed`. Sind alle verbraucht, werden sie gestrichen und es geht von
-  vorne los.
+  und Quiz-Fragen und die Gegensätze der Punktlandung unter `arynta.localPlayed`. Sind alle verbraucht, werden
+  sie gestrichen und es geht von vorne los.
 - **Grund:** Vorher war nach jedem Neuladen alles vergessen, und dieselben Wörter kamen am nächsten Abend
   wieder.
 - **Wo im Code:** `LocalPlayed`, `forgetLocalData`, `pickWord`, `pickPair`, `pickQuestions`,
-  `pickQuizQuestions`.
+  `pickQuizQuestions`, `pickOppositePairs`.
 - **Achtung:**
   - „Meine Daten löschen“ leert auch diese Liste. Der Datenschutztext nennt sie.
   - Gemerkt wird der Text, nicht eine ID. Nach einem Sprachwechsel oder einer geänderten Frage gilt der
@@ -785,12 +785,15 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Entscheidung:**
   - Reihum gibt jeder 1 bis 3 Hinweise, voreingestellt sind 2. Die Reihenfolge ist zufällig.
   - Die Skala geht von 0 bis 100. Abstand zum Ziel bis 3: 4 Punkte, bis 9: 3 Punkte, bis 15: 2 Punkte.
-  - Wer den Hinweis gibt, bekommt den gerundeten Durchschnitt der anderen.
+  - Wer den Hinweis gibt, bekommt den gerundeten Durchschnitt der anderen. Zu zweit bekommt er nichts, dann
+    punktet nur, wer rät.
   - Schreibt jemand keinen Hinweis, kann die Spielleitung ihn überspringen. Die Runde entfällt dann.
-- **Grund:** Durch den Durchschnitt lohnt sich ein guter Hinweis, egal wie viele mitspielen.
+- **Grund:** Durch den Durchschnitt lohnt sich ein guter Hinweis, egal wie viele mitspielen. Zu zweit hätten
+  damit aber immer beide gleich viele Punkte. Dort war gewünscht, gegeneinander statt als Team zu spielen.
 - **Wo im Code:** `backend/src/game/punktlandung.rs`, `backend/games/punktlandung-pairs*.json`,
   `app/lib/ui/games/widgets/punktlandung.dart`.
 - **Achtung:**
+  - Zu zweit lohnt sich ein schlechter Hinweis. Das nimmt die Regel in Kauf.
   - Die Grenzen und Streifen stehen im Server (`PunktlandungOptions`, `ZONES`) und in der App
     (`PunktlandungRules` in `game_data.dart`). Beim Ändern beide anpassen.
   - Das Ziel bekommt vor der Auflösung nur der Hinweisgeber geschickt, die Zeiger der anderen niemand.
@@ -804,7 +807,7 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   stellt ihn am Regler darunter. Erst „Zeiger festlegen“ schickt ihn ab.
 - **Grund:** Die Zeichnung ist in jeder Größe scharf und lädt nichts nach. Der Regler geht auch mit Tastatur und
   Vorlesefunktion. Ein Zeiger, der live übertragen wird, würde das Tageslimit unnötig belasten.
-- **Wo im Code:** `app/lib/ui/games/widgets/punktlandung_dial.dart`.
+- **Wo im Code:** `app/lib/ui/core/widgets/game_parts/punktlandung_dial.dart`.
 - **Achtung:**
   - Die Idee ähnelt dem Brettspiel „Wavelength“. Name, Zeichnung und Gegensätze sind eigene, Bilder oder Karten
     von dort nicht übernehmen.
@@ -817,3 +820,13 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Grund:** Server und Webseite gehen nicht im selben Moment online. Vorher konnte eine noch offene Seite die ganze
   Lobby nicht mehr lesen, sobald der Server ein neues Spiel anbot.
 - **Achtung:** Wählt die Spielleitung das neue Spiel, muss eine alte Seite trotzdem neu geladen werden.
+
+### 15.4 Lokal an einem Handy
+
+- **Entscheidung:** Gleiche Regeln wie online. Das Handy geht erst an den Hinweisgeber, dann ab dem Platz nach ihm
+  reihum an alle, die raten. Vor jedem Wechsel steht ein Bildschirm ohne Skala.
+- **Grund:** So sieht beim Weitergeben niemand das Ziel oder den Zeiger eines anderen.
+- **Wo im Code:** `app/lib/domain/rules/punktlandung_rules.dart`, `app/lib/ui/local/widgets/local_punktlandung.dart`.
+- **Achtung:**
+  - Die Punkteregel gibt es zweimal, im Server (`reveal`) und in der App (`revealTarget`). Beim Ändern beide anpassen.
+  - Ein festgelegter Zeiger lässt sich lokal nicht mehr ändern, weil das Handy schon beim Nächsten ist.

@@ -60,6 +60,93 @@ void main() {
     });
   });
 
+  group('Punktlandung', () {
+    PunktlandungMatch match(int players, {int clues = 1}) {
+      final random = seeded(3);
+      return PunktlandungMatch(players, pickOppositePairs(players * clues, [], random), random);
+    }
+
+    /// Alle Ratenden tippen im genannten Abstand zum Ziel, der Reihe nach.
+    void play(PunktlandungMatch match, List<int> distances) {
+      expect(submitClue(match, 'Kaffee'), isNull);
+      for (final distance in distances) {
+        final target = match.target;
+        match.tips[match.nextGuesser!] = target >= distance ? target - distance : target + distance;
+      }
+      expect(match.nextGuesser, isNull);
+      revealTarget(match);
+    }
+
+    test('Punkte nach Abstand, wie im Backend', () {
+      for (final (distance, points) in [(0, 4), (3, 4), (4, 3), (9, 3), (10, 2), (15, 2), (16, 0), (50, 0)]) {
+        final m = match(3);
+        play(m, [distance, distance]);
+        expect(m.scores, everyElement(points), reason: 'Abstand $distance');
+      }
+    });
+
+    test('Hinweisgeber bekommt den gerundeten Durchschnitt', () {
+      for (final (distances, average) in [([0, 9], 4), ([0, 50, 50], 1)]) {
+        final m = match(distances.length + 1);
+        play(m, distances);
+        expect(m.scores[m.clueGiver], average);
+      }
+    });
+
+    test('Zu zweit punktet nur, wer rät', () {
+      final m = match(2);
+      final first = m.clueGiver;
+      play(m, [0]);
+      expect(m.scores[first], 0);
+      expect(m.scores[1 - first], 4);
+    });
+
+    test('Getippt wird ab dem Platz nach dem Hinweisgeber, reihum', () {
+      final m = match(4);
+      final seats = <int>[];
+      while (m.nextGuesser != null) {
+        seats.add(m.nextGuesser!);
+        m.tips[m.nextGuesser!] = 50;
+      }
+      expect(seats, [for (var step = 1; step < 4; step++) (m.clueGiver + step) % 4]);
+    });
+
+    test('Jeder gibt gleich viele Hinweise, die nächste Runde startet leer', () {
+      final m = match(3, clues: 2);
+      final random = seeded(4);
+      final givers = <int>[];
+      while (true) {
+        givers.add(m.clueGiver);
+        play(m, [0, 0]);
+        if (isLastClue(m)) break;
+        nextClue(m, random);
+        expect(m.clue, isNull);
+        expect(m.tips, everyElement(isNull));
+        expect(m.gained, everyElement(0));
+        expect(m.target, inInclusiveRange(0, 100));
+      }
+      expect(givers..sort(), [0, 0, 1, 1, 2, 2]);
+      expect(m.scores, everyElement(24));
+    });
+
+    test('Leerer Hinweis zählt nicht', () {
+      final m = match(2);
+      expect(submitClue(m, ' \u{200B} '), isNotNull);
+      expect(m.clue, isNull);
+    });
+
+    test('Gegensätze wiederholen sich erst, wenn alle dran waren', () {
+      final used = <String>[];
+      final random = seeded(5);
+      final all = gameData.oppositePairs.length;
+      final first = pickOppositePairs(all - 2, used, random).map((p) => p.left).toSet();
+      final second = pickOppositePairs(5, used, random).map((p) => p.left).toList();
+      expect(second.take(2).where(first.contains), isEmpty);
+      expect(second.toSet(), hasLength(5));
+      expect(used, second);
+    });
+  });
+
   group('Namen', () {
     test('füllt leere Felder mit Spieler-Nummern', () {
       expect(playerNames(4, ['Anna', '  ', '', 'Ben']), ['Anna', 'Spieler 2', 'Spieler 3', 'Ben']);

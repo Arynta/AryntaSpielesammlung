@@ -4,13 +4,11 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/view_model/app_controller.dart';
-import '../../../data/repositories/game_data.dart';
 import '../../../domain/models/models.dart';
 import '../../../l10n/l10n.dart';
 import '../../core/widgets/players.dart';
 import '../../core/widgets/shared.dart';
 import '../../core/widgets/widgets.dart';
-import 'punktlandung_dial.dart';
 
 List<Widget> punktlandungView(AppController controller, RoomView room, PunktlandungView game) => switch (room.phase) {
   Phase.writing => _writing(controller, room, game),
@@ -24,18 +22,13 @@ String _label(PunktlandungView game) => texts.punktlandungRoundLabel(game.roundN
 bool _givesClue(RoomView room, PunktlandungView game) => game.clueGiverId == room.you.id;
 
 /// Mit den Streifen ums Ziel, wenn man es kennen darf.
-Widget _dial(PunktlandungView game, {List<DialPointer> pointers = const []}) {
-  final target = game.target;
-  final ends = texts.dialEnds(game.left, game.right);
-  return PunktlandungDial(
-    left: game.left,
-    right: game.right,
-    clue: game.clue,
-    target: target,
-    pointers: pointers,
-    semanticLabel: target == null ? ends : '$ends ${texts.dialTarget(target)}',
-  );
-}
+Widget _dial(PunktlandungView game, {List<DialPointer> pointers = const []}) => PunktlandungScale(
+  left: game.left,
+  right: game.right,
+  clue: game.clue,
+  target: game.target,
+  pointers: pointers,
+);
 
 List<Widget> _writing(AppController controller, RoomView room, PunktlandungView game) {
   final yours = _givesClue(room, game);
@@ -48,18 +41,11 @@ List<Widget> _writing(AppController controller, RoomView room, PunktlandungView 
     ),
     _dial(game),
     if (yours)
-      SettingsGroup(
+      ClueInput(
         key: const ValueKey('clue'),
-        children: [
-          AppField(
-            label: texts.yourClue,
-            controller: controller.answerInput,
-            hint: texts.yourClueHint,
-            maxLength: PunktlandungRules.maxClueLength,
-            onSubmitted: controller.submitClue,
-          ),
-          AppButton.primary(texts.submitClue, onPressed: controller.submitClue),
-        ],
+        controller: controller.answerInput,
+        submitLabel: texts.submitClue,
+        onSubmit: controller.submitClue,
       ),
     ActionColumn(
       children: [
@@ -86,8 +72,19 @@ List<Widget> _guessing(AppController controller, RoomView room, PunktlandungView
     ),
     if (yours)
       _dial(game)
-    else
-      _PointerInput(key: ValueKey('pointer-${game.roundNumber}'), game: game, onConfirm: controller.tipPosition),
+    else ...[
+      // Der Zeiger bewegt sich nur auf diesem Gerät, erst der Knopf schickt ihn ab
+      PointerInput(
+        key: ValueKey('pointer-${game.roundNumber}'),
+        left: game.left,
+        right: game.right,
+        clue: game.clue,
+        confirmed: game.yourTip,
+        confirmLabel: game.yourTip == null ? texts.confirmPointer : texts.changePointer,
+        onConfirm: controller.tipPosition,
+      ),
+      if (game.yourTip != null) Hint(texts.pointerConfirmed),
+    ],
     Hint(waitingFor.isEmpty ? progress : '$progress ${texts.waitingFor(waitingFor.join(', '))}'),
     ActionColumn(
       children: [
@@ -97,55 +94,6 @@ List<Widget> _guessing(AppController controller, RoomView room, PunktlandungView
       ],
     ),
   ];
-}
-
-/// Der Zeiger bewegt sich nur auf diesem Gerät, erst der Knopf schickt ihn ab.
-class _PointerInput extends StatefulWidget {
-  const _PointerInput({super.key, required this.game, required this.onConfirm});
-
-  final PunktlandungView game;
-  final ValueChanged<int> onConfirm;
-
-  @override
-  State<_PointerInput> createState() => _PointerInputState();
-}
-
-class _PointerInputState extends State<_PointerInput> {
-  late int _position = widget.game.yourTip ?? PunktlandungRules.scaleEnd ~/ 2;
-
-  void _move(int position) => setState(() => _position = position);
-
-  @override
-  Widget build(BuildContext context) {
-    final game = widget.game;
-    final confirmed = game.yourTip;
-    return Gap(
-      children: [
-        PunktlandungDial(
-          left: game.left,
-          right: game.right,
-          clue: game.clue,
-          pointers: [(position: _position, initial: '', yours: true)],
-          onMoved: _move,
-        ),
-        Semantics(
-          label: texts.yourPointer,
-          child: Slider(
-            value: _position.toDouble(),
-            max: PunktlandungRules.scaleEnd.toDouble(),
-            divisions: PunktlandungRules.scaleEnd,
-            semanticFormatterCallback: (value) => texts.pointerBetween(value.round(), game.left, game.right),
-            onChanged: (value) => _move(value.round()),
-          ),
-        ),
-        AppButton.primary(
-          confirmed == null ? texts.confirmPointer : texts.changePointer,
-          onPressed: _position == confirmed ? null : () => widget.onConfirm(_position),
-        ),
-        if (confirmed != null) Hint(texts.pointerConfirmed),
-      ],
-    );
-  }
 }
 
 List<Widget> _reveal(AppController controller, RoomView room, PunktlandungView game) => [
@@ -192,7 +140,7 @@ Widget _revealedDial(RoomView room, PunktlandungView game) => _dial(
     for (final tip in game.tips)
       (
         position: tip.position,
-        initial: room.nameOf(tip.playerId).characters.first.toUpperCase(),
+        initial: pointerInitial(room.nameOf(tip.playerId)),
         yours: tip.playerId == room.you.id,
       ),
   ],

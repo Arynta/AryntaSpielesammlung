@@ -4,8 +4,8 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../data/repositories/game_data.dart';
-import '../../core/themes/theme.dart';
+import '../../../../data/repositories/game_data.dart';
+import '../../themes/theme.dart';
 
 const _night = Color(0xFF0B1036);
 const _pointerRed = Color(0xFFD01F30);
@@ -255,7 +255,7 @@ class DialPainter extends CustomPainter {
       final at = pointOf(pointer.position, 120 - 32.0 * (i % 3));
       canvas.drawCircle(at, 15, Paint()..color = Colors.white);
       canvas.drawCircle(at, 13.5, Paint()..color = color);
-      _paintText(canvas, pointer.initial, at, 16, Colors.white);
+      _paintText(canvas, pointer.initial, at, pointer.initial.length > 2 ? 11 : 15, Colors.white);
     }
   }
 

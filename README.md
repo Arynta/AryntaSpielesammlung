@@ -26,7 +26,7 @@ wird. Der läuft komplett im Browser.
 | Tabu | 4 | Zwei Teams, Begriffe erklären ohne die verbotenen Wörter, mit Zeitlimit und Buzzer. |
 | Nobody is Perfect | 3 | Jeder erfindet eine Antwort auf eine kuriose Frage, dann wird die echte gesucht. |
 | Quiz-Duell | 2 (lokal 1) | Fragen mit vier Antworten aus wählbaren Kategorien, richtig getippt gibt einen Punkt. Lokal auch allein. |
-| Punktlandung | 3 | Einer sieht ein geheimes Ziel zwischen zwei Gegensätzen („Eiskalt“ bis „Glühend heiß“) und gibt einen Hinweis. Die anderen stellen ihren Zeiger. Je näher am Ziel, desto mehr Punkte. Nur online. |
+| Punktlandung | 2 | Einer sieht ein geheimes Ziel zwischen zwei Gegensätzen („Eiskalt“ bis „Glühend heiß“) und gibt einen Hinweis. Die anderen stellen ihren Zeiger. Je näher am Ziel, desto mehr Punkte. Zu zweit punktet nur, wer rät. |
 | Buzzer | 2 | Werkzeug fürs Quiz: Wer zuerst drückt, ist dran. Die Spielleitung wertet „Richtig“ (1 Punkt) oder „Falsch“ (der Nächste ist dran). |
 
 Was für alle Spiele gilt:
