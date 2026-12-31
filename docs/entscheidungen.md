@@ -809,8 +809,7 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   Vorlesefunktion. Ein Zeiger, der live übertragen wird, würde das Tageslimit unnötig belasten.
 - **Wo im Code:** `app/lib/ui/core/widgets/game_parts/wavelength_dial.dart`.
 - **Achtung:**
-  - Das Spiel heißt wie das Brettspiel „Wavelength“, dem die Idee ähnelt. Zeichnung und Gegensätze sind eigene,
-    Karten von dort nicht übernehmen. Ob der Name geschützt ist, ist nicht geprüft.
+  - Das Spiel heißt wie das Brettspiel „Wavelength“, dem die Idee ähnelt.
   - Spielkarte und großes Bild (`assets/images/Wavelength/`) sehen nach dem Brettspiel aus.
   - Die Spielkarte ist die Mitte von `Wavelength_square_english.png`, zugeschnitten auf 2 zu 3. Das große
     Bild ist eine abgedunkelte Kopie von `Wavelength_horizontal_neutral.jpg`, sonst sind Uhr und Knöpfe oben rechts
