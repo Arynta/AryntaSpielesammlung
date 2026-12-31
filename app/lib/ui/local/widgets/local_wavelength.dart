@@ -18,6 +18,8 @@ String _pointerLabel(String name, int seat) =>
 PlayerMark _markOf(LocalController local, int seat) =>
     (initial: _pointerLabel(local.players[seat], seat), color: playerColor(seat));
 
+Widget _cancelGame(LocalController local) => AppButton.quiet(texts.cancelGame, onPressed: local.backToSetup);
+
 List<Widget> localDialPass(LocalController local, WavelengthMatch match) {
   final name = local.players[local.index];
   return [
@@ -29,7 +31,7 @@ List<Widget> localDialPass(LocalController local, WavelengthMatch match) {
     ActionColumn(
       children: [
         AppButton.primary(texts.iAmNameShowScale(name), onPressed: local.showDialTurn),
-        AppButton.quiet(texts.cancelGame, onPressed: local.backToSetup),
+        _cancelGame(local),
       ],
     ),
   ];
@@ -48,6 +50,7 @@ List<Widget> localDialClue(LocalController local, WavelengthMatch match) => [
     submitLabel: texts.submitAndPass,
     onSubmit: local.submitClue,
   ),
+  ActionColumn(children: [_cancelGame(local)]),
 ];
 
 List<Widget> localDialGuess(LocalController local, WavelengthMatch match) => [
@@ -65,6 +68,7 @@ List<Widget> localDialGuess(LocalController local, WavelengthMatch match) => [
     confirmLabel: texts.guessAndPass,
     onConfirm: local.confirmPointer,
   ),
+  ActionColumn(children: [_cancelGame(local)]),
 ];
 
 List<Widget> localDialReveal(LocalController local, WavelengthMatch match) {
@@ -96,7 +100,7 @@ List<Widget> localDialReveal(LocalController local, WavelengthMatch match) {
       ActionColumn(
         children: [
           AppButton.primary(texts.nextClue, onPressed: local.nextClue),
-          AppButton.quiet(texts.cancelGame, onPressed: local.backToSetup),
+          _cancelGame(local),
         ],
       ),
     ];

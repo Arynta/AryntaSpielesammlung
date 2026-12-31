@@ -836,3 +836,4 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Achtung:**
   - Die Punkteregel gibt es zweimal, im Server (`reveal`) und in der App (`revealTarget`). Beim Ändern beide anpassen.
   - Ein festgelegter Zeiger lässt sich lokal nicht mehr ändern, weil das Handy schon beim Nächsten ist.
+  - „Spiel abbrechen“ steht auf jedem Bildschirm einer laufenden Runde und fragt vorher nach.

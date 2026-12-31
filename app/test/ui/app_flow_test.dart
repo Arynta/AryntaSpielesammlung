@@ -573,6 +573,31 @@ void main() {
       });
     }
 
+    testWidgets('Wavelength: Spiel abbrechen geht beim Hinweis und beim Tippen, nach Rückfrage', (tester) async {
+      final storage = MemoryStorage()..values['arynta.local'] = '{"game":"WAVELENGTH","playerCount":2}';
+      final local = await open(tester, storage: storage);
+      Future<void> cancelFrom(Stage stage) async {
+        expect(local.stage, stage);
+        await tap(tester, button('Spiel abbrechen'));
+        expect(local.stage, stage, reason: 'erst nach der Rückfrage');
+        await tap(tester, button('Ja, abbrechen'));
+        expect(local.stage, Stage.setup);
+      }
+
+      await tap(tester, button("Los geht's"));
+      await tap(tester, buttonStarting('Ich bin'));
+      await tester.enterText(find.byType(EditableText), 'Kaffee');
+      await cancelFrom(Stage.dialClue);
+
+      await tap(tester, button("Los geht's"));
+      await tap(tester, buttonStarting('Ich bin'));
+      expect(local.answerInput.text, isEmpty, reason: 'der alte Hinweis ist weg');
+      await tester.enterText(find.byType(EditableText), 'Tee');
+      await tap(tester, button('Abgeben und weitergeben'));
+      await tap(tester, buttonStarting('Ich bin'));
+      await cancelFrom(Stage.dialGuess);
+    });
+
     testWidgets('Zu zweit geht nur Wavelength: Beim Wechsel kommen wieder genug Plätze dazu', (tester) async {
       final local = await open(tester);
       await tap(tester, find.byKey(const ValueKey(GameType.wavelength)));
