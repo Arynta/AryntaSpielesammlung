@@ -11,7 +11,7 @@ const _night = Color(0xFF0B1036);
 const _knobRed = Color(0xFFD01F30);
 
 /// Farbe der Streifen nach Punkten.
-const _zoneColors = {4: Color(0xFFEE6A47), 3: Color(0xFF6CC5B0), 2: Color(0xFFF2B632)};
+const _zoneColors = {4: Color(0xFF4792B1), 3: Color(0xFFFF5000), 2: Color(0xFFFFB10E)};
 
 /// Gezeichnet auf 400 × 384 Einheiten, dann auf die Breite des Geräts gestreckt.
 const _canvas = Size(400, 384);
