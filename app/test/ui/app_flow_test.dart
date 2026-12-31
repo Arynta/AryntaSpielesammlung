@@ -668,6 +668,28 @@ void main() {
       expect(local.setup.playerCount, 3);
     });
 
+    testWidgets('Quiz-Duell: die Flagge übersetzt die laufende Frage', (tester) async {
+      addTearDown(() => appLanguage = Language.de);
+      final local = await open(tester);
+      await tap(tester, find.byKey(const ValueKey(GameType.quizDuel)));
+      while (local.setup.playerCount > 1) {
+        await tap(tester, find.bySemanticsLabel('Spieler verringern'));
+      }
+      await tap(tester, button('Los geht\'s'));
+      final german = local.quiz!.question;
+      expect(find.text(german.question), findsOneWidget);
+
+      await tap(tester, find.byKey(const ValueKey('language')));
+      final english = local.quiz!.question;
+      expect(english.question, isNot(german.question));
+      expect(find.text(english.question), findsOneWidget);
+      expect(find.text(german.question), findsNothing);
+
+      await tap(tester, find.text(english.answer));
+      expect(local.quiz!.scores, [1]);
+      expect(find.text(english.explanation), findsOneWidget);
+    });
+
     testWidgets('Quiz-Duell zu zweit: erst nach beiden wird aufgelöst', (tester) async {
       final local = await open(tester);
       await tap(tester, find.byKey(const ValueKey(GameType.quizDuel)));

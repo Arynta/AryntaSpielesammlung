@@ -37,7 +37,7 @@ fn view(room: &Room, player: &str) -> QuizDuelView {
 
 /// Buchstabe der richtigen bzw. einer falschen Antwort.
 fn choice(room: &Room, correct: bool) -> String {
-    let answer = &game(room).question().answer;
+    let answer = &game(room).question(Language::De).answer;
     view(room, "p1")
         .choices
         .into_iter()
@@ -68,7 +68,10 @@ fn vier_antworten_und_die_richtige_erst_nach_der_aufloesung() {
     let revealed = view(&room, "p2");
     assert_eq!(room.phase(), Phase::Reveal);
     assert_eq!(revealed.correct_id, Some(right));
-    assert_eq!(revealed.explanation.as_ref(), Some(&game(&room).question().explanation));
+    assert_eq!(
+        revealed.explanation.as_ref(),
+        Some(&game(&room).question(Language::De).explanation)
+    );
     assert_eq!(revealed.guesses.len(), 2);
     assert_eq!((game(&room).score(&id("p1")), game(&room).score(&id("p2"))), (1, 0));
 }
@@ -105,7 +108,7 @@ fn spiel_endet_nach_der_letzten_frage_und_laesst_sich_wiederholen() {
 
     let mut asked = HashSet::new();
     for number in 1..=MIN {
-        asked.insert(game(&room).question().question.clone());
+        asked.insert(game(&room).question(Language::De).question.clone());
         room.skip_waiting(&id("p1")).expect("auflösen");
         if number < MIN {
             room.next_question(&id("p1")).expect("weiter");
@@ -117,7 +120,10 @@ fn spiel_endet_nach_der_letzten_frage_und_laesst_sich_wiederholen() {
 
     all_ready(&mut room);
     room.next_round(&id("p1"), &mut rng(4)).expect("noch einmal");
-    assert!(!asked.contains(&game(&room).question().question), "erst neue Fragen");
+    assert!(
+        !asked.contains(&game(&room).question(Language::De).question),
+        "erst neue Fragen"
+    );
 }
 
 #[test]
@@ -144,7 +150,101 @@ fn fragen_kommen_nur_aus_den_gewaehlten_kategorien() {
     let room = started("space");
 
     let space = quiz_questions::questions_in(Language::De, &words(&["space"]));
-    assert!(space.contains(&game(&room).question()));
+    assert!(space.contains(&game(&room).question(Language::De)));
+}
+
+#[test]
+fn jeder_sieht_die_frage_in_seiner_sprache_mit_gleichen_buchstaben() {
+    let mut room = started("science");
+    room.set_language(&id("p2"), Language::En).expect("im Raum");
+
+    for number in 1..=MIN {
+        for (player, language) in [("p1", Language::De), ("p2", Language::En)] {
+            let question = game(&room).question(language);
+            let seen = view(&room, player);
+            assert_eq!(seen.question, question.question);
+            assert_eq!(seen.choices.len(), 4);
+        }
+        let (german, english) = (game(&room).question(Language::De), game(&room).question(Language::En));
+        let pairs = [(&german.answer, &english.answer)]
+            .into_iter()
+            .chain(german.wrong.iter().zip(&english.wrong));
+        let choices = view(&room, "p1").choices.into_iter().zip(view(&room, "p2").choices);
+        let shown: Vec<_> = choices
+            .map(|(de, en)| {
+                assert_eq!(de.id, en.id);
+                (de.text, en.text)
+            })
+            .collect();
+        for (de, en) in pairs {
+            assert!(shown.contains(&(de.clone(), en.clone())), "{de} / {en}: {shown:?}");
+        }
+        room.skip_waiting(&id("p1")).expect("auflösen");
+        assert_eq!(view(&room, "p1").correct_id, view(&room, "p2").correct_id);
+        assert_eq!(view(&room, "p2").explanation.as_ref(), Some(&english.explanation));
+        if number < MIN {
+            room.next_question(&id("p1")).expect("weiter");
+        }
+    }
+}
+
+#[test]
+fn sprachwechsel_aendert_weder_buchstaben_noch_tipp_noch_punkte() {
+    let texts = |view: QuizDuelView| view.choices.into_iter().map(|c| c.text).collect::<Vec<_>>();
+    let mut room = started("rivers");
+    let right = choice(&room, true);
+    room.guess_answer(&id("p1"), &right).expect("tippen");
+    let before = view(&room, "p1");
+
+    room.set_language(&id("p1"), Language::En).expect("im Raum");
+    let english = view(&room, "p1");
+    assert_ne!(english.question, before.question);
+    assert_eq!(english.your_guess.as_ref(), Some(&right));
+
+    room.set_language(&id("p1"), Language::De).expect("im Raum");
+    assert_eq!(texts(view(&room, "p1")), texts(before));
+
+    room.set_language(&id("p1"), Language::En).expect("im Raum");
+    room.skip_waiting(&id("p1")).expect("auflösen");
+    assert_eq!(view(&room, "p1").correct_id, Some(right));
+    assert_eq!(game(&room).score(&id("p1")), 1);
+}
+
+#[test]
+fn gestellte_fragen_gelten_in_beiden_sprachen_als_gestellt() {
+    let mut room = started("rivers");
+    let mut asked = HashSet::new();
+    for round in 0..2 {
+        for number in 1..=MIN {
+            asked.insert(game(&room).question(Language::De).question.clone());
+            room.skip_waiting(&id("p1")).expect("auflösen");
+            if number < MIN {
+                room.next_question(&id("p1")).expect("weiter");
+            }
+        }
+        if round == 0 {
+            room.set_language(&id("p1"), Language::En).expect("im Raum");
+            all_ready(&mut room);
+            room.next_round(&id("p1"), &mut rng(4)).expect("noch einmal");
+        }
+    }
+    assert_eq!(asked.len(), 2 * MIN);
+}
+
+/// Zeichen und Zahlen übersetzt man nicht. Bliebe beim Umschalten nur die richtige gleich, wäre sie verraten.
+#[test]
+fn kurze_antworten_sind_in_beiden_sprachen_gleich() {
+    let ids = quiz_questions::category_ids();
+    let german = quiz_questions::questions_in(Language::De, &ids);
+    let english = quiz_questions::questions_in(Language::En, &ids);
+    for (de, en) in german.iter().zip(english) {
+        let answers = [(&de.answer, &en.answer)]
+            .into_iter()
+            .chain(de.wrong.iter().zip(&en.wrong));
+        for (a, b) in answers.filter(|(a, _)| a.len() <= 2) {
+            assert_eq!(a, b, "{}", de.question);
+        }
+    }
 }
 
 #[test]

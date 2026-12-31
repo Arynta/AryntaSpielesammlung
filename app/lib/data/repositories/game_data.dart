@@ -67,7 +67,13 @@ class QuizQuestion {
   final String answer;
   final List<String> wrong;
   final String explanation;
+
+  /// Erst die richtige, dann die falschen. Die Reihenfolge ist in allen Sprachen gleich.
+  List<String> get answers => [answer, ...wrong];
 }
+
+/// Eine Frage unabhängig von der Sprache: Beide Dateien haben dieselben Fragen in derselben Reihenfolge.
+typedef QuizQuestionId = ({int category, int question});
 
 class QuizCategory {
   QuizCategory.fromJson(Json j)
@@ -146,6 +152,8 @@ class GameData {
   final List<OppositePair> oppositePairs;
 
   List<String> get quizCategoryIds => [for (final c in quizCategories) c.id];
+
+  QuizQuestion quizQuestion(QuizQuestionId id) => quizCategories[id.category].questions[id.question];
 
   List<String> get categoryIds => [for (final c in categories) c.id];
 

@@ -2,6 +2,7 @@
 import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/domain/rules/local_games.dart';
 import 'package:arynta/domain/models/models.dart';
+import 'package:arynta/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/support.dart';
@@ -25,8 +26,8 @@ void main() {
       final used = <String>[];
       final random = seeded(3);
       final space = {for (final q in gameData.quizCategories.firstWhere((c) => c.id == 'space').questions) q.question};
-      final first = [for (final q in pickQuizQuestions(['space'], space.length - 5, used, random)) q.question];
-      final second = [for (final q in pickQuizQuestions(['space'], 10, used, random)) q.question];
+      final first = [for (final id in pickQuizQuestions(['space'], space.length - 5, used, random)) gameData.quizQuestion(id).question];
+      final second = [for (final id in pickQuizQuestions(['space'], 10, used, random)) gameData.quizQuestion(id).question];
       expect(space.containsAll([...first, ...second]), isTrue);
       expect({...first, ...second}, space);
       expect(second.toSet(), hasLength(10));
@@ -45,6 +46,28 @@ void main() {
 
       nextQuizQuestion(match, random);
       expect(match.guesses, [null, null]);
+    });
+
+    test('Sprachwechsel übersetzt Frage und Antworten, die Buchstaben bleiben', () {
+      addTearDown(() => appLanguage = Language.de);
+      final random = seeded(5);
+      final used = <String>[];
+      final match = QuizDuelMatch(1, pickQuizQuestions(['rivers'], 5, used, random), random);
+      final german = match.question;
+      final germanChoices = match.choices;
+      final correctId = match.correctId;
+
+      appLanguage = Language.en;
+      final english = match.question;
+      expect(english.question, isNot(german.question));
+      expect(match.correctId, correctId);
+      for (final (place, choice) in match.choices.indexed) {
+        expect(choice.id, germanChoices[place].id);
+        expect(english.answers.indexOf(choice.text), german.answers.indexOf(germanChoices[place].text));
+      }
+
+      final next = pickQuizQuestions(['rivers'], 5, used, random);
+      expect(match.questions.toSet().intersection(next.toSet()), isEmpty);
     });
 
     test('jede Kategorie hat in beiden Sprachen gleich viele vollständige Fragen', () {

@@ -224,7 +224,7 @@
          "explanation": "Cells in the stomach lining produce hydrochloric acid. It kills many germs and helps digest protein."},
         {"question": "What is the minimum energy needed to start a chemical reaction called?", "answer": "Activation energy", "wrong": ["Binding energy", "Ionisation energy", "Reaction enthalpy"],
          "explanation": "Particles need enough energy for old bonds to break. This starting push is the activation energy, and a catalyst lowers it."},
-        {"question": "Which chemical symbol stands for potassium?", "answer": "K", "wrong": ["Po", "P", "Pt"],
+        {"question": "Which chemical symbol stands for potassium?", "answer": "K", "wrong": ["Ka", "Ca", "P"],
          "explanation": "The symbol K comes from the Latin name kalium. P stands for phosphorus."},
         {"question": "Which phenomenon creates superposition patterns when light waves diffracted at obstacles meet?", "answer": "Interference", "wrong": ["Refraction", "Reflection", "Dispersion"],
          "explanation": "When waves meet, they strengthen or weaken each other. The result is a pattern of bright and dark bands."},

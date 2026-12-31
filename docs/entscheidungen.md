@@ -55,9 +55,9 @@ Servers, Spielinhalte und die Rechtsseiten.
 
 ### 1.4 Spielinhalte in der Sprache der Spielleitung
 
-- **Entscheidung:** Wörter, Tabu-Karten, Nobody-is-Perfect- und Quiz-Fragen, Gegensätze von Wavelength sowie Geo-Bingo-Motive
-  und -Orte kommen beim Spielstart in der Sprache des Hosts. Oberfläche, Hinweise und Werwolf-Rollen folgen
-  dagegen dem eigenen Handy.
+- **Entscheidung:** Wörter, Tabu-Karten, Nobody-is-Perfect-Fragen, Gegensätze von Wavelength sowie Geo-Bingo-Motive
+  und -Orte kommen beim Spielstart in der Sprache des Hosts. Oberfläche, Hinweise, Werwolf-Rollen und
+  Quiz-Fragen (siehe 8.4) folgen dagegen dem eigenen Handy.
 - **Grund:** Beim Impostor müssen alle dasselbe Wort haben, und bei Tabu wird am Tisch in einer Sprache
   geraten. Rollen sind nur eine ID, die kann jedes Handy in seiner Sprache anzeigen.
 - **Wo im Code:** `Room::content_language()`, `backend/src/game/data.rs`, Dateien
@@ -425,6 +425,23 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   - Jede Frage braucht eine Begründung (`explanation`, höchstens zwei Sätze) in beiden Dateien. Sie
     steht beim Auflösen unter den Antworten.
 
+### 8.4 Fragen in der Sprache jedes Handys
+
+- **Entscheidung:** Jeder sieht Frage, Antworten und Begründung in seiner eigenen Sprache, auch wenn er
+  mitten in der Frage umschaltet. Die Buchstaben gelten für alle Sprachen: Liegt „Donau“ auf A, liegt dort
+  auch „Danube“.
+- **Grund:** Beim Quiz tippt jeder für sich, niemand braucht den gleichen Wortlaut. Würden die Antworten je
+  Sprache neu gemischt, könnte man durch Umschalten etwas erschließen.
+- **Wo im Code:** Das Spiel merkt sich nur `QuizQuestionId` und `answer_order` (lokal `answerOrder`). Den Text
+  holen `QuizDuelGame::view_for` und `QuizDuelMatch.question`. Tests:
+  `jeder_sieht_die_frage_in_seiner_sprache_mit_gleichen_buchstaben`,
+  `sprachwechsel_aendert_weder_buchstaben_noch_tipp_noch_punkte`.
+- **Achtung:**
+  - Fragen und falsche Antworten müssen in beiden Dateien in **derselben Reihenfolge** stehen und dasselbe
+    bedeuten. Sonst verrät das Umschalten die Lösung. Die Tests prüfen nur die Anzahl und dass Antworten
+    bis zwei Zeichen (Zahlen, chemische Zeichen) gleich sind, den Rest muss man selbst vergleichen.
+  - Gestellte Fragen gelten in beiden Sprachen als gestellt.
+
 ## 9. Doppelgänger
 
 ### 9.1 Ähnliches Wort statt keinem, Impostor wissen nichts
@@ -619,7 +636,7 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Achtung:**
   - „Meine Daten löschen“ leert auch diese Liste. Der Datenschutztext nennt sie.
   - Gemerkt wird der Text, nicht eine ID. Nach einem Sprachwechsel oder einer geänderten Frage gilt der
-    Eintrag als neu.
+    Eintrag als neu. Quiz-Fragen stehen immer mit dem deutschen Text darin und überstehen den Sprachwechsel.
   - Tabu-Karten merkt sich nur die laufende Partie.
 
 ### 12.2 Neue Wörter und Fragen

@@ -93,7 +93,7 @@ impl Room {
             }
             Some(Game::Tabu(game)) => view.tabu = Some(game.view_for(player, now, language)),
             Some(Game::NobodyIsPerfect(game)) => view.nobody_is_perfect = Some(game.view_for(player)),
-            Some(Game::QuizDuel(game)) => view.quiz_duel = Some(game.view_for(player)),
+            Some(Game::QuizDuel(game)) => view.quiz_duel = Some(game.view_for(player, language)),
             Some(Game::Wavelength(game)) => view.wavelength = Some(game.view_for(player)),
             Some(Game::Buzzer(game)) => view.buzzer = Some(game.view_for(player, is_host)),
             Some(Game::GeoBingo(game)) => view.geo_bingo = Some(game.view_for(player, now)),

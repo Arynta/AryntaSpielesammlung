@@ -466,9 +466,7 @@ impl Room {
                 Game::NobodyIsPerfect(Box::new(NobodyIsPerfectGame::new(participants, picked, rng)?))
             }
             GameType::QuizDuel => {
-                let language = self.content_language();
                 let picked = quiz_questions::pick(
-                    language,
                     &self.quiz_categories,
                     self.quiz_duel_options.question_count(),
                     &mut self.used_quiz_questions,

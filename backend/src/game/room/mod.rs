@@ -118,7 +118,7 @@ pub struct Room {
     quiz_categories: Vec<String>,
     /// IDs der Kategorien, aus denen die Tabu-Karten kommen. Reihenfolge wie in der Kartendatei.
     tabu_categories: Vec<String>,
-    used_quiz_questions: Vec<String>,
+    used_quiz_questions: Vec<quiz_questions::QuizQuestionId>,
     wavelength_options: WavelengthOptions,
     used_opposite_pairs: Vec<String>,
     buzzer_lockout: bool,
