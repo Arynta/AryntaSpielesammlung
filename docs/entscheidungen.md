@@ -503,6 +503,11 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   - Das Paar „Friedrich Merz / KI“ ist gewollt, obwohl KI kein Promi ist. Wer „KI“ bekommt, kann sich
     durch die Kategorie verraten.
   - Promis ändern sich. Die Liste sollte ab und zu jemand durchsehen.
+- **Marken** (`brands`): anfangs angehakt, wie die normalen Kategorien. 86 Marken aus Mode, Essen, Handel,
+  Technik, Internet und Verkehr, 35 Paare für Doppelgänger, meist direkte Konkurrenten wie „Adidas / Nike“.
+  Die Namen sind in beiden Sprachen gleich.
+  - „Crocs“ (Kleidung) und „Netflix“ (Freizeit) stehen nur in den Paaren, weil jedes Wort nur einmal unter
+    `words` stehen darf.
 - **Achtung:**
   - Die Kategorie hat 259 Wörter (Items und Blöcke der Java-Edition, ohne Mobs, ohne Farb- und
     Holzvarianten, Werkzeuge und Rüstung nur mit einem Material) und 32 Paare für Doppelgänger. Die Paare

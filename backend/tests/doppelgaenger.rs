@@ -124,6 +124,17 @@ fn promis_haben_wortpaare() {
 }
 
 #[test]
+fn marken_haben_wortpaare() {
+    let mut room = lobby(&["A", "B", "C"]);
+    room.set_impostor_categories(&id("p1"), &["brands".to_owned()])
+        .expect("Host");
+    start(&mut room, 6);
+    let secret = game(&room).secret();
+    assert_eq!(secret.category.as_deref(), Some("Marken"));
+    assert!(secret.impostor_word.is_some());
+}
+
+#[test]
 fn naechste_runde_bleibt_doppelgaenger() {
     let mut room = started(&["A", "B", "C"], 5);
     finish_voting(&mut room);
