@@ -35,6 +35,8 @@ final sources = [
   '../assets/images/Quizz-Duell/QD_vertical_german.jpg',
   '../assets/images/Quizz-Duell/QD_vertical_english.jpg',
   '../assets/images/Quizz-Duell/QD_horizontal_neutral.jpg',
+  '../assets/images/Wavelength/Wavelength_vertical_english.jpg',
+  '../assets/images/Wavelength/Wavelength_horizontal_dark.jpg',
   for (var i = 1; i <= 6; i++) ...[
     '../assets/images/Impostor/Imposter_playerCard_man$i.jpg',
     '../assets/images/Impostor/Imposter_playerCard_woman$i.jpg',

@@ -810,7 +810,11 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Wo im Code:** `app/lib/ui/core/widgets/game_parts/wavelength_dial.dart`.
 - **Achtung:**
   - Das Spiel heißt wie das Brettspiel „Wavelength“, dem die Idee ähnelt. Zeichnung und Gegensätze sind eigene,
-    Bilder oder Karten von dort nicht übernehmen. Ob der Name geschützt ist, ist nicht geprüft.
+    Karten von dort nicht übernehmen. Ob der Name geschützt ist, ist nicht geprüft.
+  - Spielkarte und großes Bild (`assets/images/Wavelength/`) sehen nach dem Brettspiel aus.
+  - Die Spielkarte ist die Mitte von `Wavelength_square_english.png`, zugeschnitten auf 2 zu 3. Das große
+    Bild ist eine abgedunkelte Kopie von `Wavelength_horizontal_neutral.jpg`, sonst sind Uhr und Knöpfe oben rechts
+    nicht lesbar.
   - Bei großer Schrift stehen die Texte unter der Scheibe statt darin.
   - Jeder Spieler hat eine eigene Farbe (`playerColors` in `theme.dart`), am Zeiger und vor dem Namen in der
     Punkteliste. Sonst ließen sich zwei Namen mit gleichem Anfangsbuchstaben nicht unterscheiden. Die Farbe hängt am

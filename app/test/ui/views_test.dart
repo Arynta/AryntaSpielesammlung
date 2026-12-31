@@ -681,12 +681,12 @@ void main() {
 
   testWidgets('Kachel ohne Bild: Der Name bricht nicht mitten im Wort um', (tester) async {
     final app = await pumpApp(tester, size: const Size(390, 844));
-    app.show(fixtures['lobby_wavelength_host']!);
+    final state = jsonDecode(jsonEncode(fixtures['lobby_wavelength_host'])) as Json;
+    // Der Buzzer hat kein Bild, sein Name ist aber zu kurz für den Umbruch
+    (state['games'] as List).cast<Json>().firstWhere((g) => g['type'] == 'BUZZER')['name'] = 'Wavelength';
+    app.show(state);
     await tester.pumpAndSettle();
-    final name = find.descendant(
-      of: find.byKey(const ValueKey(GameType.wavelength)),
-      matching: find.text('Wavelength'),
-    );
+    final name = find.descendant(of: find.byKey(const ValueKey(GameType.buzzer)), matching: find.text('Wavelength'));
     final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: name, matching: find.byType(RichText)));
     expect(paragraph.getBoxesForSelection(const TextSelection(baseOffset: 0, extentOffset: 12)), hasLength(1));
   });
