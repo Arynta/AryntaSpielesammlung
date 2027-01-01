@@ -163,6 +163,7 @@ also immer als Datei einbinden, nie über ein Paket wie google_fonts.
 | `ui/app_flow_test.dart` | Startseite, Wiedereinstieg, gespeicherte Daten, Impressum und Datenschutz, lokaler Modus |
 | `ui/views_test.dart` | Jede Ansicht aus `fixtures/states.json` auf 320 × 640, 390 × 844 und 1280 × 800, ohne Überlauf |
 | `ui/check_mark_test.dart` | Animation des Häkchens, auch mit abgeschalteten Animationen |
+| `ui/invite_qr_test.dart` | Einblenden des QR-Codes, auch mit abgeschalteten Animationen, und dass er trotz Rundungen lesbar bleibt |
 | `ui/floating_label_test.dart` | Wandernde Beschriftung im Textfeld, auch Vorlesen und große Schrift |
 | `ui/stepper_control_test.dart` | Federnde Zahl mit Aufprall am Rand, verschwindende Knöpfe, Zurücksetzen per Tipp auf die Zahl, auch mit abgeschalteten Animationen |
 | `data/services/connection_test.dart` | Verbindung, Ping und Wiederaufbau gegen einen kleinen WebSocket-Server auf dem Rechner |

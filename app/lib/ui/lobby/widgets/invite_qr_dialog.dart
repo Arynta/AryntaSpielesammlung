@@ -1,4 +1,6 @@
 // Einladungslink als QR-Code, zum Abscannen am Tisch.
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:qr/qr.dart';
 
@@ -21,6 +23,7 @@ class InviteQrDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final image = QrImage(QrCode(payload: QrPayload.fromString(url)));
     return Dialog(
       backgroundColor: p.surface,
       insetPadding: const EdgeInsets.all(16),
@@ -43,7 +46,14 @@ class InviteQrDialog extends StatelessWidget {
               Semantics(
                 label: texts.qrCodeLabel(code),
                 image: true,
-                child: AspectRatio(aspectRatio: 1, child: CustomPaint(painter: QrPainter(url))),
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: TweenAnimationBuilder(
+                    tween: Tween(begin: 0.0, end: 1.0),
+                    duration: context.motion(900),
+                    builder: (_, progress, _) => CustomPaint(painter: QrPainter(image, progress)),
+                  ),
+                ),
               ),
               Text(
                 texts.qrCodeHint,
@@ -60,38 +70,104 @@ class InviteQrDialog extends StatelessWidget {
 }
 
 /// Immer schwarz auf weiß: Umgekehrte Farben erkennen manche Kameras nicht.
+///
+/// Mit [progress] von 0 bis 1 läuft ein Ring aus der Mitte nach außen, hinter ihm wachsen die Kästchen.
 class QrPainter extends CustomPainter {
-  QrPainter(this.url) : _image = QrImage(QrCode(payload: QrPayload.fromString(url)));
+  QrPainter(this.image, this.progress);
 
   /// Der weiße Rand, den die QR-Norm verlangt, in Kästchen.
   static const _quietZone = 4;
 
-  final String url;
-  final QrImage _image;
+  /// Kantenlänge der drei Suchmuster in den Ecken, in Kästchen.
+  static const _finderSize = 7;
+
+  // Maße in Kästchen. Stärker gerundet fiele die Mitte der Eckkästchen weg, und Kameras lesen genau dort.
+  static const _dotSize = 0.9;
+  static const _dotRadius = 0.3;
+  static const _finderRadius = 1.6;
+  static const _finderHoleRadius = 1.0;
+  static const _finderCoreRadius = 0.5;
+
+  /// Anteil der Zeit, bis der Ring außen ist. Im Rest wachsen die letzten Kästchen fertig.
+  static const _ringShare = 0.65;
+
+  final QrImage image;
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(8)),
-      Paint()..color = const Color(0xFFFFFFFF),
-    );
-    final module = size.width / (_image.moduleCount + 2 * _quietZone);
-    final dark = Path();
-    for (var row = 0; row < _image.moduleCount; row++) {
-      for (var column = 0; column < _image.moduleCount; column++) {
-        if (!_image.isDark(row, column)) continue;
-        dark.addRect(Rect.fromLTWH((column + _quietZone) * module, (row + _quietZone) * module, module, module));
+    final card = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(8));
+    canvas.drawRRect(card, Paint()..color = const Color(0xFFFFFFFF));
+    canvas.drawPath(_darkShapes(size), Paint()..color = const Color(0xFF000000));
+    if (progress < _ringShare) _paintRing(canvas, size, card);
+  }
+
+  Path _darkShapes(Size size) {
+    final module = size.width / (image.moduleCount + 2 * _quietZone);
+    // evenOdd stanzt das Loch in die Suchmuster
+    final dark = Path()..fillType = PathFillType.evenOdd;
+
+    void addSquare(Offset center, num width, double radius) {
+      final scale = module * _growthAt(center * module, size);
+      if (scale == 0) return;
+      final square = Rect.fromCenter(center: center * module, width: width * scale, height: width * scale);
+      dark.addRRect(RRect.fromRectAndRadius(square, Radius.circular(radius * scale)));
+    }
+
+    for (final center in _finderCenters) {
+      addSquare(center, _finderSize, _finderRadius);
+      addSquare(center, _finderSize - 2, _finderHoleRadius);
+      addSquare(center, _finderSize - 4, _finderCoreRadius);
+    }
+    for (var row = 0; row < image.moduleCount; row++) {
+      for (var column = 0; column < image.moduleCount; column++) {
+        if (image.isDark(row, column) && !_inFinder(row, column)) {
+          addSquare(_center(row, column), _dotSize, _dotRadius);
+        }
       }
     }
-    // Ohne Kantenglättung bleiben zwischen den Kästchen keine hellen Linien stehen
-    canvas.drawPath(
-      dark,
-      Paint()
-        ..color = const Color(0xFF000000)
-        ..isAntiAlias = false,
-    );
+    return dark;
+  }
+
+  List<Offset> get _finderCenters {
+    const near = _finderSize ~/ 2;
+    final far = image.moduleCount - 1 - near;
+    return [_center(near, near), _center(near, far), _center(far, near)];
+  }
+
+  bool _inFinder(int row, int column) {
+    final farEdge = image.moduleCount - _finderSize;
+    final top = row < _finderSize;
+    final left = column < _finderSize;
+    return top && left || top && column >= farEdge || left && row >= farEdge;
+  }
+
+  Offset _center(int row, int column) => Offset(column + _quietZone + 0.5, row + _quietZone + 0.5);
+
+  double _growthAt(Offset point, Size size) {
+    final ringArrival = (point - size.center(Offset.zero)).distance / _reach(size) * _ringShare;
+    return Curves.easeOut.transform(((progress - ringArrival) / (1 - _ringShare)).clamp(0.0, 1.0));
+  }
+
+  /// Von der Mitte bis in die Ecke.
+  double _reach(Size size) => size.width / math.sqrt2;
+
+  void _paintRing(Canvas canvas, Size size, RRect card) {
+    final travelled = progress / _ringShare;
+    canvas
+      ..save()
+      ..clipRRect(card)
+      ..drawCircle(
+        size.center(Offset.zero),
+        _reach(size) * travelled,
+        Paint()
+          ..color = Color.fromRGBO(0, 0, 0, 0.35 * (1 - travelled))
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      )
+      ..restore();
   }
 
   @override
-  bool shouldRepaint(QrPainter old) => old.url != url;
+  bool shouldRepaint(QrPainter old) => old.image != image || old.progress != progress;
 }

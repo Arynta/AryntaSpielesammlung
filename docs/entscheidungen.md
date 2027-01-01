@@ -593,6 +593,10 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
 - **Entscheidung:** `qr` berechnet die Kästchen, `QrPainter` zeichnet sie, immer schwarz auf weiß.
 - **Grund:** Die QR-Norm baut man nicht selbst nach. Zum Zeichnen reicht ein `CustomPainter`. Umgekehrte
   Farben erkennen manche Kameras nicht.
+- **Form:** Kästchen und Ecken sind abgerundet. Die Mitte jedes Kästchens behält ihre Farbe, denn dort lesen Kameras.
+  Das prüft `app/test/ui/invite_qr_test.dart`.
+- **Einblenden:** Ein Ring läuft aus der Mitte nach außen, hinter ihm wachsen die Kästchen (0,9 Sekunden). Am Ende
+  steht der normale QR-Code. Mit „weniger Bewegung“ im Gerät ist er sofort da.
 - **Wo im Code:** `app/lib/ui/lobby/widgets/invite_qr_dialog.dart`, `inviteUrl` in
   `app/lib/data/services/device/`.
 
