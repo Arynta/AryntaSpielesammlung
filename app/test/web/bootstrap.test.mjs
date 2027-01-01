@@ -74,3 +74,38 @@ test("In eine fremde Seite eingebettet startet die App nicht und zeigt nur einen
   assert.equal(page.body[0].target, "_blank");
   assert.equal(page.loading, false);
 });
+
+function openNotFoundPage({ reducedMotion }) {
+  const html = readFileSync(new URL("../../web/404.html", import.meta.url), "utf8");
+  const digits = [..."404"].map((textContent) => ({ textContent }));
+  const page = { html, tick: null, shown: () => digits.map((digit) => digit.textContent).join("") };
+  vm.runInNewContext(html.match(/<script>([\s\S]*)<\/script>/)[1], {
+    matchMedia: () => ({ matches: reducedMotion }),
+    document: { querySelectorAll: () => digits },
+    setInterval: (run) => (page.tick = run),
+    clearInterval: () => (page.tick = null),
+  });
+  return page;
+}
+
+test("Die 404-Seite zählt und bleibt bei 404 stehen", () => {
+  const page = openNotFoundPage({ reducedMotion: false });
+  let ticks = 0;
+  while (page.tick && ticks < 100) {
+    page.tick();
+    ticks++;
+    assert.match(page.shown(), /^\d{3}$/);
+  }
+  assert.ok(ticks > 1);
+  assert.equal(page.tick, null);
+  assert.equal(page.shown(), "404");
+});
+
+test("Die 404-Seite führt zur Startseite und steht bei reduzierter Bewegung still", () => {
+  const page = openNotFoundPage({ reducedMotion: true });
+  assert.equal(page.tick, null);
+  assert.equal(page.shown(), "404");
+  assert.match(page.html, /<a href="\.\/">Zur Startseite/);
+  // Genau diese Zeile ersetzt pages.yml
+  assert.ok(page.html.includes('<base href="/" />'));
+});

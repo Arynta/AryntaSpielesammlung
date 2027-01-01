@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <!-- GitHub Pages zeigt diese Seite auch unter /a/b/c. Den Grundpfad dafür setzt pages.yml ein. -->
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#140a0b" />
+    <title>404 · Arynta</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="start.css" />
+    <style>
+      @font-face {
+        font-family: Grenze;
+        font-weight: 800;
+        font-display: swap;
+        src: url("assets/assets/fonts/grenze-latin-800.ttf");
+      }
+
+      h1 {
+        margin: 0;
+        color: #f6eeec;
+        font: 800 clamp(8rem, 40vw, 14rem) / 0.9 Grenze, system-ui, sans-serif;
+        transition: text-shadow 150ms ease-out;
+      }
+
+      /* Feste Breite, sonst wackelt die Zahl beim Zählen */
+      h1 span {
+        display: inline-block;
+        width: 0.55em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        h1:hover {
+          text-shadow: 4px 0 #ff0040b3, -4px 0 #00e5ffb3;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="start">
+      <strong>ARYNTA</strong>
+      <h1 aria-label="404"><span>4</span><span>0</span><span>4</span></h1>
+      <p>Diese Seite gibt es nicht. / <span lang="en">Page not found.</span></p>
+      <a href="./">Zur Startseite / <span lang="en">Back to start</span></a>
+    </main>
+    <script>
+      const TICK_MS = 50;
+      const TICKS_PER_DIGIT = 5;
+
+      /** Die Ziffern laufen durch und bleiben von links nach rechts stehen. */
+      function countIntoPlace(digits) {
+        const code = digits.map((digit) => digit.textContent);
+        let tick = 0;
+        const timer = setInterval(() => {
+          tick++;
+          digits.forEach((digit, index) => {
+            const settled = tick >= (index + 1) * TICKS_PER_DIGIT;
+            digit.textContent = settled ? code[index] : Math.floor(Math.random() * 10);
+          });
+          if (tick >= digits.length * TICKS_PER_DIGIT) clearInterval(timer);
+        }, TICK_MS);
+      }
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        countIntoPlace([...document.querySelectorAll("h1 span")]);
+      }
+    </script>
+  </body>
+</html>

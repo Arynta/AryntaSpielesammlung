@@ -32,7 +32,7 @@ lib/
     └── legal/widgets/        Impressum und Datenschutz
 test/                         gleicher Aufbau wie lib/, dazu helpers/, fixtures/, web/ (Startcode), l10n/ und android/
 tool/                         Hilfsskripte (Daten kopieren, Server-Antworten aufzeichnen)
-web/                          index.html, Ladebildschirm, Impressum und Datenschutz als HTML
+web/                          index.html, Ladebildschirm, 404-Seite, Impressum und Datenschutz als HTML
 assets/fonts/                 Schriften und ihre Lizenzen
 assets/game/                  Kopien der Spieldaten und Bilder, nicht im Git
 ```
@@ -189,4 +189,5 @@ aus `app/build/web` auf Port 5180, vorher also `flutter build web` aufrufen.
 | Doppelgänger | Keine eigene Ansichts- oder Regeldatei, es nutzt die von Impostor: `ImpostorDeal.wordFor` und `knowsIsImpostor` in `domain/rules/impostor_rules.dart`, `ImpostorForm.wordPairs` in `game_options.dart` (blendet Häkchen aus), zweites Wortfeld in `lobby/widgets/lobby.dart`. Online kommt das Wort der Impostor als `ImpostorResult.impostorWord` erst mit der Auflösung. |
 | Farben | `Palette` in `ui/core/themes/theme.dart`, Hintergrund der Startseite in `showcaseBackground` in `showcase/showcase_layout.dart` |
 | Bilder | siehe Abschnitt „Bilder“ |
+| 404-Seite für unbekannte Adressen | `web/404.html`, Farben und Knopf aus `web/start.css`. Den Grundpfad setzt `.github/workflows/pages.yml` ein. |
 | Texte von Impressum und Datenschutz | `impressum.dart` und `datenschutz.dart`, `web/impressum.html` und `web/datenschutz.html` |
