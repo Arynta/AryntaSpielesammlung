@@ -93,7 +93,7 @@ die Adresszeile, das Teilen des Raumlinks und E-Mail-Links.
 | --- | --- |
 | `core/app.dart` | Rahmen der App: Thema je nach Phase und die Wahl der Ansicht. Daneben `app_frame.dart` (Statuszeile, Meldungen, Fußzeile) und `confirm_dialog.dart`. |
 | `core/themes/theme.dart` | Farben und Schriften. Dunkelrot für Start und Lobby, eigene Farben für Nacht und Tag bei Werwolf. |
-| `core/widgets/basics/` | Allgemeine Bausteine: `buttons`, `inputs` (Feld, Häkchen, Stepper), `texts` (Überschriften) und `layout` (Kästen, Raster, Aufklappen). |
+| `core/widgets/basics/` | Allgemeine Bausteine: `buttons`, `inputs` (Feld, Häkchen, Stepper), `check_mark` (nur das animierte Kästchen, steckt in jedem `AppCheck`), `texts` (Überschriften) und `layout` (Kästen, Raster, Aufklappen). |
 | `core/widgets/game_parts/` | Bausteine, die online und lokal gleich aussehen: `game_options` (Einstellungen), `cards` (Rollen- und Wortkarte), `impostor_card` (Cover hochziehen, darunter das Wort), `tabu_board`, `nobody_is_perfect_board`, `quiz_duel_board`, `wavelength_board` (Skala, Hinweisfeld, Zeiger) und `wavelength_dial` (die Zeichnung der Skala). |
 | `core/widgets/showcase/` | TV-Oberfläche von Start, Lobby und lokaler Einrichtung (siehe unten): `showcase_bar`, `game_hero`, `game_row`, `backdrop` und `showcase_layout`. |
 | `home/widgets/home.dart` | Startseite und die Ansicht beim Wiedereinstieg in einen Raum. |
@@ -162,6 +162,7 @@ also immer als Datei einbinden, nie über ein Paket wie google_fonts.
 | --- | --- |
 | `ui/app_flow_test.dart` | Startseite, Wiedereinstieg, gespeicherte Daten, Impressum und Datenschutz, lokaler Modus |
 | `ui/views_test.dart` | Jede Ansicht aus `fixtures/states.json` auf 320 × 640, 390 × 844 und 1280 × 800, ohne Überlauf |
+| `ui/check_mark_test.dart` | Animation des Häkchens, auch mit abgeschalteten Animationen |
 | `data/services/connection_test.dart` | Verbindung, Ping und Wiederaufbau gegen einen kleinen WebSocket-Server auf dem Rechner |
 | `domain/rules/local_games_test.dart` | Regeln des lokalen Modus, die Fälle stammen von der früheren TypeScript-Seite |
 | `helpers/harness.dart` | Gemeinsames: Nachbau der Verbindung (`FakeLink`), echte Schriften, Handygröße |

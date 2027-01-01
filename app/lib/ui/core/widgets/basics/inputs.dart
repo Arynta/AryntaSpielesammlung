@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../l10n/l10n.dart';
 import '../../themes/theme.dart';
 import 'buttons.dart';
+import 'check_mark.dart';
 
 class AppField extends StatelessWidget {
   const AppField({
@@ -127,16 +128,7 @@ class _AppCheckState extends State<AppCheck> {
     final box = FocusRing(
       show: _focused,
       radius: 4,
-      child: Container(
-        width: 21,
-        height: 21,
-        decoration: BoxDecoration(
-          color: widget.value ? p.accent : p.surface,
-          border: Border.all(color: widget.value ? p.accent : p.muted, width: 2),
-          borderRadius: BorderRadius.circular(4),
-        ),
-        child: widget.value ? Icon(Icons.check, size: 17, color: p.onAccent) : null,
-      ),
+      child: CheckMark(value: widget.value),
     );
 
     return MergeSemantics(
