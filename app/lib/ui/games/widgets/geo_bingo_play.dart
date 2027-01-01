@@ -135,17 +135,23 @@ class _BoardPanel extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 18, offset: Offset(0, 6))],
       ),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(14),
-        child: Gap(
-          spacing: 14,
-          children: [
-            GameLabel(texts.geoBingoPlace(game.place)),
-            Hint(texts.geoBingoLookAround),
-            GeoBingoBoard(game: game, playerId: room.you.id, onClaim: canClaim ? controller.claimGeoBingoField : null),
-            ...geoBingoNews(room, game),
-            ActionColumn(children: endOrLeave(controller, room)),
-          ],
+      child: SmoothScroll(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(14),
+          child: Gap(
+            spacing: 14,
+            children: [
+              GameLabel(texts.geoBingoPlace(game.place)),
+              Hint(texts.geoBingoLookAround),
+              GeoBingoBoard(
+                game: game,
+                playerId: room.you.id,
+                onClaim: canClaim ? controller.claimGeoBingoField : null,
+              ),
+              ...geoBingoNews(room, game),
+              ActionColumn(children: endOrLeave(controller, room)),
+            ],
+          ),
         ),
       ),
     );
@@ -222,9 +228,7 @@ class _Vote extends StatelessWidget {
               Expanded(
                 child: AppButton.primary(texts.yesCorrect, onPressed: () => controller.voteGeoBingo(claim.id, true)),
               ),
-              Expanded(
-                child: AppButton(texts.no, onPressed: () => controller.voteGeoBingo(claim.id, false)),
-              ),
+              Expanded(child: AppButton(texts.no, onPressed: () => controller.voteGeoBingo(claim.id, false))),
             ],
           ),
         ],

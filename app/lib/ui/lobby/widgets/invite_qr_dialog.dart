@@ -33,35 +33,37 @@ class InviteQrDialog extends StatelessWidget {
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 384),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Gap(
-            spacing: 16,
-            children: [
-              Text(
-                code,
-                textAlign: TextAlign.center,
-                style: display(48, height: 1, color: p.accent, letterSpacing: 6),
-              ),
-              Semantics(
-                label: texts.qrCodeLabel(code),
-                image: true,
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: TweenAnimationBuilder(
-                    tween: Tween(begin: 0.0, end: 1.0),
-                    duration: context.motion(900),
-                    builder: (_, progress, _) => CustomPaint(painter: QrPainter(image, progress)),
+        child: SmoothScroll(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Gap(
+              spacing: 16,
+              children: [
+                Text(
+                  code,
+                  textAlign: TextAlign.center,
+                  style: display(48, height: 1, color: p.accent, letterSpacing: 6),
+                ),
+                Semantics(
+                  label: texts.qrCodeLabel(code),
+                  image: true,
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: TweenAnimationBuilder(
+                      tween: Tween(begin: 0.0, end: 1.0),
+                      duration: context.motion(900),
+                      builder: (_, progress, _) => CustomPaint(painter: QrPainter(image, progress)),
+                    ),
                   ),
                 ),
-              ),
-              Text(
-                texts.qrCodeHint,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: p.muted),
-              ),
-              AppButton(texts.close, autofocus: true, onPressed: () => Navigator.of(context).pop()),
-            ],
+                Text(
+                  texts.qrCodeHint,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: p.muted),
+                ),
+                AppButton(texts.close, autofocus: true, onPressed: () => Navigator.of(context).pop()),
+              ],
+            ),
           ),
         ),
       ),

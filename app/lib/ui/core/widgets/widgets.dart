@@ -8,3 +8,4 @@ export 'basics/floating_label.dart';
 export 'basics/rolling_number.dart';
 export 'basics/stepper_control.dart';
 export 'basics/shake.dart';
+export 'basics/smooth_scroll.dart';

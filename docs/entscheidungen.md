@@ -804,6 +804,14 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
 - **Texte aus Satzteilen:** `app/test/l10n/texts_test.dart` prüft, dass Deutsch und Englisch an denselben Stellen
   Leerzeichen haben. Auf Englisch stand sonst „Anna andBen“ da.
 
+### 14.9 Weiches Scrollen mit dem Mausrad
+
+- **Entscheidung:** Das Mausrad setzt nur das Ziel, die Seite gleitet hinterher und wird dabei langsamer. Wischen mit
+  dem Finger bleibt, wie es das Gerät vorgibt. Mit „weniger Bewegung“ im Gerät springt die Seite wie vorher.
+- **Grund:** Flutter springt sonst bei jeder Raste ein ganzes Stück. Handys gleiten von sich aus.
+- **Wo im Code:** `SmoothScroll` in `app/lib/ui/core/widgets/basics/smooth_scroll.dart`.
+- **Achtung:** Ein neuer senkrechter Scrollbereich braucht `SmoothScroll` um sich herum, sonst springt er.
+
 ## 15. Wavelength
 
 ### 15.1 Regeln

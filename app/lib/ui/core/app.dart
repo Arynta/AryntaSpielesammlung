@@ -164,32 +164,34 @@ class GameScreen extends StatelessWidget {
     // Auf dem Handy teilt sich die Flagge die Zeile mit der Kartenüberschrift, damit der Knopf im Bild bleibt
     final flagBesideHeading =
         controller.local?.stage == Stage.card && MediaQuery.sizeOf(context).width < _phoneMaxWidth;
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        16 + padding.left,
-        padding.top > 24 ? padding.top : 24,
-        16 + padding.right,
-        padding.bottom > 32 ? padding.bottom : 32,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 448),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 20,
-            children: [
-              if (flagBesideHeading)
-                Row(
-                  children: [
-                    Expanded(child: body.first),
-                    flag,
-                  ],
-                )
-              else
-                Align(alignment: Alignment.centerRight, child: flag),
-              ...body.skip(flagBesideHeading ? 1 : 0),
-              Footer(controller),
-            ],
+    return SmoothScroll(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          16 + padding.left,
+          padding.top > 24 ? padding.top : 24,
+          16 + padding.right,
+          padding.bottom > 32 ? padding.bottom : 32,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 448),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 20,
+              children: [
+                if (flagBesideHeading)
+                  Row(
+                    children: [
+                      Expanded(child: body.first),
+                      flag,
+                    ],
+                  )
+                else
+                  Align(alignment: Alignment.centerRight, child: flag),
+                ...body.skip(flagBesideHeading ? 1 : 0),
+                Footer(controller),
+              ],
+            ),
           ),
         ),
       ),
@@ -229,56 +231,58 @@ class GameScreen extends StatelessWidget {
         : null;
     return DecoratedBox(
       decoration: showcaseBackground,
-      child: CustomScrollView(
-        slivers: [
-          // Das große Bild reicht bis an den Rand, deshalb liegt der Abstand erst um den Inhalt
-          SliverToBoxAdapter(
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                ?backdrop == null ? null : ShowcaseBackdrop(backdrop),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    side + padding.left,
-                    padding.top > 20 ? padding.top : 20,
-                    side + padding.right,
-                    0,
+      child: SmoothScroll(
+        child: CustomScrollView(
+          slivers: [
+            // Das große Bild reicht bis an den Rand, deshalb liegt der Abstand erst um den Inhalt
+            SliverToBoxAdapter(
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  ?backdrop == null ? null : ShowcaseBackdrop(backdrop),
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      side + padding.left,
+                      padding.top > 20 ? padding.top : 20,
+                      side + padding.right,
+                      0,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 24,
+                      children: [
+                        ShowcaseBar(
+                          online: controller.status == ConnectionStatus.online,
+                          language: LanguageFlag(controller),
+                          tabs: atStart ? [texts.tabMultiplayer, texts.tabLocal] : const [],
+                          selectedTab: controller.local == null ? 0 : 1,
+                          onTab: (tab) => tab == 1 ? controller.openLocal() : controller.local?.quit(),
+                        ),
+                        ..._body(context),
+                      ],
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 24,
-                    children: [
-                      ShowcaseBar(
-                        online: controller.status == ConnectionStatus.online,
-                        language: LanguageFlag(controller),
-                        tabs: atStart ? [texts.tabMultiplayer, texts.tabLocal] : const [],
-                        selectedTab: controller.local == null ? 0 : 1,
-                        onTab: (tab) => tab == 1 ? controller.openLocal() : controller.local?.quit(),
-                      ),
-                      ..._body(context),
-                    ],
-                  ),
+                ],
+              ),
+            ),
+            // Bei wenig Inhalt rutscht der Fuß an den unteren Rand des Fensters
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  side + padding.left,
+                  24,
+                  side + padding.right,
+                  padding.bottom > 32 ? padding.bottom : 32,
                 ),
-              ],
-            ),
-          ),
-          // Bei wenig Inhalt rutscht der Fuß an den unteren Rand des Fensters
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                side + padding.left,
-                24,
-                side + padding.right,
-                padding.bottom > 32 ? padding.bottom : 32,
-              ),
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: SizedBox(width: double.infinity, child: Footer(controller)),
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: SizedBox(width: double.infinity, child: Footer(controller)),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

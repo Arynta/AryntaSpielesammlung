@@ -26,27 +26,29 @@ class LegalScaffold extends StatelessWidget {
       '$title · Arynta',
       child: Scaffold(
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 448),
-                child: SelectionArea(
-                  child: Gap(
-                    spacing: 20,
-                    children: [
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Builder(
-                          builder: (context) => LinkText(
-                            texts.backToGame,
-                            onTap: () => Navigator.of(context).popUntil((route) => route.isFirst),
+          child: SmoothScroll(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 448),
+                  child: SelectionArea(
+                    child: Gap(
+                      spacing: 20,
+                      children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Builder(
+                            builder: (context) => LinkText(
+                              texts.backToGame,
+                              onTap: () => Navigator.of(context).popUntil((route) => route.isFirst),
+                            ),
                           ),
                         ),
-                      ),
-                      ScreenTitle(title),
-                      ...children,
-                    ],
+                        ScreenTitle(title),
+                        ...children,
+                      ],
+                    ),
                   ),
                 ),
               ),
