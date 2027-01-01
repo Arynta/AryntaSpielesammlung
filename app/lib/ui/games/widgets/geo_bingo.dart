@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../data/repositories/game_data.dart';
 import '../../../domain/models/models.dart';
 import '../../../l10n/l10n.dart';
 import '../../core/view_model/app_controller.dart';
@@ -36,6 +37,8 @@ class GeoBingoSettingsView extends StatelessWidget {
           value: s.minutes,
           min: s.minMinutes,
           max: s.maxMinutes,
+          defaultValue: GeoBingo.defaultMinutes,
+          stepSize: GeoBingo.minutesStep,
           onStep: controller.changeGeoBingoMinutes,
         ),
         AppStepper(
@@ -43,6 +46,7 @@ class GeoBingoSettingsView extends StatelessWidget {
           value: s.size,
           min: s.minSize,
           max: s.maxSize,
+          defaultValue: s.minSize,
           onStep: controller.changeGeoBingoSize,
         ),
         Hint(texts.geoBingoRules),

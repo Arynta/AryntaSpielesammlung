@@ -66,6 +66,7 @@
   "nobodyIsPerfectScoringHint": "Right guess: 1 point. For everyone who falls for your made-up answer: 1 point.",
   "stepperLess": "Decrease {label}",
   "stepperMore": "Increase {label}",
+  "stepperReset": "Reset {label} to default",
   "players": "Players",
   "votes": "{count, plural, =1{1 vote} other{{count} votes}}",
   "noteYou": "you",

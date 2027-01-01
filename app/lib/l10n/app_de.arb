@@ -71,6 +71,8 @@
   "@stepperLess": {"placeholders": {"label": {"type": "String"}}},
   "stepperMore": "{label} erhöhen",
   "@stepperMore": {"placeholders": {"label": {"type": "String"}}},
+  "stepperReset": "{label} auf Standard zurücksetzen",
+  "@stepperReset": {"placeholders": {"label": {"type": "String"}}},
   "players": "Mitspieler",
   "votes": "{count, plural, =1{1 Stimme} other{{count} Stimmen}}",
   "@votes": {"placeholders": {"count": {"type": "int"}}},

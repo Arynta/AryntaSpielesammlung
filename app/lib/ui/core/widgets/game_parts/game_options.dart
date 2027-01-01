@@ -126,6 +126,7 @@ class ImpostorOptionsView extends StatelessWidget {
               value: form.impostorCount,
               min: 1,
               max: form.maxImpostorCount,
+              defaultValue: 1,
               onStep: onCount,
             ),
             if (!form.wordPairs) ...[
@@ -280,6 +281,7 @@ class WerwolfOptionsView extends StatelessWidget {
               value: form.effectiveWerewolfCount,
               min: 1,
               max: maxPlayers - 1,
+              onReset: form.werewolfCount == null ? null : onAuto,
               onStep: onCount,
             ),
             form.werewolfCount == null
@@ -390,6 +392,8 @@ class TabuOptionsView extends StatelessWidget {
             value: turnSeconds,
             min: Tabu.minTurnSeconds,
             max: Tabu.maxTurnSeconds,
+            defaultValue: Tabu.defaultTurnSeconds,
+            stepSize: Tabu.turnSecondsStep,
             onStep: onTurnSeconds,
           ),
           AppStepper(
@@ -397,13 +401,22 @@ class TabuOptionsView extends StatelessWidget {
             value: targetScore,
             min: Tabu.minTargetScore,
             max: Tabu.maxTargetScore,
+            defaultValue: Tabu.defaultTargetScore,
+            stepSize: Tabu.targetScoreStep,
             onStep: onTargetScore,
           ),
         ],
       ),
       SettingsGroup(
         children: [
-          AppStepper(label: texts.teams, value: teamCount, min: Tabu.minTeams, max: Tabu.maxTeams, onStep: onTeamCount),
+          AppStepper(
+            label: texts.teams,
+            value: teamCount,
+            min: Tabu.minTeams,
+            max: Tabu.maxTeams,
+            defaultValue: Tabu.minTeams,
+            onStep: onTeamCount,
+          ),
           AppCheck(value: autoTeams, onChanged: onAutoTeams, label: texts.teamsAutoMix),
           Hint(
             autoTeams ? texts.teamsAutoMixHint : texts.teamsChosenHint,
@@ -467,6 +480,7 @@ class QuizDuelOptionsView extends StatelessWidget {
             value: form.questionCount,
             min: QuizDuelRules.minQuestions,
             max: QuizDuelRules.maxQuestions,
+            defaultValue: QuizDuelRules.defaultQuestions,
             onStep: onCount,
           ),
           Hint(texts.quizScoringHint),
@@ -498,6 +512,7 @@ class WavelengthOptionsView extends StatelessWidget {
         value: cluesPerPlayer,
         min: WavelengthRules.minClues,
         max: WavelengthRules.maxClues,
+        defaultValue: WavelengthRules.defaultClues,
         onStep: onCount,
       ),
       Hint(texts.wavelengthScoringHint),
@@ -519,6 +534,7 @@ class NobodyIsPerfectOptionsView extends StatelessWidget {
         value: questionCount,
         min: NobodyIsPerfectRules.minQuestions,
         max: NobodyIsPerfectRules.maxQuestions,
+        defaultValue: NobodyIsPerfectRules.defaultQuestions,
         onStep: onCount,
       ),
       Hint(texts.nobodyIsPerfectScoringHint),

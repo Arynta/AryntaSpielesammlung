@@ -45,10 +45,10 @@ class LocalSetup {
     final werewolfCount = saved['werewolfCount'];
     setup.werewolfCount = werewolfCount is num ? werewolfCount.toInt().clamp(1, maxPlayers - 1) : null;
     if (saved.containsKey('roles')) setup.roles = rules.normalizeRoles(list('roles').whereType<String>());
-    setup.turnSeconds = number('turnSeconds', 60, Tabu.minTurnSeconds, Tabu.maxTurnSeconds);
+    setup.turnSeconds = number('turnSeconds', Tabu.defaultTurnSeconds, Tabu.minTurnSeconds, Tabu.maxTurnSeconds);
     setup.autoTeams = saved['autoTeams'] != false;
     setup.teamCount = number('teamCount', Tabu.minTeams, Tabu.minTeams, Tabu.maxTeams);
-    setup.targetScore = number('targetScore', 30, Tabu.minTargetScore, Tabu.maxTargetScore);
+    setup.targetScore = number('targetScore', Tabu.defaultTargetScore, Tabu.minTargetScore, Tabu.maxTargetScore);
     setup.teams = [for (final t in list('teams')) t is num && t >= 0 && t < setup.teamCount ? t.toInt() : null];
     final tabuCategories = [
       for (final c in gameData.tabuCategoryIds)
@@ -97,10 +97,10 @@ class LocalSetup {
   /// null = automatisch.
   int? werewolfCount;
   List<String> roles;
-  int turnSeconds = 60;
+  int turnSeconds = Tabu.defaultTurnSeconds;
   bool autoTeams = true;
   int teamCount = Tabu.minTeams;
-  int targetScore = 30;
+  int targetScore = Tabu.defaultTargetScore;
 
   /// Pro Platz das selbst gewählte Team, null = noch keins.
   List<int?> teams = [];

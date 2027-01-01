@@ -1,4 +1,6 @@
 // Eingaben: Textfeld, Häkchen und Zahl mit Plus und Minus.
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,6 +8,7 @@ import '../../../../l10n/l10n.dart';
 import '../../themes/theme.dart';
 import 'buttons.dart';
 import 'check_mark.dart';
+import 'stepper_control.dart';
 
 class AppField extends StatelessWidget {
   const AppField({
@@ -192,6 +195,9 @@ class AppStepper extends StatelessWidget {
     required this.min,
     required this.max,
     required this.onStep,
+    this.defaultValue,
+    this.stepSize = 1,
+    this.onReset,
     this.lessLabel,
     this.moreLabel,
   });
@@ -201,8 +207,24 @@ class AppStepper extends StatelessWidget {
   final int min;
   final int max;
   final ValueChanged<int> onStep;
+
+  /// Dorthin springt ein Tipp auf die Zahl, sobald sie an einer Grenze steht.
+  final int? defaultValue;
+
+  /// Um so viel ändert ein Schritt von [onStep] den Wert.
+  final int stepSize;
+
+  /// Statt [defaultValue], wenn der Standard keine feste Zahl ist, z. B. „automatisch“.
+  final VoidCallback? onReset;
   final String? lessLabel;
   final String? moreLabel;
+
+  VoidCallback? get _reset {
+    final standard = defaultValue;
+    if (standard == null) return onReset;
+    final reachable = math.max(min, math.min(standard, max));
+    return reachable == value ? null : () => onStep((reachable - value) ~/ stepSize);
+  }
 
   @override
   Widget build(BuildContext context) => Row(
@@ -211,26 +233,15 @@ class AppStepper extends StatelessWidget {
       Expanded(
         child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
       ),
-      AppButton(
-        '−',
-        small: true,
-        width: 44,
-        semanticLabel: lessLabel ?? texts.stepperLess(label),
-        onPressed: value <= min ? null : () => onStep(-1),
-      ),
-      Semantics(
-        liveRegion: true,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 28),
-          child: Text('$value', textAlign: TextAlign.center, style: const TextStyle(fontSize: 20)),
-        ),
-      ),
-      AppButton(
-        '+',
-        small: true,
-        width: 44,
-        semanticLabel: moreLabel ?? texts.stepperMore(label),
-        onPressed: value >= max ? null : () => onStep(1),
+      StepperControl(
+        value: value,
+        min: min,
+        max: max,
+        onStep: onStep,
+        onReset: _reset,
+        lessLabel: lessLabel ?? texts.stepperLess(label),
+        moreLabel: moreLabel ?? texts.stepperMore(label),
+        resetLabel: texts.stepperReset(label),
       ),
     ],
   );

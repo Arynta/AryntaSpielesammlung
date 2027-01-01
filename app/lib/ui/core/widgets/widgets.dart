@@ -4,4 +4,6 @@ export 'basics/layout.dart';
 export 'basics/texts.dart';
 export 'basics/inputs.dart';
 export 'basics/check_mark.dart';
+export 'basics/rolling_number.dart';
+export 'basics/stepper_control.dart';
 export 'basics/shake.dart';

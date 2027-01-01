@@ -226,6 +226,10 @@ const thiefExtraCards = 2;
 
 // Gleiche Werte wie im Backend (GameType, Room, ImpostorOptions)
 const maxPlayers = 20;
+
+/// Spielerlimit eines neuen Raums, wie im Server.
+const defaultPlayerLimit = 7;
+
 const minPlayers = {
   GameType.werwolf: 4,
   GameType.impostor: 3,
@@ -242,16 +246,24 @@ const maxImpostorsOverall = maxPlayers;
 /// Länge eines eigenen Impostor-Worts.
 const maxCustomWordLength = 30;
 
+/// Grenzen und Kartengröße schickt der Server mit, den Standard nicht.
+abstract final class GeoBingo {
+  static const defaultMinutes = 10;
+  static const minutesStep = 5;
+}
+
 // Gleiche Werte wie im Backend (TabuOptions, TabuGame)
 abstract final class Tabu {
   static const minTurnSeconds = 30;
   static const maxTurnSeconds = 180;
   static const turnSecondsStep = 15;
+  static const defaultTurnSeconds = 60;
   static const minTeams = 2;
   static const maxTeams = 4;
   static const minTargetScore = 10;
   static const maxTargetScore = 100;
   static const targetScoreStep = 5;
+  static const defaultTargetScore = 30;
   static const minTeamSize = 2;
 }
 

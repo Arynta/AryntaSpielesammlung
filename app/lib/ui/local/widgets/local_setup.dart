@@ -85,6 +85,7 @@ List<Widget> localSetupView(BuildContext context, LocalController local) {
                   value: setup.playerCount,
                   min: setup.fewestPlayers,
                   max: maxPlayers,
+                  defaultValue: defaultLocalPlayers,
                   onStep: local.changePlayers,
                 ),
                 if (setup.game == GameType.werwolf)

@@ -605,10 +605,10 @@ class AppController extends ChangeNotifier {
 
   void setBuzzerLockout(bool lockout) => _send(ClientMessage.configureBuzzer(lockout));
 
-  /// In Schritten von 5 Minuten.
   void changeGeoBingoMinutes(int step) {
     final current = room?.geoBingoSettings;
-    if (current != null) _send(ClientMessage.configureGeoBingo(current.minutes + step * 5, current.size));
+    if (current == null) return;
+    _send(ClientMessage.configureGeoBingo(current.minutes + step * GeoBingo.minutesStep, current.size));
   }
 
   /// Felder pro Reihe, 3×3 bis 6×6.

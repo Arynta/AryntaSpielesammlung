@@ -179,6 +179,7 @@ class _Settings extends StatelessWidget {
       value: limit.value,
       min: limit.min,
       max: limit.max,
+      defaultValue: defaultPlayerLimit,
       onStep: controller.changePlayerLimit,
     );
   }
