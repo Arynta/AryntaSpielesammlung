@@ -228,7 +228,8 @@ class _NameFieldState extends State<_NameField> {
   @override
   Widget build(BuildContext context) => AppField(
     controller: _controller,
-    hint: texts.playerNumber(widget.seat + 1),
+    floatingLabel: texts.playerNumber(widget.seat + 1),
+    hint: texts.yourNameHint,
     semanticLabel: texts.nameOfPlayer(widget.seat + 1),
     maxLength: 20,
     dense: true,

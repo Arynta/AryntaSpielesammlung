@@ -8,12 +8,14 @@ import '../../../../l10n/l10n.dart';
 import '../../themes/theme.dart';
 import 'buttons.dart';
 import 'check_mark.dart';
+import 'floating_label.dart';
 import 'stepper_control.dart';
 
 class AppField extends StatelessWidget {
   const AppField({
     super.key,
     this.label,
+    this.floatingLabel,
     required this.controller,
     required this.hint,
     required this.maxLength,
@@ -30,6 +32,9 @@ class AppField extends StatelessWidget {
   });
 
   final String? label;
+
+  /// Steht im leeren Feld und wandert beim Antippen auf den Rahmen.
+  final String? floatingLabel;
   final TextEditingController controller;
   final String hint;
   final int maxLength;
@@ -49,12 +54,24 @@ class AppField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final textStyle = style ?? TextStyle(color: p.text, fontSize: 18);
     OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
       borderSide: BorderSide(color: color, width: width),
     );
+    final decoration = InputDecoration(
+      isDense: true,
+      filled: true,
+      fillColor: p.surface,
+      hoverColor: Colors.transparent,
+      hintText: hint,
+      hintStyle: (style ?? const TextStyle(fontSize: 18)).copyWith(color: p.muted.withValues(alpha: 0.7)),
+      contentPadding: EdgeInsets.symmetric(horizontal: dense ? 12 : 14, vertical: dense ? 10 : 15),
+      enabledBorder: invalid ? border(dangerBorder, 3) : border(p.line, 2),
+      focusedBorder: border(invalid ? dangerBorder : p.accent, 3),
+    );
     final field = Semantics(
-      label: semanticLabel ?? label,
+      label: semanticLabel ?? label ?? floatingLabel,
       child: TextField(
         controller: controller,
         focusNode: focusNode,
@@ -65,20 +82,13 @@ class AppField extends StatelessWidget {
         autocorrect: false,
         enableSuggestions: false,
         inputFormatters: [...formatters, LengthLimitingTextInputFormatter(maxLength)],
-        style: style ?? TextStyle(color: p.text, fontSize: 18),
-        decoration: InputDecoration(
-          isDense: true,
-          filled: true,
-          fillColor: p.surface,
-          hoverColor: Colors.transparent,
-          hintText: hint,
-          hintStyle: (style ?? const TextStyle(fontSize: 18)).copyWith(color: p.muted.withValues(alpha: 0.7)),
-          contentPadding: EdgeInsets.symmetric(horizontal: dense ? 12 : 14, vertical: dense ? 10 : 15),
-          enabledBorder: invalid ? border(dangerBorder, 3) : border(p.line, 2),
-          focusedBorder: border(invalid ? dangerBorder : p.accent, 3),
-        ),
+        style: textStyle,
+        decoration: floatingLabel == null
+            ? decoration
+            : decoration.withFloatingLabel(context, floatingLabel!, textStyle),
       ),
     );
+    if (floatingLabel != null) return FloatingLabelSpace(fontSize: textStyle.fontSize ?? 18, child: field);
     if (label == null) return field;
     return Column(
       mainAxisSize: MainAxisSize.min,
