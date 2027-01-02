@@ -37,6 +37,10 @@ final sources = [
   '../assets/images/Quizz-Duell/QD_horizontal_neutral.jpg',
   '../assets/images/Wavelength/Wavelength_vertical_english.jpg',
   '../assets/images/Wavelength/Wavelength_horizontal_dark.jpg',
+  '../assets/images/Buzzer/Buzzer_vertical_neutral.jpeg',
+  '../assets/images/Buzzer/Buzzer_horizontal_neutral.jpeg',
+  '../assets/images/Geo-Bingo/Geo-Bingo_vertical_small.jpg',
+  '../assets/images/Geo-Bingo/Geo-Bingo_horizontal_dark.jpg',
   for (var i = 1; i <= 6; i++) ...[
     '../assets/images/Impostor/Imposter_playerCard_man$i.jpg',
     '../assets/images/Impostor/Imposter_playerCard_woman$i.jpg',

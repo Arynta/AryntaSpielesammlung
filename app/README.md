@@ -143,7 +143,7 @@ Ein neues Bild einbauen:
    nicht, weil eine neue Datei dazugekommen ist.
 
 Eine Spielkarte mit Bild zeigt den Spielnamen nicht mehr darauf. Er muss also im Bild
-stehen. Das große Bild sollte links Platz für den Titel lassen, weil der darüberliegt.
+stehen. Fehlt er dort, das Spiel in `postersWithoutName` eintragen, dann schreibt die App ihn unten auf die Karte. Das große Bild sollte links Platz für den Titel lassen, weil der darüberliegt.
 
 ## Schriften
 

@@ -317,7 +317,12 @@ Map<GameType, String> get gamePosters => {
   GameType.tabu: 'assets/game/Tabu_vertical_english.jpg',
   GameType.nobodyIsPerfect: 'assets/game/NIP_vertical_english.jpg',
   GameType.wavelength: 'assets/game/Wavelength_vertical_english.jpg',
+  GameType.buzzer: 'assets/game/Buzzer_vertical_neutral.jpeg',
+  GameType.geoBingo: 'assets/game/Geo-Bingo_vertical_small.jpg',
 };
+
+/// Spielkarten, in deren Bild der Spielname fehlt. Die App schreibt ihn darauf.
+const postersWithoutName = {GameType.buzzer, GameType.geoBingo};
 
 /// Große Bilder hinter dem Kopf von Lobby und Lokal-Einrichtung. Spiele ohne Bild bekommen einen Farbschein.
 const gameHeroes = {
@@ -328,6 +333,8 @@ const gameHeroes = {
   GameType.nobodyIsPerfect: 'assets/game/NIP_horizontal_neutral.jpg',
   GameType.quizDuel: 'assets/game/QD_horizontal_neutral.jpg',
   GameType.wavelength: 'assets/game/Wavelength_horizontal_dark.jpg',
+  GameType.buzzer: 'assets/game/Buzzer_horizontal_neutral.jpeg',
+  GameType.geoBingo: 'assets/game/Geo-Bingo_horizontal_dark.jpg',
 };
 
 /// Figuren für das Cover der Impostor-Karte, je Spiel.

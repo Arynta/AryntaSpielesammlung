@@ -129,6 +129,16 @@ Servers, Spielinhalte und die Rechtsseiten.
   (`Room::game_options`).
 - **Wo im Code:** `app/lib/ui/core/widgets/showcase/game_hero.dart`, Test in `app/test/ui/game_hero_test.dart`.
 
+### 2.1 Bilder für Buzzer und Geo-Bingo
+
+- **Entscheidung:** Auf beiden Spielkarten steht kein Name im Bild, deshalb schreibt ihn die App darauf
+  (`postersWithoutName`). Gesperrte Spiele zeigen ihr Bild abgedunkelt hinter dem Schloss.
+- **Grund:** So passt das Bild zu beiden Sprachen und braucht keine zweite Fassung mit Text.
+- **Achtung:** Die App nutzt bei Geo-Bingo Kopien der Originale. `Geo-Bingo_horizontal_dark.jpg` ist verkleinert und
+  abgedunkelt, sonst sind Uhr und Knöpfe oben rechts nicht lesbar. `Geo-Bingo_vertical_small.jpg` ist verkleinert und
+  auf 2 zu 3 zugeschnitten.
+- **Wo im Code:** `app/lib/ui/core/widgets/showcase/game_row.dart`, `app/lib/data/repositories/game_data.dart`.
+
 ---
 
 ## 3. Unbekannter Raumcode: Feld leuchtet rot und schüttelt sich

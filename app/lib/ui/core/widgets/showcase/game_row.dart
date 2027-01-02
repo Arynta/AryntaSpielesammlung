@@ -91,35 +91,63 @@ class _Poster extends StatelessWidget {
             ),
           ),
           foregroundDecoration: locked ? BoxDecoration(color: Colors.black.withValues(alpha: 0.35)) : null,
-          child: locked
-              // Wie die Schrift auf den Bildern: richtet sich nach der Karte, nicht nach dem Handy
-              ? MediaQuery.withNoTextScaling(
-                  child: _LockedLabel(name: game.name, width: width),
-                )
-              : image != null
-              ? Image.asset(image, fit: BoxFit.cover, alignment: Alignment.topCenter)
-              : Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    // Lange Namen werden kleiner, sonst brechen sie mitten im Wort um
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        game.name,
-                        style: display(
-                          width / 6,
-                          height: 1.05,
-                          color: Colors.white,
-                        ).copyWith(shadows: const [Shadow(blurRadius: 8)]),
-                      ),
-                    ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (image != null) Image.asset(image, fit: BoxFit.cover, alignment: Alignment.topCenter),
+              if (locked)
+                ColoredBox(
+                  color: image == null ? Colors.transparent : Colors.black54,
+                  // Wie die Schrift auf den Bildern: richtet sich nach der Karte, nicht nach dem Handy
+                  child: MediaQuery.withNoTextScaling(
+                    child: _LockedLabel(name: game.name, width: width),
                   ),
-                ),
+                )
+              else if (image == null || postersWithoutName.contains(game.type))
+                _PosterName(name: game.name, width: width),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// Spielname unten auf der Karte, auf dunklem Verlauf, damit er auch auf hellen Bildern lesbar ist.
+class _PosterName extends StatelessWidget {
+  const _PosterName({required this.name, required this.width});
+
+  final String name;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.center,
+        end: Alignment.bottomCenter,
+        colors: [Colors.transparent, Colors.black87],
+      ),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(10),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        // Lange Namen werden kleiner, sonst brechen sie mitten im Wort um
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            name,
+            style: display(
+              width / 6,
+              height: 1.05,
+              color: Colors.white,
+            ).copyWith(shadows: const [Shadow(blurRadius: 8)]),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// Schloss, Name und „Bald verfügbar“ auf einem gesperrten Spiel.

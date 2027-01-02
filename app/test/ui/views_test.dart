@@ -1,5 +1,6 @@
 // Jede Ansicht, die der Server liefern kann, auf kleinen und großen Bildschirmen.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:arynta/data/repositories/game_data.dart';
 import 'package:arynta/domain/models/models.dart';
@@ -675,14 +676,25 @@ void main() {
     app.show(state);
     await tester.pumpAndSettle();
     expect(find.text('Bald verfügbar'), findsOneWidget);
+    final poster = find.byKey(const ValueKey(GameType.geoBingo));
+    expect(find.descendant(of: poster, matching: find.byType(Image)), findsOneWidget);
     await tap(tester, find.text('Geo-Bingo'));
     expect(app.link.types, isNot(contains('selectGame')));
   });
 
-  testWidgets('Kachel ohne Bild: Der Name bricht nicht mitten im Wort um', (tester) async {
+  test('Jedes Spiel hat eine Spielkarte und ein großes Bild', () {
+    for (final game in GameType.values) {
+      for (final image in [gamePosters[game], gameHeroes[game]]) {
+        expect(image, isNotNull, reason: game.wire);
+        expect(File(image!).existsSync(), isTrue, reason: image);
+      }
+    }
+  });
+
+  testWidgets('Kachel ohne Namen im Bild: Der Name bricht nicht mitten im Wort um', (tester) async {
     final app = await pumpApp(tester, size: const Size(390, 844));
     final state = jsonDecode(jsonEncode(fixtures['lobby_wavelength_host'])) as Json;
-    // Der Buzzer hat kein Bild, sein Name ist aber zu kurz für den Umbruch
+    // Beim Buzzer schreibt die App den Namen auf das Bild, er ist aber zu kurz für den Umbruch
     (state['games'] as List).cast<Json>().firstWhere((g) => g['type'] == 'BUZZER')['name'] = 'Wavelength';
     app.show(state);
     await tester.pumpAndSettle();
