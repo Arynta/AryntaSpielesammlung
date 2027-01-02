@@ -98,7 +98,7 @@ class QrPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final card = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(8));
+    final card = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(16));
     canvas.drawRRect(card, Paint()..color = const Color(0xFFFFFFFF));
     canvas.drawPath(_darkShapes(size), Paint()..color = const Color(0xFF000000));
     if (progress < _ringShare) _paintRing(canvas, size, card);
