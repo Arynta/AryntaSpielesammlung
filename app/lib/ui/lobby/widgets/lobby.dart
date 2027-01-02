@@ -29,7 +29,9 @@ List<Widget> lobbyView(BuildContext context, AppController controller, RoomView 
     GameHero(
       title: game.name,
       text: game.description,
+      selectableTexts: [for (final g in games) g.description],
       meta: texts.minPlayers(game.minPlayers),
+      selectableMetas: [for (final g in games) texts.minPlayers(g.minPlayers)],
       game: game.type,
       count: games.length,
       index: index,

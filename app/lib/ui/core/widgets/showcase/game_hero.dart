@@ -12,7 +12,9 @@ class GameHero extends StatelessWidget {
     super.key,
     required this.title,
     this.text,
+    this.selectableTexts = const [],
     this.meta,
+    this.selectableMetas = const [],
     this.game,
     this.count = 0,
     this.index = 0,
@@ -21,7 +23,13 @@ class GameHero extends StatelessWidget {
 
   final String title;
   final String? text;
+
+  /// Die Beschreibungen aller Spiele der Auswahl. Für die längste bleibt immer Platz, damit darunter nichts springt.
+  final List<String> selectableTexts;
   final String? meta;
+
+  /// Wie [selectableTexts], für die kleine Zeile darunter.
+  final List<String> selectableMetas;
 
   /// Bestimmt das Bild rechts.
   final GameType? game;
@@ -31,6 +39,8 @@ class GameHero extends StatelessWidget {
   final int index;
   final Widget? child;
 
+  static const _textStyle = TextStyle(fontSize: 17, color: Colors.white);
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
@@ -38,6 +48,8 @@ class GameHero extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final titleSize = (width * 0.075).clamp(44.0, 96.0);
+        final metaStyle = TextStyle(fontSize: 15, color: p.muted);
+        final titleStyle = display(titleSize, height: 1.05, color: p.accent, letterSpacing: titleSize * 0.12);
         return ConstrainedBox(
           constraints: BoxConstraints(minHeight: width >= 700 ? 300 : 0),
           child: Stack(
@@ -60,21 +72,31 @@ class GameHero extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 12,
                       children: [
-                        // Immer eine Zeile, lange Namen werden kleiner. So bleibt die Höhe beim Durchblättern gleich.
-                        Semantics(
-                          header: true,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              title.toUpperCase(),
-                              maxLines: 1,
-                              style: display(titleSize, height: 1.05, color: p.accent, letterSpacing: titleSize * 0.12),
+                        // Immer eine Zeile, lange Namen werden kleiner, behalten aber die Höhe der großen Schrift
+                        _ReservedSpace(
+                          reserved: [Text(' ', style: titleStyle)],
+                          child: Semantics(
+                            header: true,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(title.toUpperCase(), maxLines: 1, style: titleStyle),
                             ),
                           ),
                         ),
-                        if (text != null) _TwoLines(text!),
-                        if (meta != null) Text(meta!, style: TextStyle(fontSize: 15, color: p.muted)),
+                        if (text != null)
+                          _ReservedSpace(
+                            alignment: Alignment.topLeft,
+                            reserved: [
+                              for (final reserved in ['\n', ...selectableTexts]) Text(reserved, style: _textStyle),
+                            ],
+                            child: Text(text!, style: _textStyle),
+                          ),
+                        if (meta != null)
+                          _ReservedSpace(
+                            alignment: Alignment.topLeft,
+                            reserved: [for (final reserved in selectableMetas) Text(reserved, style: metaStyle)],
+                            child: Text(meta!, style: metaStyle),
+                          ),
                         ?child,
                       ],
                     ),
@@ -95,19 +117,27 @@ class GameHero extends StatelessWidget {
   }
 }
 
-/// Beschreibung, die immer mindestens zwei Zeilen Platz einnimmt, damit kurze Texte nichts nach oben ziehen.
-class _TwoLines extends StatelessWidget {
-  const _TwoLines(this.text);
+/// Mindestens so hoch wie das höchste Widget aus [reserved]. Die sind unsichtbar und werden nicht vorgelesen.
+class _ReservedSpace extends StatelessWidget {
+  const _ReservedSpace({required this.reserved, required this.child, this.alignment = Alignment.centerLeft});
 
-  final String text;
-
-  static const _style = TextStyle(fontSize: 17, color: Colors.white);
+  final List<Widget> reserved;
+  final Widget child;
+  final Alignment alignment;
 
   @override
   Widget build(BuildContext context) => Stack(
+    alignment: alignment,
     children: [
-      const ExcludeSemantics(child: Text('\n', style: _style)),
-      Text(text, style: _style),
+      for (final placeholder in reserved)
+        Visibility(
+          visible: false,
+          maintainState: true,
+          maintainAnimation: true,
+          maintainSize: true,
+          child: placeholder,
+        ),
+      child,
     ],
   );
 }

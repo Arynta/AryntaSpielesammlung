@@ -121,10 +121,13 @@ Servers, Spielinhalte und die Rechtsseiten.
 ## 2. Kopf der Spielauswahl hat immer dieselbe Höhe
 
 - **Entscheidung:** In `GameHero` steht der Titel immer in **einer** Zeile und wird bei Bedarf kleiner
-  (`FittedBox`). Die Beschreibung hält immer zwei Zeilen frei (`_TwoLines`).
+  (`FittedBox`), behält aber die Zeilenhöhe der großen Schrift. Beschreibung und Spielerzahl halten immer so viel
+  Platz frei, wie der längste Text der Auswahl braucht (`_ReservedSpace`), die Beschreibung mindestens zwei Zeilen.
 - **Grund:** Vorher sprang die Spielereihe beim Durchblättern nach unten, und „WEREWOLF“ brach wegen
   des großen Buchstabenabstands mitten im Wort um.
-- **Wo im Code:** `app/lib/ui/core/widgets/showcase/game_hero.dart`.
+- **Achtung:** Die App kennt die längste Beschreibung nur, wenn der Server sie in der Lobby für alle Spiele schickt
+  (`Room::game_options`).
+- **Wo im Code:** `app/lib/ui/core/widgets/showcase/game_hero.dart`, Test in `app/test/ui/game_hero_test.dart`.
 
 ---
 
@@ -223,9 +226,10 @@ trotzdem jeder zurück in seinen Raum, der sein Geheimnis kennt. Längere Codes 
   `/health`, die nicht mitzählen.
 - **Limit pro Adresse:** Sonst verbraucht ein einziges Skript das Tageslimit für alle. Angerechnet wird dem,
   dessen Aktion das Senden ausgelöst hat, also auch die Daten an die Mitspieler.
-- **Kleinere Nachrichten:** Beschreibungen, Rollen und Kategorien gehen nur in der Lobby und nur beim gewählten
+- **Kleinere Nachrichten:** Rollen und Kategorien gehen nur in der Lobby und nur beim gewählten
   Spiel mit (`Room::shows_settings_of`). Im Schnitt sind es 2,8 statt 8,4 KB. Alte Apps kommen damit zurecht,
-  weil die Felder bleiben und nur leer sind.
+  weil die Felder bleiben und nur leer sind. Die Beschreibungen gehen in der Lobby für alle Spiele mit, das sind
+  rund 0,8 KB mehr pro Nachricht. Ohne sie springt das Layout beim Spielwechsel (Abschnitt 2).
 - **Lücke:** Der Zähler liegt im Speicher und beginnt nach jedem Neustart bei null, auch nach dem Einschlafen
   (15 Minuten ohne Besuch). Ein Angreifer mit vielen Adressen und Geduld kommt so über das Monatslimit. Dann
   pausiert der Dienst, Kosten entstehen ohne Zahlungsart nicht.

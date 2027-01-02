@@ -56,6 +56,8 @@ List<ShowcaseGame> get _games => [
   ),
 ];
 
+String _meta(ShowcaseGame game) => '${texts.minPlayers(game.minPlayers)} · ${texts.localMeta}';
+
 List<Widget> localSetupView(BuildContext context, LocalController local) {
   final setup = local.setup;
   final problem = setup.problem;
@@ -65,7 +67,9 @@ List<Widget> localSetupView(BuildContext context, LocalController local) {
     GameHero(
       title: game.name,
       text: game.description,
-      meta: '${texts.minPlayers(game.minPlayers)} · ${texts.localMeta}',
+      selectableTexts: [for (final g in _games) g.description],
+      meta: _meta(game),
+      selectableMetas: [for (final g in _games) _meta(g)],
       game: game.type,
       count: _games.length,
       index: index,

@@ -954,7 +954,7 @@ mod tests {
     }
 
     #[test]
-    fn kategorien_und_beschreibungen_kommen_nur_wo_die_app_sie_zeigt() {
+    fn kategorien_kommen_nur_beim_gewaehlten_spiel_und_beschreibungen_nur_in_der_lobby() {
         let (mut hub, mut phones) = ready_room(&clock(), "TABU", 4);
         let lobby = phones[1].latest_state().expect("Lobby");
         let is_empty = |list: &Value| list.as_array().expect("Liste").is_empty();
@@ -962,13 +962,14 @@ mod tests {
         assert!(is_empty(&lobby["quizDuelSettings"]["allCategories"]));
         assert!(is_empty(&lobby["impostorSettings"]["categoryNames"]));
         for option in lobby["games"].as_array().expect("Spiele") {
-            assert_eq!(option["description"] != "", option["type"] == "TABU");
+            assert_ne!(option["description"], "", "{}", option["type"]);
         }
 
         phones[0].send(&mut hub, &json!({"type": "start"}));
         let game = phones[1].latest_state().expect("Spiel");
         assert!(is_empty(&game["tabuSettings"]["allCategories"]));
         assert_eq!(game["games"].as_array().expect("Spiele").len(), 1);
+        assert_eq!(game["games"][0]["description"], "");
         assert!(game.to_string().len() < 3000, "{} Bytes", game.to_string().len());
     }
 

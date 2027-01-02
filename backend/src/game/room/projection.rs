@@ -101,8 +101,8 @@ impl Room {
         Ok(view)
     }
 
-    /// Ob die Lobby gerade die Einstellungen dieses Spiels zeigt. Nur dann gehen Beschreibungen, Rollen und
-    /// Kategorien mit, sonst bekäme jeder Spieler bei jeder Änderung ein Vielfaches an Daten.
+    /// Ob die Lobby gerade die Einstellungen dieses Spiels zeigt. Nur dann gehen Rollen und Kategorien
+    /// mit, sonst bekäme jeder Spieler bei jeder Änderung ein Vielfaches an Daten.
     fn shows_settings_of(&self, game: GameType) -> bool {
         self.game.is_none() && self.selected_game == game
     }
@@ -114,7 +114,8 @@ impl Room {
             .map(|game| GameOption {
                 game,
                 name: game.display_name().in_language(language),
-                description: if self.shows_settings_of(game) {
+                // In der Lobby alle, damit die App für die längste Platz lassen kann
+                description: if self.game.is_none() {
                     game.description().in_language(language)
                 } else {
                     String::new()

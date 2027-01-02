@@ -164,6 +164,7 @@ also immer als Datei einbinden, nie über ein Paket wie google_fonts.
 | `ui/views_test.dart` | Jede Ansicht aus `fixtures/states.json` auf 320 × 640, 390 × 844 und 1280 × 800, ohne Überlauf |
 | `ui/check_mark_test.dart` | Animation des Häkchens, auch mit abgeschalteten Animationen |
 | `ui/invite_qr_test.dart` | Einblenden des QR-Codes, auch mit abgeschalteten Animationen, und dass er trotz Rundungen lesbar bleibt |
+| `ui/game_hero_test.dart` | Die Spielereihe bleibt beim Durchblättern an derselben Stelle |
 | `ui/smooth_scroll_test.dart` | Weiches Scrollen mit dem Mausrad, Wischen mit dem Finger, auch mit abgeschalteten Animationen |
 | `ui/floating_label_test.dart` | Wandernde Beschriftung im Textfeld, auch Vorlesen und große Schrift |
 | `ui/stepper_control_test.dart` | Federnde Zahl mit Aufprall am Rand, verschwindende Knöpfe, Zurücksetzen per Tipp auf die Zahl, auch mit abgeschalteten Animationen |
