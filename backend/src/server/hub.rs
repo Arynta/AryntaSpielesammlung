@@ -15,7 +15,7 @@ use tracing::{debug, info, warn};
 use crate::clock::Clock;
 use crate::config::Config;
 use crate::error::{GameError, GameResult};
-use crate::game::{GameType, PlayerId, Room, RoomCode, RoomRegistry, RoomSettings, Spot, StreetViewBudget};
+use crate::game::{GameType, Phase, PlayerId, Room, RoomCode, RoomRegistry, RoomSettings, Spot, StreetViewBudget};
 use crate::i18n::{Language, Text};
 
 use super::guard::{AddressBudget, ConnectionGuard, DailySendBudget};
@@ -417,9 +417,9 @@ impl Hub {
                 })?;
                 return Ok(self.tabu_timer(&code));
             }
-            Command::WordCorrect => self.with_room(id, Room::word_correct)?,
-            Command::WordSkip => self.with_room(id, Room::word_skip)?,
-            Command::Buzz => self.with_room(id, Room::buzz)?,
+            Command::WordCorrect { word } => self.with_card(id, word.as_deref(), Room::word_correct)?,
+            Command::WordSkip { word } => self.with_card(id, word.as_deref(), Room::word_skip)?,
+            Command::Buzz { word } => self.with_card(id, word.as_deref(), Room::buzz)?,
             Command::CancelTurn => self.with_room(id, Room::cancel_turn)?,
             Command::ConfigureNobodyIsPerfect { question_count } => {
                 let count = question_count.ok_or_else(|| missing("error.nip.countMissing"))?;
@@ -442,8 +442,8 @@ impl Hub {
                 let position = position.ok_or_else(|| missing("error.wavelength.unknownPosition"))?;
                 self.with_room(id, |room, player| room.tip_position(player, position))?;
             }
-            Command::SkipWaiting => self.with_room(id, Room::skip_waiting)?,
-            Command::NextQuestion => self.with_room(id, Room::next_question)?,
+            Command::SkipWaiting { phase, round } => self.with_step(id, phase, round, Room::skip_waiting)?,
+            Command::NextQuestion { phase, round } => self.with_step(id, phase, round, Room::next_question)?,
             Command::ConfigureQuizDuel { question_count } => {
                 let count = question_count.ok_or_else(|| missing("error.quiz.countMissing"))?;
                 self.with_room(id, |room, player| room.configure_quiz_duel(player, count))?;
@@ -502,7 +502,7 @@ impl Hub {
             }
             Command::Kick { target_id } => self.kick(id, &PlayerId::from(target_id.unwrap_or_default()))?,
             Command::Start => return self.start_round(id, false),
-            Command::NextPhase => self.with_room(id, Room::next_phase)?,
+            Command::NextPhase { phase, round } => self.with_step(id, phase, round, Room::next_phase)?,
             Command::SetAlive { target_id, alive } => {
                 let target = PlayerId::from(target_id.unwrap_or_default());
                 self.with_room(id, |room, player| room.set_alive(player, &target, flag(alive)))?;
@@ -628,6 +628,35 @@ impl Hub {
         let result = action(self.require_room(&seat.room)?, &seat.player)?;
         self.broadcast(&seat.room);
         Ok(result)
+    }
+
+    /// Wie `with_room`, aber nur, solange noch die Phase und Runde läuft, die das Handy beim Tippen gezeigt hat.
+    /// Sonst schaltete ein Doppeltipp gleich zweimal weiter.
+    fn with_step(
+        &mut self,
+        id: ConnectionId,
+        phase: Option<Phase>,
+        round: Option<u32>,
+        action: impl FnOnce(&mut Room, &PlayerId) -> GameResult,
+    ) -> GameResult {
+        self.with_room(id, |room, player| {
+            let current =
+                phase.is_none_or(|phase| phase == room.phase()) && round.is_none_or(|round| round == room.round());
+            if current { action(room, player) } else { Ok(()) }
+        })
+    }
+
+    /// Wie `with_room`, aber nur, solange noch die Tabu-Karte liegt, die das Handy beim Tippen gezeigt hat.
+    fn with_card(
+        &mut self,
+        id: ConnectionId,
+        word: Option<&str>,
+        action: impl FnOnce(&mut Room, &PlayerId) -> GameResult,
+    ) -> GameResult {
+        self.with_room(id, |room, player| {
+            let current = word.is_none_or(|word| room.tabu_word() == Some(word));
+            if current { action(room, player) } else { Ok(()) }
+        })
     }
 
     /// Wie `with_room`, schickt den Stand aber auch bei einem Fehler: Die Aktion arbeitet zuerst abgelaufene
@@ -868,6 +897,53 @@ mod tests {
 
     fn clock() -> Arc<ManualClock> {
         Arc::new(ManualClock::new("2026-11-29T18:00:00Z".parse().expect("Zeit")))
+    }
+
+    #[test]
+    fn ein_doppeltipp_bei_werwolf_ueberspringt_keine_phase() {
+        let (mut hub, mut phones) = ready_room(&clock(), "WERWOLF", 4);
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        let to_day = json!({"type": "nextPhase", "phase": "NIGHT", "round": 1});
+        phones[0].send(&mut hub, &to_day);
+        phones[0].send(&mut hub, &to_day);
+        assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "DAY");
+        // Ältere Apps schicken nicht mit, was sie zeigen
+        phones[0].send(&mut hub, &json!({"type": "nextPhase"}));
+        assert_eq!(phones[0].latest_state().expect("Stand")["phase"], "NIGHT");
+    }
+
+    #[test]
+    fn ein_doppeltipp_bei_tabu_trifft_nicht_die_naechste_karte() {
+        for (button, role, score) in [
+            ("wordCorrect", "explainerId", 1),
+            ("wordSkip", "explainerId", 0),
+            ("buzz", "watcherId", 0),
+        ] {
+            let (mut hub, mut phones) = ready_room(&clock(), "TABU", 4);
+            phones[0].send(&mut hub, &json!({"type": "start"}));
+            phones[0].send(&mut hub, &json!({"type": "startTurn"}));
+            let states: Vec<Value> = phones.iter_mut().filter_map(Phone::latest_state).collect();
+            let player = states
+                .iter()
+                .position(|state| state["you"]["id"] == state["tabu"][role])
+                .expect("Rolle vergeben");
+            let tap = json!({"type": button, "word": states[player]["tabu"]["card"]["word"]});
+            phones[player].send(&mut hub, &tap);
+            phones[player].send(&mut hub, &tap);
+            let tabu = phones[player].latest_state().expect("Stand")["tabu"].take();
+            assert_eq!(tabu["turnResults"].as_array().map(Vec::len), Some(1), "{button}");
+            assert_eq!(tabu["teams"][0]["score"], score, "{button}");
+        }
+    }
+
+    #[test]
+    fn ein_doppeltipp_auf_nicht_laenger_warten_ueberspringt_nur_einen() {
+        let (mut hub, mut phones) = ready_room(&clock(), "WAVELENGTH", 3);
+        phones[0].send(&mut hub, &json!({"type": "start"}));
+        let skip = json!({"type": "skipWaiting", "phase": "WRITING", "round": 1});
+        phones[0].send(&mut hub, &skip);
+        phones[0].send(&mut hub, &skip);
+        assert_eq!(phones[0].latest_state().expect("Stand")["round"], 2);
     }
 
     #[test]

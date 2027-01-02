@@ -627,6 +627,21 @@ void main() {
       expect(find.text('Letzter Zug'), findsOneWidget);
     });
 
+    testWidgets('Tabu: Ein Doppeltipp auf „Richtig“ zählt nur einmal', (tester) async {
+      final local = await open(tester);
+      await tap(tester, find.byKey(const ValueKey(GameType.tabu)));
+      await tap(tester, button('Karten verteilen'));
+      await tap(tester, button('Uhr starten (60 s)'));
+      await tester.tap(button('Richtig'));
+      await tester.pump(const Duration(milliseconds: 150));
+      await tester.tap(button('Richtig'));
+      await tester.pump(const Duration(seconds: 1));
+      expect(local.match!.scores, [1, 0]);
+      await tester.tap(button('Richtig'));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(local.match!.scores, [2, 0]);
+    });
+
     testWidgets('Tabu: laufender Zug lässt sich nach Rückfrage abbrechen', (tester) async {
       final local = await open(tester);
       await tap(tester, find.byKey(const ValueKey(GameType.tabu)));

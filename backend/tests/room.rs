@@ -101,6 +101,13 @@ fn unsichtbare_zeichen_werden_entfernt() {
 }
 
 #[test]
+fn zwei_schreibweisen_von_e_mit_strich_sind_derselbe_name() {
+    let mut room = werwolf_lobby(&["Caf\u{00E9}"]);
+    assert_error(room.add_player("Cafe\u{0301}"), "error.name.taken");
+    assert_error(room.add_player("cafe\u{200B}\u{0301}"), "error.name.taken");
+}
+
+#[test]
 fn zusammengesetzte_emojis_bleiben_ganz() {
     let mut room = werwolf_lobby(&[]);
     for name in [

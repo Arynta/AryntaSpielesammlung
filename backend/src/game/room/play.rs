@@ -343,6 +343,14 @@ impl Room {
         }
     }
 
+    /// Das Wort auf der Karte, die gerade liegt.
+    pub fn tabu_word(&self) -> Option<&str> {
+        match &self.game {
+            Some(Game::Tabu(game)) => game.card().map(|card| card.word.as_str()),
+            _ => None,
+        }
+    }
+
     /// Ist die Zeit schon um, endet zuerst der Zug und der Knopfdruck kommt zu spät (`None`). Sonst gibt
     /// es das Spiel zurück, damit die Aktion ausgeführt wird.
     fn running_tabu(&mut self, requester: &PlayerId) -> GameResult<Option<&mut TabuGame>> {

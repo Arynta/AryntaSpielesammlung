@@ -10,6 +10,7 @@ import '../../../data/repositories/game_data.dart';
 import '../../../l10n/l10n.dart';
 import '../../../domain/rules/local_games.dart' as rules;
 import '../../../domain/models/models.dart';
+import '../../core/view_model/double_tap.dart';
 import 'local_played.dart';
 import 'local_setup.dart';
 
@@ -67,9 +68,11 @@ class LocalController extends ChangeNotifier {
     required this.confirm,
     required this.exit,
     required this.beep,
+    required DateTime Function() now,
     rules.Random? random,
   }) : setup = LocalSetup.load(storage),
        _played = LocalPlayed.load(storage),
+       _doubleTap = DoubleTap(now),
        _random = random ?? rules.systemRandom;
 
   final Storage storage;
@@ -77,6 +80,7 @@ class LocalController extends ChangeNotifier {
   final Future<bool> Function(String question, String yesLabel) confirm;
   final void Function() exit;
   final void Function() beep;
+  final DoubleTap _doubleTap;
   final rules.Random _random;
 
   final LocalSetup setup;
@@ -403,6 +407,7 @@ class LocalController extends ChangeNotifier {
   });
 
   void score(CardOutcome outcome) {
+    if (_doubleTap.isSecond(match!.card)) return;
     rules.scoreCard(match!, outcome, _random);
     if (match!.winner != null) {
       _turnTimer?.cancel();

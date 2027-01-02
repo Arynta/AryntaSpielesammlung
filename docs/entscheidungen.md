@@ -757,6 +757,8 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   Browser lädt nur die Teile, die er für ein Emoji gerade braucht, beim Start keinen.
 - **Achtung:** Die Dateinamen gibt Flutter vor (`font_fallback_data.dart`). Passen sie nach einem Update nicht mehr,
   bricht `pages.yml` ab. Dann die neuen Dateien von `https://fonts.gstatic.com/s/` holen.
+- **„é“ aus einem oder zwei Zeichen:** Der Server macht daraus dieselbe Schreibweise (NFC, Paket
+  `unicode-normalization`). Sonst könnten zwei „Café“ im Raum sein. Lokal an einem Handy prüft die App das nicht.
 - **Wo im Code:** `normalize` und `looks_same` in `backend/src/game/text.rs`, `cleanName` in `common.dart`.
 
 ### 14.3 Zweimal tippen und zwei Geräte
@@ -770,6 +772,25 @@ Alles hier gilt nur online. Der lokale Modus ist unverändert.
   - Das alte Gerät darf sich nicht von selbst zurückmelden, sonst nehmen sich beide endlos den Platz weg.
   - „Zur Startseite“ lässt die gespeicherte Anmeldung stehen, denn im selben Browser gehört sie auch dem neuen Tab.
   - Ältere Apps kennen `replaced` nicht und ignorieren die Nachricht.
+
+**Doppeltipp auf Knöpfe, die weiterschalten**
+
+- **Entscheidung:** „Weiter zum Tag“, „Nicht länger warten“, „Nächste Frage“ und die Tabu-Knöpfe schicken mit, was
+  gerade zu sehen war: Phase und Runde oder das Wort auf der Karte. Passt das nicht mehr, tut der Server nichts.
+  Antwortet der Server schon zwischen zwei Tipps, verwirft die App den zweiten (400 ms).
+- **Grund:** Ein Doppeltipp übersprang bei Werwolf den ganzen Tag und gab bei Tabu zwei Punkte.
+- **Wo im Code:** `with_step` und `with_card` in `backend/src/server/hub.rs`, `_advance` und `_judgeCard` in
+  `app_controller.dart`, `DoubleTap` in `double_tap.dart`, lokal `LocalController.score`.
+- **Achtung:** Ältere Apps schicken die Angaben nicht mit. Dann gilt jeder Tipp, wie früher.
+
+**Schnelles Tippen in den Einstellungen**
+
+- **Entscheidung:** Jede Änderung wartet auf die Antwort zur vorigen. Lehnt der Server eine ab oder bricht die
+  Verbindung ab, fallen die wartenden weg.
+- **Grund:** Die App schickt immer die ganze Auswahl. Zwei schnelle Tipps gingen beide vom alten Stand aus, und der
+  zweite nahm den ersten zurück.
+- **Wo im Code:** `_changeLobby` in `app_controller.dart`.
+- **Achtung:** Eine neue Einstellung, die vom bisherigen Stand ausgeht, nimmt `_changeLobby` statt `_send`.
 
 ### 14.4 Still tote Verbindung
 

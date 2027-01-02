@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:arynta/data/repositories/game_data.dart';
+import 'package:arynta/data/services/connection.dart';
 import 'package:arynta/domain/models/models.dart';
 import 'package:arynta/ui/games/widgets/buzzer.dart';
 import 'package:arynta/ui/core/widgets/shared.dart';
@@ -117,6 +118,7 @@ void main() {
       'customWord': '',
       'customImpostorWord': '',
     });
+    app.show(state); // Antwort des Servers, vorher geht die nächste Änderung nicht raus
     await tap(tester, find.text('Essen und Trinken'));
     expect(app.link.sent.last, {
       'type': 'setImpostorCategories',
@@ -137,6 +139,7 @@ void main() {
       ),
     );
     expect(app.link.sent.last, {'type': 'configureGeoBingo', 'minutes': 15, 'size': 4});
+    app.show(fixtures['lobby_geo_bingo_host']!);
 
     final field = find.descendant(
       of: find.byWidgetPredicate((w) => w is AppField && w.label == 'Eigene Begriffe'),
@@ -266,6 +269,75 @@ void main() {
     expect(find.byType(SecretCard), findsNothing);
     await tap(tester, button('Weiter zum Tag'));
     expect(app.link.types.last, 'nextPhase');
+  });
+
+  testWidgets('Doppeltipp: Der zweite Tipp trifft nicht, was erst gerade erschienen ist', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['werwolf_night_game_master']!);
+    app.controller.nextPhase();
+    expect(app.link.sent.last, {'type': 'nextPhase', 'phase': 'NIGHT', 'round': 1});
+    // Der Server antwortet schon zwischen den beiden Tipps
+    app.show(fixtures['werwolf_day_game_master']!);
+    app.controller.nextPhase();
+    expect(app.link.types.where((type) => type == 'nextPhase'), hasLength(1));
+    await tester.pump(const Duration(seconds: 1));
+    app.controller.nextPhase();
+    expect(app.link.sent.last['phase'], 'DAY');
+
+    final turn = fixtures['tabu_turn_explainer']!;
+    final word = ((turn['tabu'] as Json)['card'] as Json)['word'];
+    app.show(turn);
+    await tester.pump(const Duration(seconds: 1));
+    app.controller.wordCorrect();
+    expect(app.link.sent.last, {'type': 'wordCorrect', 'word': word});
+  });
+
+  testWidgets('Schnelles Tippen in der Lobby: jede Änderung baut auf der vorigen auf', (tester) async {
+    final app = await pumpApp(tester);
+    final lobby = fixtures['lobby_impostor_host']!;
+    app.show(lobby);
+    final controller = app.controller;
+    final [first, second, ...rest] = controller.room!.impostorSettings.selectedCategories;
+    final limit = controller.room!.playerLimit.value;
+    controller.toggleCategory(first, false);
+    controller.toggleCategory(second, false);
+    controller.changePlayerLimit(-1);
+    controller.changePlayerLimit(-1);
+    expect(app.link.types, ['setImpostorCategories'], reason: 'erst auf die Antwort warten');
+
+    Json after(List<String> categories, int limit) => {
+      ...lobby,
+      'impostorSettings': {...lobby['impostorSettings'] as Json, 'selectedCategories': categories},
+      'playerLimit': {...lobby['playerLimit'] as Json, 'value': limit},
+    };
+    app.show(after([second, ...rest], limit));
+    expect(app.link.sent.last['categories'], rest);
+    app.show(after(rest, limit));
+    expect(app.link.sent.last['playerLimit'], limit - 1);
+    app.show(after(rest, limit - 1));
+    expect(app.link.sent.last['playerLimit'], limit - 2);
+    app.show(after(rest, limit - 2));
+    expect(app.link.sent, hasLength(4));
+  });
+
+  testWidgets('Schnelles Tippen in der Lobby: Fehler und Abbruch blockieren nichts', (tester) async {
+    final app = await pumpApp(tester);
+    app.show(fixtures['lobby_impostor_host']!);
+    app.controller.changePlayerLimit(-1);
+    app.controller.changePlayerLimit(-1);
+    app.receive({'type': 'error', 'message': 'Geht nicht', 'key': 'error.room.playerLimit'});
+    expect(app.link.sent, hasLength(1), reason: 'was auf der abgelehnten Änderung aufbaut, fällt weg');
+    app.controller.changePlayerLimit(-1);
+    expect(app.link.sent, hasLength(2));
+
+    app.controller.changePlayerLimit(-1);
+    app.link.onStatus(ConnectionStatus.offline);
+    app.link.onStatus(ConnectionStatus.online);
+    app.show(fixtures['lobby_impostor_host']!);
+    expect(app.link.sent, hasLength(2), reason: 'nach dem Abbruch kommt nichts Altes nach');
+    app.controller.changePlayerLimit(-1);
+    expect(app.link.sent, hasLength(3));
+    await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('Werwolf: Spielleitung hakt ab, wer aufwacht und wer tot ist', (tester) async {

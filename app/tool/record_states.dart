@@ -195,7 +195,7 @@ Future<void> main(List<String> args) async {
   await act(host, ClientMessage.start());
   keep('werwolf_night_game_master', host);
   keep('werwolf_night_player', ben);
-  await act(host, ClientMessage.nextPhase());
+  await act(host, ClientMessage.nextPhase(host.room.phase, host.room.round));
   keep('werwolf_day_game_master', host);
   keep('werwolf_day_player', ben);
   await act(host, ClientMessage.setAlive(ben.room.you.id, false));
@@ -231,15 +231,15 @@ Future<void> main(List<String> args) async {
   keep('tabu_ready_watcher', watcher);
   keep('tabu_ready_other', other);
   await act(explainer, ClientMessage.startTurn());
-  await act(explainer, ClientMessage.wordCorrect());
-  await act(explainer, ClientMessage.wordSkip());
-  await act(watcher, ClientMessage.buzz());
+  await act(explainer, ClientMessage.wordCorrect(explainer.room.tabu!.card?.word));
+  await act(explainer, ClientMessage.wordSkip(explainer.room.tabu!.card?.word));
+  await act(watcher, ClientMessage.buzz(watcher.room.tabu!.card?.word));
   keep('tabu_turn_explainer', explainer);
   keep('tabu_turn_watcher', watcher);
   keep('tabu_turn_guesser', guesser);
   keep('tabu_turn_other', other);
   for (var i = 0; i < 9; i++) {
-    await act(explainer, ClientMessage.wordCorrect());
+    await act(explainer, ClientMessage.wordCorrect(explainer.room.tabu!.card?.word));
   }
   check(host.room.tabu!.winnerTeam != null, 'Tabu-Sieger');
   keep('tabu_over_host', host);
@@ -265,7 +265,7 @@ Future<void> main(List<String> args) async {
     await act(host, ClientMessage.guessAnswer(benChoice));
     if (question == 1) keep('nobody_guessing', host);
     if (question == 2) {
-      await act(host, ClientMessage.skipWaiting());
+      await act(host, ClientMessage.skipWaiting(host.room.phase, host.room.round));
     } else {
       for (final c in all.where((c) => c != host)) {
         final choice = c.room.nobodyIsPerfect!.choices.firstWhere((x) => x.id != c.room.nobodyIsPerfect!.yourChoiceId);
@@ -275,11 +275,11 @@ Future<void> main(List<String> args) async {
     if (question < 3) {
       if (question == 1) keep('nobody_reveal_host', host);
       if (question == 1) keep('nobody_reveal_guest', ben);
-      await act(host, ClientMessage.nextQuestion());
+      await act(host, ClientMessage.nextQuestion(host.room.phase, host.room.round));
     }
   }
   // Nach der letzten Frage geht es je nach Server direkt oder über "nächste Frage" zum Ende
-  if (host.room.phase == Phase.reveal) await act(host, ClientMessage.nextQuestion());
+  if (host.room.phase == Phase.reveal) await act(host, ClientMessage.nextQuestion(host.room.phase, host.room.round));
   keep('nobody_over_host', host);
   keep('nobody_over_guest', ben);
   await act(host, ClientMessage.backToLobby());
@@ -300,7 +300,7 @@ Future<void> main(List<String> args) async {
     }
     if (question == 1) keep('quiz_reveal_host', host);
     if (question == 1) keep('quiz_reveal_guest', ben);
-    if (question < 5) await act(host, ClientMessage.nextQuestion());
+    if (question < 5) await act(host, ClientMessage.nextQuestion(host.room.phase, host.room.round));
   }
   check(host.room.phase == Phase.result, 'Quiz-Ergebnis');
   keep('quiz_over_host', host);
@@ -331,7 +331,7 @@ Future<void> main(List<String> args) async {
     if (round < all.length) {
       if (round == 1) keep('wavelength_reveal_host', host);
       if (round == 1) keep('wavelength_reveal_guest', ben);
-      await act(host, ClientMessage.nextQuestion());
+      await act(host, ClientMessage.nextQuestion(host.room.phase, host.room.round));
     }
   }
   check(host.room.phase == Phase.result, 'Wavelength-Ergebnis');

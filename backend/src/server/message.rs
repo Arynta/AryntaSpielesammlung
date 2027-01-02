@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::game::{ImpostorWordDistance, RoomView};
+use crate::game::{ImpostorWordDistance, Phase, RoomView};
 
 /// Felder, die jede Nachricht tragen kann.
 #[derive(Debug, Deserialize)]
@@ -75,9 +75,16 @@ pub(super) enum Command {
         target_id: Option<String>,
     },
     StartTurn,
-    WordCorrect,
-    WordSkip,
-    Buzz,
+    /// `word` ist die Karte, die das Handy beim Tippen gezeigt hat. Fehlt bei älteren Apps.
+    WordCorrect {
+        word: Option<String>,
+    },
+    WordSkip {
+        word: Option<String>,
+    },
+    Buzz {
+        word: Option<String>,
+    },
     CancelTurn,
     ConfigureNobodyIsPerfect {
         question_count: Option<i32>,
@@ -99,8 +106,14 @@ pub(super) enum Command {
         /// Stelle auf der Skala, 0 ist ganz links und 100 ganz rechts.
         position: Option<i32>,
     },
-    SkipWaiting,
-    NextQuestion,
+    SkipWaiting {
+        phase: Option<Phase>,
+        round: Option<u32>,
+    },
+    NextQuestion {
+        phase: Option<Phase>,
+        round: Option<u32>,
+    },
     ConfigureQuizDuel {
         question_count: Option<i32>,
     },
@@ -148,7 +161,11 @@ pub(super) enum Command {
         target_id: Option<String>,
     },
     Start,
-    NextPhase,
+    /// `phase` und `round` sind das, was das Handy beim Tippen gezeigt hat. Fehlen bei älteren Apps.
+    NextPhase {
+        phase: Option<Phase>,
+        round: Option<u32>,
+    },
     /// Werwolf: jemanden als tot abhaken oder zurückholen.
     SetAlive {
         target_id: Option<String>,

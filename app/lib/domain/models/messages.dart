@@ -84,7 +84,9 @@ class ClientMessage {
          'customImpostorWord': customImpostorWord,
        });
   ClientMessage.start() : this._('start');
-  ClientMessage.nextPhase() : this._('nextPhase');
+
+  /// [phase] und [round] sind das, was beim Tippen zu sehen war. So schaltet ein Doppeltipp nicht zweimal weiter.
+  ClientMessage.nextPhase(Phase phase, int round) : this._('nextPhase', {'phase': phase.wire, 'round': round});
   ClientMessage.setAlive(String targetId, bool alive) : this._('setAlive', {'targetId': targetId, 'alive': alive});
   ClientMessage.startVoting() : this._('startVoting');
   ClientMessage.vote(String targetId) : this._('vote', {'targetId': targetId});
@@ -125,10 +127,12 @@ class ClientMessage {
        });
   ClientMessage.chooseTeam(int team, {String? targetId}) : this._('chooseTeam', {'team': team, 'targetId': ?targetId});
   ClientMessage.startTurn() : this._('startTurn');
-  ClientMessage.wordCorrect() : this._('wordCorrect');
-  ClientMessage.wordSkip() : this._('wordSkip');
+
+  /// [word] ist die Karte, die beim Tippen zu sehen war. So trifft ein Doppeltipp nicht die nächste.
+  ClientMessage.wordCorrect(String? word) : this._('wordCorrect', {'word': ?word});
+  ClientMessage.wordSkip(String? word) : this._('wordSkip', {'word': ?word});
   ClientMessage.cancelTurn() : this._('cancelTurn');
-  ClientMessage.buzz() : this._('buzz');
+  ClientMessage.buzz(String? word) : this._('buzz', {'word': ?word});
   ClientMessage.configureNobodyIsPerfect(int questionCount)
     : this._('configureNobodyIsPerfect', {'questionCount': questionCount});
   ClientMessage.submitAnswer(String answer) : this._('submitAnswer', {'answer': answer});
@@ -137,8 +141,8 @@ class ClientMessage {
     : this._('configureWavelength', {'cluesPerPlayer': cluesPerPlayer});
   ClientMessage.submitClue(String clue) : this._('submitClue', {'clue': clue});
   ClientMessage.tipPosition(int position) : this._('tipPosition', {'position': position});
-  ClientMessage.skipWaiting() : this._('skipWaiting');
-  ClientMessage.nextQuestion() : this._('nextQuestion');
+  ClientMessage.skipWaiting(Phase phase, int round) : this._('skipWaiting', {'phase': phase.wire, 'round': round});
+  ClientMessage.nextQuestion(Phase phase, int round) : this._('nextQuestion', {'phase': phase.wire, 'round': round});
   ClientMessage.configureQuizDuel(int questionCount)
     : this._('configureQuizDuel', {'questionCount': questionCount});
   ClientMessage.setQuizDuelCategories(List<String> categories)

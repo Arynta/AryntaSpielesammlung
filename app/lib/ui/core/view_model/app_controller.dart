@@ -1,5 +1,6 @@
 // Zustand der Online-Seite und alle Aktionen darin. Die Ansichten lesen hier und rufen hier auf.
 import 'dart:async';
+import 'dart:collection';
 
 import 'package:flutter/widgets.dart';
 
@@ -11,6 +12,7 @@ import '../../../data/services/connection.dart';
 import '../../../data/services/street_view/street_view_controller.dart';
 import '../../../data/repositories/game_data.dart';
 import '../../local/view_model/local_controller.dart';
+import 'double_tap.dart';
 import '../../../domain/models/models.dart';
 import '../../../domain/rules/signals.dart';
 
@@ -45,6 +47,7 @@ class AppController extends ChangeNotifier {
     this.vibrate = device.vibrate,
     this.warnBeforeLeaving = device.warnBeforeLeaving,
     this.share = device.shareRoom,
+    this.now = DateTime.now,
     required Iterable<String> deviceLanguages,
     String initialCode = '',
   }) {
@@ -70,7 +73,9 @@ class AppController extends ChangeNotifier {
   /// Solange an, fragt der Browser vor dem Neuladen oder Schließen der Seite nach.
   final void Function(bool on) warnBeforeLeaving;
   final Future<device.ShareResult> Function(String code, String text) share;
+  final DateTime Function() now;
   late final GameLink _link;
+  late final _doubleTap = DoubleTap(now);
 
   /// Bis die Oberfläche ihren Dialog einsetzt, wird nichts bestätigt.
   Confirm confirm = (_, _) async => false;
@@ -87,6 +92,11 @@ class AppController extends ChangeNotifier {
 
   /// Erstellen oder Beitreten ist unterwegs. Ein zweiter Tipp würde sonst einen zweiten Raum anlegen.
   bool _waitingForRoom = false;
+
+  /// Änderungen in der Lobby, die auf die Antwort zur vorigen warten. Gingen sie gleich raus, bauten sie auf dem
+  /// alten Stand auf und nähmen die vorige zurück.
+  final _lobbyChanges = Queue<ClientMessage Function(RoomView room)>();
+  bool _waitingForLobbyChange = false;
 
   /// Ein anderes Gerät oder ein anderer Tab hat den Platz übernommen.
   bool playingElsewhere = false;
@@ -204,6 +214,7 @@ class AppController extends ChangeNotifier {
   void _setStatus(ConnectionStatus next) {
     status = next;
     _waitingForRoom = false;
+    _dropLobbyChanges();
     _changed();
   }
 
@@ -254,17 +265,20 @@ class AppController extends ChangeNotifier {
         DateTime inMs(int ms) => DateTime.now().add(Duration(milliseconds: ms));
         geoBingoDeadline = geoBingo == null ? null : inMs(geoBingo.remainingMs);
         voteDeadlines = {for (final c in geoBingo?.claims ?? const <GeoBingoClaim>[]) c.id: inMs(c.remainingMs)};
+        _sendNextLobbyChange();
       case LeftRoom():
         _forgetRoom();
       case Replaced():
         playingElsewhere = true;
         room = null;
+        _dropLobbyChanges();
       case Kicked():
         _forgetRoom();
         showToast(texts.toastKicked);
         return;
       case ErrorMessage(:final message, :final key):
         _waitingForRoom = false;
+        _dropLobbyChanges();
         if (key == 'error.rooms.unknown' && session == null) {
           codeInvalid = true;
           codeRejections++;
@@ -306,6 +320,7 @@ class AppController extends ChangeNotifier {
     _invitedTo = null;
     playingElsewhere = false;
     _waitingForRejoin = false;
+    _dropLobbyChanges();
     _clearWordInputs();
     storage.write(_sessionKey, null);
     device.showRoomInAddress(null);
@@ -331,6 +346,24 @@ class AppController extends ChangeNotifier {
     final sent = _link.send(msg);
     if (!sent) showToast(texts.toastOffline);
     return sent;
+  }
+
+  /// Schickt eine Änderung, die vom Stand im Raum ausgeht. [message] bekommt den Stand nach der vorigen Änderung.
+  void _changeLobby(ClientMessage Function(RoomView room) message) {
+    _lobbyChanges.add(message);
+    if (!_waitingForLobbyChange) _sendNextLobbyChange();
+  }
+
+  void _sendNextLobbyChange() {
+    _waitingForLobbyChange = false;
+    final current = room;
+    if (current == null) return _dropLobbyChanges();
+    if (_lobbyChanges.isNotEmpty) _waitingForLobbyChange = _send(_lobbyChanges.removeFirst()(current));
+  }
+
+  void _dropLobbyChanges() {
+    _lobbyChanges.clear();
+    _waitingForLobbyChange = false;
   }
 
   // ---- Startseite ------------------------------------------------------
@@ -406,6 +439,7 @@ class AppController extends ChangeNotifier {
       confirm: (question, yes) => confirm(question, yes),
       exit: closeLocal,
       beep: beep,
+      now: now,
     )..addListener(_changed);
     _changed();
   }
@@ -430,25 +464,21 @@ class AppController extends ChangeNotifier {
     _changed();
   }
 
-  void changePlayerLimit(int step) {
-    final current = room;
-    if (current != null) _send(ClientMessage.setPlayerLimit(current.playerLimit.value + step));
-  }
+  void changePlayerLimit(int step) =>
+      _changeLobby((room) => ClientMessage.setPlayerLimit(room.playerLimit.value + step));
 
   void toggleReady() => _send(ClientMessage.setReady(!(room?.you.ready ?? false)));
 
   /// Schickt die Impostor-Einstellungen. Was nicht angegeben ist, bleibt wie es auf dem Server steht.
-  void configureImpostor({bool? seesCategory, String? customWord, String? customImpostorWord}) {
-    final current = room?.impostorSettings;
-    if (current == null) return;
-    _send(
-      ClientMessage.configureImpostor(
-        impostorSeesCategory: seesCategory ?? current.impostorSeesCategory,
-        customWord: customWord ?? current.customWord ?? '',
-        customImpostorWord: customImpostorWord ?? current.customImpostorWord ?? '',
-      ),
-    );
-  }
+  void configureImpostor({bool? seesCategory, String? customWord, String? customImpostorWord}) =>
+      _changeLobby((room) {
+        final current = room.impostorSettings;
+        return ClientMessage.configureImpostor(
+          impostorSeesCategory: seesCategory ?? current.impostorSeesCategory,
+          customWord: customWord ?? current.customWord ?? '',
+          customImpostorWord: customImpostorWord ?? current.customImpostorWord ?? '',
+        );
+      });
 
   /// Das Wort der Impostor zählt nur bei Doppelgänger.
   void saveWord() => configureImpostor(
@@ -462,174 +492,135 @@ class AppController extends ChangeNotifier {
   }
 
   void setImpostorOptions({
-    int? impostorCount,
+    int impostorCountStep = 0,
     bool? randomStartPlayer,
     bool? impostorsSeeEachOther,
     ImpostorWordDistance? impostorWordDistance,
-  }) {
-    final current = room?.impostorSettings;
-    if (current == null) return;
-    _send(
-      ClientMessage.setImpostorOptions(
-        impostorCount: impostorCount ?? current.impostorCount,
-        randomStartPlayer: randomStartPlayer ?? current.randomStartPlayer,
-        impostorsSeeEachOther: impostorsSeeEachOther ?? current.impostorsSeeEachOther,
-        impostorWordDistance: impostorWordDistance ?? current.impostorWordDistance,
-      ),
+  }) => _changeLobby((room) {
+    final current = room.impostorSettings;
+    return ClientMessage.setImpostorOptions(
+      impostorCount: current.impostorCount + impostorCountStep,
+      randomStartPlayer: randomStartPlayer ?? current.randomStartPlayer,
+      impostorsSeeEachOther: impostorsSeeEachOther ?? current.impostorsSeeEachOther,
+      impostorWordDistance: impostorWordDistance ?? current.impostorWordDistance,
     );
-  }
+  });
 
-  void changeImpostorCount(int step) {
-    final current = room?.impostorSettings;
-    if (current != null) setImpostorOptions(impostorCount: current.impostorCount + step);
-  }
+  void changeImpostorCount(int step) => setImpostorOptions(impostorCountStep: step);
 
-  void toggleCategory(String name, bool selected) {
-    final current = room?.impostorSettings;
-    if (current == null) return;
-    _send(
-      ClientMessage.setImpostorCategories([
-        for (final c in current.allCategories)
-          if (c == name ? selected : current.selectedCategories.contains(c)) c,
-      ]),
+  /// Die Auswahl mit [id] an oder aus, in der Reihenfolge von [all].
+  static List<String> _withChoice(Iterable<String> all, List<String> selectedIds, String id, bool selected) => [
+    for (final c in all)
+      if (c == id ? selected : selectedIds.contains(c)) c,
+  ];
+
+  void toggleCategory(String id, bool selected) => _changeLobby((room) {
+    final current = room.impostorSettings;
+    return ClientMessage.setImpostorCategories(
+      _withChoice(current.allCategories, current.selectedCategories, id, selected),
     );
-  }
+  });
 
-  void _configureWerwolf({int? Function()? werewolfCount, List<String>? roles, bool? hostIsGameMaster}) {
-    final current = room?.werwolfSettings;
-    if (current == null) return;
-    _send(
-      ClientMessage.configureWerwolf(
-        werewolfCount: werewolfCount != null ? werewolfCount() : current.werewolfCount,
-        roles: roles ?? current.selectedRoles,
-        hostIsGameMaster: hostIsGameMaster ?? current.hostIsGameMaster,
-      ),
+  void _configureWerwolf({
+    int? Function(WerwolfSettings current)? werewolfCount,
+    List<String> Function(WerwolfSettings current)? roles,
+    bool? hostIsGameMaster,
+  }) => _changeLobby((room) {
+    final current = room.werwolfSettings;
+    return ClientMessage.configureWerwolf(
+      werewolfCount: werewolfCount != null ? werewolfCount(current) : current.werewolfCount,
+      roles: roles?.call(current) ?? current.selectedRoles,
+      hostIsGameMaster: hostIsGameMaster ?? current.hostIsGameMaster,
     );
-  }
+  });
 
-  void changeWerewolfCount(int step) {
-    final current = room?.werwolfSettings;
-    if (current != null) _configureWerwolf(werewolfCount: () => current.effectiveWerewolfCount + step);
-  }
+  void changeWerewolfCount(int step) =>
+      _configureWerwolf(werewolfCount: (current) => current.effectiveWerewolfCount + step);
 
-  void autoWerewolves() => _configureWerwolf(werewolfCount: () => null);
+  void autoWerewolves() => _configureWerwolf(werewolfCount: (_) => null);
 
   void setHostIsGameMaster(bool value) => _configureWerwolf(hostIsGameMaster: value);
 
   /// Schickt die Auswahl in der Reihenfolge der Rollenliste.
-  void toggleRole(String id, bool selected) {
-    final current = room?.werwolfSettings;
-    if (current == null) return;
-    _configureWerwolf(
-      roles: [
-        for (final role in gameData.specialRoles)
-          if (role.id == id ? selected : current.selectedRoles.contains(role.id)) role.id,
-      ],
-    );
-  }
+  void toggleRole(String id, bool selected) => _configureWerwolf(
+    roles: (current) =>
+        _withChoice(gameData.specialRoles.map((role) => role.id), current.selectedRoles, id, selected),
+  );
 
-  void configureTabu({int? turnSeconds, bool? autoTeams, int? teamCount, int? targetScore}) {
-    final current = room?.tabuSettings;
-    if (current == null) return;
-    _send(
-      ClientMessage.configureTabu(
-        turnSeconds: turnSeconds ?? current.turnSeconds,
-        autoTeams: autoTeams ?? current.autoTeams,
-        teamCount: teamCount ?? current.teamCount,
-        targetScore: targetScore ?? current.targetScore,
-      ),
-    );
-  }
+  void configureTabu({int turnSecondsStep = 0, bool? autoTeams, int teamCountStep = 0, int targetScoreStep = 0}) =>
+      _changeLobby((room) {
+        final current = room.tabuSettings;
+        return ClientMessage.configureTabu(
+          turnSeconds: current.turnSeconds + turnSecondsStep,
+          autoTeams: autoTeams ?? current.autoTeams,
+          teamCount: current.teamCount + teamCountStep,
+          targetScore: current.targetScore + targetScoreStep,
+        );
+      });
 
-  void changeTurnSeconds(int step) {
-    final current = room?.tabuSettings;
-    if (current != null) configureTabu(turnSeconds: current.turnSeconds + step * Tabu.turnSecondsStep);
-  }
+  void changeTurnSeconds(int step) => configureTabu(turnSecondsStep: step * Tabu.turnSecondsStep);
 
-  void changeTargetScore(int step) {
-    final current = room?.tabuSettings;
-    if (current != null) configureTabu(targetScore: current.targetScore + step * Tabu.targetScoreStep);
-  }
+  void changeTargetScore(int step) => configureTabu(targetScoreStep: step * Tabu.targetScoreStep);
 
-  void changeTeamCount(int step) {
-    final current = room?.tabuSettings;
-    if (current != null) configureTabu(teamCount: current.teamCount + step);
-  }
+  void changeTeamCount(int step) => configureTabu(teamCountStep: step);
 
   void chooseTeam(int team) => _send(ClientMessage.chooseTeam(team));
 
   /// Host verschiebt jemanden ins nächste Team (nach dem letzten wieder ins erste).
-  void moveToNextTeam(String playerId) {
-    final settings = room?.tabuSettings;
-    if (settings == null) return;
+  void moveToNextTeam(String playerId) => _changeLobby((room) {
+    final settings = room.tabuSettings;
     final current = settings.teams.indexWhere((ids) => ids.contains(playerId));
-    _send(ClientMessage.chooseTeam((current + 1) % settings.teamCount, targetId: playerId));
-  }
+    return ClientMessage.chooseTeam((current + 1) % settings.teamCount, targetId: playerId);
+  });
 
-  void changeQuestionCount(int step) {
-    final current = room?.nobodyIsPerfectSettings;
-    if (current != null) _send(ClientMessage.configureNobodyIsPerfect(current.questionCount + step));
-  }
+  void changeQuestionCount(int step) => _changeLobby(
+    (room) => ClientMessage.configureNobodyIsPerfect(room.nobodyIsPerfectSettings.questionCount + step),
+  );
 
-  void changeClueCount(int step) {
-    final current = room?.wavelengthSettings;
-    if (current != null) _send(ClientMessage.configureWavelength(current.cluesPerPlayer + step));
-  }
+  void changeClueCount(int step) =>
+      _changeLobby((room) => ClientMessage.configureWavelength(room.wavelengthSettings.cluesPerPlayer + step));
 
-  void changeQuizQuestionCount(int step) {
-    final current = room?.quizDuelSettings;
-    if (current != null) _send(ClientMessage.configureQuizDuel(current.questionCount + step));
-  }
+  void changeQuizQuestionCount(int step) =>
+      _changeLobby((room) => ClientMessage.configureQuizDuel(room.quizDuelSettings.questionCount + step));
 
-  void toggleQuizCategory(String id, bool selected) {
-    final current = room?.quizDuelSettings;
-    if (current == null) return;
-    _send(
-      ClientMessage.setQuizDuelCategories([
-        for (final c in current.allCategories)
-          if (c == id ? selected : current.selectedCategories.contains(c)) c,
-      ]),
+  void toggleQuizCategory(String id, bool selected) => _changeLobby((room) {
+    final current = room.quizDuelSettings;
+    return ClientMessage.setQuizDuelCategories(
+      _withChoice(current.allCategories, current.selectedCategories, id, selected),
     );
-  }
+  });
 
-  void toggleTabuCategory(String id, bool selected) {
-    final current = room?.tabuSettings;
-    if (current == null) return;
-    _send(
-      ClientMessage.setTabuCategories([
-        for (final c in current.allCategories)
-          if (c == id ? selected : current.selectedCategories.contains(c)) c,
-      ]),
+  void toggleTabuCategory(String id, bool selected) => _changeLobby((room) {
+    final current = room.tabuSettings;
+    return ClientMessage.setTabuCategories(
+      _withChoice(current.allCategories, current.selectedCategories, id, selected),
     );
-  }
+  });
 
   void setBuzzerLockout(bool lockout) => _send(ClientMessage.configureBuzzer(lockout));
 
-  void changeGeoBingoMinutes(int step) {
-    final current = room?.geoBingoSettings;
-    if (current == null) return;
-    _send(ClientMessage.configureGeoBingo(current.minutes + step * GeoBingo.minutesStep, current.size));
-  }
+  void changeGeoBingoMinutes(int step) => _changeLobby((room) {
+    final current = room.geoBingoSettings;
+    return ClientMessage.configureGeoBingo(current.minutes + step * GeoBingo.minutesStep, current.size);
+  });
 
   /// Felder pro Reihe, 3×3 bis 6×6.
-  void changeGeoBingoSize(int step) {
-    final current = room?.geoBingoSettings;
-    if (current != null) _send(ClientMessage.configureGeoBingo(current.minutes, current.size + step));
-  }
+  void changeGeoBingoSize(int step) => _changeLobby((room) {
+    final current = room.geoBingoSettings;
+    return ClientMessage.configureGeoBingo(current.minutes, current.size + step);
+  });
 
   /// Ob der Begriff doppelt oder zu viel ist, prüft der Server und meldet es.
   void addGeoBingoMotif() {
-    final current = room?.geoBingoSettings;
     final motif = geoBingoMotifInput.text.trim();
-    if (current == null || motif.isEmpty) return;
-    _send(ClientMessage.setGeoBingoMotifs([...current.motifs, motif]));
+    if (motif.isEmpty) return;
+    _changeLobby((room) => ClientMessage.setGeoBingoMotifs([...room.geoBingoSettings.motifs, motif]));
     geoBingoMotifInput.clear();
   }
 
-  void removeGeoBingoMotif(String motif) {
-    final current = room?.geoBingoSettings;
-    if (current != null) _send(ClientMessage.setGeoBingoMotifs([...current.motifs.where((m) => m != motif)]));
-  }
+  void removeGeoBingoMotif(String motif) => _changeLobby(
+    (room) => ClientMessage.setGeoBingoMotifs([...room.geoBingoSettings.motifs.where((m) => m != motif)]),
+  );
 
   Future<void> shareRoom() async {
     final code = room?.code;
@@ -663,14 +654,27 @@ class AppController extends ChangeNotifier {
   // ---- Im Spiel --------------------------------------------------------
 
   void startGame() => _send(ClientMessage.start());
-  void nextPhase() => _send(ClientMessage.nextPhase());
+  /// Für Knöpfe, die weiterschalten: schickt mit, was gerade zu sehen ist.
+  void _advance(ClientMessage Function(Phase phase, int round) message) {
+    final current = room;
+    if (current == null || _doubleTap.isSecond((current.phase, current.round))) return;
+    _send(message(current.phase, current.round));
+  }
+
+  /// Dasselbe für die Tabu-Karte.
+  void _judgeCard(ClientMessage Function(String? word) message) {
+    final word = room?.tabu?.card?.word;
+    if (!_doubleTap.isSecond(word)) _send(message(word));
+  }
+
+  void nextPhase() => _advance(ClientMessage.nextPhase);
   void setAlive(String playerId, bool alive) => _send(ClientMessage.setAlive(playerId, alive));
   void startVoting() => _send(ClientMessage.startVoting());
   void vote(String targetId) => _send(ClientMessage.vote(targetId));
   void startTurn() => _send(ClientMessage.startTurn());
-  void wordCorrect() => _send(ClientMessage.wordCorrect());
-  void wordSkip() => _send(ClientMessage.wordSkip());
-  void buzz() => _send(ClientMessage.buzz());
+  void wordCorrect() => _judgeCard(ClientMessage.wordCorrect);
+  void wordSkip() => _judgeCard(ClientMessage.wordSkip);
+  void buzz() => _judgeCard(ClientMessage.buzz);
 
   Future<void> cancelTurn() async {
     final asked = room;
@@ -698,8 +702,8 @@ class AppController extends ChangeNotifier {
   }
 
   void tipPosition(int position) => _send(ClientMessage.tipPosition(position));
-  void skipWaiting() => _send(ClientMessage.skipWaiting());
-  void nextQuestion() => _send(ClientMessage.nextQuestion());
+  void skipWaiting() => _advance(ClientMessage.skipWaiting);
+  void nextQuestion() => _advance(ClientMessage.nextQuestion);
   void pressBuzzer() {
     if (_send(ClientMessage.pressBuzzer())) vibrate();
   }

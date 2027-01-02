@@ -3,6 +3,7 @@
 use std::sync::LazyLock;
 
 use regex::Regex;
+use unicode_normalization::UnicodeNormalization;
 
 use crate::error::{GameError, GameResult};
 use crate::i18n::Text;
@@ -30,10 +31,10 @@ static SPACES: LazyLock<Regex> =
 
 /// Entfernt unsichtbare Zeichen (z. B. Zero-Width-Space, Schreibrichtungs-Umkehr), damit sich niemand
 /// mit „Anna“ plus unsichtbarem Zeichen als Anna ausgeben kann. Jeder Leerraum wird ein Leerzeichen.
-/// Emojis bleiben ganz.
+/// Emojis bleiben ganz. „é“ aus einem oder zwei Zeichen wird dasselbe (NFC).
 pub(super) fn normalize(raw: &str) -> String {
     let visible = EMOJI_OR_INVISIBLE.replace_all(raw, "$emoji");
-    SPACES.replace_all(&visible, " ").trim().to_owned()
+    SPACES.replace_all(&visible, " ").trim().nfc().collect()
 }
 
 /// Sind zwei Namen kaum zu unterscheiden? Groß- und Kleinschreibung und Verbinder in Emojis zählen nicht.

@@ -120,6 +120,7 @@ Future<TestApp> pumpApp(
     vibrate: () => device.vibrations++,
     warnBeforeLeaving: device.leaveWarnings.add,
     share: (_, _) async => device.shareResult,
+    now: tester.binding.clock.now,
     deviceLanguages: deviceLanguages,
     initialCode: initialCode,
     createLink: (onMessage, onStatus, onOpen) => link = FakeLink(onStatus, onOpen),

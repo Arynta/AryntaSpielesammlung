@@ -18,7 +18,7 @@ mod werwolf;
 use std::str::FromStr;
 
 use chrono::{DateTime, Utc};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::error::GameError;
 use crate::i18n::Text;
@@ -112,7 +112,7 @@ impl FromStr for GameType {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum Phase {
     /// Spieler treten bei, wählen das Spiel und machen sich bereit.
