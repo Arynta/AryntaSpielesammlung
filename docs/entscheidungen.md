@@ -595,6 +595,8 @@ Orientierung: [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/c
   Farben erkennen manche Kameras nicht.
 - **Form:** Kästchen und Ecken sind abgerundet. Die Mitte jedes Kästchens behält ihre Farbe, denn dort lesen Kameras.
   Das prüft `app/test/ui/invite_qr_test.dart`.
+- **Rand:** 2 Kästchen Weiß statt der 4 aus der QR-Norm, das sieht besser aus. Erkennt eine Kamera den Code schlecht,
+  zuerst `QrPainter.quietZone` wieder erhöhen.
 - **Einblenden:** Ein Ring läuft aus der Mitte nach außen, hinter ihm wachsen die Kästchen (0,9 Sekunden). Am Ende
   steht der normale QR-Code. Mit „weniger Bewegung“ im Gerät ist er sofort da.
 - **Wo im Code:** `app/lib/ui/lobby/widgets/invite_qr_dialog.dart`, `inviteUrl` in

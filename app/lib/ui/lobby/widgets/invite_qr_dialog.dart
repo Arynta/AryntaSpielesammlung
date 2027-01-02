@@ -77,8 +77,8 @@ class InviteQrDialog extends StatelessWidget {
 class QrPainter extends CustomPainter {
   QrPainter(this.image, this.progress);
 
-  /// Der weiße Rand, den die QR-Norm verlangt, in Kästchen.
-  static const _quietZone = 4;
+  /// Der weiße Rand in Kästchen. Die QR-Norm verlangt 4, das wirkt hier aber zu breit.
+  static const quietZone = 2;
 
   /// Kantenlänge der drei Suchmuster in den Ecken, in Kästchen.
   static const _finderSize = 7;
@@ -105,7 +105,7 @@ class QrPainter extends CustomPainter {
   }
 
   Path _darkShapes(Size size) {
-    final module = size.width / (image.moduleCount + 2 * _quietZone);
+    final module = size.width / (image.moduleCount + 2 * quietZone);
     // evenOdd stanzt das Loch in die Suchmuster
     final dark = Path()..fillType = PathFillType.evenOdd;
 
@@ -144,7 +144,7 @@ class QrPainter extends CustomPainter {
     return top && left || top && column >= farEdge || left && row >= farEdge;
   }
 
-  Offset _center(int row, int column) => Offset(column + _quietZone + 0.5, row + _quietZone + 0.5);
+  Offset _center(int row, int column) => Offset(column + quietZone + 0.5, row + quietZone + 0.5);
 
   double _growthAt(Offset point, Size size) {
     final ringArrival = (point - size.center(Offset.zero)).distance / _reach(size) * _ringShare;

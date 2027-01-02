@@ -24,11 +24,12 @@ void main() {
   /// Die Mitten aller dunklen oder aller hellen Kästchen. Genau dort liest eine Kamera den Code.
   List<Offset> centers(WidgetTester tester, {required bool dark}) {
     final image = (tester.widget<CustomPaint>(qr).painter! as QrPainter).image;
-    final module = tester.getSize(qr).width / (image.moduleCount + 8);
+    final module = tester.getSize(qr).width / (image.moduleCount + 2 * QrPainter.quietZone);
     return [
       for (var row = 0; row < image.moduleCount; row++)
         for (var column = 0; column < image.moduleCount; column++)
-          if (image.isDark(row, column) == dark) Offset(column + 4.5, row + 4.5) * module,
+          if (image.isDark(row, column) == dark)
+            Offset(column + QrPainter.quietZone + 0.5, row + QrPainter.quietZone + 0.5) * module,
     ];
   }
 
